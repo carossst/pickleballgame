@@ -143,6 +143,7 @@
 
     footer: {
       rulebookNote: 'Règlement officiel USA Pickleball',
+      copyNotice: 'Contenu original. Merci de ne pas copier ni redistribuer ce quiz sans autorisation. Toute nouvelle diffusion non autorisée pourra faire l’objet d’un signalement.',
       contact: 'Contact',
       privacy: 'Confidentialité',
       terms: 'Conditions',

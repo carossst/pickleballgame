@@ -141,6 +141,7 @@
 
     footer: {
       rulebookNote: 'USA Pickleball rulebook',
+      copyNotice: 'Original content. Please do not copy or redistribute this quiz without permission. Further unauthorized distribution may be reported.',
       contact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms',

@@ -10,3 +10,7 @@ are the exclusive property of the author.
 No reproduction, redistribution, modification, sublicensing, commercial use,
 or public deployment of this project, in whole or in part, is permitted
 without explicit prior written consent from the author.
+
+Unauthorized redistribution may be reported to the relevant hosting provider,
+platform, or service. This notice does not grant any permission to use the
+project or its content.

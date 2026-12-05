@@ -1,5 +1,17 @@
 # Pickleball Rules Quiz
 
+## Copyright and permitted use
+
+Copyright © 2026 Carole Stromboni / Bonjour Pickleball. The source code,
+design, game mechanics, question bank, wording, and related assets are
+proprietary. They may not be copied, redistributed, modified, republished,
+or deployed elsewhere without prior written permission. See
+[`licence.txt`](./licence.txt) for the full terms.
+
+Any unauthorized redistribution may be reported to the relevant hosting or
+platform provider. Keep dated commits, releases, and screenshots as evidence
+of authorship and publication history.
+
 `Pickleball Rules Quiz` is a fast true-or-false pickleball rules game covering serving, faults, scoring, line calls, and rule changes.
 
 Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules quiz works without a build step, stores progress locally, supports offline play after first load, and includes full access unlocks, `Mistakes Mode`, and `Rapid Fire Mode`.
