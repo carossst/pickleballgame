@@ -56,7 +56,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.72",
+    version: "4.3.74",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -141,7 +141,7 @@
       // Ordered so true/false never repeats more than twice in a row.
       cardIdsByRun: {
         1: [23, 62, 156, 105, 26, 143, 50, 113, 144, 48],
-        2: [44, 155, 66, 124, 98, 109, 150, 22, 131, 3, 21, 16]
+        2: [44, 155, 66, 124, 98, 109, 150, 22, 3, 131, 21, 16]
       }
     },
 
@@ -15888,10 +15888,16 @@ void (function () {
     const dayStartMs = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
     const dayEndMs = dayStartMs + 24 * 60 * 60 * 1000;
     const fallbackScore = 3;
-    const candidateTargetScore =
+    // The daily goal never sits below the "building" tier (6 points): a goal of 3
+    // was reached by answering at random in half of all games (94% of game 2).
+    const minTargetScore =
+      clampInt(cfg?.routing?.runScoreThresholds?.building, 1, 99999) || fallbackScore;
+    const candidateTargetScore = Math.max(
+      minTargetScore,
       tier.nextTarget != null
         ? clampInt(tier.nextTarget, 1, 99999)
-        : Math.max(fallbackScore, safeBest + 1);
+        : Math.max(fallbackScore, safeBest + 1)
+    );
     let targetScore = candidateTargetScore;
     try {
       if (storage && typeof storage.ensureDailyChallengeTarget === 'function') {

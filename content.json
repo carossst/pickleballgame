@@ -183,11 +183,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "If an extra ball a player is carrying is visible to an opponent during a live rally, it is a fault.",
+          "question": "A visible extra ball carried by a player during a live rally is a fault.",
           "explanationShort": "Before 2026, the extra ball just had to be hidden.\nNow a visible extra ball during a live rally is specifically a fault.\n2026 USA Pickleball Rulebook Change Document, page 22."
         },
         "fr": {
-          "question": "Si une balle supplémentaire qu'un joueur porte devient visible pour l'adversaire pendant un échange, c'est une faute.",
+          "question": "Une balle supplémentaire visible sur un joueur pendant un échange est une faute.",
           "explanationShort": "Avant 2026, la balle supplémentaire devait seulement être cachée.\nMaintenant, une balle supplémentaire visible pendant un échange est explicitement une faute.\nDocument de modifications du règlement USA Pickleball 2026, page 22."
         }
       }
@@ -775,11 +775,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A server may serve as soon as the previous rally ends.",
+          "question": "As soon as the previous rally ends and everyone is back in position, the server may serve.",
           "explanationShort": "The server has to wait until the full score is called before serving.\nIf you serve before the score is called, it's a fault.\n2026 USA Pickleball Official Rulebook, Rule 6.C."
         },
         "fr": {
-          "question": "Un serveur peut servir dès que l'échange précédent se termine.",
+          "question": "Dès que l'échange précédent est fini et que chacun est en place, le serveur peut servir.",
           "explanationShort": "Le serveur doit attendre que le score complet soit annoncé avant de servir.\nServir avant l'annonce du score est une faute.\nRèglement officiel USA Pickleball 2026, règle 6.C."
         }
       }
@@ -1054,11 +1054,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "In singles, the receiver's score is called first.",
+          "question": "In singles, when the score is called before a serve, the receiver's score comes first.",
           "explanationShort": "The server's score is always called first.\nReversing the order would be a wrong score call.\n2026 USA Pickleball Official Rulebook, Rule 6.B.1."
         },
         "fr": {
-          "question": "En simple, le score du receveur est annoncé en premier.",
+          "question": "En simple, quand le score est annoncé avant le service, celui du receveur vient en premier.",
           "explanationShort": "Le score du serveur est toujours annoncé en premier.\nInverser l'ordre serait une mauvaise annonce de score.\nRèglement officiel USA Pickleball 2026, règle 6.B.1."
         }
       }
@@ -1074,11 +1074,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "The receiver normally calls the score.",
+          "question": "In a game without a referee, the receiver is the player who normally calls the score.",
           "explanationShort": "The server normally calls the score, not the receiver.\nThat's true in both singles and doubles.\n2026 USA Pickleball Official Rulebook, Rule 6.B."
         },
         "fr": {
-          "question": "Le receveur annonce normalement le score.",
+          "question": "Dans une partie sans arbitre, c'est normalement le receveur qui annonce le score.",
           "explanationShort": "C'est le serveur qui annonce normalement le score, pas le receveur.\nC'est vrai en simple comme en double.\nRèglement officiel USA Pickleball 2026, règle 6.B."
         }
       }
@@ -1213,11 +1213,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "After the score call has started, a player may say \"stop\" or \"wait\" to challenge a wrong score.",
+          "question": "Once the score call has started, saying \"stop\" can challenge a wrong score.",
           "explanationShort": "Words like \"stop\" or \"wait\" can be used to challenge a wrong score.\nThey do not work as a late not-ready signal.\n2026 USA Pickleball Official Rulebook, Rule 6.E."
         },
         "fr": {
-          "question": "Une fois l'annonce du score commencée, un joueur peut dire « stop » ou « attendez » pour signaler un mauvais score.",
+          "question": "Une fois l'annonce du score commencée, dire « stop » permet de signaler un mauvais score.",
           "explanationShort": "Des mots comme « stop » ou « attendez » peuvent servir à signaler un mauvais score.\nIls ne remplacent pas un signal « pas prêt » tardif.\nRèglement officiel USA Pickleball 2026, règle 6.E."
         }
       }
@@ -1292,11 +1292,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "If the wrong score is called and play is stopped before the receiver returns the serve, the rally must be replayed.",
+          "question": "If play stops for a wrong score before the return of serve, the rally is replayed.",
           "explanationShort": "The rally is replayed with the correct score.\nA late challenge results in a fault instead.\n2026 USA Pickleball Official Rulebook, Rule 6.F.1."
         },
         "fr": {
-          "question": "Si le mauvais score est annoncé et que le jeu est arrêté avant que le receveur renvoie le service, l'échange doit être rejoué.",
+          "question": "Si le jeu s'arrête pour un mauvais score avant le retour de service, l'échange est rejoué.",
           "explanationShort": "L'échange est rejoué avec le bon score.\nUne contestation tardive entraîne une faute.\nRèglement officiel USA Pickleball 2026, règle 6.F.1."
         }
       }
@@ -1451,11 +1451,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A pickleball ball may have multiple colors.",
+          "question": "An approved pickleball ball may be made with two or more different colors on its body.",
           "explanationShort": "The ball must be one uniform color.\nA manufacturer logo or name is the only exception.\n2026 USA Pickleball Official Rulebook, Rule 3.C.3."
         },
         "fr": {
-          "question": "Une balle de pickleball peut avoir plusieurs couleurs.",
+          "question": "Une balle homologuée peut avoir une coque de deux couleurs différentes ou plus.",
           "explanationShort": "La balle doit être d'une seule couleur uniforme.\nUn logo ou un nom de fabricant est la seule exception.\nRèglement officiel USA Pickleball 2026, règle 3.C.3."
         }
       }
@@ -1511,11 +1511,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A pickleball ball may have a textured surface.",
+          "question": "For better grip and spin, an approved pickleball ball may have a textured surface.",
           "explanationShort": "The ball must have a smooth surface and be free of texturing.\nA slight ridge at the seam is the only exception allowed.\n2026 USA Pickleball Official Rulebook, Rule 3.C.5."
         },
         "fr": {
-          "question": "Une balle de pickleball peut avoir une surface texturée.",
+          "question": "Pour plus d'adhérence et d'effet, une balle homologuée peut avoir une surface texturée.",
           "explanationShort": "La balle doit avoir une surface lisse, sans texture.\nUne légère arête à la jointure est la seule exception autorisée.\nRèglement officiel USA Pickleball 2026, règle 3.C.5."
         }
       }
@@ -1571,11 +1571,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "There is a maximum weight limit for pickleball paddles.",
+          "question": "The rulebook sets a maximum weight that a tournament paddle must not go over.",
           "explanationShort": "There's no weight restriction for paddles in the rulebook.\nOnly length and combined dimensions are regulated.\n2026 USA Pickleball Official Rulebook, Rule 3.D.1."
         },
         "fr": {
-          "question": "Il existe une limite de poids maximale pour les raquettes de pickleball.",
+          "question": "Le règlement fixe un poids maximal qu'une raquette de tournoi ne doit pas dépasser.",
           "explanationShort": "Il n'y a pas de restriction de poids pour les raquettes dans le règlement.\nSeules la longueur et les dimensions combinées sont réglementées.\nRèglement officiel USA Pickleball 2026, règle 3.D.1."
         }
       }
@@ -1591,11 +1591,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A center strap is required on all pickleball nets.",
+          "question": "Every pickleball net must have a center strap holding it down in the middle.",
           "explanationShort": "A center strap is optional, not required.\nIt adjusts the net to 34 inches at center.\n2026 USA Pickleball Official Rulebook, Rule 3.B.5."
         },
         "fr": {
-          "question": "Une sangle centrale est obligatoire sur tous les filets de pickleball.",
+          "question": "Tout filet de pickleball doit avoir une sangle centrale qui le tient au milieu.",
           "explanationShort": "La sangle centrale est optionnelle, pas obligatoire.\nElle ajuste le filet à 34 pouces au centre.\nRèglement officiel USA Pickleball 2026, règle 3.B.5."
         }
       }
@@ -1691,11 +1691,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "The net must be made of a specific approved material.",
+          "question": "A pickleball net must be made of one specific material approved by the rulebook.",
           "explanationShort": "Any mesh fabric is acceptable for the net.\nThe only requirement is that balls can't pass through.\n2026 USA Pickleball Official Rulebook, Rule 3.B.1."
         },
         "fr": {
-          "question": "Le filet doit être fait d'un matériau spécifique homologué.",
+          "question": "Un filet de pickleball doit être fait d'un matériau précis homologué par le règlement.",
           "explanationShort": "Tout matériau tissé est acceptable pour le filet.\nLa seule exigence est que les balles ne puissent pas passer à travers.\nRèglement officiel USA Pickleball 2026, règle 3.B.1."
         }
       }
@@ -1791,11 +1791,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A pickleball ball must be between 2.87 inches (7.29 cm) and 2.97 inches (7.54 cm) in diameter.",
+          "question": "A ball's diameter must be 2.87 to 2.97 inches (7.29 to 7.54 cm).",
           "explanationShort": "Balls outside this diameter range aren't approved for play.\nThe out-of-round variance also can't exceed +/- 0.020 inch (0.51 mm).\n2025 USA Pickleball Equipment Standards Manual, Rule 2.D.3."
         },
         "fr": {
-          "question": "Une balle de pickleball doit avoir un diamètre entre 2,87 pouces (7,29 cm) et 2,97 pouces (7,54 cm).",
+          "question": "Le diamètre d'une balle doit être de 2,87 à 2,97 pouces (7,29 à 7,54 cm).",
           "explanationShort": "Les balles en dehors de cette plage de diamètre ne sont pas homologuées.\nL'écart de rondeur ne peut pas non plus dépasser ±0,020 pouce (0,51 mm).\nManuel des standards d'équipement USA Pickleball 2025, règle 2.D.3."
         }
       }
@@ -1851,11 +1851,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A pickleball ball must bounce between 30 and 34 inches (76.2 and 86.4 cm) when dropped from 78 inches (198.1 cm).",
+          "question": "Dropped from 78 in (198.1 cm), a ball must bounce 30 to 34 in (76.2 to 86.4 cm).",
           "explanationShort": "The bounce test uses a granite surface plate.\nTest temperature must be 70°F (±5°F).\n2025 USA Pickleball Equipment Standards Manual, Rule 2.D.5."
         },
         "fr": {
-          "question": "Une balle doit rebondir entre 30 et 34 pouces (76,2-86,4 cm) quand elle est lâchée depuis 78 pouces (198,1 cm).",
+          "question": "Lâchée de 78 pouces (198,1 cm), une balle doit rebondir de 30 à 34 pouces (76,2 à 86,4 cm).",
           "explanationShort": "Le test de rebond se fait sur une plaque de granit.\nLa température du test doit être de 70 °F (21 °C), avec une tolérance de ±5 °F.\nManuel des standards d'équipement USA Pickleball 2025, règle 2.D.5."
         }
       }
@@ -1891,11 +1891,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "Adding weight to a paddle makes it non-compliant.",
+          "question": "Adding weighted tape to a paddle to make it heavier makes the paddle non-compliant.",
           "explanationShort": "Adding weight is a permitted alteration.\nWeighted tape is one allowed method.\n2026 USA Pickleball Official Rulebook, Rule 3.D."
         },
         "fr": {
-          "question": "Ajouter du poids à une raquette la rend non conforme.",
+          "question": "Ajouter du ruban lesté à une raquette pour l'alourdir la rend non conforme.",
           "explanationShort": "Ajouter du poids est une modification autorisée.\nLe ruban lesté est une méthode permise.\nRèglement officiel USA Pickleball 2026, règle 3.D."
         }
       }
@@ -1911,11 +1911,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "Decals and tape may not extend more than 1.0 inch (2.54 cm) onto the paddle face from the grip.",
+          "question": "Decals and tape may reach at most 1.0 inch (2.54 cm) onto the face from the grip.",
           "explanationShort": "Decals and tape can't go any farther onto the face.\nThe hitting surface must remain unaltered beyond that.\n2025 USA Pickleball Equipment Standards Manual, Rule 2.E.5.b."
         },
         "fr": {
-          "question": "Les autocollants et le ruban ne peuvent pas dépasser 1,0 pouce (2,54 cm) sur la face de la raquette à partir du grip.",
+          "question": "Autocollants et ruban peuvent couvrir au plus 1,0 pouce (2,54 cm) de la face depuis le grip.",
           "explanationShort": "Les autocollants et le ruban ne peuvent pas aller plus loin sur la face.\nLa surface de frappe doit rester inchangée au-delà.\nManuel des standards d'équipement USA Pickleball 2025, règle 2.E.5.b."
         }
       }
@@ -2011,11 +2011,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "Changing the grip size of a paddle makes it non-compliant.",
+          "question": "Changing the grip size of a paddle with an overgrip or insert makes it non-compliant.",
           "explanationShort": "Grip size changes are explicitly permitted.\nGrip wraps and inserts are allowed.\n2025 USA Pickleball Equipment Standards Manual, Rule 2.E.5.a."
         },
         "fr": {
-          "question": "Changer la taille du grip d'une raquette la rend non conforme.",
+          "question": "Changer la taille du grip d'une raquette avec un surgrip ou un insert la rend non conforme.",
           "explanationShort": "Les changements de taille de grip sont explicitement autorisés.\nLes surgrips et inserts sont permis.\nManuel des standards d'équipement USA Pickleball 2025, règle 2.E.5.a."
         }
       }
@@ -2610,11 +2610,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "Only the player directly affected may call a hinder.",
+          "question": "During a rally, only the player directly affected by the hinder is allowed to call it.",
           "explanationShort": "Any player on either team may call a hinder.\nThe call is not limited to the affected player.\n2026 USA Pickleball Official Rulebook, Rule 9.C.1."
         },
         "fr": {
-          "question": "Seul le joueur directement affecté peut annoncer une gêne.",
+          "question": "Pendant un échange, seul le joueur directement affecté par la gêne a le droit de l'annoncer.",
           "explanationShort": "N'importe quel joueur de chaque équipe peut annoncer une gêne.\nL'annonce n'est pas limitée au joueur affecté.\nRèglement officiel USA Pickleball 2026, règle 9.C.1."
         }
       }
@@ -2689,11 +2689,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "When doubles partners disagree on a fault call, the benefit of the doubt goes to their opponents.",
+          "question": "Doubles partners who disagree on a fault call give the benefit to opponents.",
           "explanationShort": "Partner disagreement on a fault always favors the opposing team.\nThis mirrors the same principle that applies to line calls.\n2026 USA Pickleball Official Rulebook, Rule 9.B.3.c."
         },
         "fr": {
-          "question": "Si les partenaires en double sont en désaccord sur une faute, le bénéfice du doute va aux adversaires.",
+          "question": "En double, des partenaires en désaccord sur une faute donnent le bénéfice aux adversaires.",
           "explanationShort": "Un désaccord entre partenaires sur une faute favorise toujours l'équipe adverse.\nCela reflète le même principe qui s'applique aux annonces de ligne.\nRèglement officiel USA Pickleball 2026, règle 9.B.3.c."
         }
       }
@@ -2790,11 +2790,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A standard time-out may last up to 2 minutes.",
+          "question": "In a regular game, a standard time-out called by a team may last up to 2 minutes.",
           "explanationShort": "A standard time-out lasts up to 1 minute.\nPlay may resume early if all players are ready.\n2026 USA Pickleball Official Rulebook, Rule 21.A.5."
         },
         "fr": {
-          "question": "Un temps mort standard peut durer jusqu'à 2 minutes.",
+          "question": "Dans une partie normale, un temps mort standard demandé par une équipe peut durer jusqu'à 2 minutes.",
           "explanationShort": "Un temps mort standard dure jusqu'à 1 minute.\nLe jeu peut reprendre plus tôt si tous les joueurs sont prêts.\nRèglement officiel USA Pickleball 2026, règle 21.A.5."
         }
       }
@@ -2929,11 +2929,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "Players must wait for a time-out to hydrate.",
+          "question": "Between rallies, players must wait for a called time-out before they can drink water.",
           "explanationShort": "Quick hydration between rallies is permitted.\nIt must not disrupt the flow of the game.\n2026 USA Pickleball Official Rulebook, Rule 10.K."
         },
         "fr": {
-          "question": "Les joueurs doivent attendre un temps mort pour s'hydrater.",
+          "question": "Entre les échanges, les joueurs doivent attendre un temps mort pour boire de l'eau.",
           "explanationShort": "Une hydratation rapide entre les échanges est permise.\nElle ne doit pas perturber le rythme du jeu.\nRèglement officiel USA Pickleball 2026, règle 10.K."
         }
       }
@@ -3269,11 +3269,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A standard time-out may be called before a match starts.",
+          "question": "Before the first serve of a match, either team may already call a standard time-out.",
           "explanationShort": "A standard time-out cannot be called before a match starts.\nYou can only call one once the match is underway.\n2026 USA Pickleball Official Rulebook, Rule 21.A.1."
         },
         "fr": {
-          "question": "Un temps mort standard peut être demandé avant le début d'un match.",
+          "question": "Avant le premier service d'un match, chaque équipe peut déjà demander un temps mort standard.",
           "explanationShort": "Un temps mort standard ne peut pas être demandé avant le début d'un match.\nVous ne pouvez en demander un qu'une fois le match commencé.\nRèglement officiel USA Pickleball 2026, règle 21.A.1."
         }
       }
@@ -3455,11 +3455,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "In a double elimination format, after losing one match, a player plays in a consolation bracket.",
+          "question": "In double elimination, a first loss sends a player to a consolation bracket.",
           "explanationShort": "A first loss moves the player to consolation bracket.\nElimination requires a second loss.\n2026 USA Pickleball Official Rulebook, Rule 15.B.1."
         },
         "fr": {
-          "question": "Dans un format à double élimination, après une première défaite, le joueur rejoint un tableau de consolation.",
+          "question": "En double élimination, une première défaite envoie le joueur dans un tableau de consolation.",
           "explanationShort": "Une première défaite envoie le joueur dans le tableau de consolation.\nL'élimination exige une seconde défaite.\nRèglement officiel USA Pickleball 2026, règle 15.B.1."
         }
       }
@@ -3535,11 +3535,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "In tournament play, shoes must have soles that do not mark or damage the playing surface.",
+          "question": "Tournament shoes must have soles that do not mark or damage the court.",
           "explanationShort": "Inappropriate footwear can be required to be changed by the Tournament Director.\nRefusing to change apparel can result in a match forfeit.\n2026 USA Pickleball Official Rulebook, Rule 18.B.2."
         },
         "fr": {
-          "question": "En tournoi, les chaussures doivent avoir des semelles qui ne marquent ni n'endommagent la surface de jeu.",
+          "question": "En tournoi, les semelles ne doivent ni marquer ni abîmer le terrain.",
           "explanationShort": "Le directeur du tournoi peut exiger un changement de chaussures inadaptées.\nRefuser de changer de chaussures peut entraîner la perte du match.\nRèglement officiel USA Pickleball 2026, règle 18.B.2."
         }
       }
@@ -3556,11 +3556,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "A player may be required to change their clothing if it approximates the color of the ball.",
+          "question": "A player may have to change clothing that is close to the ball's color.",
           "explanationShort": "A Tournament Director can require an apparel change during a match.\nA referee time-out is used for the change.\n2026 USA Pickleball Official Rulebook, Rule 18.B.3."
         },
         "fr": {
-          "question": "Un joueur peut être obligé de changer de vêtements si leur couleur se rapproche de celle de la balle.",
+          "question": "Un joueur peut devoir changer une tenue proche de la couleur de la balle.",
           "explanationShort": "Le directeur du tournoi peut exiger un changement de tenue pendant un match.\nUn temps mort d'arbitre est utilisé pour le changement.\nRèglement officiel USA Pickleball 2026, règle 18.B.3."
         }
       }
@@ -3576,11 +3576,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "In doubles tournament play, the starting server must wear a visible form of identification.",
+          "question": "In doubles tournaments, the starting server must wear visible identification.",
           "explanationShort": "The form of identification is determined by the Tournament Director.\nIt has to stay visible to officials and players throughout the match.\n2026 USA Pickleball Official Rulebook, Rule 18.C."
         },
         "fr": {
-          "question": "En tournoi de double, le serveur qui ouvre doit porter un moyen d'identification visible.",
+          "question": "En tournoi de double, le serveur qui ouvre doit porter une identification visible.",
           "explanationShort": "Le moyen d'identification est déterminé par le directeur du tournoi.\nIl doit rester visible des officiels et des joueurs pendant tout le match.\nRèglement officiel USA Pickleball 2026, règle 18.C."
         }
       }
@@ -3615,11 +3615,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "In doubles, the starting server is treated as server 2 for the first service sequence of the game.",
+          "question": "In doubles, the starting server counts as server 2 for the game's first serve turn.",
           "explanationShort": "Only one player on the opening team serves before the first side out.\nAfter that opening sequence, service goes back to the normal first-server then second-server pattern.\n2026 USA Pickleball Official Rulebook, Rule 5.B.2."
         },
         "fr": {
-          "question": "En double, le serveur qui ouvre est traité comme serveur 2 pour la première séquence de service de la partie.",
+          "question": "En double, le serveur qui ouvre compte comme serveur 2 pour le premier tour de service.",
           "explanationShort": "Un seul joueur de l'équipe qui ouvre sert avant le premier changement de service.\nAprès cette séquence d'ouverture, le service reprend le schéma normal premier-serveur puis second-serveur.\nRèglement officiel USA Pickleball 2026, règle 5.B.2."
         }
       }
@@ -3754,11 +3754,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "During a match, when a player is discovered playing with a non-compliant paddle, a match forfeit will be imposed.",
+          "question": "A non-compliant paddle discovered during a match means a match forfeit.",
           "explanationShort": "A non-compliant paddle during play results in an automatic forfeit.\nSwitching without penalty is only allowed before the match starts.\n2026 USA Pickleball Official Rulebook, Rule 18.A.2."
         },
         "fr": {
-          "question": "Si l'on découvre pendant un match qu'un joueur utilise une raquette non conforme, il perd le match.",
+          "question": "Une raquette non conforme découverte pendant un match entraîne la perte du match.",
           "explanationShort": "Une raquette non conforme pendant le jeu entraîne une perte automatique du match.\nChanger sans pénalité n'est autorisé qu'avant le début du match.\nRèglement officiel USA Pickleball 2026, règle 18.A.2."
         }
       }
@@ -3775,11 +3775,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "If a non-compliant paddle is discovered before a match starts, there is no penalty to switch paddles.",
+          "question": "Swapping a non-compliant paddle found before a match carries no penalty.",
           "explanationShort": "Before a match, the player just switches paddles.\nDuring play, discovery means a match forfeit.\n2026 USA Pickleball Official Rulebook, Rule 18.A.1."
         },
         "fr": {
-          "question": "Si une raquette non conforme est repérée avant un match, il n'y a aucune pénalité à en changer.",
+          "question": "Changer une raquette non conforme repérée avant le match n'entraîne aucune pénalité.",
           "explanationShort": "Avant un match, le joueur change simplement de raquette.\nPendant le jeu, la découverte entraîne la perte du match.\nRèglement officiel USA Pickleball 2026, règle 18.A.1."
         }
       }
