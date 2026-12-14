@@ -422,12 +422,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       this.storage && typeof this.storage.getRunsBalance === 'function'
         ? clampInt(this.storage.getRunsBalance(), 0, 999)
         : 0;
-    const nowDate = new Date();
-    const localDayKey = [
-      nowDate.getFullYear(),
-      String(nowDate.getMonth() + 1).padStart(2, '0'),
-      String(nowDate.getDate()).padStart(2, '0')
-    ].join('-');
+    // Same UTC day as the daily challenge that grants the ticket.
+    const localDayKey = getCommonDayKey(new Date());
     const earnedToday =
       getDailyTicketEarnedDayKey(this.storage) === localDayKey;
 
@@ -1095,14 +1091,30 @@ UI.prototype.startRun = function (mistakesOnly) {
 
         const verdictText =
           res.isCorrect === true
-            ? String(pw.feedbackTitleOk || '').trim()
-            : String(pw.feedbackTitleBad || '').trim();
+            ? String(pw.liveCorrect || pw.feedbackTitleOk || '').trim()
+            : String(pw.liveWrong || pw.feedbackTitleBad || '').trim();
+
+        const uiW = (this.wording && this.wording.ui) || {};
+        const answerLabel =
+          res.correctAnswer === true
+            ? String(uiW.trueLabel || '').trim()
+            : res.correctAnswer === false
+              ? String(uiW.falseLabel || '').trim()
+              : '';
+        const answerTpl = String(pw.liveAnswerTemplate || '').trim();
+        const answerText =
+          answerTpl && answerLabel
+            ? fillTemplate(answerTpl, { answer: answerLabel })
+            : '';
 
         const questionText = String(frozen?.question || '').trim();
         const explanation = String(res.feedbackLine || '').trim();
 
-        const parts = [verdictText, questionText, explanation].filter(Boolean);
-        const msg = parts.join('. ').replace(/\s+/g, ' ').trim();
+        // Each part ends with exactly one full stop (no "question.." reading).
+        const parts = [verdictText, answerText, questionText, explanation]
+          .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
+          .filter(Boolean);
+        const msg = parts.length ? `${parts.join('. ')}.` : '';
 
         if (msg) {
           liveEl.textContent = '';
@@ -1488,6 +1500,12 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFeedbackAutoAdvance = () => {
       if (isGameOverNow) return;
       if (!this._runtime || this._runtime.feedbackPending !== true) return;
+      // Learning: after a wrong answer, the explanation stays on screen
+      // until the player taps Continue (no timer).
+      if (res.isCorrect !== true) {
+        this._runtime.feedbackAutoAdvancePaused = true;
+        return;
+      }
       if (this._runtime.feedbackAutoAdvanceTimerId) {
         clearRuntimeTimer(this, 'feedbackAutoAdvanceTimerId');
       }

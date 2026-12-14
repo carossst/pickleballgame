@@ -2671,6 +2671,12 @@ body.wt-state--playing .wt-footer {
   color: rgb(var(--text-strong));
 }
 
+.wt-footer-row--copy-notice small {
+  display: inline-block;
+  max-width: 42rem;
+  line-height: 1.45;
+}
+
 body.wt-state--end .wt-footer {
   margin-top: var(--space-4);
   padding-top: var(--space-4);

@@ -56,8 +56,9 @@
       layer.appendChild(el('wt-fx-ball wt-fx-ball--ok'));
       const streak = info ? Number(info.streak) : 0;
       if (streakMilestone(streak)) {
-        // Compact and language-neutral: the existing micro toast already says it in words.
-        layer.appendChild(el('wt-fx-streak', `${FLAME}<b>\u00d7${streak}</b>`));
+        // Compact and language-neutral: a flame and the streak count (no "×", which
+        // would read as a score multiplier next to the ×2 meter).
+        layer.appendChild(el('wt-fx-streak', `${FLAME}<b>${streak}</b>`));
       }
     } else {
       layer.appendChild(el('wt-fx-ball wt-fx-ball--ko'));
