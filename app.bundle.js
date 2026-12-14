@@ -4533,7 +4533,9 @@ Merci !`
         : DEFAULTS.passRatio;
     const rawLessonRatio = Number(o.lessonPassRatio);
     const lessonPassRatio =
-      Number.isFinite(rawLessonRatio) && rawLessonRatio > 0 && rawLessonRatio <= 1
+      Number.isFinite(rawLessonRatio) &&
+      rawLessonRatio > 0 &&
+      rawLessonRatio <= 1
         ? rawLessonRatio
         : DEFAULTS.lessonPassRatio;
     const freeLessonsPerLevel = Math.max(
@@ -4636,7 +4638,8 @@ Merci !`
       if (!trues.length) pickTrue = false;
       else if (!falses.length) pickTrue = true;
       else if (sameRun) pickTrue = !last;
-      else if (trues.length !== falses.length) pickTrue = trues.length > falses.length;
+      else if (trues.length !== falses.length)
+        pickTrue = trues.length > falses.length;
       else pickTrue = !last;
       out.push(pickTrue ? trues.shift() : falses.shift());
     }
