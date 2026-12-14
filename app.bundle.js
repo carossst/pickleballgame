@@ -4491,7 +4491,10 @@ Merci !`
   function readOptions(opts) {
     const o = opts && typeof opts === 'object' ? opts : {};
     const lessonMin = Math.max(1, toInt(o.lessonMin, DEFAULTS.lessonMin));
-    const lessonMax = Math.max(lessonMin, toInt(o.lessonMax, DEFAULTS.lessonMax));
+    const lessonMax = Math.max(
+      lessonMin,
+      toInt(o.lessonMax, DEFAULTS.lessonMax)
+    );
     const examSize = Math.max(1, toInt(o.examSize, DEFAULTS.examSize));
     const rawRatio = Number(o.passRatio);
     const passRatio =
@@ -4599,7 +4602,11 @@ Merci !`
     );
 
     // A mixed lesson that is too short absorbs the smallest themed group.
-    while (mixed.length > 0 && mixed.length < o.lessonMin && themed.length > 1) {
+    while (
+      mixed.length > 0 &&
+      mixed.length < o.lessonMin &&
+      themed.length > 1
+    ) {
       let smallest = 0;
       for (let i = 1; i < themed.length; i += 1) {
         if (themed[i].list.length < themed[smallest].list.length) smallest = i;
@@ -24031,7 +24038,11 @@ UI.prototype.render = function () {
 
     // Screen-scoped body class (CSS can react without DOM branching)
     try {
-      const playing = this.state === STATES.PLAYING;
+      // A path lesson or exam is a focused quiz too: same layout, no locale
+      // toggle or footer while answering.
+      const pathQuiz =
+        this.state === STATES.PATH && this._path?.view === 'quiz';
+      const playing = this.state === STATES.PLAYING || pathQuiz;
       const ended = this.state === STATES.END;
       document.body.classList.toggle('wt-state--playing', playing);
       document.body.classList.toggle('wt-state--end', ended);
