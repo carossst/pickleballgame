@@ -73,7 +73,7 @@
     const outcomes = Array.isArray(lastRun.outcomes) ? lastRun.outcomes : [];
     let endTier = "";
     if (window.WT_EndFx) {
-      if (isRun && totalAnswered > 0) endTier = window.WT_EndFx.tier(lastRun.correctCount, totalAnswered, scoreFP);
+      if (isRun && totalAnswered > 0) endTier = window.WT_EndFx.tier(lastRun.correctCount, totalAnswered, scoreFP, lastRun.chancesLeft === 0);
       else if (isBonus) endTier = window.WT_EndFx.bonusTier(scoreFP, lastRun.newBest === true);
       else if (isPractice) endTier = window.WT_EndFx.practiceTier(outcomes);
     }

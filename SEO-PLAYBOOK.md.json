@@ -61,7 +61,7 @@
           "If a player's momentum carries them into the non-volley zone (NVZ/kitchen) after hitting the ball out of the air, it is a fault.",
           "A player may touch the non-volley zone (NVZ) with their paddle before hitting a volley.",
           "Jumping from inside the non-volley zone (NVZ) to volley is allowed.",
-          "One foot outside the non-volley zone (NVZ) is enough to volley."
+          "After touching the non-volley zone (NVZ), one foot back outside is enough to volley."
         ],
         "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions). Not affiliated with USA Pickleball.",
         "faq": [
@@ -179,7 +179,7 @@
           "In doubles, the starting server's position is on the right side when the team's score is zero or even.",
           "A server has 10 seconds after the score is called to serve.",
           "If the wrong score is called and the rally is completed, the result of the rally stands.",
-          "Saying 'not ready' counts as a valid ready signal."
+          "Saying 'not ready' counts as a valid not-ready signal."
         ],
         "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Sections 4–6 (Point Scoring; Player Positions and Serving Sequence; Player Readiness and Calling the Score). Not affiliated with USA Pickleball.",
         "faq": [
@@ -620,7 +620,7 @@
         ],
         "quizTeaser": [
           "A player may volley the ball while standing in the non-volley zone (NVZ).",
-          "One foot outside the non-volley zone (NVZ) is enough to volley.",
+          "After touching the non-volley zone (NVZ), one foot back outside is enough to volley.",
           "If a player's momentum carries them into the non-volley zone (NVZ/kitchen) after hitting the ball out of the air, it is a fault."
         ],
         "faq": [

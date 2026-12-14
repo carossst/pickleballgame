@@ -4673,7 +4673,7 @@ function UI({ storage, game, config, wording }) {
           <p class="wt-muted">${escapeHtml(w.dailyQuestionDone)}</p>
         </div>`
       : `<div class="wt-actions">
-          <button type="button" class="wt-btn wt-btn--primary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-false">${escapeHtml(ui.falseLabel)}</button>
         </div>`;
     const trap = this._runtime._modalTrapHandler;
@@ -7135,6 +7135,10 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // Learning: in a normal game the last mistake keeps its explanation on
+      // screen until the player taps Next, like every other mistake
+      // (it used to vanish after 1.6 s, before it could be read).
+      if (allowManualFatalContinue) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         clearRuntimeTimer(this, 'gameOverAfterFeedbackTimerId');
@@ -11279,8 +11283,10 @@ ${questionAudioHtml}
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
+      // A normal game (RUN) waits for Next after its last mistake, so the
+      // explanation can be read; other modes still end on their own.
       const autoGameOverAfterFeedback =
-        this._runtime?.autoGameOverAfterFeedback === true;
+        this._runtime?.autoGameOverAfterFeedback === true && modeNow !== 'RUN';
       const feedbackActionAttr = autoGameOverAfterFeedback
         ? ` data-action="continue"`
         : '';

@@ -55,7 +55,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.68",
+    version: "4.3.69",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -8747,7 +8747,7 @@ Merci !`
     const outcomes = Array.isArray(lastRun.outcomes) ? lastRun.outcomes : [];
     let endTier = "";
     if (window.WT_EndFx) {
-      if (isRun && totalAnswered > 0) endTier = window.WT_EndFx.tier(lastRun.correctCount, totalAnswered, scoreFP);
+      if (isRun && totalAnswered > 0) endTier = window.WT_EndFx.tier(lastRun.correctCount, totalAnswered, scoreFP, lastRun.chancesLeft === 0);
       else if (isBonus) endTier = window.WT_EndFx.bonusTier(scoreFP, lastRun.newBest === true);
       else if (isPractice) endTier = window.WT_EndFx.practiceTier(outcomes);
     }
@@ -10294,7 +10294,7 @@ ${(() => {
     </div>
 
     ${proofLine && !isPostPaywallVariant ? `<p class="wt-landing-proof">${escapeHtml(proofLine)}</p>` : ``}
-    ${((!premium && !isPostPaywallVariant && landing.microFun) ? `<p class="wt-sub wt-muted wt-landing-followup">${escapeHtml(String(landing.microFun || "").trim())}</p>` : ``)}
+    ${((!premium && !isPostPaywallVariant && !runsExhausted && runPlays === 0 && landing.microFun) ? `<p class="wt-sub wt-muted wt-landing-followup">${escapeHtml(String(landing.microFun || "").trim())}</p>` : ``)}
     ${seoBridgeHtml}
     ${landingUrgencyHtml}
 
@@ -13278,11 +13278,18 @@ ${(() => {
   'use strict';
 
   // "perfect" = every answer right, "good" = a solid game, "keep" = room to grow.
-  function tier(correct, total, score) {
+  // "good" must be out of reach of pure guessing (true/false = 50% right):
+  // - a game with a fixed length (free games): 70% right or more
+  //   (a coin flip reaches it about 1 time in 6, it used to be 9 times in 10 in game 2);
+  // - a game ended by the mistake limit: 6 right answers or more
+  //   (a coin flip gets there about 1 time in 7, it used to be 1 time in 2 with "score 3+").
+  // `score` is kept in the signature for callers; the x2 bonus no longer counts here.
+  function tier(correct, total, score, eliminated) {
     const c = Number(correct) || 0;
     const t = Number(total) || 0;
     if (t >= 5 && c === t) return 'perfect';
-    if ((Number(score) || 0) >= 3 || (t > 0 && c / t >= 0.6)) return 'good';
+    if (eliminated === true) return c >= 6 ? 'good' : 'keep';
+    if (t > 0 && c / t >= 0.7) return 'good';
     return 'keep';
   }
 
@@ -18168,7 +18175,7 @@ function UI({ storage, game, config, wording }) {
           <p class="wt-muted">${escapeHtml(w.dailyQuestionDone)}</p>
         </div>`
       : `<div class="wt-actions">
-          <button type="button" class="wt-btn wt-btn--primary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-false">${escapeHtml(ui.falseLabel)}</button>
         </div>`;
     const trap = this._runtime._modalTrapHandler;
@@ -20630,6 +20637,10 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // Learning: in a normal game the last mistake keeps its explanation on
+      // screen until the player taps Next, like every other mistake
+      // (it used to vanish after 1.6 s, before it could be read).
+      if (allowManualFatalContinue) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         clearRuntimeTimer(this, 'gameOverAfterFeedbackTimerId');
@@ -24774,8 +24785,10 @@ ${questionAudioHtml}
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
+      // A normal game (RUN) waits for Next after its last mistake, so the
+      // explanation can be read; other modes still end on their own.
       const autoGameOverAfterFeedback =
-        this._runtime?.autoGameOverAfterFeedback === true;
+        this._runtime?.autoGameOverAfterFeedback === true && modeNow !== 'RUN';
       const feedbackActionAttr = autoGameOverAfterFeedback
         ? ` data-action="continue"`
         : '';
