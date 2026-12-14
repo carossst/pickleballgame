@@ -55,7 +55,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.67",
+    version: "4.3.68",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -132,8 +132,8 @@
         2: 10
       },
       // No mistake limit in these runs (they still end at their question cap), so a
-      // new player sees every explanation of the first game.
-      noEliminationRuns: [1],
+      // new player sees every explanation of both free games before the paywall.
+      noEliminationRuns: [1, 2],
       // Curated opening for the free runs. Design goal: run 1 = a welcoming
       // hook (mostly easy/medium, real misconceptions), run 2 = a notch harder
       // with the highest-value "aha" questions and 2-3 hard ones near the end.
@@ -1088,6 +1088,7 @@
 
     footer: {
       rulebookNote: 'USA Pickleball rulebook',
+      copyNotice: 'Original content. Please do not copy or redistribute this quiz without permission. Further unauthorized distribution may be reported.',
       contact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms',
@@ -1666,7 +1667,11 @@
         questionLabel: 'Question',
         assertion: 'Is this statement true or false?',
         answersAria: 'Answer choices',
-        questionHeadingTemplate: '',
+        questionHeadingTemplate: 'Question {n}',
+        questionHeadingOfTemplate: 'Question {n} of {total}',
+        liveCorrect: 'Correct',
+        liveWrong: 'Wrong',
+        liveAnswerTemplate: 'The answer is {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
         feedbackMicroOk: 'Rule learned.',
@@ -2284,6 +2289,7 @@ Thanks!`
 
     footer: {
       rulebookNote: 'Règlement officiel USA Pickleball',
+      copyNotice: 'Contenu original. Merci de ne pas copier ni redistribuer ce quiz sans autorisation. Toute nouvelle diffusion non autorisée pourra faire l’objet d’un signalement.',
       contact: 'Contact',
       privacy: 'Confidentialité',
       terms: 'Conditions',
@@ -2874,7 +2880,11 @@ Thanks!`
         questionLabel: 'Question',
         assertion: 'Vrai ou faux\u202f?',
         answersAria: 'Choix de réponse',
-        questionHeadingTemplate: '',
+        questionHeadingTemplate: 'Question {n}',
+        questionHeadingOfTemplate: 'Question {n} sur {total}',
+        liveCorrect: 'Bonne réponse',
+        liveWrong: 'Mauvaise réponse',
+        liveAnswerTemplate: 'La réponse est {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
         feedbackMicroOk: 'Règle retenue.',
@@ -7920,6 +7930,10 @@ Merci !`
         deckSize: Array.isArray(this.run.ids)
           ? this.run.ids.length
           : 0,
+
+        // True when the run ends with its deck (free runs, daily challenge):
+        // the UI can then show "Question n of total".
+        fixedDeck: this.run.fixedDeck === true,
 
         poolReshuffled
       };
@@ -13390,8 +13404,9 @@ ${(() => {
       layer.appendChild(el('wt-fx-ball wt-fx-ball--ok'));
       const streak = info ? Number(info.streak) : 0;
       if (streakMilestone(streak)) {
-        // Compact and language-neutral: the existing micro toast already says it in words.
-        layer.appendChild(el('wt-fx-streak', `${FLAME}<b>\u00d7${streak}</b>`));
+        // Compact and language-neutral: a flame and the streak count (no "×", which
+        // would read as a score multiplier next to the ×2 meter).
+        layer.appendChild(el('wt-fx-streak', `${FLAME}<b>${streak}</b>`));
       }
     } else {
       layer.appendChild(el('wt-fx-ball wt-fx-ball--ko'));
@@ -19589,12 +19604,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       this.storage && typeof this.storage.getRunsBalance === 'function'
         ? clampInt(this.storage.getRunsBalance(), 0, 999)
         : 0;
-    const nowDate = new Date();
-    const localDayKey = [
-      nowDate.getFullYear(),
-      String(nowDate.getMonth() + 1).padStart(2, '0'),
-      String(nowDate.getDate()).padStart(2, '0')
-    ].join('-');
+    // Same UTC day as the daily challenge that grants the ticket.
+    const localDayKey = getCommonDayKey(new Date());
     const earnedToday =
       getDailyTicketEarnedDayKey(this.storage) === localDayKey;
 
@@ -20262,14 +20273,30 @@ UI.prototype.startRun = function (mistakesOnly) {
 
         const verdictText =
           res.isCorrect === true
-            ? String(pw.feedbackTitleOk || '').trim()
-            : String(pw.feedbackTitleBad || '').trim();
+            ? String(pw.liveCorrect || pw.feedbackTitleOk || '').trim()
+            : String(pw.liveWrong || pw.feedbackTitleBad || '').trim();
+
+        const uiW = (this.wording && this.wording.ui) || {};
+        const answerLabel =
+          res.correctAnswer === true
+            ? String(uiW.trueLabel || '').trim()
+            : res.correctAnswer === false
+              ? String(uiW.falseLabel || '').trim()
+              : '';
+        const answerTpl = String(pw.liveAnswerTemplate || '').trim();
+        const answerText =
+          answerTpl && answerLabel
+            ? fillTemplate(answerTpl, { answer: answerLabel })
+            : '';
 
         const questionText = String(frozen?.question || '').trim();
         const explanation = String(res.feedbackLine || '').trim();
 
-        const parts = [verdictText, questionText, explanation].filter(Boolean);
-        const msg = parts.join('. ').replace(/\s+/g, ' ').trim();
+        // Each part ends with exactly one full stop (no "question.." reading).
+        const parts = [verdictText, answerText, questionText, explanation]
+          .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
+          .filter(Boolean);
+        const msg = parts.length ? `${parts.join('. ')}.` : '';
 
         if (msg) {
           liveEl.textContent = '';
@@ -20655,6 +20682,12 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFeedbackAutoAdvance = () => {
       if (isGameOverNow) return;
       if (!this._runtime || this._runtime.feedbackPending !== true) return;
+      // Learning: after a wrong answer, the explanation stays on screen
+      // until the player taps Continue (no timer).
+      if (res.isCorrect !== true) {
+        this._runtime.feedbackAutoAdvancePaused = true;
+        return;
+      }
       if (this._runtime.feedbackAutoAdvanceTimerId) {
         clearRuntimeTimer(this, 'feedbackAutoAdvanceTimerId');
       }
@@ -24366,12 +24399,23 @@ UI.prototype.render = function () {
       ? this._runtime.runItemIds.length
       : 0;
 
+    // Question counter: "Question 3 of 10" when the run has a known length
+    // (free runs, daily challenge, Mistakes Mode), "Question 12" otherwise.
+    // Not shown in Rapid Fire, which has its own pace.
     const qHeadingTpl = String(w.questionHeadingTemplate || '').trim();
+    const qHeadingOfTpl = String(w.questionHeadingOfTemplate || '').trim();
     const qNum =
       this._runtime?.feedbackPending === true ? servedSoFar : servedSoFar + 1;
+    const knownTotal =
+      (gameState?.fixedDeck === true || modeNow === 'PRACTICE') &&
+      Number.isFinite(deckSizeRaw) &&
+      deckSizeRaw > 0
+        ? Math.floor(deckSizeRaw)
+        : 0;
+    const qTpl = knownTotal > 0 && qHeadingOfTpl ? qHeadingOfTpl : qHeadingTpl;
     const headingHtml =
-      qHeadingTpl && Number.isFinite(qNum) && qNum > 0
-        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qHeadingTpl, { n: qNum }))}</p>`
+      modeNow !== 'BONUS' && qTpl && Number.isFinite(qNum) && qNum > 0
+        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qTpl, { n: Math.min(qNum, knownTotal || qNum), total: knownTotal }))}</p>`
         : '';
 
     const showSeenOnlyRule =
@@ -24742,7 +24786,9 @@ ${questionAudioHtml}
       const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
-        courtDiagramHtml = window.WT_Court
+        // An item can opt out with "diagram": false (e.g. serve-motion rules,
+        // where the serve-direction drawing would be misleading).
+        courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
               String(document.documentElement.lang || '').slice(0, 2)
@@ -25349,6 +25395,10 @@ ${questionAudioHtml}
 
           <div class="wt-footer-row">
             <em class="wt-muted" data-wt-wording="footer.rulebookNote"></em>
+          </div>
+
+          <div class="wt-footer-row wt-footer-row--copy-notice">
+            <small class="wt-muted" data-wt-wording="footer.copyNotice"></small>
           </div>
 
           <!-- Ligne 2 : Liens utilitaires -->

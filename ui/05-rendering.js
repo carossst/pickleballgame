@@ -1727,12 +1727,23 @@ UI.prototype.render = function () {
       ? this._runtime.runItemIds.length
       : 0;
 
+    // Question counter: "Question 3 of 10" when the run has a known length
+    // (free runs, daily challenge, Mistakes Mode), "Question 12" otherwise.
+    // Not shown in Rapid Fire, which has its own pace.
     const qHeadingTpl = String(w.questionHeadingTemplate || '').trim();
+    const qHeadingOfTpl = String(w.questionHeadingOfTemplate || '').trim();
     const qNum =
       this._runtime?.feedbackPending === true ? servedSoFar : servedSoFar + 1;
+    const knownTotal =
+      (gameState?.fixedDeck === true || modeNow === 'PRACTICE') &&
+      Number.isFinite(deckSizeRaw) &&
+      deckSizeRaw > 0
+        ? Math.floor(deckSizeRaw)
+        : 0;
+    const qTpl = knownTotal > 0 && qHeadingOfTpl ? qHeadingOfTpl : qHeadingTpl;
     const headingHtml =
-      qHeadingTpl && Number.isFinite(qNum) && qNum > 0
-        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qHeadingTpl, { n: qNum }))}</p>`
+      modeNow !== 'BONUS' && qTpl && Number.isFinite(qNum) && qNum > 0
+        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qTpl, { n: Math.min(qNum, knownTotal || qNum), total: knownTotal }))}</p>`
         : '';
 
     const showSeenOnlyRule =
@@ -2103,7 +2114,9 @@ ${questionAudioHtml}
       const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
-        courtDiagramHtml = window.WT_Court
+        // An item can opt out with "diagram": false (e.g. serve-motion rules,
+        // where the serve-direction drawing would be misleading).
+        courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
               String(document.documentElement.lang || '').slice(0, 2)

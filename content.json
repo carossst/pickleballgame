@@ -3,8 +3,8 @@
   "schemaVersion": "i18n",
   "totalItems": 200,
   "breakdown": {
-    "trueItems": 102,
-    "falseItems": 98,
+    "trueItems": 103,
+    "falseItems": 97,
     "byCategory": {
       "2026 Changes": 17,
       "Court & Equipment": 34,
@@ -521,6 +521,7 @@
     {
       "id": 25,
       "correctAnswer": true,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Intermediate",
@@ -541,6 +542,7 @@
     {
       "id": 26,
       "correctAnswer": true,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -561,6 +563,7 @@
     {
       "id": 27,
       "correctAnswer": false,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -581,6 +584,7 @@
     {
       "id": 28,
       "correctAnswer": false,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -601,6 +605,7 @@
     {
       "id": 29,
       "correctAnswer": false,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -661,6 +666,7 @@
     {
       "id": 32,
       "correctAnswer": true,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Intermediate",
@@ -821,6 +827,7 @@
     {
       "id": 40,
       "correctAnswer": false,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -861,6 +868,7 @@
     {
       "id": 42,
       "correctAnswer": false,
+      "diagram": false,
       "tags": [
         "Serving Rules",
         "Easy",
@@ -2123,11 +2131,11 @@
       "i18n": {
         "en": {
           "question": "A ball that touches a court line during a rally is out.",
-          "explanationShort": "Any ball touching a court line is considered in.\nOnly balls landing fully outside a line are out.\n2026 USA Pickleball Official Rulebook, Rule 8.B."
+          "explanationShort": "No. During a rally, a ball touching any court line is in.\nOnly balls landing fully outside a line are out. The serve is the exception: a serve landing on the non-volley zone line is a fault (Rule 7.E.2).\n2026 USA Pickleball Official Rulebook, Rule 8.B."
         },
         "fr": {
           "question": "Une balle qui touche une ligne du terrain pendant un échange est out.",
-          "explanationShort": "Non. Une balle qui touche une ligne du terrain est bonne.\nSeules les balles qui atterrissent entièrement à l'extérieur d'une ligne sont out.\nRèglement officiel USA Pickleball 2026, règle 8.B."
+          "explanationShort": "Non. Pendant un échange, une balle qui touche une ligne du terrain est bonne.\nSeules les balles qui atterrissent entièrement à l'extérieur d'une ligne sont out. Le service fait exception : un service qui atterrit sur la ligne de la zone de non-volée est une faute (règle 7.E.2).\nRèglement officiel USA Pickleball 2026, règle 8.B."
         }
       }
     },
