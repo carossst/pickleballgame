@@ -210,6 +210,7 @@
     },
 
     landing: {
+      pathCta: 'Learn the rules in 3 levels',
       dailyQuestionCta: 'Free question of the day',
       dailyQuestionReady: 'One question and its explanation. No game credit needed.',
       dailyQuestionDone: 'Come back tomorrow for a new question.',
@@ -1185,6 +1186,83 @@ Idea:
 
 
 Thanks!`
+    },
+
+    // Learning path (3 levels). Lessons, level exams and placement test.
+    path: {
+      title: 'Learn the rules in 3 levels',
+      intro:
+        'Short lessons with the rule explained after every answer. Pass a level exam to open the next level.',
+      placement:
+        'Already know the basics? Take the Beginner exam now. Passing it opens Intermediate.',
+      backHome: 'Home',
+      backToLevels: 'Back to the levels',
+      passedBadge: 'Passed',
+      lessonsLabel: 'Lessons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: 'Done · {correct}/{total}',
+      examTitle: 'Level exam',
+      examLineTemplate:
+        '{size} questions, pass with {needed} right. No timer, no lives.',
+      examBestTemplate: 'Best score: {correct}/{total}',
+      examCta: 'Take the exam',
+      lockedTemplate: 'Pass the {level} exam to open this level.',
+      fullAccessLine: 'Included with full access.',
+      fullAccessCta: 'See full access',
+      levels: {
+        beginner: {
+          name: 'Beginner',
+          line: 'Score, serve, faults and line calls.'
+        },
+        intermediate: {
+          name: 'Intermediate',
+          line: 'Court, rally situations, the net and player conduct.'
+        },
+        advanced: {
+          name: 'Advanced',
+          line: 'Tournament details and the 2026 rule changes.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Score and readiness',
+        'Serving Rules': 'Serving rules',
+        'Faults & Dead Ball': 'Faults and dead balls',
+        'Line Calls': 'Line calls',
+        'Court & Equipment': 'Court and equipment',
+        'Rally Situations': 'Rally situations',
+        'The Net': 'The net',
+        'Non-Volley Zone': 'The kitchen',
+        'Player Conduct & Apparel': 'Player conduct',
+        '2026 Changes': '2026 rule changes',
+        Mixed: 'Mixed review'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Level exam',
+      counterTemplate: 'Question {n} of {total}',
+      trueLabel: '✔ True',
+      falseLabel: '✖ False',
+      correctTitle: 'Correct',
+      wrongTitle: 'Not quite',
+      answerTemplate: 'The answer is {answer}.',
+      ruleLabel: 'Rule',
+      next: 'Next',
+      seeResult: 'See my result',
+      leaveConfirm: 'Leave now? This lesson or exam will not count.',
+      lessonDoneTitle: 'Lesson done',
+      lessonDoneLineTemplate: 'You got {correct} out of {total} right.',
+      nextLessonCta: 'Next lesson',
+      retryLessonCta: 'Redo this lesson',
+      examPassTitleTemplate: 'You passed the {level} level',
+      examPassLineTemplate: '{correct}/{total} right. {next} is now open.',
+      examPassLastLineTemplate:
+        '{correct}/{total} right. You have finished all three levels.',
+      examFailTitle: 'Not yet',
+      examFailLineTemplate: '{correct}/{total} right. You need {needed} to pass.',
+      retakeExamCta: 'Retake the exam',
+      reviewTitle: 'Your mistakes',
+      reviewNone: 'No mistakes. Well played.',
+      yourAnswerTemplate: 'Your answer: {answer}'
     },
 
     notFound: {

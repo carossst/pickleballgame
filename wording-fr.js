@@ -212,6 +212,7 @@
     },
 
     landing: {
+      pathCta: 'Apprendre les règles en 3 niveaux',
       dailyQuestionCta: 'Question du jour gratuite',
       dailyQuestionReady: 'Une question et son explication. Sans utiliser de partie.',
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
@@ -1214,6 +1215,84 @@ Idée :
 
 
 Merci !`
+    },
+
+    // Parcours d'apprentissage (3 niveaux). Leçons, examens et test de placement.
+    path: {
+      title: 'Apprendre les règles en 3 niveaux',
+      intro:
+        'Des leçons courtes, avec la règle expliquée après chaque réponse. Réussissez l’examen d’un niveau pour ouvrir le suivant.',
+      placement:
+        'Vous connaissez déjà les bases ? Passez tout de suite l’examen Débutant. Le réussir ouvre le niveau Intermédiaire.',
+      backHome: 'Accueil',
+      backToLevels: 'Retour aux niveaux',
+      passedBadge: 'Réussi',
+      lessonsLabel: 'Leçons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: 'Terminée · {correct}/{total}',
+      examTitle: 'Examen du niveau',
+      examLineTemplate:
+        '{size} questions, réussi avec {needed} bonnes réponses. Sans chrono, sans vies.',
+      examBestTemplate: 'Meilleur score : {correct}/{total}',
+      examCta: 'Passer l’examen',
+      lockedTemplate: 'Réussissez l’examen {level} pour ouvrir ce niveau.',
+      fullAccessLine: 'Inclus dans l’accès complet.',
+      fullAccessCta: 'Voir l’accès complet',
+      levels: {
+        beginner: {
+          name: 'Débutant',
+          line: 'Le score, le service, les fautes et les annonces de ligne.'
+        },
+        intermediate: {
+          name: 'Intermédiaire',
+          line: 'Le terrain, les situations d’échange, le filet et la conduite des joueurs.'
+        },
+        advanced: {
+          name: 'Avancé',
+          line: 'Les détails de tournoi et les changements de règles de 2026.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Le score et la préparation',
+        'Serving Rules': 'Les règles du service',
+        'Faults & Dead Ball': 'Les fautes et balles mortes',
+        'Line Calls': 'Les annonces de ligne',
+        'Court & Equipment': 'Le terrain et l’équipement',
+        'Rally Situations': 'Les situations d’échange',
+        'The Net': 'Le jeu au filet',
+        'Non-Volley Zone': 'La zone de non-volée',
+        'Player Conduct & Apparel': 'La conduite des joueurs',
+        '2026 Changes': 'Les changements de 2026',
+        Mixed: 'Révision variée'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Examen du niveau',
+      counterTemplate: 'Question {n} sur {total}',
+      trueLabel: '✔ Vrai',
+      falseLabel: '✖ Faux',
+      correctTitle: 'Bonne réponse',
+      wrongTitle: 'Pas tout à fait',
+      answerTemplate: 'La bonne réponse est {answer}.',
+      ruleLabel: 'Règle',
+      next: 'Suivant',
+      seeResult: 'Voir mon résultat',
+      leaveConfirm: 'Quitter maintenant ? Cette leçon ou cet examen ne comptera pas.',
+      lessonDoneTitle: 'Leçon terminée',
+      lessonDoneLineTemplate: 'Vous avez {correct} bonnes réponses sur {total}.',
+      nextLessonCta: 'Leçon suivante',
+      retryLessonCta: 'Refaire cette leçon',
+      examPassTitleTemplate: 'Niveau {level} réussi',
+      examPassLineTemplate: '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert.',
+      examPassLastLineTemplate:
+        '{correct}/{total} bonnes réponses. Vous avez terminé les trois niveaux.',
+      examFailTitle: 'Pas encore',
+      examFailLineTemplate:
+        '{correct}/{total} bonnes réponses. Il en faut {needed} pour réussir.',
+      retakeExamCta: 'Repasser l’examen',
+      reviewTitle: 'Vos erreurs',
+      reviewNone: 'Aucune erreur. Bravo.',
+      yourAnswerTemplate: 'Votre réponse : {answer}'
     },
 
     notFound: {

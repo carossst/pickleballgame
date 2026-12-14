@@ -122,6 +122,10 @@ UI.prototype.render = function () {
         this.appEl.innerHTML = this._renderPaywall();
         break;
 
+      case STATES.PATH:
+        this.appEl.innerHTML = this._renderPath();
+        break;
+
       default:
         this.appEl.innerHTML = this._renderLanding();
         break;
@@ -330,6 +334,18 @@ UI.prototype.render = function () {
     if (!value) return '';
     return `<p class="${cls}">${escapeHtml(value)}</p>`;
   }
+
+  UI.prototype._renderPath = function () {
+    if (!window.WT_UI_Path || typeof window.WT_UI_Path.render !== 'function') {
+      throw new Error('WT_UI_Path.render missing');
+    }
+    return window.WT_UI_Path.render(this, {
+      escapeHtml,
+      formatExplanationForDisplay,
+      extractTagsFromItem,
+      isPremiumNow
+    });
+  };
 
   UI.prototype._renderLanding = function () {
     if (

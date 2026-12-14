@@ -38,7 +38,8 @@
       LANDING: "LANDING",
       PLAYING: "PLAYING",
       END: "END",
-      PAYWALL: "PAYWALL"
+      PAYWALL: "PAYWALL",
+      PATH: "PATH"
     }),
     GAME_MODES: Object.freeze({
       RUN: "RUN",
@@ -51,7 +52,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.68",
+    version: "4.3.69",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -205,6 +206,19 @@
         enabled: true,
         queryParam: "levelPreview"
       }
+    },
+
+    // Learning path: 3 levels (beginner = Easy, intermediate = Intermediate,
+    // advanced = Hard). Lessons of 5 to 10 questions per theme, no timer, no
+    // lives. Level exam: examSize random questions, pass at passRatio.
+    // freeLevels: levels open without full access (owner decision).
+    learningPath: {
+      enabled: true,
+      lessonMin: 5,
+      lessonMax: 10,
+      examSize: 20,
+      passRatio: 0.8,
+      freeLevels: ["beginner"]
     },
 
     // Personal best (premium history)

@@ -6252,3 +6252,197 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   background: linear-gradient(135deg, #f0b323, #d98a0b);
   color: #3a2600;
 }
+
+/* ============================================
+   Learning path (3 levels): home, quiz, result
+   ============================================ */
+.wt-path__top,
+.wt-path-quiz__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-2);
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) 0;
+}
+
+.wt-path__title {
+  font-size: var(--fs-2xl);
+  line-height: 1.25;
+  color: rgb(var(--text-strong));
+  margin: var(--gap-1) 0;
+}
+
+.wt-path__intro,
+.wt-path-result__line {
+  font-size: var(--fs-body);
+  color: rgb(var(--text));
+  margin: 0 0 var(--gap-2);
+}
+
+.wt-path__placement,
+.wt-path-level__note,
+.wt-path-exam__line,
+.wt-path-exam__best,
+.wt-path-quiz__context,
+.wt-path-quiz__counter {
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+  margin: 0 0 var(--gap-2);
+}
+
+.wt-path-levels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  margin-top: var(--gap-3);
+}
+
+.wt-path-level {
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-md);
+  background: rgb(var(--surface));
+}
+
+.wt-path-level.is-locked {
+  background: rgb(var(--surface-muted));
+}
+
+.wt-path-level__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--gap-1);
+  padding: var(--gap-2) var(--gap-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.wt-path-level__name {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: rgb(var(--text-strong));
+}
+
+.wt-path-level__badge {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: rgb(var(--success-dark));
+  background: rgb(var(--success) / var(--wt-a-12));
+  border-radius: var(--r-pill);
+  padding: 2px 10px;
+}
+
+.wt-path-level__line {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+}
+
+.wt-path-level__body {
+  padding: 0 var(--gap-3) var(--gap-3);
+}
+
+.wt-path-level__label,
+.wt-path-exam__title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: rgb(var(--text-strong));
+  margin: 0 0 var(--gap-1);
+}
+
+.wt-path-lessons {
+  list-style: none;
+  margin: 0 0 var(--gap-3);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wt-path-lesson {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-2);
+  text-align: left;
+  font: inherit;
+  font-size: var(--fs-md);
+  color: rgb(var(--text));
+  background: rgb(var(--surface-muted));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-md);
+  padding: var(--space-8) var(--gap-2);
+  cursor: pointer;
+}
+
+.wt-path-lesson.is-done {
+  border-color: rgb(var(--success) / var(--wt-a-20));
+}
+
+.wt-path-lesson__meta {
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  color: rgb(var(--text-muted));
+}
+
+.wt-path-lesson.is-done .wt-path-lesson__meta {
+  color: rgb(var(--success-dark));
+  font-weight: 700;
+}
+
+.wt-path-exam {
+  border-top: 1px solid rgb(var(--border));
+  padding-top: var(--gap-2);
+}
+
+.wt-path-quiz .wt-progress {
+  margin: 0 0 var(--gap-3);
+}
+
+.wt-path-result__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-1);
+  margin: var(--gap-2) 0 var(--gap-3);
+}
+
+.wt-path-result.is-passed .wt-path__title {
+  color: rgb(var(--success-dark));
+}
+
+.wt-path-review__title {
+  font-size: var(--fs-lg);
+  color: rgb(var(--text-strong));
+  margin: var(--gap-3) 0 var(--gap-1);
+}
+
+.wt-path-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+}
+
+.wt-path-review__item {
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-md);
+  padding: var(--gap-2);
+}
+
+.wt-path-review__question {
+  font-weight: 700;
+  color: rgb(var(--text-strong));
+  margin: 0 0 4px;
+}
+
+.wt-path-review__answer,
+.wt-path-review__none {
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+  margin: 0 0 var(--gap-1);
+}
