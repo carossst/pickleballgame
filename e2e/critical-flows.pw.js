@@ -562,6 +562,12 @@ test('four green bars activate double points and a mistake clears them', async (
   await expect(page.locator('.wt-feedback--bad')).toBeVisible();
   await page.locator('button[data-action="continue"]').click();
   await page.locator('[data-action="answer-false"]').click();
+  // The mistake that ends the game keeps its explanation until Next.
+  await expect(page.locator('.wt-feedback--bad')).toBeVisible();
+  await expect(page.locator('.wt-explanation')).toBeVisible();
+  await page.waitForTimeout(2500);
+  await expect(page.locator('.wt-card--end')).toHaveCount(0);
+  await page.locator('button[data-action="continue"]').click();
   await expect(page.locator('.wt-card--end')).toBeVisible({ timeout: 15000 });
   const completeEvents = await page.evaluate(() =>
     window.comboTestEvents.filter((event) =>

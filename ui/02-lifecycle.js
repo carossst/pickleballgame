@@ -2117,7 +2117,7 @@ function UI({ storage, game, config, wording }) {
           <p class="wt-muted">${escapeHtml(w.dailyQuestionDone)}</p>
         </div>`
       : `<div class="wt-actions">
-          <button type="button" class="wt-btn wt-btn--primary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-false">${escapeHtml(ui.falseLabel)}</button>
         </div>`;
     const trap = this._runtime._modalTrapHandler;
