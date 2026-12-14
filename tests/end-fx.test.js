@@ -11,9 +11,22 @@ describe('end-fx tier', () => {
     expect(load().tier(5, 5, 6)).toBe('perfect');
   });
 
-  it('is good with a score of 3 or more, or 60% right', () => {
+  it('is good from 70% right in a game of fixed length', () => {
     expect(load().tier(4, 5, 4)).toBe('good');
-    expect(load().tier(3, 5, 2)).toBe('good');
+    expect(load().tier(7, 10, 8)).toBe('good');
+  });
+
+  it('does not praise a result that guessing reaches most of the time', () => {
+    // 3/5 or 3/10 used to be "good" (score 3+): a coin flip got it 94% of the time in game 2.
+    expect(load().tier(3, 5, 3)).toBe('keep');
+    expect(load().tier(3, 10, 3)).toBe('keep');
+    expect(load().tier(6, 10, 6)).toBe('keep');
+  });
+
+  it('needs 6 right answers in a game ended by the mistake limit', () => {
+    expect(load().tier(6, 9, 7, true)).toBe('good');
+    expect(load().tier(5, 8, 6, true)).toBe('keep');
+    expect(load().tier(3, 6, 3, true)).toBe('keep');
   });
 
   it('keeps encouraging below that', () => {

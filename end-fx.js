@@ -5,11 +5,18 @@
   'use strict';
 
   // "perfect" = every answer right, "good" = a solid game, "keep" = room to grow.
-  function tier(correct, total, score) {
+  // "good" must be out of reach of pure guessing (true/false = 50% right):
+  // - a game with a fixed length (free games): 70% right or more
+  //   (a coin flip reaches it about 1 time in 6, it used to be 9 times in 10 in game 2);
+  // - a game ended by the mistake limit: 6 right answers or more
+  //   (a coin flip gets there about 1 time in 7, it used to be 1 time in 2 with "score 3+").
+  // `score` is kept in the signature for callers; the x2 bonus no longer counts here.
+  function tier(correct, total, score, eliminated) {
     const c = Number(correct) || 0;
     const t = Number(total) || 0;
     if (t >= 5 && c === t) return 'perfect';
-    if ((Number(score) || 0) >= 3 || (t > 0 && c / t >= 0.6)) return 'good';
+    if (eliminated === true) return c >= 6 ? 'good' : 'keep';
+    if (t > 0 && c / t >= 0.7) return 'good';
     return 'keep';
   }
 

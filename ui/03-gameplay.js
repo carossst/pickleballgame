@@ -1448,6 +1448,10 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // Learning: in a normal game the last mistake keeps its explanation on
+      // screen until the player taps Next, like every other mistake
+      // (it used to vanish after 1.6 s, before it could be read).
+      if (allowManualFatalContinue) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         clearRuntimeTimer(this, 'gameOverAfterFeedbackTimerId');

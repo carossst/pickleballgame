@@ -2122,8 +2122,10 @@ ${questionAudioHtml}
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
+      // A normal game (RUN) waits for Next after its last mistake, so the
+      // explanation can be read; other modes still end on their own.
       const autoGameOverAfterFeedback =
-        this._runtime?.autoGameOverAfterFeedback === true;
+        this._runtime?.autoGameOverAfterFeedback === true && modeNow !== 'RUN';
       const feedbackActionAttr = autoGameOverAfterFeedback
         ? ` data-action="continue"`
         : '';
