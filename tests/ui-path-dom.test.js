@@ -162,13 +162,62 @@ test('a lesson shows the rule after every answer and records the result', () => 
   expect(ui.html).toContain('data-action="path-next"');
 
   win.WT_UI_Path.handleAction(ui, 'path-next', null, helpers);
-  answerAll(win, ui, helpers, items, 5);
+  answerAll(win, ui, helpers, items, 6);
 
+  // 7 of 9 right: the lesson pass mark.
   expect(ui._path.view).toBe('result');
-  expect(ui.html).toContain('Lesson done');
+  expect(ui.html).toContain('Lesson passed');
+  expect(ui.html).toContain('Stars: 2 of 3');
+  expect(ui.html).toContain('See my 2 mistakes');
   expect(recorded).toHaveLength(9);
   expect(learningPath.lessons['beginner:line-calls'].total).toBe(9);
   expect(ui.html).toContain('data-action="path-next-lesson"');
+
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+  expect(ui.html).toContain('7/9');
+});
+
+test('a low lesson score asks to redo it instead of calling it done', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'beginner:line-calls' }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 4);
+
+  expect(ui.html).toContain('Almost there');
+  expect(ui.html).toContain('Redo it and get 7 to pass.');
+  expect(ui.html).toContain('Stars: 1 of 3');
+  const primary = ui.html.indexOf('wt-btn wt-btn--primary');
+  expect(ui.html.slice(primary, primary + 120)).toContain('path-start-lesson');
+  expect(ui.html).not.toContain('wt-end-confetti');
+
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+  expect(ui.html).toContain('To redo · 4/9');
+});
+
+test('a perfect lesson shows three stars and confetti', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'beginner:score-and-readiness-1' }),
+    helpers
+  );
+  const first = items.find((it) => it.id === ui._path.ids[0]);
+  expect(first.correctAnswer).toBe(true);
+  answerAll(win, ui, helpers, items, 99);
+
+  expect(ui.html).toContain('Perfect lesson');
+  expect(ui.html).toContain('Stars: 3 of 3');
+  expect(ui.html).toContain('wt-end-confetti');
+  expect(ui.html).toContain('No mistakes. Well played.');
 });
 
 test('passing the beginner exam opens intermediate, which needs full access', () => {
@@ -187,13 +236,23 @@ test('passing the beginner exam opens intermediate, which needs full access', ()
   expect(ui._path.view).toBe('result');
   expect(ui._path.passed).toBe(true);
   expect(ui.html).toContain('You passed the Beginner level');
-  expect(ui.html).toContain('Intermediate is now open.');
+  expect(ui.html).toContain(
+    'Intermediate is now open, and its first lesson is free.'
+  );
+  expect(ui.html).toContain('wt-end-confetti');
+  expect(ui.html).toContain('Start Intermediate');
+  expect(ui.html).toContain(
+    'data-path-lesson="intermediate:score-and-readiness"'
+  );
 
   win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
-  expect(ui.html).toContain('Included with full access.');
+  expect(ui.html).toContain(
+    'The first lesson is free. The other lessons and the level exam come with full access.'
+  );
   expect(ui.html).toContain('data-action="open-paywall"');
+  expect(ui.html).not.toContain('data-path-level="intermediate"');
 
-  // Locked behind full access: starting it sends the player back home.
+  // The exam and the other lessons need full access: back home.
   win.WT_UI_Path.handleAction(
     ui,
     'path-start-exam',
@@ -201,6 +260,39 @@ test('passing the beginner exam opens intermediate, which needs full access', ()
     helpers
   );
   expect(ui._path.view).toBe('home');
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'intermediate:serving-rules-1' }),
+    helpers
+  );
+  expect(ui._path.view).toBe('home');
+
+  // The first lesson is free: the Start button on the result screen works.
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'intermediate:score-and-readiness' }),
+    helpers
+  );
+  expect(ui._path.view).toBe('quiz');
+  expect(ui._path.level).toBe('intermediate');
+});
+
+test('with full access, passing an exam says the next level is open', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win, { premium: true });
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-exam',
+    el({ 'data-path-level': 'beginner' }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 20);
+
+  expect(ui.html).toContain('20/20 right. Intermediate is now open.');
+  expect(ui.html).toContain('Start Intermediate');
 });
 
 test('failing an exam lists the mistakes and offers a retake', () => {

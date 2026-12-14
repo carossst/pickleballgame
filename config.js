@@ -52,7 +52,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.70",
+    version: "4.3.72",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -218,7 +218,9 @@
       lessonMax: 10,
       examSize: 20,
       passRatio: 0.8,
-      freeLevels: ["beginner"]
+      lessonPassRatio: 0.7,
+      freeLevels: ["beginner"],
+      freeLessonsPerLevel: 1
     },
 
     // Personal best (premium history)

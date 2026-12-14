@@ -99,6 +99,30 @@
     return 'ok';
   }
 
+  // Can this lesson be played right now? A level that needs full access
+  // still lets everyone play its first lesson.
+  function lessonAccess(ui, lesson, lessonIndex, progress, helpers) {
+    const access = levelAccess(ui, lesson.level, progress, helpers);
+    if (access !== 'full-access') return access;
+    return Logic.isLessonFree(lesson.level, lessonIndex, getCfg(ui)) ? 'ok' : 'full-access';
+  }
+
+  function playSound(name) {
+    try {
+      if (window.WT_SFX && typeof window.WT_SFX.play === 'function') window.WT_SFX.play(name);
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  // Confetti shows for a short moment after the result appears, so a later
+  // re-render (storage update, language switch) does not throw them again.
+  const CELEBRATE_MS = 3000;
+
+  function now() {
+    return Date.now();
+  }
+
   function track(ui, name, extras) {
     try {
       if (
@@ -153,7 +177,7 @@
     const found = findLesson(ui, lessonId);
     if (!found) return goHome(ui);
     const progress = getProgress(ui);
-    if (levelAccess(ui, found.lesson.level, progress, helpers) !== 'ok') {
+    if (lessonAccess(ui, found.lesson, found.index, progress, helpers) !== 'ok') {
       return goHome(ui);
     }
     ui._path = {
@@ -215,6 +239,7 @@
 
     if (p.kind === 'lesson') {
       p.feedback = { id, picked, isCorrect };
+      playSound(isCorrect ? 'correct' : 'wrong');
     } else {
       p.index += 1;
       if (p.index >= p.ids.length) finishExam(ui);
@@ -248,6 +273,7 @@
     const p = ui._path;
     const correct = p.answers.filter((a) => a.isCorrect).length;
     const total = p.ids.length;
+    const stars = Logic.lessonStars(correct, total, getCfg(ui));
     ui._path = {
       view: 'result',
       kind: 'lesson',
@@ -255,12 +281,17 @@
       lessonId: p.lessonId,
       correct,
       total,
+      stars,
+      needed: Logic.lessonPassMark(total, getCfg(ui)),
+      celebrateUntil: stars === 3 ? now() + CELEBRATE_MS : 0,
       answers: p.answers
     };
+    if (stars >= 2) playSound('win');
     track(ui, 'lesson_complete', {
       level: p.level,
       lesson: p.lessonId,
-      score: `${correct}/${total}`
+      score: `${correct}/${total}`,
+      stars: String(stars)
     });
     try {
       if (ui.storage && typeof ui.storage.recordLearningPathLesson === 'function') {
@@ -287,8 +318,10 @@
       needed: score.needed,
       passed: score.passed,
       firstPass: score.passed && !wasPassed,
+      celebrateUntil: score.passed ? now() + CELEBRATE_MS : 0,
       answers: p.answers
     };
+    if (score.passed) playSound('win');
     track(ui, score.passed ? 'exam_pass' : 'exam_fail', {
       level: p.level,
       score: `${score.correct}/${score.total}`,
@@ -359,6 +392,51 @@
   // Rendering
   // ============================================
 
+  function starsHtml(w, esc, stars) {
+    const n = Math.max(0, Math.min(3, Number(stars) || 0));
+    const visible = '★'.repeat(n) + '☆'.repeat(3 - n);
+    return `<span class="wt-path-stars" aria-hidden="true">${visible}</span><span class="sr-only">${esc(fill(w.starsLabelTemplate, { stars: n }))}</span>`;
+  }
+
+  function renderLessonRow(ui, h, lesson, progress, access) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const title = `<span class="wt-path-lesson__title">${esc(lessonTitle(w, lesson))}</span>`;
+    if (access !== 'ok') {
+      return `
+        <li>
+          <button type="button" class="wt-path-lesson is-paid" data-action="open-paywall">
+            ${title}
+            <span class="wt-path-lesson__meta">${esc(String(w.lessonPaidLabel || ''))}</span>
+          </button>
+        </li>
+      `;
+    }
+    const done = progress.lessons && progress.lessons[lesson.id];
+    const played = !!(done && done.completedAt > 0);
+    const total = played ? done.total || lesson.itemIds.length : lesson.itemIds.length;
+    const stars = played ? Logic.lessonStars(done.bestCorrect, total, getCfg(ui)) : 0;
+    let meta = '';
+    let state = '';
+    if (!played) {
+      meta = esc(fill(w.lessonSizeTemplate, { count: lesson.itemIds.length }));
+    } else if (stars >= 2) {
+      state = ' is-done';
+      meta = `${starsHtml(w, esc, stars)} ${esc(fill(w.lessonDoneTemplate, { correct: done.bestCorrect, total }))}`;
+    } else {
+      state = ' is-redo';
+      meta = esc(fill(w.lessonRedoTemplate, { correct: done.bestCorrect, total }));
+    }
+    return `
+      <li>
+        <button type="button" class="wt-path-lesson${state}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}">
+          ${title}
+          <span class="wt-path-lesson__meta">${meta}</span>
+        </button>
+      </li>
+    `;
+  }
+
   function renderHome(ui, h) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
@@ -387,27 +465,20 @@
         const prev = Logic.LEVEL_KEYS[index - 1] || '';
         bodyHtml = `<p class="wt-path-level__note">${esc(fill(w.lockedTemplate, { level: levelName(w, prev) }))}</p>`;
       } else if (access === 'full-access') {
+        const lessons = Logic.getLessons(items, key, cfg);
+        const lessonsHtml = lessons
+          .map((lesson, i) => renderLessonRow(ui, h, lesson, progress, lessonAccess(ui, lesson, i, progress, h)))
+          .join('');
         bodyHtml = `
+          <p class="wt-path-level__label">${esc(String(w.lessonsLabel || ''))}</p>
+          <ol class="wt-path-lessons">${lessonsHtml}</ol>
           <p class="wt-path-level__note">${esc(String(w.fullAccessLine || ''))}</p>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="open-paywall">${esc(String(w.fullAccessCta || ''))}</button>
         `;
       } else {
         const lessons = Logic.getLessons(items, key, cfg);
         const lessonsHtml = lessons
-          .map((lesson) => {
-            const done = progress.lessons && progress.lessons[lesson.id];
-            const meta = done && done.completedAt > 0
-              ? fill(w.lessonDoneTemplate, { correct: done.bestCorrect, total: done.total || lesson.itemIds.length })
-              : fill(w.lessonSizeTemplate, { count: lesson.itemIds.length });
-            return `
-              <li>
-                <button type="button" class="wt-path-lesson${done && done.completedAt > 0 ? ' is-done' : ''}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}">
-                  <span class="wt-path-lesson__title">${esc(lessonTitle(w, lesson))}</span>
-                  <span class="wt-path-lesson__meta">${esc(meta)}</span>
-                </button>
-              </li>
-            `;
-          })
+          .map((lesson) => renderLessonRow(ui, h, lesson, progress, 'ok'))
           .join('');
 
         const examSize = Math.min(
@@ -565,7 +636,7 @@
     `;
   }
 
-  function renderMistakes(ui, h, answers) {
+  function renderMistakes(ui, h, answers, collapsed) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
     const wrong = (answers || []).filter((a) => !a.isCorrect);
@@ -585,6 +656,17 @@
         `;
       })
       .join('');
+    if (collapsed) {
+      const toggle = wrong.length === 1
+        ? String(w.reviewToggleOne || '')
+        : fill(w.reviewToggleTemplate, { count: wrong.length });
+      return `
+        <details class="wt-path-review-toggle">
+          <summary class="wt-path-review-toggle__summary">${esc(toggle)}</summary>
+          <ol class="wt-path-review">${rows}</ol>
+        </details>
+      `;
+    }
     return `
       <h2 class="wt-path-review__title">${esc(String(w.reviewTitle || ''))}</h2>
       <ol class="wt-path-review">${rows}</ol>
@@ -599,24 +681,58 @@
     let line = '';
     let actions = '';
 
+    let starsLine = '';
+
     if (p.kind === 'lesson') {
       const found = findLesson(ui, p.lessonId);
-      const hasNext = !!(found && found.lessons[found.index + 1]);
-      title = String(w.lessonDoneTitle || '');
-      line = fill(w.lessonDoneLineTemplate, { correct: p.correct, total: p.total });
-      actions = `
-        ${hasNext ? `<button type="button" class="wt-btn wt-btn--primary" data-action="path-next-lesson">${esc(String(w.nextLessonCta || ''))}</button>` : ''}
-        <button type="button" class="wt-btn ${hasNext ? 'wt-btn--secondary' : 'wt-btn--primary'}" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
-        <button type="button" class="wt-text-action" data-action="path-start-lesson" data-path-lesson="${esc(p.lessonId)}">${esc(String(w.retryLessonCta || ''))}</button>
-      `;
+      const following = found ? found.lessons[found.index + 1] : null;
+      const progress = getProgress(ui);
+      const canNext = !!(
+        following &&
+        lessonAccess(ui, following, found.index + 1, progress, h) === 'ok'
+      );
+      const stars = Number(p.stars) || Logic.lessonStars(p.correct, p.total, getCfg(ui));
+      const vars = { correct: p.correct, total: p.total, needed: p.needed || Logic.lessonPassMark(p.total, getCfg(ui)) };
+      starsLine = `<p class="wt-path-result__stars">${starsHtml(w, esc, stars)}</p>`;
+      const retryBtn = (cls) =>
+        `<button type="button" class="${cls}" data-action="path-start-lesson" data-path-lesson="${esc(p.lessonId)}">${esc(String(w.retryLessonCta || ''))}</button>`;
+      const nextBtn = (cls) =>
+        `<button type="button" class="${cls}" data-action="path-next-lesson">${esc(String(w.nextLessonCta || ''))}</button>`;
+      const backBtn = (cls) =>
+        `<button type="button" class="${cls}" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+      if (stars >= 2) {
+        title = String((stars === 3 ? w.lessonPerfectTitle : w.lessonPassTitle) || '');
+        line = fill(w.lessonDoneLineTemplate, vars);
+        actions = canNext
+          ? `${nextBtn('wt-btn wt-btn--primary')}${backBtn('wt-btn wt-btn--secondary')}${retryBtn('wt-text-action')}`
+          : `${backBtn('wt-btn wt-btn--primary')}${retryBtn('wt-text-action')}`;
+      } else {
+        title = String(w.lessonRedoTitle || '');
+        line = fill(w.lessonRedoLineTemplate, vars);
+        actions = `${retryBtn('wt-btn wt-btn--primary')}${canNext ? nextBtn('wt-btn wt-btn--secondary') : ''}${backBtn(canNext ? 'wt-text-action' : 'wt-btn wt-btn--secondary')}`;
+      }
     } else if (p.passed) {
       const index = Logic.getLevelIndex(p.level);
       const nextKey = Logic.LEVEL_KEYS[index + 1] || '';
       title = fill(w.examPassTitleTemplate, { level: levelName(w, p.level) });
-      line = nextKey
-        ? fill(w.examPassLineTemplate, { correct: p.correct, total: p.total, next: levelName(w, nextKey) })
-        : fill(w.examPassLastLineTemplate, { correct: p.correct, total: p.total });
-      actions = `<button type="button" class="wt-btn wt-btn--primary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+      if (nextKey) {
+        const nextName = levelName(w, nextKey);
+        const nextLessons = Logic.getLessons(getItems(ui), nextKey, getCfg(ui));
+        const first = nextLessons[0] || null;
+        const fullAccess = levelAccess(ui, nextKey, getProgress(ui), h) === 'full-access';
+        line = fill(fullAccess ? w.examPassTryLineTemplate : w.examPassLineTemplate, {
+          correct: p.correct,
+          total: p.total,
+          next: nextName
+        });
+        actions = `
+          ${first ? `<button type="button" class="wt-btn wt-btn--primary" data-action="path-start-lesson" data-path-lesson="${esc(first.id)}">${esc(fill(w.startLevelCtaTemplate, { level: nextName }))}</button>` : ''}
+          <button type="button" class="wt-btn ${first ? 'wt-btn--secondary' : 'wt-btn--primary'}" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+        `;
+      } else {
+        line = fill(w.examPassLastLineTemplate, { correct: p.correct, total: p.total });
+        actions = `<button type="button" class="wt-btn wt-btn--primary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+      }
     } else {
       title = String(w.examFailTitle || '');
       line = fill(w.examFailLineTemplate, { correct: p.correct, total: p.total, needed: p.needed });
@@ -626,13 +742,22 @@
       `;
     }
 
+    let stateClass = '';
+    if (p.kind === 'exam') stateClass = p.passed ? ' is-passed' : ' is-failed';
+    else stateClass = (Number(p.stars) || 0) >= 2 ? ' is-passed' : ' is-redo';
+    const confetti = Number(p.celebrateUntil) > now()
+      ? `<div class="wt-end-confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`
+      : '';
+
     return `
       <div class="wt-container" data-wt-state="path">
-        <div class="wt-card wt-path-result${p.kind === 'exam' ? (p.passed ? ' is-passed' : ' is-failed') : ''}">
+        <div class="wt-card wt-path-result${stateClass}">
+          ${confetti}
           <h1 class="wt-path__title">${esc(title)}</h1>
+          ${starsLine}
           <p class="wt-path-result__line">${esc(line)}</p>
           <div class="wt-path-result__actions">${actions}</div>
-          ${renderMistakes(ui, h, p.answers)}
+          ${renderMistakes(ui, h, p.answers, p.kind === 'lesson')}
         </div>
       </div>
     `;

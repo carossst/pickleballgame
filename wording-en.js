@@ -1200,14 +1200,18 @@ Thanks!`
       passedBadge: 'Passed',
       lessonsLabel: 'Lessons',
       lessonSizeTemplate: '{count} questions',
-      lessonDoneTemplate: 'Done · {correct}/{total}',
+      lessonDoneTemplate: '{correct}/{total}',
+      lessonRedoTemplate: 'To redo · {correct}/{total}',
+      lessonPaidLabel: 'Full access',
+      starsLabelTemplate: 'Stars: {stars} of 3',
       examTitle: 'Level exam',
       examLineTemplate:
         '{size} questions, pass with {needed} right. No timer, no lives.',
       examBestTemplate: 'Best score: {correct}/{total}',
       examCta: 'Take the exam',
       lockedTemplate: 'Pass the {level} exam to open this level.',
-      fullAccessLine: 'Included with full access.',
+      fullAccessLine:
+        'The first lesson is free. The other lessons and the level exam come with full access.',
       fullAccessCta: 'See full access',
       levels: {
         beginner: {
@@ -1249,18 +1253,27 @@ Thanks!`
       next: 'Next',
       seeResult: 'See my result',
       leaveConfirm: 'Leave now? This lesson or exam will not count.',
-      lessonDoneTitle: 'Lesson done',
+      lessonPerfectTitle: 'Perfect lesson',
+      lessonPassTitle: 'Lesson passed',
+      lessonRedoTitle: 'Almost there',
       lessonDoneLineTemplate: 'You got {correct} out of {total} right.',
+      lessonRedoLineTemplate:
+        'You got {correct} out of {total} right. Redo it and get {needed} to pass.',
       nextLessonCta: 'Next lesson',
       retryLessonCta: 'Redo this lesson',
       examPassTitleTemplate: 'You passed the {level} level',
       examPassLineTemplate: '{correct}/{total} right. {next} is now open.',
+      examPassTryLineTemplate:
+        '{correct}/{total} right. {next} is now open, and its first lesson is free.',
+      startLevelCtaTemplate: 'Start {level}',
       examPassLastLineTemplate:
         '{correct}/{total} right. You have finished all three levels.',
       examFailTitle: 'Not yet',
       examFailLineTemplate: '{correct}/{total} right. You need {needed} to pass.',
       retakeExamCta: 'Retake the exam',
       reviewTitle: 'Your mistakes',
+      reviewToggleTemplate: 'See my {count} mistakes',
+      reviewToggleOne: 'See my mistake',
       reviewNone: 'No mistakes. Well played.',
       yourAnswerTemplate: 'Your answer: {answer}'
     },
