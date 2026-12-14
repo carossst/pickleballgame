@@ -1113,7 +1113,7 @@
       ],
       "i18n": {
         "en": {
-          "question": "Saying 'not ready' counts as a valid ready signal.",
+          "question": "Saying 'not ready' counts as a valid not-ready signal.",
           "explanationShort": "Only physical signals count here, like raising the paddle.\nSaying 'not ready' is not a valid signal.\n2026 USA Pickleball Official Rulebook, Rule 6.A.1."
         },
         "fr": {
@@ -3189,11 +3189,11 @@
       ],
       "i18n": {
         "en": {
-          "question": "One foot outside the non-volley zone (NVZ) is enough to volley.",
+          "question": "After touching the non-volley zone (NVZ), one foot back outside is enough to volley.",
           "explanationShort": "Both feet must be completely outside the NVZ (kitchen) before volleying.\nOne foot outside is not enough.\n2026 USA Pickleball Official Rulebook, Rule 11.A.3."
         },
         "fr": {
-          "question": "Un pied hors de la zone de non-volée (ZNV) suffit pour volleyer.",
+          "question": "Après avoir touché la zone de non-volée (ZNV), remettre un pied dehors suffit pour volleyer.",
           "explanationShort": "Les deux pieds doivent être complètement hors de la ZNV avant de volleyer.\nUn seul pied hors de la zone ne suffit pas.\nRèglement officiel USA Pickleball 2026, règle 11.A.3."
         }
       }
