@@ -1860,6 +1860,23 @@ body.wt-state--end .wt-seo-links {
   margin: 0 auto;
 }
 
+/* Home: short crawlable text about the quiz, under the topic links */
+.wt-seo-about {
+  max-width: 640px;
+  margin: var(--space-18) auto 0;
+  padding: 0 var(--space-12);
+  text-align: left;
+}
+
+.wt-seo-about h3 {
+  margin: var(--space-12) 0 var(--space-4);
+  font-size: 1rem;
+}
+
+.wt-seo-about ul {
+  padding-left: var(--space-18);
+}
+
 /* The topic links are for the landing page: hide them on the paywall */
 body:has(.wt-card--paywall) .wt-seo-links {
   display: none;
