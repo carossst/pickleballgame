@@ -944,10 +944,16 @@ void (function () {
     const dayStartMs = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
     const dayEndMs = dayStartMs + 24 * 60 * 60 * 1000;
     const fallbackScore = 3;
-    const candidateTargetScore =
+    // The daily goal never sits below the "building" tier (6 points): a goal of 3
+    // was reached by answering at random in half of all games (94% of game 2).
+    const minTargetScore =
+      clampInt(cfg?.routing?.runScoreThresholds?.building, 1, 99999) || fallbackScore;
+    const candidateTargetScore = Math.max(
+      minTargetScore,
       tier.nextTarget != null
         ? clampInt(tier.nextTarget, 1, 99999)
-        : Math.max(fallbackScore, safeBest + 1);
+        : Math.max(fallbackScore, safeBest + 1)
+    );
     let targetScore = candidateTargetScore;
     try {
       if (storage && typeof storage.ensureDailyChallengeTarget === 'function') {

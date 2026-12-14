@@ -52,7 +52,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.70",
+    version: "4.3.73",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -137,7 +137,7 @@
       // Ordered so true/false never repeats more than twice in a row.
       cardIdsByRun: {
         1: [23, 62, 156, 105, 26, 143, 50, 113, 144, 48],
-        2: [44, 155, 66, 124, 98, 109, 150, 22, 131, 3, 21, 16]
+        2: [44, 155, 66, 124, 98, 109, 150, 22, 3, 131, 21, 16]
       }
     },
 
