@@ -3262,6 +3262,15 @@ function UI({ storage, game, config, wording }) {
               break;
             }
 
+            if (fromState === STATES.PATH) {
+              if (self._nav) {
+                self._nav.landingVariant = null;
+                self._nav.paywallFromState = null;
+              }
+              self.setState(STATES.PATH);
+              break;
+            }
+
             if (self._nav) {
               self._nav.landingVariant =
                 fromState === STATES.LANDING ? 'POST_PAYWALL' : null;
@@ -3284,6 +3293,20 @@ function UI({ storage, game, config, wording }) {
           break;
         }
         default:
+          if (
+            action.indexOf('path-') === 0 &&
+            window.WT_UI_Path &&
+            typeof window.WT_UI_Path.handleAction === 'function'
+          ) {
+            self.closeModal();
+            const source =
+              event && event.target && event.target.closest
+                ? event.target.closest('[data-action]')
+                : null;
+            window.WT_UI_Path.handleAction(self, action, source, {
+              isPremiumNow
+            });
+          }
           break;
       }
     }
@@ -9303,6 +9326,10 @@ UI.prototype.render = function () {
         this.appEl.innerHTML = this._renderPaywall();
         break;
 
+      case STATES.PATH:
+        this.appEl.innerHTML = this._renderPath();
+        break;
+
       default:
         this.appEl.innerHTML = this._renderLanding();
         break;
@@ -9310,7 +9337,11 @@ UI.prototype.render = function () {
 
     // Screen-scoped body class (CSS can react without DOM branching)
     try {
-      const playing = this.state === STATES.PLAYING;
+      // A path lesson or exam is a focused quiz too: same layout, no locale
+      // toggle or footer while answering.
+      const pathQuiz =
+        this.state === STATES.PATH && this._path?.view === 'quiz';
+      const playing = this.state === STATES.PLAYING || pathQuiz;
       const ended = this.state === STATES.END;
       document.body.classList.toggle('wt-state--playing', playing);
       document.body.classList.toggle('wt-state--end', ended);
@@ -9511,6 +9542,18 @@ UI.prototype.render = function () {
     if (!value) return '';
     return `<p class="${cls}">${escapeHtml(value)}</p>`;
   }
+
+  UI.prototype._renderPath = function () {
+    if (!window.WT_UI_Path || typeof window.WT_UI_Path.render !== 'function') {
+      throw new Error('WT_UI_Path.render missing');
+    }
+    return window.WT_UI_Path.render(this, {
+      escapeHtml,
+      formatExplanationForDisplay,
+      extractTagsFromItem,
+      isPremiumNow
+    });
+  };
 
   UI.prototype._renderLanding = function () {
     if (

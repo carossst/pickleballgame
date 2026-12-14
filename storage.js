@@ -109,6 +109,40 @@
   }
 
 
+  // Learning path shape: { lessons: { [lessonId]: entry }, levels: { [levelKey]: entry } }
+  const LEARNING_PATH_LEVEL_KEYS = ['beginner', 'intermediate', 'advanced'];
+
+  function normalizeLearningPath(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const out = { lessons: {}, levels: {} };
+
+    const lessons = src.lessons && typeof src.lessons === 'object' ? src.lessons : {};
+    Object.keys(lessons).forEach((id) => {
+      const key = String(id).slice(0, 80);
+      if (!/^[a-z]+:[a-z0-9-]+$/.test(key)) return;
+      const e = lessons[id] && typeof lessons[id] === 'object' ? lessons[id] : {};
+      out.lessons[key] = {
+        completedAt: clampNonNegativeInt(e.completedAt),
+        bestCorrect: clampNonNegativeInt(e.bestCorrect),
+        total: clampNonNegativeInt(e.total)
+      };
+    });
+
+    const levels = src.levels && typeof src.levels === 'object' ? src.levels : {};
+    LEARNING_PATH_LEVEL_KEYS.forEach((key) => {
+      const e = levels[key];
+      if (!e || typeof e !== 'object') return;
+      out.levels[key] = {
+        examAttempts: clampNonNegativeInt(e.examAttempts),
+        bestExamCorrect: clampNonNegativeInt(e.bestExamCorrect),
+        examTotal: clampNonNegativeInt(e.examTotal),
+        examPassedAt: clampNonNegativeInt(e.examPassedAt)
+      };
+    });
+
+    return out;
+  }
+
   // ============================================
   // StorageManager Constructor (V2 clean, no legacy)
   // ============================================
@@ -346,6 +380,12 @@
         endgameShownAt: 0
       },
 
+      // Learning path (3 levels): lessons done and exam results per level.
+      learningPath: {
+        lessons: {},
+        levels: {}
+      },
+
       analytics: {
         firstSeenAt: 0,
         lastSeenAt: 0,
@@ -422,6 +462,7 @@
       this.data.endgame = deepCopy(this.defaultData.endgame);
     if (!this.data.analytics)
       this.data.analytics = deepCopy(this.defaultData.analytics);
+    this.data.learningPath = normalizeLearningPath(this.data.learningPath);
 
     if (!Number.isFinite(Number(this.data.analytics.statsSharingPromptStage))) {
       this.data.analytics.statsSharingPromptStage = -1;
@@ -2166,6 +2207,60 @@
       s.lastWrongAt = now();
     }
 
+    this._save();
+  };
+
+  // ============================================
+  // Learning path (lessons + level exams)
+  // ============================================
+  StorageManager.prototype.getLearningPath = function () {
+    return normalizeLearningPath(this.data?.learningPath);
+  };
+
+  StorageManager.prototype.recordLearningPathLesson = function (
+    lessonId,
+    correct,
+    total
+  ) {
+    if (!this.data) return;
+    const id = String(lessonId || '').trim();
+    if (!/^[a-z]+:[a-z0-9-]+$/.test(id)) return;
+
+    const lp = normalizeLearningPath(this.data.learningPath);
+    const prev = lp.lessons[id] || { completedAt: 0, bestCorrect: 0, total: 0 };
+    lp.lessons[id] = {
+      completedAt: prev.completedAt || now(),
+      bestCorrect: Math.max(prev.bestCorrect, clampNonNegativeInt(correct)),
+      total: clampNonNegativeInt(total)
+    };
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  StorageManager.prototype.recordLearningPathExam = function (
+    levelKey,
+    correct,
+    total,
+    passed
+  ) {
+    if (!this.data) return;
+    const key = String(levelKey || '').trim();
+    if (!LEARNING_PATH_LEVEL_KEYS.includes(key)) return;
+
+    const lp = normalizeLearningPath(this.data.learningPath);
+    const prev = lp.levels[key] || {
+      examAttempts: 0,
+      bestExamCorrect: 0,
+      examTotal: 0,
+      examPassedAt: 0
+    };
+    lp.levels[key] = {
+      examAttempts: prev.examAttempts + 1,
+      bestExamCorrect: Math.max(prev.bestExamCorrect, clampNonNegativeInt(correct)),
+      examTotal: clampNonNegativeInt(total),
+      examPassedAt: prev.examPassedAt || (passed === true ? now() : 0)
+    };
+    this.data.learningPath = lp;
     this._save();
   };
 

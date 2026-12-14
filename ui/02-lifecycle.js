@@ -706,6 +706,15 @@ function UI({ storage, game, config, wording }) {
               break;
             }
 
+            if (fromState === STATES.PATH) {
+              if (self._nav) {
+                self._nav.landingVariant = null;
+                self._nav.paywallFromState = null;
+              }
+              self.setState(STATES.PATH);
+              break;
+            }
+
             if (self._nav) {
               self._nav.landingVariant =
                 fromState === STATES.LANDING ? 'POST_PAYWALL' : null;
@@ -728,6 +737,20 @@ function UI({ storage, game, config, wording }) {
           break;
         }
         default:
+          if (
+            action.indexOf('path-') === 0 &&
+            window.WT_UI_Path &&
+            typeof window.WT_UI_Path.handleAction === 'function'
+          ) {
+            self.closeModal();
+            const source =
+              event && event.target && event.target.closest
+                ? event.target.closest('[data-action]')
+                : null;
+            window.WT_UI_Path.handleAction(self, action, source, {
+              isPremiumNow
+            });
+          }
           break;
       }
     }

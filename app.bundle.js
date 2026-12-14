@@ -42,7 +42,8 @@
       LANDING: "LANDING",
       PLAYING: "PLAYING",
       END: "END",
-      PAYWALL: "PAYWALL"
+      PAYWALL: "PAYWALL",
+      PATH: "PATH"
     }),
     GAME_MODES: Object.freeze({
       RUN: "RUN",
@@ -55,7 +56,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.69",
+    version: "4.3.70",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -209,6 +210,19 @@
         enabled: true,
         queryParam: "levelPreview"
       }
+    },
+
+    // Learning path: 3 levels (beginner = Easy, intermediate = Intermediate,
+    // advanced = Hard). Lessons of 5 to 10 questions per theme, no timer, no
+    // lives. Level exam: examSize random questions, pass at passRatio.
+    // freeLevels: levels open without full access (owner decision).
+    learningPath: {
+      enabled: true,
+      lessonMin: 5,
+      lessonMax: 10,
+      examSize: 20,
+      passRatio: 0.8,
+      freeLevels: ["beginner"]
     },
 
     // Personal best (premium history)
@@ -1157,6 +1171,7 @@
     },
 
     landing: {
+      pathCta: 'Learn the rules in 3 levels',
       dailyQuestionCta: 'Free question of the day',
       dailyQuestionReady: 'One question and its explanation. No game credit needed.',
       dailyQuestionDone: 'Come back tomorrow for a new question.',
@@ -2134,6 +2149,83 @@ Idea:
 Thanks!`
     },
 
+    // Learning path (3 levels). Lessons, level exams and placement test.
+    path: {
+      title: 'Learn the rules in 3 levels',
+      intro:
+        'Short lessons with the rule explained after every answer. Pass a level exam to open the next level.',
+      placement:
+        'Already know the basics? Take the Beginner exam now. Passing it opens Intermediate.',
+      backHome: 'Home',
+      backToLevels: 'Back to the levels',
+      passedBadge: 'Passed',
+      lessonsLabel: 'Lessons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: 'Done · {correct}/{total}',
+      examTitle: 'Level exam',
+      examLineTemplate:
+        '{size} questions, pass with {needed} right. No timer, no lives.',
+      examBestTemplate: 'Best score: {correct}/{total}',
+      examCta: 'Take the exam',
+      lockedTemplate: 'Pass the {level} exam to open this level.',
+      fullAccessLine: 'Included with full access.',
+      fullAccessCta: 'See full access',
+      levels: {
+        beginner: {
+          name: 'Beginner',
+          line: 'Score, serve, faults and line calls.'
+        },
+        intermediate: {
+          name: 'Intermediate',
+          line: 'Court, rally situations, the net and player conduct.'
+        },
+        advanced: {
+          name: 'Advanced',
+          line: 'Tournament details and the 2026 rule changes.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Score and readiness',
+        'Serving Rules': 'Serving rules',
+        'Faults & Dead Ball': 'Faults and dead balls',
+        'Line Calls': 'Line calls',
+        'Court & Equipment': 'Court and equipment',
+        'Rally Situations': 'Rally situations',
+        'The Net': 'The net',
+        'Non-Volley Zone': 'The kitchen',
+        'Player Conduct & Apparel': 'Player conduct',
+        '2026 Changes': '2026 rule changes',
+        Mixed: 'Mixed review'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Level exam',
+      counterTemplate: 'Question {n} of {total}',
+      trueLabel: '✔ True',
+      falseLabel: '✖ False',
+      correctTitle: 'Correct',
+      wrongTitle: 'Not quite',
+      answerTemplate: 'The answer is {answer}.',
+      ruleLabel: 'Rule',
+      next: 'Next',
+      seeResult: 'See my result',
+      leaveConfirm: 'Leave now? This lesson or exam will not count.',
+      lessonDoneTitle: 'Lesson done',
+      lessonDoneLineTemplate: 'You got {correct} out of {total} right.',
+      nextLessonCta: 'Next lesson',
+      retryLessonCta: 'Redo this lesson',
+      examPassTitleTemplate: 'You passed the {level} level',
+      examPassLineTemplate: '{correct}/{total} right. {next} is now open.',
+      examPassLastLineTemplate:
+        '{correct}/{total} right. You have finished all three levels.',
+      examFailTitle: 'Not yet',
+      examFailLineTemplate: '{correct}/{total} right. You need {needed} to pass.',
+      retakeExamCta: 'Retake the exam',
+      reviewTitle: 'Your mistakes',
+      reviewNone: 'No mistakes. Well played.',
+      yourAnswerTemplate: 'Your answer: {answer}'
+    },
+
     notFound: {
       title: 'Out of bounds.',
       line1: 'This page landed outside the court.',
@@ -2358,6 +2450,7 @@ Thanks!`
     },
 
     landing: {
+      pathCta: 'Apprendre les règles en 3 niveaux',
       dailyQuestionCta: 'Question du jour gratuite',
       dailyQuestionReady: 'Une question et son explication. Sans utiliser de partie.',
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
@@ -3362,6 +3455,84 @@ Idée :
 Merci !`
     },
 
+    // Parcours d'apprentissage (3 niveaux). Leçons, examens et test de placement.
+    path: {
+      title: 'Apprendre les règles en 3 niveaux',
+      intro:
+        'Des leçons courtes, avec la règle expliquée après chaque réponse. Réussissez l’examen d’un niveau pour ouvrir le suivant.',
+      placement:
+        'Vous connaissez déjà les bases ? Passez tout de suite l’examen Débutant. Le réussir ouvre le niveau Intermédiaire.',
+      backHome: 'Accueil',
+      backToLevels: 'Retour aux niveaux',
+      passedBadge: 'Réussi',
+      lessonsLabel: 'Leçons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: 'Terminée · {correct}/{total}',
+      examTitle: 'Examen du niveau',
+      examLineTemplate:
+        '{size} questions, réussi avec {needed} bonnes réponses. Sans chrono, sans vies.',
+      examBestTemplate: 'Meilleur score : {correct}/{total}',
+      examCta: 'Passer l’examen',
+      lockedTemplate: 'Réussissez l’examen {level} pour ouvrir ce niveau.',
+      fullAccessLine: 'Inclus dans l’accès complet.',
+      fullAccessCta: 'Voir l’accès complet',
+      levels: {
+        beginner: {
+          name: 'Débutant',
+          line: 'Le score, le service, les fautes et les annonces de ligne.'
+        },
+        intermediate: {
+          name: 'Intermédiaire',
+          line: 'Le terrain, les situations d’échange, le filet et la conduite des joueurs.'
+        },
+        advanced: {
+          name: 'Avancé',
+          line: 'Les détails de tournoi et les changements de règles de 2026.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Le score et la préparation',
+        'Serving Rules': 'Les règles du service',
+        'Faults & Dead Ball': 'Les fautes et balles mortes',
+        'Line Calls': 'Les annonces de ligne',
+        'Court & Equipment': 'Le terrain et l’équipement',
+        'Rally Situations': 'Les situations d’échange',
+        'The Net': 'Le jeu au filet',
+        'Non-Volley Zone': 'La zone de non-volée',
+        'Player Conduct & Apparel': 'La conduite des joueurs',
+        '2026 Changes': 'Les changements de 2026',
+        Mixed: 'Révision variée'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Examen du niveau',
+      counterTemplate: 'Question {n} sur {total}',
+      trueLabel: '✔ Vrai',
+      falseLabel: '✖ Faux',
+      correctTitle: 'Bonne réponse',
+      wrongTitle: 'Pas tout à fait',
+      answerTemplate: 'La bonne réponse est {answer}.',
+      ruleLabel: 'Règle',
+      next: 'Suivant',
+      seeResult: 'Voir mon résultat',
+      leaveConfirm: 'Quitter maintenant ? Cette leçon ou cet examen ne comptera pas.',
+      lessonDoneTitle: 'Leçon terminée',
+      lessonDoneLineTemplate: 'Vous avez {correct} bonnes réponses sur {total}.',
+      nextLessonCta: 'Leçon suivante',
+      retryLessonCta: 'Refaire cette leçon',
+      examPassTitleTemplate: 'Niveau {level} réussi',
+      examPassLineTemplate: '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert.',
+      examPassLastLineTemplate:
+        '{correct}/{total} bonnes réponses. Vous avez terminé les trois niveaux.',
+      examFailTitle: 'Pas encore',
+      examFailLineTemplate:
+        '{correct}/{total} bonnes réponses. Il en faut {needed} pour réussir.',
+      retakeExamCta: 'Repasser l’examen',
+      reviewTitle: 'Vos erreurs',
+      reviewNone: 'Aucune erreur. Bravo.',
+      yourAnswerTemplate: 'Votre réponse : {answer}'
+    },
+
     notFound: {
       title: 'Hors limites.',
       line1: 'Cette page a atterri en dehors du terrain.',
@@ -4262,6 +4433,282 @@ Merci !`
   };
 });
 
+/* ===== logic/path-logic.js ===== */
+(function (root, factory) {
+  'use strict';
+
+  const api = factory();
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = api;
+  }
+  root.WT_PathLogic = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // Learning path: three levels built from the existing difficulty tags.
+  // Pure functions only (no DOM, no storage) so they can be unit-tested.
+
+  const LEVELS = Object.freeze([
+    Object.freeze({ key: 'beginner', tag: 'Easy' }),
+    Object.freeze({ key: 'intermediate', tag: 'Intermediate' }),
+    Object.freeze({ key: 'advanced', tag: 'Hard' })
+  ]);
+
+  const LEVEL_KEYS = Object.freeze(LEVELS.map((l) => l.key));
+
+  const DIFFICULTY_TAGS = Object.freeze(['Easy', 'Intermediate', 'Hard']);
+  const FORMAT_TAGS = Object.freeze(['Singles', 'Doubles', 'Tournament']);
+
+  // Teaching order inside a level: score and serve first, then play.
+  const THEME_ORDER = Object.freeze([
+    'Score & Readiness',
+    'Serving Rules',
+    'Faults & Dead Ball',
+    'Line Calls',
+    'Court & Equipment',
+    'Rally Situations',
+    'The Net',
+    'Non-Volley Zone',
+    'Player Conduct & Apparel',
+    '2026 Changes'
+  ]);
+
+  const MIXED_THEME = 'Mixed';
+
+  const DEFAULTS = Object.freeze({
+    lessonMin: 5,
+    lessonMax: 10,
+    examSize: 20,
+    passRatio: 0.8
+  });
+
+  function toInt(n, fallback) {
+    const x = Number(n);
+    if (!Number.isFinite(x)) return fallback;
+    return Math.floor(x);
+  }
+
+  function readOptions(opts) {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const lessonMin = Math.max(1, toInt(o.lessonMin, DEFAULTS.lessonMin));
+    const lessonMax = Math.max(
+      lessonMin,
+      toInt(o.lessonMax, DEFAULTS.lessonMax)
+    );
+    const examSize = Math.max(1, toInt(o.examSize, DEFAULTS.examSize));
+    const rawRatio = Number(o.passRatio);
+    const passRatio =
+      Number.isFinite(rawRatio) && rawRatio > 0 && rawRatio <= 1
+        ? rawRatio
+        : DEFAULTS.passRatio;
+    return { lessonMin, lessonMax, examSize, passRatio };
+  }
+
+  function getLevel(levelKey) {
+    const key = String(levelKey || '').trim();
+    for (const level of LEVELS) {
+      if (level.key === key) return level;
+    }
+    return null;
+  }
+
+  function getLevelIndex(levelKey) {
+    return LEVEL_KEYS.indexOf(String(levelKey || '').trim());
+  }
+
+  function itemTags(item) {
+    return Array.isArray(item && item.tags) ? item.tags.map(String) : [];
+  }
+
+  function itemId(item) {
+    const n = Number(item && item.id);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function getLevelItems(items, levelKey) {
+    const level = getLevel(levelKey);
+    if (!level || !Array.isArray(items)) return [];
+    return items
+      .filter((it) => itemTags(it).includes(level.tag))
+      .filter((it) => Number.isFinite(itemId(it)))
+      .slice()
+      .sort((a, b) => itemId(a) - itemId(b));
+  }
+
+  function getPrimaryTheme(item) {
+    const tags = itemTags(item);
+    for (const tag of tags) {
+      if (DIFFICULTY_TAGS.includes(tag)) continue;
+      if (FORMAT_TAGS.includes(tag)) continue;
+      return tag;
+    }
+    return MIXED_THEME;
+  }
+
+  function themeRank(theme) {
+    const i = THEME_ORDER.indexOf(theme);
+    return i === -1 ? THEME_ORDER.length : i;
+  }
+
+  function slug(text) {
+    return String(text || '')
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Split a list into the fewest chunks of at most `max`, sizes as even as possible.
+  function splitEven(list, max) {
+    const count = Math.max(1, Math.ceil(list.length / max));
+    const out = [];
+    let start = 0;
+    for (let i = 0; i < count; i += 1) {
+      const size = Math.ceil((list.length - start) / (count - i));
+      out.push(list.slice(start, start + size));
+      start += size;
+    }
+    return out;
+  }
+
+  // Lessons of one level: one theme per lesson, small themes merged into a
+  // "Mixed" lesson, big themes split evenly. Deterministic (sorted by id).
+  function getLessons(items, levelKey, opts) {
+    const o = readOptions(opts);
+    const level = getLevel(levelKey);
+    if (!level) return [];
+
+    const byTheme = new Map();
+    for (const it of getLevelItems(items, levelKey)) {
+      const theme = getPrimaryTheme(it);
+      if (!byTheme.has(theme)) byTheme.set(theme, []);
+      byTheme.get(theme).push(it);
+    }
+
+    const themed = [];
+    let mixed = [];
+    for (const [theme, list] of byTheme.entries()) {
+      if (theme !== MIXED_THEME && list.length >= o.lessonMin) {
+        themed.push({ theme, list });
+      } else {
+        mixed = mixed.concat(list);
+      }
+    }
+
+    themed.sort(
+      (a, b) =>
+        themeRank(a.theme) - themeRank(b.theme) ||
+        a.theme.localeCompare(b.theme)
+    );
+
+    // A mixed lesson that is too short absorbs the smallest themed group.
+    while (
+      mixed.length > 0 &&
+      mixed.length < o.lessonMin &&
+      themed.length > 1
+    ) {
+      let smallest = 0;
+      for (let i = 1; i < themed.length; i += 1) {
+        if (themed[i].list.length < themed[smallest].list.length) smallest = i;
+      }
+      mixed = mixed.concat(themed[smallest].list);
+      themed.splice(smallest, 1);
+    }
+    mixed.sort((a, b) => itemId(a) - itemId(b));
+
+    const groups = themed.slice();
+    if (mixed.length > 0) groups.push({ theme: MIXED_THEME, list: mixed });
+
+    const lessons = [];
+    for (const group of groups) {
+      const parts = splitEven(group.list, o.lessonMax);
+      parts.forEach((part, index) => {
+        lessons.push({
+          id: `${level.key}:${slug(group.theme)}${parts.length > 1 ? `-${index + 1}` : ''}`,
+          level: level.key,
+          theme: group.theme,
+          part: parts.length > 1 ? index + 1 : 0,
+          parts: parts.length > 1 ? parts.length : 0,
+          itemIds: part.map(itemId)
+        });
+      });
+    }
+    return lessons;
+  }
+
+  // Exam: `examSize` distinct questions drawn at random from the level.
+  function buildExamIds(items, levelKey, opts, randomFn) {
+    const o = readOptions(opts);
+    const rnd = typeof randomFn === 'function' ? randomFn : Math.random;
+    const ids = getLevelItems(items, levelKey).map(itemId);
+    for (let i = ids.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rnd() * (i + 1));
+      const tmp = ids[i];
+      ids[i] = ids[j];
+      ids[j] = tmp;
+    }
+    return ids.slice(0, Math.min(o.examSize, ids.length));
+  }
+
+  function passMark(total, opts) {
+    const o = readOptions(opts);
+    const t = Math.max(0, toInt(total, 0));
+    return Math.ceil(t * o.passRatio - 1e-9);
+  }
+
+  function scoreExam(correct, total, opts) {
+    const t = Math.max(0, toInt(total, 0));
+    const c = Math.min(t, Math.max(0, toInt(correct, 0)));
+    const needed = passMark(t, opts);
+    return { correct: c, total: t, needed, passed: t > 0 && c >= needed };
+  }
+
+  // progress: { levels: { beginner: { examPassedAt }, ... } }
+  function isLevelPassed(progress, levelKey) {
+    const levels = progress && progress.levels ? progress.levels : {};
+    const entry = levels[String(levelKey || '')];
+    return !!(entry && Number(entry.examPassedAt) > 0);
+  }
+
+  // Beginner is always open. Each next level opens once the previous exam is
+  // passed. Taking the beginner exam directly is the placement test.
+  function isLevelUnlocked(progress, levelKey) {
+    const index = getLevelIndex(levelKey);
+    if (index < 0) return false;
+    if (index === 0) return true;
+    return isLevelPassed(progress, LEVEL_KEYS[index - 1]);
+  }
+
+  function isLevelFree(levelKey, freeLevels) {
+    if (!Array.isArray(freeLevels)) return false;
+    return freeLevels.map(String).includes(String(levelKey || ''));
+  }
+
+  function countPassedLevels(progress) {
+    return LEVEL_KEYS.filter((key) => isLevelPassed(progress, key)).length;
+  }
+
+  return {
+    LEVELS,
+    LEVEL_KEYS,
+    THEME_ORDER,
+    MIXED_THEME,
+    DEFAULTS,
+    getLevel,
+    getLevelIndex,
+    getLevelItems,
+    getPrimaryTheme,
+    getLessons,
+    buildExamIds,
+    passMark,
+    scoreExam,
+    isLevelPassed,
+    isLevelUnlocked,
+    isLevelFree,
+    countPassedLevels
+  };
+});
+
 /* ===== storage.js ===== */
 /* storage.js - local persistence (V2 RUN) */
 
@@ -4373,6 +4820,40 @@ Merci !`
     return out;
   }
 
+
+  // Learning path shape: { lessons: { [lessonId]: entry }, levels: { [levelKey]: entry } }
+  const LEARNING_PATH_LEVEL_KEYS = ['beginner', 'intermediate', 'advanced'];
+
+  function normalizeLearningPath(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const out = { lessons: {}, levels: {} };
+
+    const lessons = src.lessons && typeof src.lessons === 'object' ? src.lessons : {};
+    Object.keys(lessons).forEach((id) => {
+      const key = String(id).slice(0, 80);
+      if (!/^[a-z]+:[a-z0-9-]+$/.test(key)) return;
+      const e = lessons[id] && typeof lessons[id] === 'object' ? lessons[id] : {};
+      out.lessons[key] = {
+        completedAt: clampNonNegativeInt(e.completedAt),
+        bestCorrect: clampNonNegativeInt(e.bestCorrect),
+        total: clampNonNegativeInt(e.total)
+      };
+    });
+
+    const levels = src.levels && typeof src.levels === 'object' ? src.levels : {};
+    LEARNING_PATH_LEVEL_KEYS.forEach((key) => {
+      const e = levels[key];
+      if (!e || typeof e !== 'object') return;
+      out.levels[key] = {
+        examAttempts: clampNonNegativeInt(e.examAttempts),
+        bestExamCorrect: clampNonNegativeInt(e.bestExamCorrect),
+        examTotal: clampNonNegativeInt(e.examTotal),
+        examPassedAt: clampNonNegativeInt(e.examPassedAt)
+      };
+    });
+
+    return out;
+  }
 
   // ============================================
   // StorageManager Constructor (V2 clean, no legacy)
@@ -4611,6 +5092,12 @@ Merci !`
         endgameShownAt: 0
       },
 
+      // Learning path (3 levels): lessons done and exam results per level.
+      learningPath: {
+        lessons: {},
+        levels: {}
+      },
+
       analytics: {
         firstSeenAt: 0,
         lastSeenAt: 0,
@@ -4687,6 +5174,7 @@ Merci !`
       this.data.endgame = deepCopy(this.defaultData.endgame);
     if (!this.data.analytics)
       this.data.analytics = deepCopy(this.defaultData.analytics);
+    this.data.learningPath = normalizeLearningPath(this.data.learningPath);
 
     if (!Number.isFinite(Number(this.data.analytics.statsSharingPromptStage))) {
       this.data.analytics.statsSharingPromptStage = -1;
@@ -6431,6 +6919,60 @@ Merci !`
       s.lastWrongAt = now();
     }
 
+    this._save();
+  };
+
+  // ============================================
+  // Learning path (lessons + level exams)
+  // ============================================
+  StorageManager.prototype.getLearningPath = function () {
+    return normalizeLearningPath(this.data?.learningPath);
+  };
+
+  StorageManager.prototype.recordLearningPathLesson = function (
+    lessonId,
+    correct,
+    total
+  ) {
+    if (!this.data) return;
+    const id = String(lessonId || '').trim();
+    if (!/^[a-z]+:[a-z0-9-]+$/.test(id)) return;
+
+    const lp = normalizeLearningPath(this.data.learningPath);
+    const prev = lp.lessons[id] || { completedAt: 0, bestCorrect: 0, total: 0 };
+    lp.lessons[id] = {
+      completedAt: prev.completedAt || now(),
+      bestCorrect: Math.max(prev.bestCorrect, clampNonNegativeInt(correct)),
+      total: clampNonNegativeInt(total)
+    };
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  StorageManager.prototype.recordLearningPathExam = function (
+    levelKey,
+    correct,
+    total,
+    passed
+  ) {
+    if (!this.data) return;
+    const key = String(levelKey || '').trim();
+    if (!LEARNING_PATH_LEVEL_KEYS.includes(key)) return;
+
+    const lp = normalizeLearningPath(this.data.learningPath);
+    const prev = lp.levels[key] || {
+      examAttempts: 0,
+      bestExamCorrect: 0,
+      examTotal: 0,
+      examPassedAt: 0
+    };
+    lp.levels[key] = {
+      examAttempts: prev.examAttempts + 1,
+      bestExamCorrect: Math.max(prev.bestExamCorrect, clampNonNegativeInt(correct)),
+      examTotal: clampNonNegativeInt(total),
+      examPassedAt: prev.examPassedAt || (passed === true ? now() : 0)
+    };
+    this.data.learningPath = lp;
     this._save();
   };
 
@@ -9667,6 +10209,13 @@ Merci !`
     if (ui.wording !== activeWording) ui.wording = activeWording;
     const w = activeWording;
     const landing = w.landing || {};
+    const pathEnabled = !!(
+      ui.config &&
+      ui.config.learningPath &&
+      ui.config.learningPath.enabled === true &&
+      typeof window !== "undefined" &&
+      window.WT_UI_Path
+    );
     const cfg = ui.config || {};
     const poolSize = clampInt(cfg?.game?.poolSize, 1, 9999);
     const maxChances = clampInt(cfg?.game?.maxChances, 1, 99);
@@ -10335,9 +10884,10 @@ ${(() => {
 
     ${postBlock}
 
-    ${b >= 1 && landing.dailyQuestionCta ? `
+    ${((b >= 1 && landing.dailyQuestionCta) || (pathEnabled && landing.pathCta)) ? `
       <div class="wt-landing-followup">
-        <button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>
+        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="wt-text-action" data-action="path-open"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.pathCta)}</button>` : ''}
+        ${(b >= 1 && landing.dailyQuestionCta) ? `<button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>` : ''}
       </div>
     ` : ''}
 
@@ -10369,6 +10919,666 @@ ${(() => {
   }
 
   window.WT_UI_Landing = { render };
+})();
+
+/* ===== ui-path.js ===== */
+/* ui-path.js - Learning path screen (3 levels: lessons, level exams, placement).
+   Runs in its own UI state (PATH). It never touches the ranked RUN mode, its
+   chances, the x2 rule or the leaderboard. Answers are recorded in item stats
+   so the existing Mistakes mode can be used for revision. */
+(() => {
+  'use strict';
+
+  const Logic = window.WT_PathLogic;
+  if (!Logic || typeof Logic.getLessons !== 'function') {
+    throw new Error('WT_PathLogic is required before ui-path.js');
+  }
+
+  function getCfg(ui) {
+    const lp = ui && ui.config && ui.config.learningPath;
+    return lp && typeof lp === 'object' ? lp : {};
+  }
+
+  function getWording(ui) {
+    const all =
+      typeof window !== 'undefined' && window.WT_WORDING && typeof window.WT_WORDING === 'object'
+        ? window.WT_WORDING
+        : (ui && ui.wording) || {};
+    return all.path && typeof all.path === 'object' ? all.path : {};
+  }
+
+  function getItems(ui) {
+    const list = ui && ui._runtime && Array.isArray(ui._runtime.contentItems)
+      ? ui._runtime.contentItems
+      : [];
+    return list;
+  }
+
+  function getItemById(ui, id) {
+    const n = Number(id);
+    const list = getItems(ui);
+    for (const it of list) {
+      if (Number(it && it.id) === n) return it;
+    }
+    return null;
+  }
+
+  function getProgress(ui) {
+    try {
+      if (ui.storage && typeof ui.storage.getLearningPath === 'function') {
+        return ui.storage.getLearningPath();
+      }
+    } catch (_) {
+      /* silent */
+    }
+    return { lessons: {}, levels: {} };
+  }
+
+  function isPremium(ui, helpers) {
+    try {
+      if (helpers && typeof helpers.isPremiumNow === 'function') {
+        return helpers.isPremiumNow(ui.storage) === true;
+      }
+      return !!(ui.storage && ui.storage.isPremium && ui.storage.isPremium());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function levelName(w, key) {
+    const l = w.levels && w.levels[key];
+    return String((l && l.name) || key);
+  }
+
+  function fill(template, vars) {
+    return String(template || '').replace(/\{(\w+)\}/g, (m, k) =>
+      Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m
+    );
+  }
+
+  function lessonTitle(w, lesson) {
+    const themes = w.themes || {};
+    const theme = String(themes[lesson.theme] || lesson.theme);
+    if (lesson.parts > 1) {
+      return fill(w.partTemplate, { theme, part: lesson.part, parts: lesson.parts });
+    }
+    return theme;
+  }
+
+  function findLesson(ui, lessonId) {
+    const id = String(lessonId || '');
+    const levelKey = id.split(':')[0];
+    const lessons = Logic.getLessons(getItems(ui), levelKey, getCfg(ui));
+    for (let i = 0; i < lessons.length; i += 1) {
+      if (lessons[i].id === id) return { lesson: lessons[i], index: i, lessons };
+    }
+    return null;
+  }
+
+  // Can this level be played right now? 'ok' | 'locked' | 'full-access'
+  function levelAccess(ui, levelKey, progress, helpers) {
+    if (!Logic.isLevelUnlocked(progress, levelKey)) return 'locked';
+    const free = Logic.isLevelFree(levelKey, getCfg(ui).freeLevels);
+    if (!free && !isPremium(ui, helpers)) return 'full-access';
+    return 'ok';
+  }
+
+  function track(ui, name, extras) {
+    try {
+      if (
+        window.WT_Analytics &&
+        typeof window.WT_Analytics.trackFunnel === 'function' &&
+        typeof window.WT_Analytics.inferUiContext === 'function'
+      ) {
+        window.WT_Analytics.trackFunnel(
+          name,
+          window.WT_Analytics.inferUiContext(ui, extras || {})
+        );
+      }
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  function scrollTop() {
+    try {
+      window.scrollTo(0, 0);
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  function states() {
+    return (window.WT_ENUMS && window.WT_ENUMS.UI_STATES) || {};
+  }
+
+  // ============================================
+  // Navigation
+  // ============================================
+
+  function open(ui) {
+    ui._path = { view: 'home' };
+    track(ui, 'path_open', { from_state: String(ui.state || '').toLowerCase() });
+    if (ui.state === states().PATH) {
+      ui.render();
+    } else {
+      ui.setState(states().PATH);
+    }
+    scrollTop();
+  }
+
+  function goHome(ui) {
+    ui._path = { view: 'home' };
+    ui.render();
+    scrollTop();
+  }
+
+  function startLesson(ui, lessonId, helpers) {
+    const found = findLesson(ui, lessonId);
+    if (!found) return goHome(ui);
+    const progress = getProgress(ui);
+    if (levelAccess(ui, found.lesson.level, progress, helpers) !== 'ok') {
+      return goHome(ui);
+    }
+    ui._path = {
+      view: 'quiz',
+      kind: 'lesson',
+      level: found.lesson.level,
+      lessonId: found.lesson.id,
+      ids: found.lesson.itemIds.slice(),
+      index: 0,
+      answers: [],
+      feedback: null
+    };
+    track(ui, 'lesson_start', { level: found.lesson.level, lesson: found.lesson.id });
+    if (ui.state !== states().PATH) ui.setState(states().PATH);
+    else ui.render();
+    scrollTop();
+  }
+
+  function startExam(ui, levelKey, helpers) {
+    const key = String(levelKey || '');
+    if (!Logic.getLevel(key)) return goHome(ui);
+    const progress = getProgress(ui);
+    if (levelAccess(ui, key, progress, helpers) !== 'ok') return goHome(ui);
+
+    const ids = Logic.buildExamIds(getItems(ui), key, getCfg(ui));
+    if (!ids.length) return goHome(ui);
+
+    ui._path = {
+      view: 'quiz',
+      kind: 'exam',
+      level: key,
+      lessonId: '',
+      ids,
+      index: 0,
+      answers: [],
+      feedback: null
+    };
+    const beginnerLessonsDone = Object.keys(progress.lessons || {}).filter((id) =>
+      id.indexOf('beginner:') === 0
+    ).length;
+    track(ui, 'exam_start', {
+      level: key,
+      placement: key === 'beginner' && beginnerLessonsDone === 0 ? 'yes' : 'no'
+    });
+    if (ui.state !== states().PATH) ui.setState(states().PATH);
+    else ui.render();
+    scrollTop();
+  }
+
+  function answer(ui, picked) {
+    const p = ui._path;
+    if (!p || p.view !== 'quiz' || p.feedback) return;
+    const id = p.ids[p.index];
+    const item = getItemById(ui, id);
+    if (!item) return;
+
+    const isCorrect = picked === (item.correctAnswer === true);
+    p.answers.push({ id, picked, isCorrect });
+
+    if (p.kind === 'lesson') {
+      p.feedback = { id, picked, isCorrect };
+    } else {
+      p.index += 1;
+      if (p.index >= p.ids.length) finishExam(ui);
+    }
+
+    // recordAnswer saves and re-renders through onStorageUpdated: state first.
+    try {
+      if (ui.storage && typeof ui.storage.recordAnswer === 'function') {
+        ui.storage.recordAnswer(id, isCorrect);
+      }
+    } catch (_) {
+      /* silent */
+    }
+    ui.render();
+  }
+
+  function next(ui) {
+    const p = ui._path;
+    if (!p || p.view !== 'quiz' || p.kind !== 'lesson' || !p.feedback) return;
+    p.feedback = null;
+    p.index += 1;
+    if (p.index >= p.ids.length) {
+      finishLesson(ui);
+    } else {
+      ui.render();
+    }
+    scrollTop();
+  }
+
+  function finishLesson(ui) {
+    const p = ui._path;
+    const correct = p.answers.filter((a) => a.isCorrect).length;
+    const total = p.ids.length;
+    ui._path = {
+      view: 'result',
+      kind: 'lesson',
+      level: p.level,
+      lessonId: p.lessonId,
+      correct,
+      total,
+      answers: p.answers
+    };
+    track(ui, 'lesson_complete', {
+      level: p.level,
+      lesson: p.lessonId,
+      score: `${correct}/${total}`
+    });
+    try {
+      if (ui.storage && typeof ui.storage.recordLearningPathLesson === 'function') {
+        ui.storage.recordLearningPathLesson(p.lessonId, correct, total);
+      }
+    } catch (_) {
+      /* silent */
+    }
+    ui.render();
+  }
+
+  function finishExam(ui) {
+    const p = ui._path;
+    const correct = p.answers.filter((a) => a.isCorrect).length;
+    const score = Logic.scoreExam(correct, p.ids.length, getCfg(ui));
+    const wasPassed = Logic.isLevelPassed(getProgress(ui), p.level);
+    ui._path = {
+      view: 'result',
+      kind: 'exam',
+      level: p.level,
+      lessonId: '',
+      correct: score.correct,
+      total: score.total,
+      needed: score.needed,
+      passed: score.passed,
+      firstPass: score.passed && !wasPassed,
+      answers: p.answers
+    };
+    track(ui, score.passed ? 'exam_pass' : 'exam_fail', {
+      level: p.level,
+      score: `${score.correct}/${score.total}`,
+      first_pass: score.passed && !wasPassed ? 'yes' : 'no'
+    });
+    try {
+      if (ui.storage && typeof ui.storage.recordLearningPathExam === 'function') {
+        ui.storage.recordLearningPathExam(p.level, score.correct, score.total, score.passed);
+      }
+    } catch (_) {
+      /* silent */
+    }
+    scrollTop();
+  }
+
+  function leave(ui) {
+    const p = ui._path;
+    if (p && p.view === 'quiz' && Array.isArray(p.answers) && p.answers.length > 0) {
+      const msg = String(getWording(ui).leaveConfirm || '').trim();
+      if (msg && typeof confirm === 'function' && !confirm(msg)) return;
+    }
+    goHome(ui);
+  }
+
+  function nextLesson(ui, helpers) {
+    const p = ui._path;
+    const found = p ? findLesson(ui, p.lessonId) : null;
+    if (!found) return goHome(ui);
+    const following = found.lessons[found.index + 1];
+    if (following) return startLesson(ui, following.id, helpers);
+    return goHome(ui);
+  }
+
+  // Returns true when the action was handled here.
+  function handleAction(ui, action, el, helpers) {
+    const target = el && typeof el.getAttribute === 'function' ? el : null;
+    switch (action) {
+      case 'path-open':
+        open(ui);
+        return true;
+      case 'path-home':
+        leave(ui);
+        return true;
+      case 'path-start-lesson':
+        startLesson(ui, target ? target.getAttribute('data-path-lesson') : '', helpers);
+        return true;
+      case 'path-start-exam':
+        startExam(ui, target ? target.getAttribute('data-path-level') : '', helpers);
+        return true;
+      case 'path-answer-true':
+        answer(ui, true);
+        return true;
+      case 'path-answer-false':
+        answer(ui, false);
+        return true;
+      case 'path-next':
+        next(ui);
+        return true;
+      case 'path-next-lesson':
+        nextLesson(ui, helpers);
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // ============================================
+  // Rendering
+  // ============================================
+
+  function renderHome(ui, h) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const cfg = getCfg(ui);
+    const items = getItems(ui);
+    const progress = getProgress(ui);
+
+    // The level to show open: the first one not passed yet that can be played.
+    let focusKey = '';
+    for (const key of Logic.LEVEL_KEYS) {
+      if (!Logic.isLevelPassed(progress, key) && Logic.isLevelUnlocked(progress, key)) {
+        focusKey = key;
+        break;
+      }
+    }
+
+    const levelsHtml = Logic.LEVEL_KEYS.map((key, index) => {
+      const name = levelName(w, key);
+      const line = String((w.levels && w.levels[key] && w.levels[key].line) || '');
+      const passed = Logic.isLevelPassed(progress, key);
+      const access = levelAccess(ui, key, progress, h);
+      const levelProgress = (progress.levels && progress.levels[key]) || null;
+
+      let bodyHtml = '';
+      if (access === 'locked') {
+        const prev = Logic.LEVEL_KEYS[index - 1] || '';
+        bodyHtml = `<p class="wt-path-level__note">${esc(fill(w.lockedTemplate, { level: levelName(w, prev) }))}</p>`;
+      } else if (access === 'full-access') {
+        bodyHtml = `
+          <p class="wt-path-level__note">${esc(String(w.fullAccessLine || ''))}</p>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="open-paywall">${esc(String(w.fullAccessCta || ''))}</button>
+        `;
+      } else {
+        const lessons = Logic.getLessons(items, key, cfg);
+        const lessonsHtml = lessons
+          .map((lesson) => {
+            const done = progress.lessons && progress.lessons[lesson.id];
+            const meta = done && done.completedAt > 0
+              ? fill(w.lessonDoneTemplate, { correct: done.bestCorrect, total: done.total || lesson.itemIds.length })
+              : fill(w.lessonSizeTemplate, { count: lesson.itemIds.length });
+            return `
+              <li>
+                <button type="button" class="wt-path-lesson${done && done.completedAt > 0 ? ' is-done' : ''}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}">
+                  <span class="wt-path-lesson__title">${esc(lessonTitle(w, lesson))}</span>
+                  <span class="wt-path-lesson__meta">${esc(meta)}</span>
+                </button>
+              </li>
+            `;
+          })
+          .join('');
+
+        const examSize = Math.min(
+          Logic.getLevelItems(items, key).length,
+          Number(cfg.examSize) > 0 ? Math.floor(Number(cfg.examSize)) : Logic.DEFAULTS.examSize
+        );
+        const needed = Logic.passMark(examSize, cfg);
+        const bestHtml = levelProgress && levelProgress.examAttempts > 0
+          ? `<p class="wt-path-exam__best">${esc(fill(w.examBestTemplate, { correct: levelProgress.bestExamCorrect, total: levelProgress.examTotal || examSize }))}</p>`
+          : '';
+
+        bodyHtml = `
+          <p class="wt-path-level__label">${esc(String(w.lessonsLabel || ''))}</p>
+          <ol class="wt-path-lessons">${lessonsHtml}</ol>
+          <div class="wt-path-exam">
+            <p class="wt-path-exam__title">${esc(String(w.examTitle || ''))}</p>
+            <p class="wt-path-exam__line">${esc(fill(w.examLineTemplate, { size: examSize, needed }))}</p>
+            ${bestHtml}
+            <button type="button" class="wt-btn ${passed ? 'wt-btn--secondary' : 'wt-btn--primary'}" data-action="path-start-exam" data-path-level="${esc(key)}">${esc(String(w.examCta || ''))}</button>
+          </div>
+        `;
+      }
+
+      const badge = passed
+        ? `<span class="wt-path-level__badge">${esc(String(w.passedBadge || ''))}</span>`
+        : '';
+      const isOpen = key === focusKey || (access === 'locked' ? false : !focusKey && index === 0);
+
+      return `
+        <details class="wt-path-level${access === 'locked' ? ' is-locked' : ''}${passed ? ' is-passed' : ''}"${isOpen ? ' open' : ''}>
+          <summary class="wt-path-level__summary">
+            <span class="wt-path-level__name">${esc(`${index + 1}. ${name}`)}</span>
+            ${badge}
+            <span class="wt-path-level__line">${esc(line)}</span>
+          </summary>
+          <div class="wt-path-level__body">${bodyHtml}</div>
+        </details>
+      `;
+    }).join('');
+
+    const showPlacement = !Logic.isLevelPassed(progress, 'beginner');
+
+    return `
+      <div class="wt-container" data-wt-state="path">
+        <div class="wt-card wt-path">
+          <div class="wt-path__top">
+            <button type="button" class="wt-text-action" data-action="go-home">${esc(String(w.backHome || ''))}</button>
+          </div>
+          <h1 class="wt-path__title">${esc(String(w.title || ''))}</h1>
+          <p class="wt-path__intro">${esc(String(w.intro || ''))}</p>
+          ${showPlacement ? `<p class="wt-path__placement">${esc(String(w.placement || ''))}</p>` : ''}
+          <div class="wt-path-levels">${levelsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderExplanation(ui, h, item) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const text = String((item && item.explanationShort) || '').trim();
+    if (!text) return '';
+
+    let diagram = '';
+    try {
+      diagram = window.WT_Court && item.diagram !== false
+        ? window.WT_Court.svgFor(
+            h.extractTagsFromItem(item),
+            String(document.documentElement.lang || '').slice(0, 2)
+          )
+        : '';
+    } catch (_) {
+      diagram = '';
+    }
+
+    const label = String(w.ruleLabel || '').trim();
+    return `<p class="wt-explanation">${diagram}${label ? `<span class="wt-explanation__label">${esc(label)}</span>` : ''}${h.formatExplanationForDisplay(text, ui.config, String(item.question || ''))}</p>`;
+  }
+
+  function answerLabel(w, value) {
+    return String(value ? w.trueLabel : w.falseLabel || '')
+      .replace(/^[^\p{L}]+/u, '')
+      .trim();
+  }
+
+  function renderQuiz(ui, h) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const p = ui._path;
+    const id = p.ids[p.index];
+    const item = getItemById(ui, id);
+    if (!item) {
+      ui._path = { view: 'home' };
+      return renderHome(ui, h);
+    }
+
+    let context = '';
+    if (p.kind === 'lesson') {
+      const found = findLesson(ui, p.lessonId);
+      context = fill(w.lessonContextTemplate, {
+        level: levelName(w, p.level),
+        lesson: found ? lessonTitle(w, found.lesson) : ''
+      });
+    } else {
+      context = fill(w.examContextTemplate, { level: levelName(w, p.level) });
+    }
+
+    const counter = fill(w.counterTemplate, { n: p.index + 1, total: p.ids.length });
+    const pct = Math.round((p.index / Math.max(1, p.ids.length)) * 100);
+
+    const questionHtml = `
+      <div class="wt-terms-box">
+        <div class="wt-term-row"><span id="wt-question-text" class="wt-term-word">${esc(String(item.question || ''))}</span></div>
+      </div>
+    `;
+
+    let lowerHtml = '';
+    if (p.feedback) {
+      const ok = p.feedback.isCorrect === true;
+      const isLast = p.index + 1 >= p.ids.length;
+      lowerHtml = `
+        <div class="wt-feedback ${ok ? 'wt-feedback--ok' : 'wt-feedback--bad'}" role="status" aria-live="polite">
+          <strong class="wt-feedback-title">${esc(String(ok ? w.correctTitle : w.wrongTitle || ''))}</strong>
+          <div class="wt-feedback__learn-line">${esc(fill(w.answerTemplate, { answer: answerLabel(w, item.correctAnswer === true) }))}</div>
+        </div>
+        ${renderExplanation(ui, h, item)}
+        <div class="wt-actions wt-modal-actions wt-modal-actions--lg">
+          <button type="button" class="wt-btn wt-btn--primary" data-action="path-next">${esc(String((isLast ? w.seeResult : w.next) || ''))}</button>
+        </div>
+      `;
+    } else {
+      lowerHtml = `
+        <div class="wt-answer-zone">
+          <div class="wt-choices" role="group" aria-label="${esc(counter)}">
+            <button type="button" class="wt-choice wt-choice--same" data-action="path-answer-true">${esc(String(w.trueLabel || ''))}</button>
+            <button type="button" class="wt-choice wt-choice--diff" data-action="path-answer-false">${esc(String(w.falseLabel || ''))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="wt-container" data-wt-state="playing" data-wt-path-kind="${esc(p.kind)}">
+        <div class="wt-card wt-path-quiz">
+          <div class="wt-path-quiz__top">
+            <button type="button" class="wt-text-action" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+            <span class="wt-path-quiz__counter">${esc(counter)}</span>
+          </div>
+          <p class="wt-path-quiz__context">${esc(context)}</p>
+          <div class="wt-progress" role="img" aria-label="${esc(counter)}"><span class="wt-progress__fill" style="width:${pct}%"></span></div>
+          ${questionHtml}
+          ${lowerHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMistakes(ui, h, answers) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const wrong = (answers || []).filter((a) => !a.isCorrect);
+    if (!wrong.length) {
+      return `<p class="wt-path-review__none">${esc(String(w.reviewNone || ''))}</p>`;
+    }
+    const rows = wrong
+      .map((a) => {
+        const item = getItemById(ui, a.id);
+        if (!item) return '';
+        return `
+          <li class="wt-path-review__item">
+            <p class="wt-path-review__question">${esc(String(item.question || ''))}</p>
+            <p class="wt-path-review__answer">${esc(fill(w.yourAnswerTemplate, { answer: answerLabel(w, a.picked) }))} · ${esc(fill(w.answerTemplate, { answer: answerLabel(w, item.correctAnswer === true) }))}</p>
+            ${renderExplanation(ui, h, item)}
+          </li>
+        `;
+      })
+      .join('');
+    return `
+      <h2 class="wt-path-review__title">${esc(String(w.reviewTitle || ''))}</h2>
+      <ol class="wt-path-review">${rows}</ol>
+    `;
+  }
+
+  function renderResult(ui, h) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const p = ui._path;
+    let title = '';
+    let line = '';
+    let actions = '';
+
+    if (p.kind === 'lesson') {
+      const found = findLesson(ui, p.lessonId);
+      const hasNext = !!(found && found.lessons[found.index + 1]);
+      title = String(w.lessonDoneTitle || '');
+      line = fill(w.lessonDoneLineTemplate, { correct: p.correct, total: p.total });
+      actions = `
+        ${hasNext ? `<button type="button" class="wt-btn wt-btn--primary" data-action="path-next-lesson">${esc(String(w.nextLessonCta || ''))}</button>` : ''}
+        <button type="button" class="wt-btn ${hasNext ? 'wt-btn--secondary' : 'wt-btn--primary'}" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+        <button type="button" class="wt-text-action" data-action="path-start-lesson" data-path-lesson="${esc(p.lessonId)}">${esc(String(w.retryLessonCta || ''))}</button>
+      `;
+    } else if (p.passed) {
+      const index = Logic.getLevelIndex(p.level);
+      const nextKey = Logic.LEVEL_KEYS[index + 1] || '';
+      title = fill(w.examPassTitleTemplate, { level: levelName(w, p.level) });
+      line = nextKey
+        ? fill(w.examPassLineTemplate, { correct: p.correct, total: p.total, next: levelName(w, nextKey) })
+        : fill(w.examPassLastLineTemplate, { correct: p.correct, total: p.total });
+      actions = `<button type="button" class="wt-btn wt-btn--primary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+    } else {
+      title = String(w.examFailTitle || '');
+      line = fill(w.examFailLineTemplate, { correct: p.correct, total: p.total, needed: p.needed });
+      actions = `
+        <button type="button" class="wt-btn wt-btn--primary" data-action="path-start-exam" data-path-level="${esc(p.level)}">${esc(String(w.retakeExamCta || ''))}</button>
+        <button type="button" class="wt-btn wt-btn--secondary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+      `;
+    }
+
+    return `
+      <div class="wt-container" data-wt-state="path">
+        <div class="wt-card wt-path-result${p.kind === 'exam' ? (p.passed ? ' is-passed' : ' is-failed') : ''}">
+          <h1 class="wt-path__title">${esc(title)}</h1>
+          <p class="wt-path-result__line">${esc(line)}</p>
+          <div class="wt-path-result__actions">${actions}</div>
+          ${renderMistakes(ui, h, p.answers)}
+        </div>
+      </div>
+    `;
+  }
+
+  function render(ui, helpers) {
+    const h = helpers || {};
+    if (
+      typeof h.escapeHtml !== 'function' ||
+      typeof h.formatExplanationForDisplay !== 'function' ||
+      typeof h.extractTagsFromItem !== 'function'
+    ) {
+      throw new Error('WT_UI_Path helpers missing');
+    }
+    if (!ui._path || typeof ui._path !== 'object') ui._path = { view: 'home' };
+    const view = ui._path.view;
+    if (view === 'quiz') return renderQuiz(ui, h);
+    if (view === 'result') return renderResult(ui, h);
+    return renderHome(ui, h);
+  }
+
+  window.WT_UI_Path = { open, render, handleAction };
 })();
 
 /* ===== ui-share.js ===== */
@@ -16764,6 +17974,15 @@ function UI({ storage, game, config, wording }) {
               break;
             }
 
+            if (fromState === STATES.PATH) {
+              if (self._nav) {
+                self._nav.landingVariant = null;
+                self._nav.paywallFromState = null;
+              }
+              self.setState(STATES.PATH);
+              break;
+            }
+
             if (self._nav) {
               self._nav.landingVariant =
                 fromState === STATES.LANDING ? 'POST_PAYWALL' : null;
@@ -16786,6 +18005,20 @@ function UI({ storage, game, config, wording }) {
           break;
         }
         default:
+          if (
+            action.indexOf('path-') === 0 &&
+            window.WT_UI_Path &&
+            typeof window.WT_UI_Path.handleAction === 'function'
+          ) {
+            self.closeModal();
+            const source =
+              event && event.target && event.target.closest
+                ? event.target.closest('[data-action]')
+                : null;
+            window.WT_UI_Path.handleAction(self, action, source, {
+              isPremiumNow
+            });
+          }
           break;
       }
     }
@@ -22805,6 +24038,10 @@ UI.prototype.render = function () {
         this.appEl.innerHTML = this._renderPaywall();
         break;
 
+      case STATES.PATH:
+        this.appEl.innerHTML = this._renderPath();
+        break;
+
       default:
         this.appEl.innerHTML = this._renderLanding();
         break;
@@ -22812,7 +24049,11 @@ UI.prototype.render = function () {
 
     // Screen-scoped body class (CSS can react without DOM branching)
     try {
-      const playing = this.state === STATES.PLAYING;
+      // A path lesson or exam is a focused quiz too: same layout, no locale
+      // toggle or footer while answering.
+      const pathQuiz =
+        this.state === STATES.PATH && this._path?.view === 'quiz';
+      const playing = this.state === STATES.PLAYING || pathQuiz;
       const ended = this.state === STATES.END;
       document.body.classList.toggle('wt-state--playing', playing);
       document.body.classList.toggle('wt-state--end', ended);
@@ -23013,6 +24254,18 @@ UI.prototype.render = function () {
     if (!value) return '';
     return `<p class="${cls}">${escapeHtml(value)}</p>`;
   }
+
+  UI.prototype._renderPath = function () {
+    if (!window.WT_UI_Path || typeof window.WT_UI_Path.render !== 'function') {
+      throw new Error('WT_UI_Path.render missing');
+    }
+    return window.WT_UI_Path.render(this, {
+      escapeHtml,
+      formatExplanationForDisplay,
+      extractTagsFromItem,
+      isPremiumNow
+    });
+  };
 
   UI.prototype._renderLanding = function () {
     if (

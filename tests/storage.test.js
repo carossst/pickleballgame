@@ -505,3 +505,31 @@ test('tryRedeemPremiumCodeRemote rejects empty input', async () => {
 
   expect(result).toEqual({ ok: false, reason: 'EMPTY' });
 });
+
+test('learning path keeps lesson bests and the first exam pass', () => {
+  const { storage } = createStorageManager();
+
+  expect(storage.getLearningPath()).toEqual({ lessons: {}, levels: {} });
+
+  storage.recordLearningPathLesson('beginner:serving-rules-1', 7, 9);
+  storage.recordLearningPathLesson('beginner:serving-rules-1', 5, 9);
+  storage.recordLearningPathLesson('not a lesson id', 5, 9);
+
+  const lessons = storage.getLearningPath().lessons;
+  expect(Object.keys(lessons)).toEqual(['beginner:serving-rules-1']);
+  expect(lessons['beginner:serving-rules-1'].bestCorrect).toBe(7);
+  expect(lessons['beginner:serving-rules-1'].completedAt > 0).toBe(true);
+
+  storage.recordLearningPathExam('beginner', 12, 20, false);
+  expect(storage.getLearningPath().levels.beginner.examPassedAt).toBe(0);
+
+  storage.recordLearningPathExam('beginner', 17, 20, true);
+  storage.recordLearningPathExam('beginner', 10, 20, false);
+  storage.recordLearningPathExam('expert', 20, 20, true);
+
+  const levels = storage.getLearningPath().levels;
+  expect(Object.keys(levels)).toEqual(['beginner']);
+  expect(levels.beginner.examAttempts).toBe(3);
+  expect(levels.beginner.bestExamCorrect).toBe(17);
+  expect(levels.beginner.examPassedAt > 0).toBe(true);
+});

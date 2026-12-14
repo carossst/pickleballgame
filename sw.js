@@ -239,12 +239,14 @@ function isNetworkFirstAppShellRequest(req, url) {
     path === "/icons.js" ||
     path === "/logic/rapidfire-logic.js" ||
     path === "/logic/leaderboard-logic.js" ||
+    path === "/logic/path-logic.js" ||
     path === "/success.js" ||
     path === "/storage.js" ||
     path === "/game.js" ||
     path === "/ui-screen-paywall.js" ||
     path === "/ui-screen-end.js" ||
     path === "/ui-screen-landing.js" ||
+    path === "/ui-path.js" ||
     path === "/ui-share.js" ||
     path === "/ui-install.js" ||
     path === "/ui-support.js" ||

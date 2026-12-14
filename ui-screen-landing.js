@@ -128,6 +128,13 @@
     if (ui.wording !== activeWording) ui.wording = activeWording;
     const w = activeWording;
     const landing = w.landing || {};
+    const pathEnabled = !!(
+      ui.config &&
+      ui.config.learningPath &&
+      ui.config.learningPath.enabled === true &&
+      typeof window !== "undefined" &&
+      window.WT_UI_Path
+    );
     const cfg = ui.config || {};
     const poolSize = clampInt(cfg?.game?.poolSize, 1, 9999);
     const maxChances = clampInt(cfg?.game?.maxChances, 1, 99);
@@ -796,9 +803,10 @@ ${(() => {
 
     ${postBlock}
 
-    ${b >= 1 && landing.dailyQuestionCta ? `
+    ${((b >= 1 && landing.dailyQuestionCta) || (pathEnabled && landing.pathCta)) ? `
       <div class="wt-landing-followup">
-        <button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>
+        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="wt-text-action" data-action="path-open"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.pathCta)}</button>` : ''}
+        ${(b >= 1 && landing.dailyQuestionCta) ? `<button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>` : ''}
       </div>
     ` : ''}
 
