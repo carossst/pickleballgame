@@ -24,7 +24,7 @@
 ## Règles de travail techniques
 
 - Pas de build : HTML/CSS/JS pur. `app.bundle.js` et `style.css` sont **générés**, ne jamais les éditer à la main :
-  - après un changement de JS (y compris l'ajout d'un fichier à `scripts/generate-app-bundle.mjs`) : `npm run generate:bundle`
+  - après un changement de JS (y compris l'ajout d'un fichier à `scripts/generate-app-bundle.mjs`) : `npm run generate:bundle` (le bundle est minifié avec `esbuild` : faire `npm ci` une fois avant)
   - après un changement dans `styles/*.css` : `npm run generate:css`
   - après un changement de `seo-pages.json` : `npm run publish:seo`
 - Changer un fichier de l'app ou `sw.js` : passer `version` dans `config.js` au numéro suivant (voir la valeur actuelle dans `config.js`), sinon le cache du service worker garde l'ancienne version. La CI régénère le bundle et le CSS et échoue s'ils diffèrent.
@@ -103,7 +103,7 @@ Le jeu possède maintenant une boucle complète : découvrir, jouer, comprendre 
 4. **Contenu de la newsletter.** `NEWSLETTER_CONTENU.md` contient 11 questions sur la zone de non-volée tirées du règlement 2026 (aussi dans `drafts/kitchen-questions-draft.json`, non lues par le jeu), le format d'e-mail et un rythme (un e-mail par semaine au maximum). Les utiliser aussi en posts.
 5. **Rapid Fire, pistes non faites** : une vraie capsule à attraper, un boss à points doublés (le Worker ne valide pas les scores du Rapid Fire aujourd'hui, à revérifier avant), un son pour les vagues. Ne pas toucher à la vitesse.
 6. **Écran d'accueil : encore chargé ?** Après l'allègement, voir avec les chiffres s'il faut retirer d'autres blocs (défi du jour, classement, installation).
-7. **Minification du bundle** (872 Ko, 196 Ko compressé) : demande d'ajouter `esbuild` en dépendance de développement (`npm install -D esbuild`, refusé par l'agent sans autorisation) puis d'adapter `scripts/generate-app-bundle.mjs`. Non prioritaire.
+7. ~~**Minification du bundle**~~ : fait le 15/12/2026 (version 4.3.77). `scripts/generate-app-bundle.mjs` minifie avec `esbuild` (espaces, commentaires, code mort ; noms de variables gardés). Les fichiers sources restent lisibles.
 8. **Poursuivre le découpage de `ui.js`** (5 fichiers sous `ui/`, de 1 200 à 3 000 lignes). Une extraction par PR, sans changement de comportement. Non prioritaire.
 
 ## Hors code (pour la propriétaire)
