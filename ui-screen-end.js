@@ -689,12 +689,21 @@
           <button type="button" class="wt-btn wt-btn--secondary" data-action="open-newsletter">${escapeHtml(String(newsletterW.landingCta || newsletterW.link))}</button>
         </div>`
       : "";
-    const challengeLabel = String(end.shareChallenge || focusedShareLabel || "").trim();
+    // Daily challenge run: the share sends a short result (score, target, right/wrong
+    // squares, link to the same questions), so the button says so on every end screen.
+    const isDailyRun = !!(isRun && String(lastRun.challengeKind || "") === "DAILY");
+    const dailyShareLabel = isDailyRun ? String(end.shareDailyResult || "").trim() : "";
+    const challengeLabel = String(dailyShareLabel || end.shareChallenge || focusedShareLabel || "").trim();
     const focusedShareHtml = (focusedRunEnd && shareEnabled && challengeLabel)
       ? `<div class="wt-end-sharerow">
           <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(challengeLabel)}</button>
           ${(scoreFP > 0 && shareCardLabel) ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="share-card" data-score="${scoreFP}">${escapeHtml(shareCardLabel)}</button>` : ``}
           ${shareExtrasOk && focusedInstagramLabel ? `<a class="wt-btn wt-btn--secondary" href="${focusedInstagramHref}">${escapeHtml(focusedInstagramLabel)}</a>` : ``}
+        </div>`
+      : "";
+    const dailyShareHtml = (!focusedRunEnd && isDailyRun && shareEnabled && dailyShareLabel)
+      ? `<div class="wt-end-sharerow">
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(dailyShareLabel)}</button>
         </div>`
       : "";
 
@@ -840,6 +849,7 @@
     <span class="wt-end-ticketgoal__track" aria-hidden="true">${Array.from({ length: Math.min(8, Math.max(1, dailyTargetScore)) }, (_, i) => `<i class="${i === Math.min(8, Math.max(1, dailyTargetScore)) - 1 ? "is-goal" : ""}"></i>`).join("")}</span>
   </div>` : ``}
   ${focusedShareHtml}
+  ${dailyShareHtml}
   ${shareCardOnlyHtml}
   ${rulesGuideEndBlock}
   ${newsletterLinkHtml}

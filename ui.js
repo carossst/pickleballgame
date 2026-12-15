@@ -7745,6 +7745,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       outcomes: Array.isArray(this._runtime.runOutcomes)
         ? this._runtime.runOutcomes.slice()
         : [],
+      // DAILY or FRIEND when the run used a fixed deck; read by the share text.
+      challengeKind: mode === MODES.RUN ? String(this._runtime?.challengeKind || '') : '',
       poolCompleteCelebration: !!this._runtime?.poolCompleteCelebrationPending,
       levelProgress
     };
