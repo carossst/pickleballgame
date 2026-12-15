@@ -211,6 +211,7 @@
 
     landing: {
       pathCta: 'Learn the rules in 3 levels',
+      pathContinueCta: 'Continue the path',
       dailyQuestionCta: 'Free question of the day',
       dailyQuestionReady: 'One question and its explanation. No game credit needed.',
       dailyQuestionDone: 'Come back tomorrow for a new question.',
@@ -1218,6 +1219,9 @@ Thanks!`
       lessonDoneTemplate: '{correct}/{total}',
       lessonRedoTemplate: 'To redo · {correct}/{total}',
       lessonPaidLabel: 'Full access',
+      progressTemplate: 'Lessons done: {done} of {total}',
+      nextBadge: 'Next',
+      resumeTemplate: 'Resume · {n}/{total}',
       starsLabelTemplate: 'Stars: {stars} of 3',
       examTitle: 'Level exam',
       examLineTemplate:
@@ -1267,7 +1271,7 @@ Thanks!`
       ruleLabel: 'Rule',
       next: 'Next',
       seeResult: 'See my result',
-      leaveConfirm: 'Leave now? This lesson or exam will not count.',
+      leaveConfirm: 'Leave the exam now? It will not count.',
       lessonPerfectTitle: 'Perfect lesson',
       lessonPassTitle: 'Lesson passed',
       lessonRedoTitle: 'Almost there',

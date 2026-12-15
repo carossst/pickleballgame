@@ -533,3 +533,39 @@ test('learning path keeps lesson bests and the first exam pass', () => {
   expect(levels.beginner.bestExamCorrect).toBe(17);
   expect(levels.beginner.examPassedAt > 0).toBe(true);
 });
+
+test('learning path keeps a lesson left midway until it is finished', () => {
+  const { storage } = createStorageManager();
+
+  storage.saveLearningPathCurrent({
+    lessonId: 'beginner:line-calls',
+    ids: [101, 102, 103],
+    answers: [{ id: 101, picked: true, isCorrect: true }]
+  });
+  const current = storage.getLearningPath().current;
+  expect(current.lessonId).toBe('beginner:line-calls');
+  expect(current.ids).toEqual([101, 102, 103]);
+  expect(current.answers).toEqual([{ id: 101, picked: true, isCorrect: true }]);
+  expect(current.savedAt > 0).toBe(true);
+
+  // Answers that do not follow the lesson order are not kept.
+  storage.saveLearningPathCurrent({
+    lessonId: 'beginner:line-calls',
+    ids: [101, 102],
+    answers: [{ id: 102, picked: true, isCorrect: true }]
+  });
+  expect(storage.getLearningPath().current.ids).toEqual([101, 102, 103]);
+
+  storage.recordLearningPathLesson('beginner:line-calls', 3, 3);
+  expect(storage.getLearningPath().current).toBeUndefined();
+
+  storage.saveLearningPathCurrent({
+    lessonId: 'beginner:mixed',
+    ids: [5, 6],
+    answers: []
+  });
+  storage.clearLearningPathCurrent();
+  const lp = storage.getLearningPath();
+  expect(Object.keys(lp)).toEqual(['lessons', 'levels']);
+  expect(lp.lessons['beginner:line-calls'].bestCorrect).toBe(3);
+});

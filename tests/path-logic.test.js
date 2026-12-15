@@ -14,6 +14,10 @@ const {
   isLessonFree,
   lessonStars,
   balanceAnswers,
+  splitBalanced,
+  levelLessonProgress,
+  nextStep,
+  hasStarted,
   countPassedLevels
 } = require('../logic/path-logic.js');
 
@@ -171,4 +175,99 @@ test('lesson stars: all right, pass mark, or to redo', () => {
   expect(lessonStars(5, 7)).toBe(2);
   expect(lessonStars(4, 7)).toBe(1);
   expect(lessonStars(0, 0)).toBe(0);
+});
+
+test('no lesson has the same answer for every question', () => {
+  LEVEL_KEYS.forEach((key) => {
+    getLessons(items, key).forEach((lesson) => {
+      const answers = new Set(
+        lesson.itemIds.map(
+          (id) => items.find((it) => it.id === id).correctAnswer
+        )
+      );
+      expect(answers.size).toBe(2);
+    });
+  });
+});
+
+test('a split theme shares its True and False answers between its parts', () => {
+  const list = [];
+  for (let i = 1; i <= 16; i += 1) {
+    list.push({ id: i, correctAnswer: i <= 13 });
+  }
+  const parts = splitBalanced(list, 10);
+  expect(parts.map((p) => p.length)).toEqual([8, 8]);
+  const falses = parts.map((p) => p.filter((it) => !it.correctAnswer).length);
+  expect(falses.sort()).toEqual([1, 2]);
+  expect(
+    parts
+      .flat()
+      .map((it) => it.id)
+      .sort((a, b) => a - b)
+  ).toEqual(list.map((it) => it.id));
+});
+
+test('lesson progress counts lessons from 2 stars and names the next one', () => {
+  const lessons = getLessons(items, 'beginner');
+  const first = lessons[0];
+  const second = lessons[1];
+  const progress = {
+    lessons: {
+      [first.id]: {
+        completedAt: 1,
+        bestCorrect: first.itemIds.length,
+        total: first.itemIds.length
+      },
+      [second.id]: { completedAt: 1, bestCorrect: 1, total: 8 }
+    },
+    levels: {}
+  };
+  expect(levelLessonProgress(lessons, progress)).toEqual({
+    done: 1,
+    total: lessons.length,
+    nextId: second.id
+  });
+  expect(nextStep(items, progress)).toEqual({
+    kind: 'lesson',
+    level: 'beginner',
+    lessonId: second.id
+  });
+});
+
+test('once every lesson is done the next step is the exam, then the next level', () => {
+  const done = {};
+  getLessons(items, 'beginner').forEach((lesson) => {
+    done[lesson.id] = {
+      completedAt: 1,
+      bestCorrect: lesson.itemIds.length,
+      total: lesson.itemIds.length
+    };
+  });
+  expect(nextStep(items, { lessons: done, levels: {} })).toEqual({
+    kind: 'exam',
+    level: 'beginner',
+    lessonId: ''
+  });
+
+  const passed = { lessons: {}, levels: { beginner: { examPassedAt: 1 } } };
+  expect(nextStep(items, passed)).toEqual({
+    kind: 'lesson',
+    level: 'intermediate',
+    lessonId: getLessons(items, 'intermediate')[0].id
+  });
+});
+
+test('the path counts as started after any lesson, exam or lesson in progress', () => {
+  expect(hasStarted({ lessons: {}, levels: {} })).toBe(false);
+  expect(hasStarted(null)).toBe(false);
+  expect(hasStarted({ lessons: { 'beginner:mixed': {} }, levels: {} })).toBe(
+    true
+  );
+  expect(
+    hasStarted({
+      lessons: {},
+      levels: {},
+      current: { lessonId: 'beginner:mixed' }
+    })
+  ).toBe(true);
 });

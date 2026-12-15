@@ -180,20 +180,76 @@
     if (lessonAccess(ui, found.lesson, found.index, progress, helpers) !== 'ok') {
       return goHome(ui);
     }
+    const saved = savedLesson(ui, progress, found.lesson);
+    const answers = saved ? saved.answers.map((a) => ({ id: a.id, picked: a.picked, isCorrect: a.isCorrect })) : [];
     ui._path = {
       view: 'quiz',
       kind: 'lesson',
       level: found.lesson.level,
       lessonId: found.lesson.id,
       ids: found.lesson.itemIds.slice(),
-      index: 0,
-      answers: [],
+      index: answers.length,
+      answers,
       feedback: null
     };
-    track(ui, 'lesson_start', { level: found.lesson.level, lesson: found.lesson.id });
+    track(ui, 'lesson_start', {
+      level: found.lesson.level,
+      lesson: found.lesson.id,
+      resumed: saved ? 'yes' : 'no'
+    });
     if (ui.state !== states().PATH) ui.setState(states().PATH);
-    else ui.render();
+    // Left on the last answer: the lesson only needs its result.
+    if (answers.length >= ui._path.ids.length) {
+      finishLesson(ui);
+    } else {
+      ui.render();
+    }
     scrollTop();
+  }
+
+  // The answers of this lesson saved when it was left midway, or null.
+  // A saved lesson whose questions no longer match is dropped.
+  function savedLesson(ui, progress, lesson) {
+    const cur = progress && progress.current;
+    if (!cur || cur.lessonId !== lesson.id) return null;
+    const same =
+      Array.isArray(cur.ids) &&
+      cur.ids.length === lesson.itemIds.length &&
+      cur.ids.every((id, i) => Number(id) === Number(lesson.itemIds[i]));
+    if (!same) {
+      clearCurrent(ui);
+      return null;
+    }
+    return Array.isArray(cur.answers) && cur.answers.length > 0 ? cur : null;
+  }
+
+  function clearCurrent(ui) {
+    try {
+      if (ui.storage && typeof ui.storage.clearLearningPathCurrent === 'function') {
+        ui.storage.clearLearningPathCurrent();
+      }
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  // "Continue": the lesson left midway, else the next lesson to do. When the
+  // next step is an exam or needs full access, the path page shows it.
+  function continuePath(ui, helpers) {
+    const progress = getProgress(ui);
+    const cur = progress.current;
+    const fromSaved = cur ? findLesson(ui, cur.lessonId) : null;
+    if (fromSaved && lessonAccess(ui, fromSaved.lesson, fromSaved.index, progress, helpers) === 'ok') {
+      return startLesson(ui, fromSaved.lesson.id, helpers);
+    }
+    const step = Logic.nextStep(getItems(ui), progress, getCfg(ui));
+    if (step && step.kind === 'lesson') {
+      const found = findLesson(ui, step.lessonId);
+      if (found && lessonAccess(ui, found.lesson, found.index, progress, helpers) === 'ok') {
+        return startLesson(ui, found.lesson.id, helpers);
+      }
+    }
+    return open(ui);
   }
 
   function startExam(ui, levelKey, helpers) {
@@ -240,6 +296,14 @@
     if (p.kind === 'lesson') {
       p.feedback = { id, picked, isCorrect };
       playSound(isCorrect ? 'correct' : 'wrong');
+      // Keep the lesson so far, so leaving does not lose it.
+      try {
+        if (ui.storage && typeof ui.storage.saveLearningPathCurrent === 'function') {
+          ui.storage.saveLearningPathCurrent({ lessonId: p.lessonId, ids: p.ids, answers: p.answers });
+        }
+      } catch (_) {
+        /* silent */
+      }
     } else {
       p.index += 1;
       if (p.index >= p.ids.length) finishExam(ui);
@@ -339,9 +403,10 @@
 
   function leave(ui) {
     const p = ui._path;
-    if (p && p.view === 'quiz' && Array.isArray(p.answers) && p.answers.length > 0) {
+    // A lesson is kept and can be resumed; only an exam is lost when left.
+    if (p && p.view === 'quiz' && p.kind === 'exam' && Array.isArray(p.answers) && p.answers.length > 0) {
       const msg = String(getWording(ui).leaveConfirm || '').trim();
-      if (msg && typeof confirm === 'function' && !confirm(msg)) return;
+      if (msg && typeof window.confirm === 'function' && !window.confirm(msg)) return;
     }
     goHome(ui);
   }
@@ -361,6 +426,9 @@
     switch (action) {
       case 'path-open':
         open(ui);
+        return true;
+      case 'path-continue':
+        continuePath(ui, helpers);
         return true;
       case 'path-home':
         leave(ui);
@@ -398,7 +466,7 @@
     return `<span class="wt-path-stars" aria-hidden="true">${visible}</span><span class="sr-only">${esc(fill(w.starsLabelTemplate, { stars: n }))}</span>`;
   }
 
-  function renderLessonRow(ui, h, lesson, progress, access) {
+  function renderLessonRow(ui, h, lesson, progress, access, isNext) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
     const title = `<span class="wt-path-lesson__title">${esc(lessonTitle(w, lesson))}</span>`;
@@ -416,9 +484,17 @@
     const played = !!(done && done.completedAt > 0);
     const total = played ? done.total || lesson.itemIds.length : lesson.itemIds.length;
     const stars = played ? Logic.lessonStars(done.bestCorrect, total, getCfg(ui)) : 0;
+    const cur = progress.current;
+    const resumeAt =
+      cur && cur.lessonId === lesson.id && cur.ids.length === lesson.itemIds.length
+        ? cur.answers.length
+        : 0;
     let meta = '';
     let state = '';
-    if (!played) {
+    if (resumeAt > 0) {
+      state = ' is-resume';
+      meta = esc(fill(w.resumeTemplate, { n: resumeAt, total: lesson.itemIds.length }));
+    } else if (!played) {
       meta = esc(fill(w.lessonSizeTemplate, { count: lesson.itemIds.length }));
     } else if (stars >= 2) {
       state = ' is-done';
@@ -427,14 +503,34 @@
       state = ' is-redo';
       meta = esc(fill(w.lessonRedoTemplate, { correct: done.bestCorrect, total }));
     }
+    if (isNext) {
+      state += ' is-next';
+      meta = `<span class="wt-path-lesson__badge">${esc(String(w.nextBadge || ''))}</span> ${meta}`;
+    }
     return `
       <li>
-        <button type="button" class="wt-path-lesson${state}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}">
+        <button type="button" class="wt-path-lesson${state}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}"${isNext ? ' aria-current="step"' : ''}>
           ${title}
           <span class="wt-path-lesson__meta">${meta}</span>
         </button>
       </li>
     `;
+  }
+
+  function levelProgressHtml(w, esc, lessons, progress, cfg) {
+    const lp = Logic.levelLessonProgress(lessons, progress, cfg);
+    if (!lp.total) return { html: '', nextId: '' };
+    const pct = Math.round((lp.done / lp.total) * 100);
+    const label = fill(w.progressTemplate, { done: lp.done, total: lp.total });
+    return {
+      nextId: lp.nextId,
+      html: `
+        <span class="wt-path-level__progress">
+          <span class="wt-progress" role="img" aria-label="${esc(label)}"><span class="wt-progress__fill" style="width:${pct}%"></span></span>
+          <span class="wt-path-level__count" aria-hidden="true">${esc(label)}</span>
+        </span>
+      `
+    };
   }
 
   function renderHome(ui, h) {
@@ -461,13 +557,19 @@
       const levelProgress = (progress.levels && progress.levels[key]) || null;
 
       let bodyHtml = '';
+      let progressHtml = '';
       if (access === 'locked') {
         const prev = Logic.LEVEL_KEYS[index - 1] || '';
         bodyHtml = `<p class="wt-path-level__note">${esc(fill(w.lockedTemplate, { level: levelName(w, prev) }))}</p>`;
       } else if (access === 'full-access') {
         const lessons = Logic.getLessons(items, key, cfg);
+        const lp = levelProgressHtml(w, esc, lessons, progress, cfg);
+        progressHtml = lp.html;
         const lessonsHtml = lessons
-          .map((lesson, i) => renderLessonRow(ui, h, lesson, progress, lessonAccess(ui, lesson, i, progress, h)))
+          .map((lesson, i) => {
+            const a = lessonAccess(ui, lesson, i, progress, h);
+            return renderLessonRow(ui, h, lesson, progress, a, a === 'ok' && lesson.id === lp.nextId);
+          })
           .join('');
         bodyHtml = `
           <p class="wt-path-level__label">${esc(String(w.lessonsLabel || ''))}</p>
@@ -477,8 +579,10 @@
         `;
       } else {
         const lessons = Logic.getLessons(items, key, cfg);
+        const lp = levelProgressHtml(w, esc, lessons, progress, cfg);
+        progressHtml = lp.html;
         const lessonsHtml = lessons
-          .map((lesson) => renderLessonRow(ui, h, lesson, progress, 'ok'))
+          .map((lesson) => renderLessonRow(ui, h, lesson, progress, 'ok', !passed && lesson.id === lp.nextId))
           .join('');
 
         const examSize = Math.min(
@@ -513,6 +617,7 @@
             <span class="wt-path-level__name">${esc(`${index + 1}. ${name}`)}</span>
             ${badge}
             <span class="wt-path-level__line">${esc(line)}</span>
+            ${progressHtml}
           </summary>
           <div class="wt-path-level__body">${bodyHtml}</div>
         </details>
@@ -547,7 +652,8 @@
       diagram = window.WT_Court && item.diagram !== false
         ? window.WT_Court.svgFor(
             h.extractTagsFromItem(item),
-            String(document.documentElement.lang || '').slice(0, 2)
+            String(document.documentElement.lang || '').slice(0, 2),
+            item.diagram
           )
         : '';
     } catch (_) {

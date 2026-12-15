@@ -4760,6 +4760,12 @@ arcade" feel; deviation from --fs-* scale is expected. */
   margin-top: var(--space-10);
 }
 
+.wt-landing-path-continue {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-8);
+}
+
 .wt-landing-trust {
   margin-top: var(--space-12);
 }
@@ -6413,6 +6419,44 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
 .wt-path-lesson.is-redo .wt-path-lesson__meta {
   color: rgb(var(--text-strong));
   font-weight: 700;
+}
+
+.wt-path-lesson.is-next {
+  border-color: rgb(var(--primary));
+  box-shadow: 0 0 0 1px rgb(var(--primary));
+  background: rgb(var(--surface));
+}
+
+.wt-path-lesson.is-resume .wt-path-lesson__meta {
+  color: rgb(var(--primary-dark));
+  font-weight: 700;
+}
+
+.wt-path-lesson__badge {
+  display: inline-block;
+  font-weight: 700;
+  color: rgb(var(--primary-dark));
+  background: rgb(var(--primary) / var(--wt-a-12));
+  border-radius: var(--r-pill);
+  padding: 1px 8px;
+}
+
+.wt-path-level__progress {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-1);
+  margin-top: 4px;
+}
+
+.wt-path-level__progress .wt-progress {
+  flex: 1 1 auto;
+}
+
+.wt-path-level__count {
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  color: rgb(var(--text-muted));
 }
 
 .wt-path-lesson.is-paid {

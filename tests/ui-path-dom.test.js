@@ -65,6 +65,15 @@ function createUi(win, { premium = false } = {}) {
           bestCorrect: correct,
           total
         };
+        if (learningPath.current && learningPath.current.lessonId === id) {
+          delete learningPath.current;
+        }
+      },
+      saveLearningPathCurrent: (cur) => {
+        learningPath.current = JSON.parse(JSON.stringify(cur));
+      },
+      clearLearningPathCurrent: () => {
+        delete learningPath.current;
       },
       recordLearningPathExam: (level, correct, total, passed) => {
         learningPath.levels[level] = {
@@ -313,4 +322,128 @@ test('failing an exam lists the mistakes and offers a retake', () => {
   expect(ui.html).toContain('Your mistakes');
   expect((ui.html.match(/wt-path-review__item/g) || []).length).toBe(5);
   expect(ui.html).toContain('Retake the exam');
+});
+
+function answerSome(win, ui, helpers, items, count) {
+  for (let n = 0; n < count; n += 1) {
+    const id = ui._path.ids[ui._path.index];
+    const item = items.find((it) => it.id === id);
+    win.WT_UI_Path.handleAction(
+      ui,
+      item.correctAnswer ? 'path-answer-true' : 'path-answer-false',
+      null,
+      helpers
+    );
+    win.WT_UI_Path.handleAction(ui, 'path-next', null, helpers);
+  }
+}
+
+test('a lesson left midway is kept and resumes where it stopped', () => {
+  const win = loadPath();
+  const { ui, helpers, learningPath, items } = createUi(win);
+  let asked = 0;
+  win.confirm = () => {
+    asked += 1;
+    return true;
+  };
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'beginner:line-calls' }),
+    helpers
+  );
+  answerSome(win, ui, helpers, items, 3);
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+
+  expect(asked).toBe(0);
+  expect(ui._path.view).toBe('home');
+  expect(learningPath.current.answers).toHaveLength(3);
+  expect(ui.html).toContain('Resume · 3/9');
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': 'beginner:line-calls' }),
+    helpers
+  );
+  expect(ui._path.index).toBe(3);
+  expect(ui.html).toContain('Question 4 of 9');
+
+  answerAll(win, ui, helpers, items, 6);
+  expect(ui._path.view).toBe('result');
+  // 3 kept + 6 right = 9 of 9.
+  expect(ui.html).toContain('Stars: 3 of 3');
+  expect(learningPath.current).toBeUndefined();
+});
+
+test('the path home shows each level progress and the next lesson', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+  const lessons = PathLogic.getLessons(items, 'beginner');
+
+  win.WT_UI_Path.handleAction(ui, 'path-open', null, helpers);
+  expect(ui.html).toContain(`Lessons done: 0 of ${lessons.length}`);
+  expect(ui.html).toMatch(
+    new RegExp(
+      `is-next" data-action="path-start-lesson" data-path-lesson="${lessons[0].id}"`
+    )
+  );
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-lesson',
+    el({ 'data-path-lesson': lessons[0].id }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 99);
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+
+  expect(ui.html).toContain(`Lessons done: 1 of ${lessons.length}`);
+  expect(ui.html).toMatch(
+    new RegExp(
+      `is-next" data-action="path-start-lesson" data-path-lesson="${lessons[1].id}"`
+    )
+  );
+});
+
+test('continue resumes the lesson in progress, else starts the next lesson', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+  const lessons = PathLogic.getLessons(items, 'beginner');
+
+  win.WT_UI_Path.handleAction(ui, 'path-continue', null, helpers);
+  expect(ui._path.lessonId).toBe(lessons[0].id);
+  answerAll(win, ui, helpers, items, 99);
+
+  win.WT_UI_Path.handleAction(ui, 'path-continue', null, helpers);
+  expect(ui._path.lessonId).toBe(lessons[1].id);
+  answerSome(win, ui, helpers, items, 2);
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+
+  ui.state = 'LANDING';
+  win.WT_UI_Path.handleAction(ui, 'path-continue', null, helpers);
+  expect(ui.state).toBe('PATH');
+  expect(ui._path.lessonId).toBe(lessons[1].id);
+  expect(ui._path.index).toBe(2);
+});
+
+test('an exam left midway still asks first, since it is not kept', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+  let asked = 0;
+  win.confirm = () => {
+    asked += 1;
+    return false;
+  };
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-exam',
+    el({ 'data-path-level': 'beginner' }),
+    helpers
+  );
+  answerSome(win, ui, helpers, items, 1);
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+  expect(asked).toBe(1);
+  expect(ui._path.view).toBe('quiz');
 });

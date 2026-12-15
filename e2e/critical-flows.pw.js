@@ -755,3 +755,55 @@ test('learning path: a perfect first lesson, then the exam opens the next level'
   );
   await expect(page.locator('[data-action="path-answer-true"]')).toBeVisible();
 });
+
+test('learning path: a lesson left midway resumes from the home page', async ({
+  page
+}) => {
+  test.setTimeout(60000);
+  const content = require('../content.json');
+  const answers = new Map(
+    content.items.map((it) => [
+      String(it.i18n.en.question).trim(),
+      it.correctAnswer === true
+    ])
+  );
+
+  await page.addInitScript(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const openPath = page.locator('[data-action="path-open"]');
+  await expect(openPath).toBeEnabled({ timeout: 15000 });
+  await openPath.click();
+
+  // The level shows its progress and the lesson to do next.
+  await expect(page.locator('#app')).toContainText('Lessons done: 0 of');
+  const firstLesson = page.locator(
+    '[data-path-lesson="beginner:score-and-readiness-1"]'
+  );
+  await expect(firstLesson).toHaveClass(/is-next/);
+
+  await firstLesson.click();
+  for (let i = 0; i < 2; i += 1) {
+    const question = (
+      await page.locator('#wt-question-text').textContent()
+    ).trim();
+    await page
+      .locator(`[data-action="path-answer-${answers.get(question)}"]`)
+      .click();
+    await page.locator('[data-action="path-next"]').click();
+  }
+
+  // Leaving keeps the lesson: no warning, and the row offers to resume.
+  await page.locator('[data-action="path-home"]').first().click();
+  await expect(firstLesson).toContainText('Resume · 2/7');
+
+  await page.locator('[data-action="go-home"]').first().click();
+  const continuePath = page.locator('[data-action="path-continue"]');
+  await expect(continuePath).toHaveText('Continue the path');
+  await continuePath.click();
+  await expect(page.locator('.wt-path-quiz__counter')).toHaveText(
+    'Question 3 of 7'
+  );
+});
