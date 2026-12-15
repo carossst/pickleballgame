@@ -330,7 +330,7 @@ test('playing answer choices are grouped and labelled by the visible question', 
   );
 });
 
-test('feedback shows a compact learning line from playing wording fallback', () => {
+test('feedback shows the key sentence, a short rule reference and hides the rest', () => {
   const ui = createPlayingUi({
     runCompletes: 0,
     usedAudio: false,
@@ -338,8 +338,14 @@ test('feedback shows a compact learning line from playing wording fallback', () 
   });
 
   ui.wording.practice.playing = {
-    feedbackMicroBad: 'Trap spotted for next time.'
+    feedbackTitleBadTemplate: 'Missed: the answer is {answer}',
+    explanationMoreLabel: 'Learn more',
+    explanationLessLabel: 'Hide'
   };
+  ui.wording.ui = Object.assign({}, ui.wording.ui, {
+    trueLabel: 'True',
+    falseLabel: 'False'
+  });
   ui._runtime.frozenItem = {
     id: 1,
     question: 'Is this legal?',
@@ -351,13 +357,30 @@ test('feedback shows a compact learning line from playing wording fallback', () 
     isCorrect: false,
     pickedAnswer: true,
     correctAnswer: false,
-    feedbackLine: 'The serve must go diagonally crosscourt.'
+    feedbackLine:
+      'The serve must go diagonally crosscourt.\nIt must land in the opposite service court.\n2026 USA Pickleball Official Rulebook, Rule 4.A.6.'
   };
 
   const html = ui._renderPlaying();
 
-  expect(html).toContain('wt-feedback__learn-line');
-  expect(html).toContain('Trap spotted for next time.');
+  expect(html).toContain('Missed: the answer is False');
+  expect(html).toContain(
+    '<p class="wt-explanation__key">The serve must go diagonally crosscourt.</p>'
+  );
+  expect(html).toContain('<span class="wt-explanation__ref">Rule 4.A.6</span>');
+  expect(html).toContain('data-action="toggle-explanation-more"');
+  expect(html).toContain('aria-expanded="false"');
+  expect(html).toMatch(
+    /id="wt-explanation-more" class="wt-explanation__more" hidden>/
+  );
+  expect(html).toContain('It must land in the opposite service court.');
+  expect(html).not.toContain('wt-feedback__learn-line');
+
+  ui._runtime.explanationMoreOpen = true;
+  const openHtml = ui._renderPlaying();
+  expect(openHtml).toContain('aria-expanded="true"');
+  expect(openHtml).toContain('>Hide</button>');
+  expect(openHtml).toMatch(/class="wt-explanation__more">/);
 });
 
 test('next question keeps a persistent review button instead of timed keep-reading', () => {

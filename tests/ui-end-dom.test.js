@@ -454,7 +454,10 @@ test('END render proposes leaderboard join when a RUN score exists and no profil
     buildHelpers()
   );
 
-  expect(html).toContain('Put this score on the leaderboard');
-  expect(html).toContain('data-action="open-leaderboard-profile"');
-  expect(html).toContain('Join leaderboard');
+  // A small link in the secondary row, not a box with a paragraph.
+  expect(html).toContain('class="wt-end-links"');
+  expect(html).toContain(
+    'data-action="open-leaderboard-profile">Put this score on the leaderboard</button>'
+  );
+  expect(html).not.toContain('Choose a nickname to submit this run');
 });

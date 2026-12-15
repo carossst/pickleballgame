@@ -765,9 +765,9 @@ UI.prototype.render = function () {
       items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}</div>`);
     }
 
-    // The end screen is the natural review moment: keep the missed questions
-    // and their explanations visible instead of making users discover them.
-    const openAttr = ' open';
+    // Collapsed by default: the end screen stays light, one tap opens the
+    // missed questions and their explanations.
+    const openAttr = '';
     return `
   <details class="wt-accordion"${openAttr}>
     <summary class="wt-accordion-toggle">${renderIcon('chevron-right')}<span>${escapeHtml(label)}</span></summary>
@@ -822,7 +822,7 @@ UI.prototype.render = function () {
         return `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -1042,7 +1042,7 @@ UI.prototype.render = function () {
       ? `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -2101,24 +2101,16 @@ ${questionAudioHtml}
           ? String(ui.trueLabel || '').trim()
           : String(ui.falseLabel || '').trim();
 
+      // One short title carries the verdict and the right answer.
+      const titleTpl = isCorrect
+        ? String(w.feedbackTitleOkTemplate || '').trim()
+        : String(w.feedbackTitleBadTemplate || '').trim();
       const titleLine =
-        verdictText && correctLabel
-          ? `${verdictText} - ${correctLabel}`
-          : verdictText || correctLabel || '';
-
-      const learnLine = isCorrect
-        ? String(w.feedbackMicroOk || '').trim()
-        : String(w.feedbackMicroBad || '').trim();
-
-      // Optional clarity line: "You chose: <label>" (no fallback)
-      const pickedLabel =
-        ans.pickedAnswer === true
-          ? String(ui.trueLabel || '').trim()
-          : String(ui.falseLabel || '').trim();
-
-      const youChosePrefix = String(wAll.system?.youChosePrefix || '').trim();
-      const youChoseLine =
-        youChosePrefix && pickedLabel ? `${youChosePrefix} ${pickedLabel}` : '';
+        titleTpl && correctLabel
+          ? fillTemplate(titleTpl, { answer: correctLabel })
+          : verdictText && correctLabel
+            ? `${verdictText} - ${correctLabel}`
+            : verdictText || correctLabel || '';
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
@@ -2132,8 +2124,8 @@ ${questionAudioHtml}
 
       // Stable explanation for the frozen item during feedback (KISS)
       const stableExplanation = String(ans.feedbackLine || '').trim();
+      const parts = splitExplanationParts(stableExplanation);
 
-      const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
         // An item can opt out with "diagram": false (e.g. serve-motion rules,
@@ -2162,14 +2154,43 @@ ${questionAudioHtml}
             )
           : '';
         explanationMoreHtml = moreLink
-          ? `<span class="wt-explanation__more">${moreLink}</span>`
+          ? `<p class="wt-explanation__link">${moreLink}</p>`
           : '';
       } catch (_) {
         explanationMoreHtml = '';
       }
 
-      const explanationHtml = stableExplanation
-        ? `<p class="wt-explanation">${courtDiagramHtml}${explanationLabel ? `<span class="wt-explanation__label">${escapeHtml(explanationLabel)}</span>` : ``}${formatExplanationForDisplay(stableExplanation, cfg, questionText)}${explanationMoreHtml}</p>`
+      // Visible: the key sentence and a discreet rule reference.
+      // Behind "Learn more": the detail, the drawing, the full citation and
+      // the rules guide link (kept in the DOM, hidden until opened).
+      const ruleRef = shortRuleRef(parts.citation, w.explanationRef);
+      const moreOpen = this._runtime?.explanationMoreOpen === true;
+      const moreLabel = String(
+        (moreOpen ? w.explanationLessLabel : w.explanationMoreLabel) || ''
+      ).trim();
+      const detailsHtml = parts.details
+        .map((line) => `<p class="wt-explanation__detail">${escapeHtml(softenExplanationLine(line))}</p>`)
+        .join('');
+      const citationHtml = parts.citation
+        ? `<p class="wt-explanation__cite"><em>${escapeHtml(parts.citation)}</em></p>`
+        : '';
+      const hasMore = !!(detailsHtml || courtDiagramHtml || citationHtml || explanationMoreHtml);
+      const moreId = 'wt-explanation-more';
+      const metaHtml = (ruleRef || (hasMore && moreLabel))
+        ? `<div class="wt-explanation__meta">${
+            ruleRef ? `<span class="wt-explanation__ref">${escapeHtml(ruleRef)}</span>` : ``
+          }${
+            hasMore && moreLabel
+              ? `<button type="button" class="wt-text-action wt-explanation__toggle" data-action="toggle-explanation-more" aria-expanded="${moreOpen ? 'true' : 'false'}" aria-controls="${moreId}">${escapeHtml(moreLabel)}</button>`
+              : ``
+          }</div>`
+        : '';
+      const moreBoxHtml = hasMore
+        ? `<div id="${moreId}" class="wt-explanation__more"${moreOpen ? '' : ' hidden'}>${courtDiagramHtml}${detailsHtml}${citationHtml}${explanationMoreHtml}</div>`
+        : '';
+
+      const explanationHtml = parts.key
+        ? `<div class="wt-explanation"><p class="wt-explanation__key">${escapeHtml(softenExplanationLine(parts.key))}</p>${metaHtml}${moreBoxHtml}</div>`
         : '';
 
       return renderShell(`
@@ -2177,44 +2198,22 @@ ${questionAudioHtml}
     ${questionHtml}
 
     <div class="wt-feedback ${feedbackClass}">
-	      <strong class="wt-feedback-title">
-	                    ${escapeHtml(titleLine)}
-	      </strong>
-	      ${
-          learnLine
-            ? `
-	        <div class="wt-feedback__learn-line">
-	          ${escapeHtml(learnLine)}
-	        </div>
-	      `
-            : ``
-        }
-	      ${
-        youChoseLine
-          ? `
-        <div class="wt-muted wt-feedback__subline">
-          ${escapeHtml(youChoseLine)}
-        </div>
-      `
-          : ``
-      }
+      <strong class="wt-feedback-title">${escapeHtml(titleLine)}</strong>
     </div>
 
-            ${explanationHtml}
+    ${explanationHtml}
 
-
-            ${
-              !autoGameOverAfterFeedback
-                ? `
+    ${
+      !autoGameOverAfterFeedback
+        ? `
       <div class="wt-actions wt-modal-actions wt-modal-actions--lg">
         <button class="wt-btn wt-btn--primary" data-action="continue">
           ${escapeHtml(continueCta)}
         </button>
       </div>
     `
-                : ``
-            }
-
+        : ``
+    }
 
     ${
       !autoGameOverAfterFeedback && shouldTapToContinue() && tapToContinue

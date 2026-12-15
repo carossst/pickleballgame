@@ -252,6 +252,35 @@ function UI({ storage, game, config, wording }) {
           self.reviewLastFeedback();
           break;
 
+        case 'toggle-explanation-more': {
+          // Toggled in place (no re-render, so no replayed animation); the
+          // runtime flag keeps the state if anything renders again.
+          const open = !(self._runtime?.explanationMoreOpen === true);
+          if (self._runtime) self._runtime.explanationMoreOpen = open;
+          try {
+            const box = document.getElementById('wt-explanation-more');
+            if (box) box.hidden = !open;
+            const btn = event?.target?.closest
+              ? event.target.closest('[data-action="toggle-explanation-more"]')
+              : null;
+            if (btn) {
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+              const pw = Object.assign(
+                {},
+                self.wording?.practice?.playing || {},
+                self.wording?.playing || {}
+              );
+              const label = String(
+                (open ? pw.explanationLessLabel : pw.explanationMoreLabel) || ''
+              ).trim();
+              if (label) btn.textContent = label;
+            }
+          } catch (_) {
+            self.render();
+          }
+          break;
+        }
+
         case 'pause-feedback':
           if (self._runtime?.feedbackAutoAdvanceTimerId) {
             clearRuntimeTimer(self, 'feedbackAutoAdvanceTimerId');

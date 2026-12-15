@@ -1023,42 +1023,82 @@ button.wt-level-chip {
 .wt-feedback-title {
   font-weight: 700;
   color: rgb(var(--text-strong));
-  margin-bottom: var(--space-4);
+  margin-bottom: 0;
 }
 
-.wt-feedback__subline {
-  margin-top: var(--space-6);
+/* ============================================
+   EXPLANATION (feedback pedagogical block)
+   Light on purpose: one key sentence, a discreet rule reference and
+   "Learn more" for the detail, drawing and full citation.
+   ============================================ */
+.wt-explanation {
+  margin: var(--gap-1) 0 0;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: rgb(var(--text));
 }
 
+.wt-explanation__key {
+  margin: 0;
+  font-weight: 500;
+  color: rgb(var(--text-strong));
+}
+
+.wt-explanation__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: rgb(var(--text-muted));
+}
+
+.wt-explanation__ref {
+  font-style: italic;
+}
+
+.wt-explanation__toggle.wt-text-action {
+  min-height: 36px;
+  padding: 0;
+  font-size: var(--fs-xs);
+}
+
+.wt-explanation__more {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(var(--border));
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+}
+
+.wt-explanation__more[hidden] {
+  display: none;
+}
+
+.wt-explanation__more::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.wt-explanation__detail,
+.wt-explanation__cite,
+.wt-explanation__link {
+  margin: 0 0 var(--space-4);
+}
+
+.wt-explanation__cite {
+  font-size: var(--fs-xs);
+}
+
+/* Learning path (ui-path.js) keeps its full explanation with a label. */
 .wt-feedback__learn-line {
   margin-top: var(--space-4);
   font-size: var(--fs-sm);
   font-weight: 500;
   color: rgb(var(--text));
-}
-
-
-/* ============================================
-   EXPLANATION (feedback pedagogical block)
-   ============================================ */
-.wt-explanation {
-  margin: var(--gap-1) 0 0;
-  padding: var(--gap-1) var(--gap-2);
-  border-radius: var(--r-md);
-  border-left: 3px solid rgb(var(--primary) / var(--wt-a-35));
-  background: rgb(var(--primary) / var(--wt-a-08));
-  font-size: var(--fs-xl);
-  line-height: var(--lh-relaxed);
-  color: rgb(var(--text));
-}
-
-.wt-explanation strong,
-.wt-explanation b {
-  font-weight: 500;
-}
-
-.wt-explanation__cite {
-  font-style: italic;
 }
 
 .wt-explanation__label {
@@ -1071,11 +1111,9 @@ button.wt-level-chip {
   color: rgb(var(--primary-dark));
 }
 
-@media (min-height: 741px) {
-  .wt-explanation {
-    padding: var(--gap-2) var(--space-14);
-    font-size: var(--fs-xl);
-  }
+.wt-explanation strong,
+.wt-explanation b {
+  font-weight: 500;
 }
 
 /* ============================================
@@ -1682,7 +1720,7 @@ body.wt-state--playing .wt-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-1);
+  gap: var(--space-2);
 }
 
 /* Row base */
@@ -1731,6 +1769,10 @@ body.wt-state--playing .wt-footer {
   line-height: 1.2;
 }
 
+.wt-footer em {
+  font-size: var(--fs-xs);
+}
+
 .wt-footer-creator {
   font-size: var(--fs-sm);
   color: rgb(var(--text-strong));
@@ -1739,6 +1781,7 @@ body.wt-state--playing .wt-footer {
 .wt-footer-row--copy-notice small {
   display: inline-block;
   max-width: 42rem;
+  font-size: var(--fs-2xs);
   line-height: 1.45;
 }
 
@@ -1926,8 +1969,3 @@ body:has(.wt-card--paywall) .wt-seo-links {
   margin: 0 0 8px 12px;
 }
 
-.wt-explanation__more {
-  display: block;
-  margin-top: var(--space-4);
-  font-size: var(--fs-sm, 14px);
-}

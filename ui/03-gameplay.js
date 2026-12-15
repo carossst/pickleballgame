@@ -1062,6 +1062,8 @@ UI.prototype.startRun = function (mistakesOnly) {
           : null,
       feedbackLine: String(res.feedbackLine || '').trim()
     };
+    // Each new answer starts with "Learn more" closed.
+    this._runtime.explanationMoreOpen = false;
 
     try {
       if (window.WT_SFX) window.WT_SFX.play(res.isCorrect === true ? 'correct' : 'wrong');
@@ -1107,11 +1109,12 @@ UI.prototype.startRun = function (mistakesOnly) {
             ? fillTemplate(answerTpl, { answer: answerLabel })
             : '';
 
-        const questionText = String(frozen?.question || '').trim();
-        const explanation = String(res.feedbackLine || '').trim();
+        // Same as the screen: the key sentence only (the detail and the
+        // citation sit behind "Learn more").
+        const explanation = splitExplanationParts(res.feedbackLine).key;
 
         // Each part ends with exactly one full stop (no "question.." reading).
-        const parts = [verdictText, answerText, questionText, explanation]
+        const parts = [verdictText, answerText, explanation]
           .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
           .filter(Boolean);
         const msg = parts.length ? `${parts.join('. ')}.` : '';

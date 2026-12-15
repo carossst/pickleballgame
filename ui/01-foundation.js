@@ -1201,28 +1201,67 @@ void (function () {
     return singleTag ? [singleTag] : [];
   }
 
+  function softenExplanationLine(line) {
+    const src = String(line || '').trim();
+    if (!src) return '';
+
+    // Keep citations and rule references exact.
+    if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
+
+    return src
+      .replace(/^This is /, "That's ")
+      .replace(/^This was /, 'That was ')
+      .replace(/^This includes /, 'That includes ')
+      .replace(/^This applies /, 'That applies ')
+      .replace(/^There is no /, "There's no ")
+      .replace(/\bdo not\b/g, "don't")
+      .replace(/\bdoes not\b/g, "doesn't")
+      .replace(/\bis not\b/g, "isn't")
+      .replace(/\bare not\b/g, "aren't");
+  }
+
+  const EXPLANATION_CITATION_RE =
+    /(Rulebook|Equipment Standards Manual|Rules?\s+\d|page\s+\d|Section\s+\d|Règlement|Manuel des standards|règles?\s+\d)/i;
+
+  // Content explanations are written as "key sentence\ndetail\ncitation".
+  // The feedback screen shows only the key sentence; the rest sits behind
+  // "Learn more" so players are not slowed down between questions.
+  function splitExplanationParts(raw) {
+    const lines = String(raw || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!lines.length) return { key: '', details: [], citation: '' };
+    let citation = '';
+    if (lines.length > 1 && EXPLANATION_CITATION_RE.test(lines[lines.length - 1])) {
+      citation = lines.pop();
+    }
+    const key = lines.shift();
+    return { key, details: lines, citation };
+  }
+
+  // "Règlement officiel USA Pickleball 2026, règle 7.C.3." -> "Règle 7.C.3".
+  // The change document and the equipment manual get a short source label.
+  function shortRuleRef(citation, refW) {
+    const c = String(citation || '').trim().replace(/[.\s]+$/, '');
+    const comma = c.indexOf(',');
+    if (comma < 0) return '';
+    let tail = c.slice(comma + 1).trim();
+    if (!tail) return '';
+    const w = refW && typeof refW === 'object' ? refW : {};
+    if (/Change Document|modifications du règlement/i.test(c) && w.changes) {
+      return `${String(w.changes).trim()}, ${tail}`;
+    }
+    if (/Equipment Standards Manual|standards d'équipement/i.test(c) && w.equipment) {
+      return `${String(w.equipment).trim()}, ${tail}`;
+    }
+    tail = tail.charAt(0).toUpperCase() + tail.slice(1);
+    return tail;
+  }
+
   function formatExplanationForDisplay(raw, cfg, questionText) {
     const s = String(raw || '').trim();
     if (!s) return '';
-
-    function softenExplanationLine(line) {
-      const src = String(line || '').trim();
-      if (!src) return '';
-
-      // Keep citations and rule references exact.
-      if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
-
-      return src
-        .replace(/^This is /, "That's ")
-        .replace(/^This was /, 'That was ')
-        .replace(/^This includes /, 'That includes ')
-        .replace(/^This applies /, 'That applies ')
-        .replace(/^There is no /, "There's no ")
-        .replace(/\bdo not\b/g, "don't")
-        .replace(/\bdoes not\b/g, "doesn't")
-        .replace(/\bis not\b/g, "isn't")
-        .replace(/\bare not\b/g, "aren't");
-    }
 
     const softened = s
       .split('\n')
