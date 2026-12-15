@@ -6410,6 +6410,20 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   font-weight: 700;
 }
 
+.wt-path-lesson.is-redo .wt-path-lesson__meta {
+  color: rgb(var(--text-strong));
+  font-weight: 700;
+}
+
+.wt-path-lesson.is-paid {
+  opacity: 0.72;
+}
+
+.wt-path-stars {
+  color: #c9a400;
+  letter-spacing: 1px;
+}
+
 .wt-path-exam {
   border-top: 1px solid rgb(var(--border));
   padding-top: var(--gap-2);
@@ -6426,8 +6440,36 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   margin: var(--gap-2) 0 var(--gap-3);
 }
 
+.wt-path-result {
+  position: relative;
+  overflow: hidden;
+}
+
 .wt-path-result.is-passed .wt-path__title {
   color: rgb(var(--success-dark));
+}
+
+.wt-path-result__stars {
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  margin: 0 0 var(--gap-1);
+}
+
+.wt-path-review-toggle {
+  margin-top: var(--gap-2);
+}
+
+.wt-path-review-toggle__summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: rgb(var(--text-strong));
+}
+
+.wt-path-review-toggle[open] .wt-path-review {
+  margin-top: var(--gap-1);
 }
 
 .wt-path-review__title {

@@ -680,3 +680,78 @@ test('feedback flourishes: floating plus, streak banner and ball, none with redu
   await expect(reduced.page.locator('.wt-fx-layer')).toHaveCount(0);
   await reduced.context.close();
 });
+
+test('learning path: a perfect first lesson, then the exam opens the next level', async ({
+  page
+}) => {
+  test.setTimeout(60000);
+  const content = require('../content.json');
+  const answers = new Map(
+    content.items.map((it) => [
+      String(it.i18n.en.question).trim(),
+      it.correctAnswer === true
+    ])
+  );
+  async function answerRight() {
+    const question = (
+      await page.locator('#wt-question-text').textContent()
+    ).trim();
+    expect(answers.has(question)).toBe(true);
+    const right = answers.get(question);
+    await page.locator(`[data-action="path-answer-${right}"]`).click();
+  }
+
+  await page.addInitScript(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const openPath = page.locator('[data-action="path-open"]');
+  await expect(openPath).toBeEnabled({ timeout: 15000 });
+  await openPath.click();
+  await expect(page.locator('#app')).toContainText(
+    'Learn the rules in 3 levels'
+  );
+
+  // First lesson: opens with a True question, and a perfect run shows 3 stars.
+  await page
+    .locator('[data-path-lesson="beginner:score-and-readiness-1"]')
+    .click();
+  const firstQuestion = (
+    await page.locator('#wt-question-text').textContent()
+  ).trim();
+  expect(answers.get(firstQuestion)).toBe(true);
+  while (await page.locator('[data-action="path-answer-true"]').isVisible()) {
+    await answerRight();
+    await expect(page.locator('.wt-feedback--ok')).toBeVisible();
+    await page.locator('[data-action="path-next"]').click();
+  }
+  await expect(page.locator('#app')).toContainText('Perfect lesson');
+  await expect(page.locator('#app')).toContainText('Stars: 3 of 3');
+  await expect(page.locator('[data-action="path-next-lesson"]')).toBeVisible();
+
+  await page.locator('[data-action="path-home"]').first().click();
+  await expect(
+    page.locator('[data-path-lesson="beginner:score-and-readiness-1"]')
+  ).toContainText('7/7');
+
+  // Level exam: passing it offers to start the next level right away.
+  await page.locator('[data-path-level="beginner"]').click();
+  for (let i = 0; i < 20; i += 1) {
+    await expect(page.locator('.wt-path-quiz__counter')).toHaveText(
+      `Question ${i + 1} of 20`
+    );
+    await answerRight();
+  }
+  await expect(page.locator('#app')).toContainText(
+    'You passed the Beginner level'
+  );
+  await expect(page.locator('#app')).toContainText(
+    'Intermediate is now open, and its first lesson is free.'
+  );
+  await page.getByRole('button', { name: 'Start Intermediate' }).click();
+  await expect(page.locator('.wt-path-quiz__context')).toContainText(
+    'Intermediate'
+  );
+  await expect(page.locator('[data-action="path-answer-true"]')).toBeVisible();
+});
