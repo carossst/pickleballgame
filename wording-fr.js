@@ -864,6 +864,7 @@
       tierPracticeAll: 'Toutes corrigées !',
       bonusChip: '+{bonus} point{pluralS} bonus grâce à votre série',
       shareChallenge: 'Défier un ami',
+      shareDailyResult: 'Partager mon résultat du jour',
       nextGameTicketLine: 'Marquez {target} points pour gagner un jeton Mode Rapide.',
 
       practiceCta: 'Revoir mes erreurs',
@@ -1087,6 +1088,20 @@ Essayez celle-ci :
 {url}`,
       scoreChallengeWithBest: 'J’ai fait {score}. Tu fais mieux ?',
       scoreChallengeWithoutBest: 'Tu veux essayer ?',
+
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Défi du jour Quiz Pickleball, {date}
+{result}
+{grid}
+
+Mêmes questions pour toi :
+{url}`,
+      dailyCleared: 'Défi réussi : {points} (objectif {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, objectif {target}. Tu fais mieux ?',
+      dailyRightMark: '🟩',
+      dailyWrongMark: '🟥',
 
       teaserTrap: "Ça paraît évident... jusqu'à ce que non.",
       teaserTrue: 'Parfois la réponse évidente est la bonne.',

@@ -762,6 +762,7 @@
       tierPracticeAll: 'All fixed!',
       bonusChip: '+{bonus} bonus point{pluralS} from your streak',
       shareChallenge: 'Challenge a friend',
+      shareDailyResult: 'Share my daily result',
       nextGameTicketLine: 'Score {target} points to earn one Rapid Fire ticket.',
       title: '',
 
@@ -1059,6 +1060,20 @@ Try this one:
 {url}`,
       scoreChallengeWithBest: 'I scored {score}. Can you beat me?',
       scoreChallengeWithoutBest: "What's your best score so far?",
+
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Pickleball Rules Quiz daily challenge, {date}
+{result}
+{grid}
+
+Same questions for you:
+{url}`,
+      dailyCleared: 'Challenge cleared: {points} (target {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, target {target}. Can you beat it?',
+      dailyRightMark: '🟩',
+      dailyWrongMark: '🟥',
 
       teaserTrap: "Looks obvious... until it isn't.",
       teaserTrue: 'Sometimes the obvious answer is right.',
