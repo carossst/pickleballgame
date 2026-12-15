@@ -56,7 +56,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.73",
+    version: "4.3.75",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -999,9 +999,9 @@
     // Page-level meta (title + description) for static pages.
     // Hydrated via <title data-wt-wording="..."> and <meta data-wt-meta-description="...">.
     meta: {
-      indexTitle: 'Pickleball Rules Quiz: Test Your Pickleball Knowledge',
+      indexTitle: 'Pickleball Rules Quiz (2026): Free True or False Rules Test',
       indexDescription:
-        'Can you get five tricky pickleball calls right? Test real game situations, learn the rule, and play with confidence.',
+        'Pickleball rules quiz: 200 true-or-false questions from the 2026 USA Pickleball rulebook. Kitchen, serving, scoring, line calls. Free to try, no signup.',
       successTitle: 'Full Access Ready - Pickleball Rules Quiz',
       successDescription:
         'Payment successful. Your Pickleball Rules Quiz device unlock code is ready.',
