@@ -8,7 +8,8 @@ const clampInt = (v, min, max) => {
 };
 
 const shareFr = {
-  dailyTemplate: 'Défi du jour Quiz Pickleball, {date}\n{result}\n{grid}\n\nMêmes questions pour toi :\n{url}',
+  dailyTemplate:
+    'Défi du jour Quiz Pickleball, {date}\n{result}\n{grid}\n\nMêmes questions pour toi :\n{url}',
   dailyCleared: 'Défi réussi : {score} points (objectif {target}).',
   dailyMissed: '{score} points, objectif {target}. Tu fais mieux ?',
   dailyRightMark: 'G',
@@ -45,7 +46,13 @@ test('a missed daily challenge invites the friend to beat the score', () => {
   const { buildDailyResultText } = load();
   const text = buildDailyResultText(
     shareFr,
-    { challengeKind: 'DAILY', scoreFP: 4, dailyTargetScore: 7, dailyChallengeCompleted: false, outcomes: [false] },
+    {
+      challengeKind: 'DAILY',
+      scoreFP: 4,
+      dailyTargetScore: 7,
+      dailyChallengeCompleted: false,
+      outcomes: [false]
+    },
     'u',
     clampInt
   );
@@ -54,6 +61,20 @@ test('a missed daily challenge invites the friend to beat the score', () => {
 
 test('a normal run keeps the usual share text', () => {
   const { buildDailyResultText } = load();
-  expect(buildDailyResultText(shareFr, { challengeKind: '', dailyTargetScore: 7 }, 'u', clampInt)).toBe('');
-  expect(buildDailyResultText(shareFr, { challengeKind: 'FRIEND', dailyTargetScore: 7 }, 'u', clampInt)).toBe('');
+  expect(
+    buildDailyResultText(
+      shareFr,
+      { challengeKind: '', dailyTargetScore: 7 },
+      'u',
+      clampInt
+    )
+  ).toBe('');
+  expect(
+    buildDailyResultText(
+      shareFr,
+      { challengeKind: 'FRIEND', dailyTargetScore: 7 },
+      'u',
+      clampInt
+    )
+  ).toBe('');
 });
