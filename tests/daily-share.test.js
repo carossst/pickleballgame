@@ -10,8 +10,10 @@ const clampInt = (v, min, max) => {
 const shareFr = {
   dailyTemplate:
     'Défi du jour Quiz Pickleball, {date}\n{result}\n{grid}\n\nMêmes questions pour toi :\n{url}',
-  dailyCleared: 'Défi réussi : {score} points (objectif {target}).',
-  dailyMissed: '{score} points, objectif {target}. Tu fais mieux ?',
+  dailyCleared: 'Défi réussi : {points} (objectif {target}).',
+  dailyMissed: '{points}, objectif {target}. Tu fais mieux ?',
+  dailyPointOne: '{score} point',
+  dailyPointMany: '{score} points',
   dailyRightMark: 'G',
   dailyWrongMark: 'R'
 };
@@ -77,4 +79,18 @@ test('a normal run keeps the usual share text', () => {
       clampInt
     )
   ).toBe('');
+});
+
+test('one point or none is written in the singular in French', () => {
+  const { buildDailyResultText } = load();
+  const missed = (scoreFP) =>
+    buildDailyResultText(
+      shareFr,
+      { challengeKind: 'DAILY', scoreFP, dailyTargetScore: 6, outcomes: [] },
+      'u',
+      clampInt
+    );
+  expect(missed(1)).toContain('1 point, objectif 6.');
+  expect(missed(0)).toContain('0 point, objectif 6.');
+  expect(missed(2)).toContain('2 points, objectif 6.');
 });

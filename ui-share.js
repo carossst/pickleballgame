@@ -157,13 +157,29 @@
     return text;
   }
 
+  function currentLocale() {
+    return window.WT_I18N && typeof window.WT_I18N.getLocale === "function"
+      ? String(window.WT_I18N.getLocale() || "").trim() || "en"
+      : "en";
+  }
+
+  // "1 point" in both languages, "0 point" in French, "0 points" in English.
+  function formatPoints(share, score) {
+    const one = String(share.dailyPointOne || "").trim();
+    const many = String(share.dailyPointMany || "").trim();
+    if (!one || !many) return String(score);
+    let isOne = score === 1;
+    try {
+      isOne = new Intl.PluralRules(currentLocale()).select(score) === "one";
+    } catch (_) {}
+    return (isOne ? one : many).replaceAll("{score}", String(score));
+  }
+
   function formatDayKey(dayKey) {
     const key = String(dayKey || "").trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return "";
     try {
-      const locale = window.WT_I18N && typeof window.WT_I18N.getLocale === "function"
-        ? String(window.WT_I18N.getLocale() || "").trim() || "en"
-        : "en";
+      const locale = currentLocale();
       // The day key is a UTC date, shared by every player: format it in UTC too.
       return new Date(`${key}T12:00:00Z`).toLocaleDateString(locale, {
         day: "numeric",
@@ -186,6 +202,7 @@
     const cleared = run.dailyChallengeCompleted === true;
     const resultTpl = String(cleared ? share.dailyCleared : share.dailyMissed || "").trim();
     const result = resultTpl
+      .replaceAll("{points}", formatPoints(share, score))
       .replaceAll("{score}", String(score))
       .replaceAll("{target}", String(target));
 

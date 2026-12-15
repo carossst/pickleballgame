@@ -281,9 +281,10 @@ test('an installed quiz can open the French Instagram kit offline', async ({
   // Local builds normally disable registration to avoid caching development assets.
   await page.route('**/app.bundle.js', async (route) => {
     const response = await route.fetch();
+    // The served bundle is minified, so match the check with or without spaces.
     const body = (await response.text()).replace(
-      /const isLocalhost = [^;]+;/,
-      'const isLocalhost = false;'
+      /isLocalhost\s*=\s*hostname\s*===\s*"localhost"\s*\|\|\s*hostname\s*===\s*"127\.0\.0\.1"/,
+      'isLocalhost = false'
     );
     await route.fulfill({ response, body });
   });

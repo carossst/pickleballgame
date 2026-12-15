@@ -1068,8 +1068,10 @@ Try this one:
 
 Same questions for you:
 {url}`,
-      dailyCleared: 'Challenge cleared: {score} points (target {target}).',
-      dailyMissed: '{score} points, target {target}. Can you beat it?',
+      dailyCleared: 'Challenge cleared: {points} (target {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, target {target}. Can you beat it?',
       dailyRightMark: '🟩',
       dailyWrongMark: '🟥',
 

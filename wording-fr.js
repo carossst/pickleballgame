@@ -1096,8 +1096,10 @@ Essayez celle-ci :
 
 Mêmes questions pour toi :
 {url}`,
-      dailyCleared: 'Défi réussi : {score} points (objectif {target}).',
-      dailyMissed: '{score} points, objectif {target}. Tu fais mieux ?',
+      dailyCleared: 'Défi réussi : {points} (objectif {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, objectif {target}. Tu fais mieux ?',
       dailyRightMark: '🟩',
       dailyWrongMark: '🟥',
 
