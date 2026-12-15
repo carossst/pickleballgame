@@ -229,7 +229,14 @@ test('rule explanation shows a court diagram for tagged questions', async ({
   await page.route('https://gc.zgo.at/**', (route) => route.abort());
   await startFreshRun(page);
   await page.locator('[data-action="answer-true"]').click();
+  // The drawing sits behind "Learn more" with the detail and the citation.
+  await expect(page.locator('.wt-explanation .wt-court-diagram')).toBeHidden();
+  const more = page.locator('[data-action="toggle-explanation-more"]');
+  await expect(more).toHaveAttribute('aria-expanded', 'false');
+  await more.click();
+  await expect(more).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.wt-explanation .wt-court-diagram')).toBeVisible();
+  await expect(page.locator('.wt-explanation__cite')).toBeVisible();
 });
 
 test('first free game shows every explanation even when all answers are wrong', async ({

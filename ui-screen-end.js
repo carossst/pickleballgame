@@ -659,10 +659,6 @@
     // The common end screen (free run lost, not exhausted) hides the collapsed
     // share accordion; keep one visible link so the score can still be shared.
     const focusedShareLabel = String(shareTitle || "").trim();
-    const focusedShare = w.share || {};
-    const focusedInstagramLabel = String(focusedShare.instagramLabel || "").trim();
-    const focusedLocale = String(document.documentElement?.lang || "en").toLowerCase() === "fr" ? "fr" : "en";
-    const focusedInstagramHref = focusedLocale === "fr" ? "./share.html?lang=fr" : "./share.html";
     const focusedShareCanNative = typeof navigator !== "undefined" && typeof navigator.share === "function";
     // Share extras (score card, Instagram) only once the player is engaged: 2+ games, or a score of 3+.
     let endRunCompletes = 0;
@@ -672,40 +668,39 @@
     const shareExtrasOk = endRunCompletes >= 2 || scoreFP >= 3;
     const shareCardLabel = shareExtrasOk ? String(end.shareCardCta || "").trim() : "";
     // Other end screens (no mistake, last free game...) get the card link on its own line.
-    const shareCardOnlyHtml = (!focusedRunEnd && isRun && scoreFP > 0 && shareCardLabel)
-      ? `<p class="wt-paywall-linkline"><button type="button" class="wt-text-action" data-action="share-card" data-score="${scoreFP}">${escapeHtml(shareCardLabel)}</button></p>`
+    // One main action, then everything else as a single row of small links
+    // (share, score card, rules guide, email, leaderboard). The Instagram kit
+    // stays reachable from the footer.
+    const endLinks = [];
+    const shareActionName = focusedShareCanNative ? "share-native" : "copy-share";
+    // Daily challenge run: the share sends a short result (score, target, right/wrong
+    // squares, link to the same questions), so it stays a visible button.
+    const isDailyRun = !!(isRun && String(lastRun.challengeKind || "") === "DAILY");
+    const dailyShareLabel = isDailyRun ? String(end.shareDailyResult || "").trim() : "";
+    const challengeLabel = String(end.shareChallenge || focusedShareLabel || "").trim();
+    const dailyShareHtml = (isDailyRun && shareEnabled && dailyShareLabel)
+      ? `<div class="wt-end-sharerow">
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="${shareActionName}">${escapeHtml(dailyShareLabel)}</button>
+        </div>`
       : "";
-    // Newsletter link: only when the owner has configured a Kit form, and not once subscribed.
+    if (focusedRunEnd && shareEnabled && challengeLabel && !dailyShareHtml) {
+      endLinks.push(`<button type="button" class="wt-text-action" data-action="${shareActionName}">${escapeHtml(challengeLabel)}</button>`);
+    }
+    const shareCardLinkLabel = shareExtrasOk ? String(end.shareCardShort || shareCardLabel || "").trim() : "";
+    if (isRun && scoreFP > 0 && shareCardLinkLabel) {
+      endLinks.push(`<button type="button" class="wt-text-action" data-action="share-card" data-score="${scoreFP}">${escapeHtml(shareCardLinkLabel)}</button>`);
+    }
     const rulesGuideEndHtml = isRun
       ? (window.WT_RulesLink ? window.WT_RulesLink.anchor("guide", "end", (w.rulesLinks || {}).endLabel, "wt-text-action", escapeHtml) : "")
       : "";
-    const rulesGuideEndBlock = rulesGuideEndHtml ? `<p class="wt-paywall-linkline">${rulesGuideEndHtml}</p>` : "";
+    if (rulesGuideEndHtml) endLinks.push(rulesGuideEndHtml);
+    // Newsletter link: only when the owner has configured a Kit form, and not once subscribed.
     const newsletterW = w.newsletter || {};
     const newsletterLang = String(document.documentElement.lang || "").slice(0, 2) === "fr" ? "fr" : "en";
-    const newsletterLinkHtml = (isRun && newsletterW.link && window.WT_Newsletter && window.WT_Newsletter.shouldOffer(cfg, newsletterLang))
-      ? `<div class="wt-box wt-box--tinted wt-end-newsletter">
-          <strong class="wt-meta">${escapeHtml(String(newsletterW.title || ""))}</strong>
-          <p class="wt-muted">${escapeHtml(String(newsletterW.landingLine || ""))}</p>
-          <button type="button" class="wt-btn wt-btn--secondary" data-action="open-newsletter">${escapeHtml(String(newsletterW.landingCta || newsletterW.link))}</button>
-        </div>`
-      : "";
-    // Daily challenge run: the share sends a short result (score, target, right/wrong
-    // squares, link to the same questions), so the button says so on every end screen.
-    const isDailyRun = !!(isRun && String(lastRun.challengeKind || "") === "DAILY");
-    const dailyShareLabel = isDailyRun ? String(end.shareDailyResult || "").trim() : "";
-    const challengeLabel = String(dailyShareLabel || end.shareChallenge || focusedShareLabel || "").trim();
-    const focusedShareHtml = (focusedRunEnd && shareEnabled && challengeLabel)
-      ? `<div class="wt-end-sharerow">
-          <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(challengeLabel)}</button>
-          ${(scoreFP > 0 && shareCardLabel) ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="share-card" data-score="${scoreFP}">${escapeHtml(shareCardLabel)}</button>` : ``}
-          ${shareExtrasOk && focusedInstagramLabel ? `<a class="wt-btn wt-btn--secondary" href="${focusedInstagramHref}">${escapeHtml(focusedInstagramLabel)}</a>` : ``}
-        </div>`
-      : "";
-    const dailyShareHtml = (!focusedRunEnd && isDailyRun && shareEnabled && dailyShareLabel)
-      ? `<div class="wt-end-sharerow">
-          <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(dailyShareLabel)}</button>
-        </div>`
-      : "";
+    const newsletterLabel = String(newsletterW.endLink || newsletterW.link || "").trim();
+    if (isRun && newsletterLabel && window.WT_Newsletter && window.WT_Newsletter.shouldOffer(cfg, newsletterLang)) {
+      endLinks.push(`<button type="button" class="wt-text-action" data-action="open-newsletter">${escapeHtml(newsletterLabel)}</button>`);
+    }
 
     const leaderboardW = w.leaderboard || {};
     let hasLeaderboardProfile = false;
@@ -720,30 +715,20 @@
       hasLeaderboardProfile = false;
     }
 
-    const leaderboardJoinTitle = String(leaderboardW.endJoinTitle || "").trim();
-    const leaderboardJoinBody = String(leaderboardW.endJoinBody || "").trim();
-    const leaderboardJoinCta = String(leaderboardW.joinCta || "").trim();
-    const leaderboardJoinHtml =
+    const leaderboardJoinLabel = String(leaderboardW.endJoinTitle || leaderboardW.joinCta || "").trim();
+    if (
       !focusedRunEnd &&
       !slimExhaustedEnd &&
       isRun &&
       scoreFP > 0 &&
       !hasLeaderboardProfile &&
-      (leaderboardJoinTitle || leaderboardJoinBody || leaderboardJoinCta)
-        ? `
-          <div class="wt-box wt-box--tinted">
-            ${leaderboardJoinTitle ? `<strong class="wt-meta">${escapeHtml(leaderboardJoinTitle)}</strong>` : ``}
-            ${leaderboardJoinBody ? `<p class="wt-muted">${escapeHtml(leaderboardJoinBody)}</p>` : ``}
-            ${leaderboardJoinCta ? `
-              <div class="wt-actions wt-actions--compact">
-                <button type="button" class="wt-btn wt-btn--secondary" data-action="open-leaderboard-profile">
-                  ${escapeHtml(leaderboardJoinCta)}
-                </button>
-              </div>
-            ` : ``}
-          </div>
-        `
-        : "";
+      leaderboardJoinLabel
+    ) {
+      endLinks.push(`<button type="button" class="wt-text-action" data-action="open-leaderboard-profile">${escapeHtml(leaderboardJoinLabel)}</button>`);
+    }
+    const endLinksHtml = endLinks.length
+      ? `<div class="wt-end-links">${endLinks.map((link) => `<span class="wt-end-links__item">${link}</span>`).join("")}</div>`
+      : "";
 
     const endCopyHtml = focusedRunEnd
       ? (focusedRunCopy ? `<p class="wt-end-copy__verdict">${escapeHtml(focusedRunCopy)}</p>` : "")
@@ -765,6 +750,10 @@
         end,
         vars
       });
+
+    const bonusChipText = (isRun && lastRun.bonusPoints > 0)
+      ? fillTemplate(String(end.bonusChip || ""), { bonus: lastRun.bonusPoints, pluralS: Number(lastRun.bonusPoints) === 1 ? "" : "s" }).trim()
+      : "";
 
     return `
 <div class="wt-card wt-card--end">
@@ -801,8 +790,7 @@
 
   <div class="wt-end-summary">
     ${pipsHtml}
-    ${correctAnswersLine ? `<p class="wt-muted">${escapeHtml(correctAnswersLine)}</p>` : ``}
-    ${isRun && lastRun.bonusPoints > 0 ? `<p class="wt-end-bonuschip">${escapeHtml(fillTemplate(String(end.bonusChip || ""), { bonus: lastRun.bonusPoints, pluralS: Number(lastRun.bonusPoints) === 1 ? "" : "s" }))}</p>` : ``}
+    ${(correctAnswersLine || bonusChipText) ? `<p class="wt-muted wt-end-statline">${correctAnswersLine ? `<span>${escapeHtml(correctAnswersLine)}</span>` : ``}${bonusChipText ? `<span class="wt-end-bonuschip">${escapeHtml(bonusChipText)}</span>` : ``}</p>` : ``}
     ${microLinesHtml}
     <div class="wt-end-copy">${endCopyHtml}</div>
   </div>
@@ -843,16 +831,12 @@
     })}
   </div>
 
-  ${nextTicketLine ? `<div class="wt-end-ticketgoal" role="note">
+  ${nextTicketLine ? `<p class="wt-end-ticketgoal" role="note">
     <span class="wt-end-ticketgoal__icon" aria-hidden="true">${renderIcon("zap")}</span>
     <span class="wt-end-ticketgoal__text">${escapeHtml(nextTicketLine)}</span>
-    <span class="wt-end-ticketgoal__track" aria-hidden="true">${Array.from({ length: Math.min(8, Math.max(1, dailyTargetScore)) }, (_, i) => `<i class="${i === Math.min(8, Math.max(1, dailyTargetScore)) - 1 ? "is-goal" : ""}"></i>`).join("")}</span>
-  </div>` : ``}
-  ${focusedShareHtml}
+  </p>` : ``}
   ${dailyShareHtml}
-  ${shareCardOnlyHtml}
-  ${rulesGuideEndBlock}
-  ${newsletterLinkHtml}
+  ${endLinksHtml}
 
   ${runsExhausted && !focusedRunEnd ? shareBonusOfferHtml : ``}
   ${runsExhausted && !focusedRunEnd && !slimExhaustedEnd ? paywallBridgeHtml : ``}
@@ -860,8 +844,6 @@
   ${shareHtml}
 
   ${(focusedRunEnd || slimExhaustedEnd) ? "" : mistakesRecapHtml}
-
-  ${leaderboardJoinHtml}
 
   ${!runsExhausted && !focusedRunEnd ? paywallBridgeHtml : ``}
 

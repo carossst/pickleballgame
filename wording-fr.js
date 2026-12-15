@@ -101,8 +101,6 @@
       reviewLastFeedback: 'Revoir la dernière réponse',
       tapToContinue: '',
 
-      youChosePrefix: 'Vous avez choisi :',
-
       playAria: 'Lancer une nouvelle partie',
       shareAria: 'Partager le jeu',
       resultGridAria: 'Grille de résultats',
@@ -743,9 +741,11 @@
         liveAnswerTemplate: 'La réponse est {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
-        feedbackMicroOk: 'Règle retenue.',
-        feedbackMicroBad: 'Piège repéré pour la prochaine fois.',
-        explanationLabel: 'Règle',
+        feedbackTitleOkTemplate: 'Bonne réponse : {answer}',
+        feedbackTitleBadTemplate: 'Raté : la réponse est {answer}',
+        explanationMoreLabel: 'En savoir plus',
+        explanationLessLabel: 'Masquer',
+        explanationRef: { changes: 'Changements 2026', equipment: 'Équipement' },
         newBestScore: 'Nouveau meilleur score.',
         feedbackRelationSameTemplate: '{question}',
         feedbackRelationDifferentTemplate: '{question}'
@@ -863,7 +863,7 @@
       tierKeep: 'On continue !',
       tierRecord: 'Nouveau record !',
       tierPracticeAll: 'Toutes corrigées !',
-      bonusChip: '+{bonus} point{pluralS} bonus grâce à votre série',
+      bonusChip: '+{bonus} bonus de série',
       shareChallenge: 'Défier un ami',
       shareDailyResult: 'Partager mon résultat du jour',
       nextGameTicketLine: 'Marquez {target} points pour gagner un jeton Mode Rapide.',
@@ -885,7 +885,8 @@
 
       practiceCtaCountPremium: 'Revoir mes erreurs',
       shareTitle: 'Partager le jeu',
-      shareCardCta: 'Partager ma carte de score'
+      shareCardCta: 'Partager ma carte de score',
+      shareCardShort: 'Carte de score'
     },
 
     paywall: {
@@ -1111,13 +1112,14 @@ Mêmes questions pour toi :
     },
 
     rulesLinks: {
-      endLabel: 'Comprendre les règles en détail sur Bonjour Pickleball',
+      endLabel: 'Guide des règles',
       explainLabel: 'Comprendre la règle en détail',
       footerLabel: 'Guide des règles'
     },
 
     newsletter: {
       link: 'Recevoir de nouvelles questions pièges par e-mail',
+      endLink: 'Questions pièges par e-mail',
       landingLine: 'De temps en temps, une nouvelle question piège. Gratuit, désinscription en un clic.',
       landingCta: 'Recevoir les nouvelles questions',
       title: 'De nouvelles questions pièges par e-mail',

@@ -102,8 +102,6 @@
       reviewLastFeedback: 'Review last answer',
       tapToContinue: '',
 
-      youChosePrefix: 'You chose:',
-
       playAria: 'Play a new game',
       shareAria: 'Share the game',
       resultGridAria: 'Result grid',
@@ -729,9 +727,11 @@
         liveAnswerTemplate: 'The answer is {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
-        feedbackMicroOk: 'Rule learned.',
-        feedbackMicroBad: 'Trap spotted for next time.',
-        explanationLabel: 'Rule',
+        feedbackTitleOkTemplate: 'Correct: {answer}',
+        feedbackTitleBadTemplate: 'Missed: the answer is {answer}',
+        explanationMoreLabel: 'Learn more',
+        explanationLessLabel: 'Hide',
+        explanationRef: { changes: '2026 changes', equipment: 'Equipment' },
         newBestScore: 'New best score.',
         feedbackRelationSameTemplate: '{question}',
         feedbackRelationDifferentTemplate: '{question}'
@@ -761,7 +761,7 @@
       tierKeep: 'Keep playing!',
       tierRecord: 'New record!',
       tierPracticeAll: 'All fixed!',
-      bonusChip: '+{bonus} bonus point{pluralS} from your streak',
+      bonusChip: '+{bonus} streak bonus',
       shareChallenge: 'Challenge a friend',
       shareDailyResult: 'Share my daily result',
       nextGameTicketLine: 'Score {target} points to earn one Rapid Fire ticket.',
@@ -870,7 +870,8 @@
 
       practiceCtaCountPremium: 'Practice my mistakes',
       shareTitle: 'Challenge a friend',
-      shareCardCta: 'Share my score card'
+      shareCardCta: 'Share my score card',
+      shareCardShort: 'Score card'
     },
 
     paywall: {
@@ -1083,13 +1084,14 @@ Same questions for you:
     },
 
     rulesLinks: {
-      endLabel: 'Understand the rules in detail on Bonjour Pickleball',
+      endLabel: 'Rules guide',
       explainLabel: 'Understand the rule in detail',
       footerLabel: 'Rules guide'
     },
 
     newsletter: {
       link: 'Get new tricky questions by email',
+      endLink: 'Tricky questions by email',
       landingLine: 'Now and then, a new tricky question. Free, unsubscribe in one click.',
       landingCta: 'Get new questions by email',
       title: 'New tricky questions by email',

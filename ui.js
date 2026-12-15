@@ -1204,28 +1204,67 @@ void (function () {
     return singleTag ? [singleTag] : [];
   }
 
+  function softenExplanationLine(line) {
+    const src = String(line || '').trim();
+    if (!src) return '';
+
+    // Keep citations and rule references exact.
+    if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
+
+    return src
+      .replace(/^This is /, "That's ")
+      .replace(/^This was /, 'That was ')
+      .replace(/^This includes /, 'That includes ')
+      .replace(/^This applies /, 'That applies ')
+      .replace(/^There is no /, "There's no ")
+      .replace(/\bdo not\b/g, "don't")
+      .replace(/\bdoes not\b/g, "doesn't")
+      .replace(/\bis not\b/g, "isn't")
+      .replace(/\bare not\b/g, "aren't");
+  }
+
+  const EXPLANATION_CITATION_RE =
+    /(Rulebook|Equipment Standards Manual|Rules?\s+\d|page\s+\d|Section\s+\d|Règlement|Manuel des standards|règles?\s+\d)/i;
+
+  // Content explanations are written as "key sentence\ndetail\ncitation".
+  // The feedback screen shows only the key sentence; the rest sits behind
+  // "Learn more" so players are not slowed down between questions.
+  function splitExplanationParts(raw) {
+    const lines = String(raw || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!lines.length) return { key: '', details: [], citation: '' };
+    let citation = '';
+    if (lines.length > 1 && EXPLANATION_CITATION_RE.test(lines[lines.length - 1])) {
+      citation = lines.pop();
+    }
+    const key = lines.shift();
+    return { key, details: lines, citation };
+  }
+
+  // "Règlement officiel USA Pickleball 2026, règle 7.C.3." -> "Règle 7.C.3".
+  // The change document and the equipment manual get a short source label.
+  function shortRuleRef(citation, refW) {
+    const c = String(citation || '').trim().replace(/[.\s]+$/, '');
+    const comma = c.indexOf(',');
+    if (comma < 0) return '';
+    let tail = c.slice(comma + 1).trim();
+    if (!tail) return '';
+    const w = refW && typeof refW === 'object' ? refW : {};
+    if (/Change Document|modifications du règlement/i.test(c) && w.changes) {
+      return `${String(w.changes).trim()}, ${tail}`;
+    }
+    if (/Equipment Standards Manual|standards d'équipement/i.test(c) && w.equipment) {
+      return `${String(w.equipment).trim()}, ${tail}`;
+    }
+    tail = tail.charAt(0).toUpperCase() + tail.slice(1);
+    return tail;
+  }
+
   function formatExplanationForDisplay(raw, cfg, questionText) {
     const s = String(raw || '').trim();
     if (!s) return '';
-
-    function softenExplanationLine(line) {
-      const src = String(line || '').trim();
-      if (!src) return '';
-
-      // Keep citations and rule references exact.
-      if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
-
-      return src
-        .replace(/^This is /, "That's ")
-        .replace(/^This was /, 'That was ')
-        .replace(/^This includes /, 'That includes ')
-        .replace(/^This applies /, 'That applies ')
-        .replace(/^There is no /, "There's no ")
-        .replace(/\bdo not\b/g, "don't")
-        .replace(/\bdoes not\b/g, "doesn't")
-        .replace(/\bis not\b/g, "isn't")
-        .replace(/\bare not\b/g, "aren't");
-    }
 
     const softened = s
       .split('\n')
@@ -2813,6 +2852,35 @@ function UI({ storage, game, config, wording }) {
         case 'review-feedback':
           self.reviewLastFeedback();
           break;
+
+        case 'toggle-explanation-more': {
+          // Toggled in place (no re-render, so no replayed animation); the
+          // runtime flag keeps the state if anything renders again.
+          const open = !(self._runtime?.explanationMoreOpen === true);
+          if (self._runtime) self._runtime.explanationMoreOpen = open;
+          try {
+            const box = document.getElementById('wt-explanation-more');
+            if (box) box.hidden = !open;
+            const btn = event?.target?.closest
+              ? event.target.closest('[data-action="toggle-explanation-more"]')
+              : null;
+            if (btn) {
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+              const pw = Object.assign(
+                {},
+                self.wording?.practice?.playing || {},
+                self.wording?.playing || {}
+              );
+              const label = String(
+                (open ? pw.explanationLessLabel : pw.explanationMoreLabel) || ''
+              ).trim();
+              if (label) btn.textContent = label;
+            }
+          } catch (_) {
+            self.render();
+          }
+          break;
+        }
 
         case 'pause-feedback':
           if (self._runtime?.feedbackAutoAdvanceTimerId) {
@@ -6778,6 +6846,8 @@ UI.prototype.startRun = function (mistakesOnly) {
           : null,
       feedbackLine: String(res.feedbackLine || '').trim()
     };
+    // Each new answer starts with "Learn more" closed.
+    this._runtime.explanationMoreOpen = false;
 
     try {
       if (window.WT_SFX) window.WT_SFX.play(res.isCorrect === true ? 'correct' : 'wrong');
@@ -6823,11 +6893,12 @@ UI.prototype.startRun = function (mistakesOnly) {
             ? fillTemplate(answerTpl, { answer: answerLabel })
             : '';
 
-        const questionText = String(frozen?.question || '').trim();
-        const explanation = String(res.feedbackLine || '').trim();
+        // Same as the screen: the key sentence only (the detail and the
+        // citation sit behind "Learn more").
+        const explanation = splitExplanationParts(res.feedbackLine).key;
 
         // Each part ends with exactly one full stop (no "question.." reading).
-        const parts = [verdictText, answerText, questionText, explanation]
+        const parts = [verdictText, answerText, explanation]
           .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
           .filter(Boolean);
         const msg = parts.length ? `${parts.join('. ')}.` : '';
@@ -9977,9 +10048,9 @@ UI.prototype.render = function () {
       items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}</div>`);
     }
 
-    // The end screen is the natural review moment: keep the missed questions
-    // and their explanations visible instead of making users discover them.
-    const openAttr = ' open';
+    // Collapsed by default: the end screen stays light, one tap opens the
+    // missed questions and their explanations.
+    const openAttr = '';
     return `
   <details class="wt-accordion"${openAttr}>
     <summary class="wt-accordion-toggle">${renderIcon('chevron-right')}<span>${escapeHtml(label)}</span></summary>
@@ -10034,7 +10105,7 @@ UI.prototype.render = function () {
         return `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -10254,7 +10325,7 @@ UI.prototype.render = function () {
       ? `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -11313,24 +11384,16 @@ ${questionAudioHtml}
           ? String(ui.trueLabel || '').trim()
           : String(ui.falseLabel || '').trim();
 
+      // One short title carries the verdict and the right answer.
+      const titleTpl = isCorrect
+        ? String(w.feedbackTitleOkTemplate || '').trim()
+        : String(w.feedbackTitleBadTemplate || '').trim();
       const titleLine =
-        verdictText && correctLabel
-          ? `${verdictText} - ${correctLabel}`
-          : verdictText || correctLabel || '';
-
-      const learnLine = isCorrect
-        ? String(w.feedbackMicroOk || '').trim()
-        : String(w.feedbackMicroBad || '').trim();
-
-      // Optional clarity line: "You chose: <label>" (no fallback)
-      const pickedLabel =
-        ans.pickedAnswer === true
-          ? String(ui.trueLabel || '').trim()
-          : String(ui.falseLabel || '').trim();
-
-      const youChosePrefix = String(wAll.system?.youChosePrefix || '').trim();
-      const youChoseLine =
-        youChosePrefix && pickedLabel ? `${youChosePrefix} ${pickedLabel}` : '';
+        titleTpl && correctLabel
+          ? fillTemplate(titleTpl, { answer: correctLabel })
+          : verdictText && correctLabel
+            ? `${verdictText} - ${correctLabel}`
+            : verdictText || correctLabel || '';
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
@@ -11344,8 +11407,8 @@ ${questionAudioHtml}
 
       // Stable explanation for the frozen item during feedback (KISS)
       const stableExplanation = String(ans.feedbackLine || '').trim();
+      const parts = splitExplanationParts(stableExplanation);
 
-      const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
         // An item can opt out with "diagram": false (e.g. serve-motion rules,
@@ -11374,14 +11437,43 @@ ${questionAudioHtml}
             )
           : '';
         explanationMoreHtml = moreLink
-          ? `<span class="wt-explanation__more">${moreLink}</span>`
+          ? `<p class="wt-explanation__link">${moreLink}</p>`
           : '';
       } catch (_) {
         explanationMoreHtml = '';
       }
 
-      const explanationHtml = stableExplanation
-        ? `<p class="wt-explanation">${courtDiagramHtml}${explanationLabel ? `<span class="wt-explanation__label">${escapeHtml(explanationLabel)}</span>` : ``}${formatExplanationForDisplay(stableExplanation, cfg, questionText)}${explanationMoreHtml}</p>`
+      // Visible: the key sentence and a discreet rule reference.
+      // Behind "Learn more": the detail, the drawing, the full citation and
+      // the rules guide link (kept in the DOM, hidden until opened).
+      const ruleRef = shortRuleRef(parts.citation, w.explanationRef);
+      const moreOpen = this._runtime?.explanationMoreOpen === true;
+      const moreLabel = String(
+        (moreOpen ? w.explanationLessLabel : w.explanationMoreLabel) || ''
+      ).trim();
+      const detailsHtml = parts.details
+        .map((line) => `<p class="wt-explanation__detail">${escapeHtml(softenExplanationLine(line))}</p>`)
+        .join('');
+      const citationHtml = parts.citation
+        ? `<p class="wt-explanation__cite"><em>${escapeHtml(parts.citation)}</em></p>`
+        : '';
+      const hasMore = !!(detailsHtml || courtDiagramHtml || citationHtml || explanationMoreHtml);
+      const moreId = 'wt-explanation-more';
+      const metaHtml = (ruleRef || (hasMore && moreLabel))
+        ? `<div class="wt-explanation__meta">${
+            ruleRef ? `<span class="wt-explanation__ref">${escapeHtml(ruleRef)}</span>` : ``
+          }${
+            hasMore && moreLabel
+              ? `<button type="button" class="wt-text-action wt-explanation__toggle" data-action="toggle-explanation-more" aria-expanded="${moreOpen ? 'true' : 'false'}" aria-controls="${moreId}">${escapeHtml(moreLabel)}</button>`
+              : ``
+          }</div>`
+        : '';
+      const moreBoxHtml = hasMore
+        ? `<div id="${moreId}" class="wt-explanation__more"${moreOpen ? '' : ' hidden'}>${courtDiagramHtml}${detailsHtml}${citationHtml}${explanationMoreHtml}</div>`
+        : '';
+
+      const explanationHtml = parts.key
+        ? `<div class="wt-explanation"><p class="wt-explanation__key">${escapeHtml(softenExplanationLine(parts.key))}</p>${metaHtml}${moreBoxHtml}</div>`
         : '';
 
       return renderShell(`
@@ -11389,44 +11481,22 @@ ${questionAudioHtml}
     ${questionHtml}
 
     <div class="wt-feedback ${feedbackClass}">
-	      <strong class="wt-feedback-title">
-	                    ${escapeHtml(titleLine)}
-	      </strong>
-	      ${
-          learnLine
-            ? `
-	        <div class="wt-feedback__learn-line">
-	          ${escapeHtml(learnLine)}
-	        </div>
-	      `
-            : ``
-        }
-	      ${
-        youChoseLine
-          ? `
-        <div class="wt-muted wt-feedback__subline">
-          ${escapeHtml(youChoseLine)}
-        </div>
-      `
-          : ``
-      }
+      <strong class="wt-feedback-title">${escapeHtml(titleLine)}</strong>
     </div>
 
-            ${explanationHtml}
+    ${explanationHtml}
 
-
-            ${
-              !autoGameOverAfterFeedback
-                ? `
+    ${
+      !autoGameOverAfterFeedback
+        ? `
       <div class="wt-actions wt-modal-actions wt-modal-actions--lg">
         <button class="wt-btn wt-btn--primary" data-action="continue">
           ${escapeHtml(continueCta)}
         </button>
       </div>
     `
-                : ``
-            }
-
+        : ``
+    }
 
     ${
       !autoGameOverAfterFeedback && shouldTapToContinue() && tapToContinue
