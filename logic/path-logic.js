@@ -155,6 +155,80 @@
     return out;
   }
 
+  function answerKind(item) {
+    if (item && item.correctAnswer === true) return 'true';
+    if (item && item.correctAnswer === false) return 'false';
+    return '';
+  }
+
+  function isTrueFalseList(list) {
+    return list.every((it) => answerKind(it) !== '');
+  }
+
+  // Like splitEven, but each part gets its share of "True" and of "False"
+  // answers, so a big theme with few "False" answers does not leave one part
+  // with only "True" answers. Items keep their id order within each answer.
+  function splitBalanced(list, max) {
+    const even = splitEven(list, max);
+    if (even.length < 2 || !isTrueFalseList(list)) return even;
+    const trues = list.filter((it) => answerKind(it) === 'true');
+    const falses = list.filter((it) => answerKind(it) === 'false');
+    const sizes = even.map((part) => part.length);
+    const exact = sizes.map((size) => (size * trues.length) / list.length);
+    const quota = exact.map((x) => Math.floor(x));
+    let left = trues.length - quota.reduce((a, b) => a + b, 0);
+    const byRemainder = exact
+      .map((x, i) => ({ i, r: x - Math.floor(x) }))
+      .sort((a, b) => b.r - a.r || a.i - b.i);
+    for (const { i } of byRemainder) {
+      if (left <= 0) break;
+      quota[i] += 1;
+      left -= 1;
+    }
+    let t = 0;
+    let f = 0;
+    return sizes.map((size, i) => {
+      const part = trues
+        .slice(t, t + quota[i])
+        .concat(falses.slice(f, f + size - quota[i]));
+      t += quota[i];
+      f += size - quota[i];
+      return part.sort((a, b) => itemId(a) - itemId(b));
+    });
+  }
+
+  function hasOneAnswerOnly(list) {
+    if (list.length < 2 || !isTrueFalseList(list)) return false;
+    return list.every((it) => answerKind(it) === answerKind(list[0]));
+  }
+
+  // The "Mixed" lesson gathers small themes, so all its answers can be the
+  // same (8 "False" out of 8 feels like a trick). It then borrows a couple of
+  // questions with the other answer from the themed group that has the most of
+  // them, when that group keeps both answers and the same number of lessons.
+  function borrowForMixed(mixed, themed, o) {
+    if (!hasOneAnswerOnly(mixed)) return mixed;
+    const want = answerKind(mixed[0]) === 'true' ? 'false' : 'true';
+    const BORROW = 2;
+    let best = null;
+    for (const group of themed) {
+      const others = group.list.filter((it) => answerKind(it) === want);
+      const keep = group.list.length - BORROW;
+      if (others.length - BORROW < 1) continue;
+      if (keep < o.lessonMin) continue;
+      if (
+        Math.ceil(keep / o.lessonMax) !==
+        Math.ceil(group.list.length / o.lessonMax)
+      )
+        continue;
+      if (!best || others.length > best.others.length) best = { group, others };
+    }
+    if (!best) return mixed;
+    const taken = best.others.slice(-BORROW);
+    best.group.list = best.group.list.filter((it) => !taken.includes(it));
+    return mixed.concat(taken).sort((a, b) => itemId(a) - itemId(b));
+  }
+
   // Question order inside a lesson: open with a "True" question (a first
   // "False" feels like a trap), then alternate so that no answer comes three
   // times in a row while the other one is still left. Items keep their id order
@@ -226,13 +300,14 @@
       themed.splice(smallest, 1);
     }
     mixed.sort((a, b) => itemId(a) - itemId(b));
+    mixed = borrowForMixed(mixed, themed, o);
 
     const groups = themed.slice();
     if (mixed.length > 0) groups.push({ theme: MIXED_THEME, list: mixed });
 
     const lessons = [];
     for (const group of groups) {
-      const parts = splitEven(group.list, o.lessonMax);
+      const parts = splitBalanced(group.list, o.lessonMax);
       parts.forEach((part, index) => {
         lessons.push({
           id: `${level.key}:${slug(group.theme)}${parts.length > 1 ? `-${index + 1}` : ''}`,
@@ -320,6 +395,52 @@
     return 1;
   }
 
+  // A lesson counts as done from 2 stars (the lesson pass mark).
+  function isLessonDone(progress, lesson, opts) {
+    const lessons = progress && progress.lessons ? progress.lessons : {};
+    const entry = lesson ? lessons[lesson.id] : null;
+    if (!entry || !(Number(entry.completedAt) > 0)) return false;
+    const total = toInt(entry.total, 0) || (lesson.itemIds || []).length;
+    return lessonStars(entry.bestCorrect, total, opts) >= 2;
+  }
+
+  // { done, total, nextId }: nextId is the first lesson not done yet ('' when
+  // every lesson of the level is done).
+  function levelLessonProgress(lessons, progress, opts) {
+    const list = Array.isArray(lessons) ? lessons : [];
+    let done = 0;
+    let nextId = '';
+    for (const lesson of list) {
+      if (isLessonDone(progress, lesson, opts)) done += 1;
+      else if (!nextId) nextId = lesson.id;
+    }
+    return { done, total: list.length, nextId };
+  }
+
+  // Where "Continue" leads: the next lesson of the first open level not
+  // passed yet, or its exam once every lesson is done. null when all is passed.
+  function nextStep(items, progress, opts) {
+    for (const key of LEVEL_KEYS) {
+      if (isLevelPassed(progress, key)) continue;
+      if (!isLevelUnlocked(progress, key)) return null;
+      const lessons = getLessons(items, key, opts);
+      const { nextId } = levelLessonProgress(lessons, progress, opts);
+      if (nextId) return { kind: 'lesson', level: key, lessonId: nextId };
+      return { kind: 'exam', level: key, lessonId: '' };
+    }
+    return null;
+  }
+
+  // True once the player has done anything in the path.
+  function hasStarted(progress) {
+    const p = progress && typeof progress === 'object' ? progress : {};
+    return (
+      Object.keys(p.lessons || {}).length > 0 ||
+      Object.keys(p.levels || {}).length > 0 ||
+      !!(p.current && p.current.lessonId)
+    );
+  }
+
   function countPassedLevels(progress) {
     return LEVEL_KEYS.filter((key) => isLevelPassed(progress, key)).length;
   }
@@ -345,6 +466,11 @@
     lessonPassMark,
     lessonStars,
     balanceAnswers,
+    splitBalanced,
+    isLessonDone,
+    levelLessonProgress,
+    nextStep,
+    hasStarted,
     countPassedLevels
   };
 });

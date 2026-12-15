@@ -135,6 +135,16 @@
       typeof window !== "undefined" &&
       window.WT_UI_Path
     );
+    // Once the learning path is started, the landing offers to continue it.
+    let pathStarted = false;
+    if (pathEnabled && window.WT_PathLogic && ui.storage && typeof ui.storage.getLearningPath === "function") {
+      try {
+        pathStarted = window.WT_PathLogic.hasStarted(ui.storage.getLearningPath());
+      } catch (_) {
+        pathStarted = false;
+      }
+    }
+    const pathLabel = pathStarted && landing.pathContinueCta ? landing.pathContinueCta : landing.pathCta;
     const cfg = ui.config || {};
     const poolSize = clampInt(cfg?.game?.poolSize, 1, 9999);
     const maxChances = clampInt(cfg?.game?.maxChances, 1, 99);
@@ -805,7 +815,7 @@ ${(() => {
 
     ${((b >= 1 && landing.dailyQuestionCta) || (pathEnabled && landing.pathCta)) ? `
       <div class="wt-landing-followup">
-        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="wt-text-action" data-action="path-open"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.pathCta)}</button>` : ''}
+        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="${pathStarted ? 'wt-btn wt-btn--secondary wt-landing-path-continue' : 'wt-text-action'}" data-action="${pathStarted ? 'path-continue' : 'path-open'}"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(pathLabel)}</button>` : ''}
         ${(b >= 1 && landing.dailyQuestionCta) ? `<button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>` : ''}
       </div>
     ` : ''}

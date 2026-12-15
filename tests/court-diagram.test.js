@@ -29,3 +29,31 @@ test('every topic has a drawing with an accessible label in English and French',
   }
   expect(svgFor(['Hard'], 'en')).toBe('');
 });
+
+test('a question can name its own drawing, and singles get a two-number score', () => {
+  const { svgFor } = load();
+  expect(svgFor(['Court & Equipment'], 'en', 'ball')).toContain(
+    'data-topic="ball"'
+  );
+  expect(svgFor(['Court & Equipment'], 'fr', 'paddle')).toContain(
+    'data-topic="paddle"'
+  );
+  expect(svgFor(['Court & Equipment'], 'en', 'unknown')).toContain(
+    'data-topic="court"'
+  );
+  const singles = svgFor(['Score & Readiness', 'Singles'], 'fr');
+  expect(singles).toContain('data-topic="scoring-singles"');
+  expect(singles).toContain('>7-4<');
+  expect(singles).toContain('serveur · relanceur');
+  expect(svgFor(['Score & Readiness', 'Singles', 'Doubles'], 'en')).toContain(
+    '>7-4-2<'
+  );
+});
+
+test('every drawing named by a question exists', () => {
+  const { TOPICS } = load();
+  const content = require('../content.json');
+  content.items
+    .filter((it) => typeof it.diagram === 'string')
+    .forEach((it) => expect(TOPICS).toContain(it.diagram));
+});

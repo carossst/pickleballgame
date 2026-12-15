@@ -21,8 +21,11 @@
       kitchen: 'Court diagram: the non-volley zone (kitchen) is highlighted',
       serving: 'Court diagram: the serve goes diagonally to the opposite service court',
       lines: 'Court diagram: a ball touching a line is in',
-      faults: 'Court diagram: the net and the kitchen lines are highlighted',
+      faults: 'Court diagram: the rally stops at the fault',
       scoring: 'Scoreboard example: server score, receiver score, server number',
+      'scoring-singles': 'Singles scoreboard example: server score, receiver score',
+      ball: 'Drawing of a pickleball ball with its holes',
+      paddle: 'Drawing of a pickleball paddle: hitting surface, edge and handle',
       court: 'Court diagram: 20 feet wide, 44 feet long, kitchen 7 feet',
       rally: 'Court diagram: a rally across the net',
       changes: 'Court diagram: 2026 rule changes'
@@ -31,8 +34,11 @@
       kitchen: 'Schéma du terrain : la zone de non-volée (cuisine) est en surbrillance',
       serving: 'Schéma du terrain : le service va en diagonale vers le carré de service opposé',
       lines: 'Schéma du terrain : une balle qui touche une ligne est bonne',
-      faults: 'Schéma du terrain : le filet et les lignes de la cuisine sont en surbrillance',
+      faults: "Schéma du terrain : l'échange s'arrête sur la faute",
       scoring: 'Exemple de tableau de score : score du serveur, du relanceur, numéro du serveur',
+      'scoring-singles': 'Exemple de score en simple : score du serveur, du relanceur',
+      ball: 'Dessin d\'une balle de pickleball avec ses trous',
+      paddle: 'Dessin d\'une raquette de pickleball : surface de frappe, bord et manche',
       court: 'Schéma du terrain : 6,10 m de large, 13,40 m de long, cuisine 2,13 m',
       rally: 'Schéma du terrain : un échange par-dessus le filet',
       changes: 'Schéma du terrain : changements de règles 2026'
@@ -81,13 +87,30 @@
           `<rect x="10" y="5" width="100" height="220" fill="none" stroke="${HI}" stroke-width="4"/>` +
           ball(110, 60)
       }),
+    // The rally path ends on a cross: play stops at the fault.
     faults: () =>
       base({
         over:
-          `<line x1="4" y1="115" x2="116" y2="115" stroke="${HI}" stroke-width="4"/>` +
-          `<line x1="10" y1="80" x2="110" y2="80" stroke="${HI}" stroke-width="4"/>` +
-          `<line x1="10" y1="150" x2="110" y2="150" stroke="${HI}" stroke-width="4"/>`
+          `<path d="M38 205 L84 40" stroke="${HI}" stroke-width="3" stroke-dasharray="6 4" fill="none"/>` +
+          ball(84, 40) +
+          `<g stroke="#ef4444" stroke-width="5" stroke-linecap="round">` +
+          `<line x1="70" y1="58" x2="98" y2="86"/><line x1="98" y1="58" x2="70" y2="86"/></g>`
       }),
+    ball: () =>
+      `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
+      `<circle cx="60" cy="115" r="46" fill="#d9f03c" stroke="#fff" stroke-width="2"/>` +
+      `<g fill="#15803d">` +
+      [
+        [60, 85], [60, 145], [30, 115], [90, 115], [60, 115],
+        [40, 95], [80, 95], [40, 135], [80, 135]
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`)
+        .join('') +
+      `</g>`,
+    paddle: () =>
+      `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
+      `<rect x="22" y="20" width="76" height="120" rx="30" fill="${COURT}" stroke="${HI}" stroke-width="5"/>` +
+      `<rect x="51" y="138" width="18" height="74" rx="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>`,
     court: () =>
       base({
         over:
@@ -108,12 +131,19 @@
       })
   };
 
-  function scoreboard() {
+  // Doubles: three numbers. Singles: two numbers (no server number).
+  const SCORE_CAPTIONS = {
+    en: { doubles: 'server · receiver · #', singles: 'server · receiver' },
+    fr: { doubles: 'serveur · relanceur · n°', singles: 'serveur · relanceur' }
+  };
+
+  function scoreboard(lang, singles) {
+    const captions = SCORE_CAPTIONS[lang === 'fr' ? 'fr' : 'en'];
     return (
       `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
       `<rect x="8" y="70" width="104" height="80" rx="8" fill="#0f172a"/>` +
-      `<text x="60" y="118" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">7-4-2</text>` +
-      `<text x="60" y="140" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">server · receiver · #</text>`
+      `<text x="60" y="118" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">${singles ? '7-4' : '7-4-2'}</text>` +
+      `<text x="60" y="140" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">${singles ? captions.singles : captions.doubles}</text>`
     );
   }
 
@@ -125,16 +155,29 @@
     return '';
   }
 
-  function svgFor(tags, lang) {
-    const topic = topicFor(tags);
+  const TOPICS = Object.keys(LABELS.en);
+
+  // `override`: a question can name its drawing ("diagram": "ball") when the
+  // one from its tags would not match it, e.g. a ball question in the
+  // "Court & Equipment" theme. A singles-only score question gets the
+  // two-number scoreboard.
+  function svgFor(tags, lang, override) {
+    let topic = typeof override === 'string' && TOPICS.includes(override) ? override : topicFor(tags);
     if (!topic) return '';
+    if (topic === 'scoring') {
+      const list = Array.isArray(tags) ? tags.map(String) : [];
+      if (list.includes('Singles') && !list.includes('Doubles')) topic = 'scoring-singles';
+    }
     const labels = LABELS[lang === 'fr' ? 'fr' : 'en'];
-    const body = topic === 'scoring' ? scoreboard() : DRAW[topic]();
+    const body =
+      topic === 'scoring' || topic === 'scoring-singles'
+        ? scoreboard(lang, topic === 'scoring-singles')
+        : DRAW[topic]();
     return (
       `<svg class="wt-court-diagram" data-topic="${topic}" viewBox="0 0 120 230" role="img" ` +
       `aria-label="${labels[topic]}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
     );
   }
 
-  window.WT_Court = { topicFor, svgFor, TOPIC_BY_TAG };
+  window.WT_Court = { topicFor, svgFor, TOPIC_BY_TAG, TOPICS };
 })();

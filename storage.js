@@ -140,7 +140,30 @@
       };
     });
 
+    // A lesson left midway: { lessonId, ids, answers: [{ id, picked, isCorrect }], savedAt }.
+    // Kept only when it is consistent, so it can be resumed safely.
+    const cur = normalizeLearningPathCurrent(src.current);
+    if (cur) out.current = cur;
+
     return out;
+  }
+
+  function normalizeLearningPathCurrent(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const lessonId = String(raw.lessonId || '').slice(0, 80);
+    if (!/^[a-z]+:[a-z0-9-]+$/.test(lessonId)) return null;
+    if (!Array.isArray(raw.ids) || !raw.ids.length || raw.ids.length > 50) return null;
+    const ids = raw.ids.map(Number);
+    if (!ids.every((n) => Number.isInteger(n) && n > 0)) return null;
+    const answersRaw = Array.isArray(raw.answers) ? raw.answers : [];
+    if (answersRaw.length > ids.length) return null;
+    const answers = [];
+    for (let i = 0; i < answersRaw.length; i += 1) {
+      const a = answersRaw[i] && typeof answersRaw[i] === 'object' ? answersRaw[i] : null;
+      if (!a || Number(a.id) !== ids[i]) return null;
+      answers.push({ id: ids[i], picked: a.picked === true, isCorrect: a.isCorrect === true });
+    }
+    return { lessonId, ids, answers, savedAt: clampNonNegativeInt(raw.savedAt) };
   }
 
   // ============================================
@@ -2233,6 +2256,29 @@
       bestCorrect: Math.max(prev.bestCorrect, clampNonNegativeInt(correct)),
       total: clampNonNegativeInt(total)
     };
+    if (lp.current && lp.current.lessonId === id) delete lp.current;
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  // Saves the lesson being played, so it can be resumed after leaving.
+  StorageManager.prototype.saveLearningPathCurrent = function (current) {
+    if (!this.data) return;
+    const cur = normalizeLearningPathCurrent(
+      Object.assign({}, current || {}, { savedAt: now() })
+    );
+    if (!cur) return;
+    const lp = normalizeLearningPath(this.data.learningPath);
+    lp.current = cur;
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  StorageManager.prototype.clearLearningPathCurrent = function () {
+    if (!this.data) return;
+    const lp = normalizeLearningPath(this.data.learningPath);
+    if (!lp.current) return;
+    delete lp.current;
     this.data.learningPath = lp;
     this._save();
   };

@@ -11347,11 +11347,13 @@ ${questionAudioHtml}
       let courtDiagramHtml = '';
       try {
         // An item can opt out with "diagram": false (e.g. serve-motion rules,
-        // where the serve-direction drawing would be misleading).
+        // where the serve-direction drawing would be misleading), or name its own
+        // drawing, e.g. "diagram": "ball" for a ball question.
         courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
-              String(document.documentElement.lang || '').slice(0, 2)
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
             )
           : '';
       } catch (_) {

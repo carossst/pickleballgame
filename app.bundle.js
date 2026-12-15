@@ -56,7 +56,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.76",
+    version: "4.3.79",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -1174,6 +1174,7 @@
 
     landing: {
       pathCta: 'Learn the rules in 3 levels',
+      pathContinueCta: 'Continue the path',
       dailyQuestionCta: 'Free question of the day',
       dailyQuestionReady: 'One question and its explanation. No game credit needed.',
       dailyQuestionDone: 'Come back tomorrow for a new question.',
@@ -2166,6 +2167,9 @@ Thanks!`
       lessonDoneTemplate: '{correct}/{total}',
       lessonRedoTemplate: 'To redo · {correct}/{total}',
       lessonPaidLabel: 'Full access',
+      progressTemplate: 'Lessons done: {done} of {total}',
+      nextBadge: 'Next',
+      resumeTemplate: 'Resume · {n}/{total}',
       starsLabelTemplate: 'Stars: {stars} of 3',
       examTitle: 'Level exam',
       examLineTemplate:
@@ -2215,7 +2219,7 @@ Thanks!`
       ruleLabel: 'Rule',
       next: 'Next',
       seeResult: 'See my result',
-      leaveConfirm: 'Leave now? This lesson or exam will not count.',
+      leaveConfirm: 'Leave the exam now? It will not count.',
       lessonPerfectTitle: 'Perfect lesson',
       lessonPassTitle: 'Lesson passed',
       lessonRedoTitle: 'Almost there',
@@ -2466,6 +2470,7 @@ Thanks!`
 
     landing: {
       pathCta: 'Apprendre les règles en 3 niveaux',
+      pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
       dailyQuestionReady: 'Une question et son explication. Sans utiliser de partie.',
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
@@ -3485,6 +3490,9 @@ Merci !`
       lessonDoneTemplate: '{correct}/{total}',
       lessonRedoTemplate: 'À refaire · {correct}/{total}',
       lessonPaidLabel: 'Accès complet',
+      progressTemplate: 'Leçons réussies : {done} sur {total}',
+      nextBadge: 'À suivre',
+      resumeTemplate: 'Reprendre · {n}/{total}',
       starsLabelTemplate: 'Étoiles : {stars} sur 3',
       examTitle: 'Examen du niveau',
       examLineTemplate:
@@ -3534,7 +3542,7 @@ Merci !`
       ruleLabel: 'Règle',
       next: 'Suivant',
       seeResult: 'Voir mon résultat',
-      leaveConfirm: 'Quitter maintenant ? Cette leçon ou cet examen ne comptera pas.',
+      leaveConfirm: "Quitter l'examen maintenant ? Il ne comptera pas.",
       lessonPerfectTitle: 'Leçon parfaite',
       lessonPassTitle: 'Leçon réussie',
       lessonRedoTitle: 'Presque',
@@ -4619,6 +4627,80 @@ Merci !`
     return out;
   }
 
+  function answerKind(item) {
+    if (item && item.correctAnswer === true) return 'true';
+    if (item && item.correctAnswer === false) return 'false';
+    return '';
+  }
+
+  function isTrueFalseList(list) {
+    return list.every((it) => answerKind(it) !== '');
+  }
+
+  // Like splitEven, but each part gets its share of "True" and of "False"
+  // answers, so a big theme with few "False" answers does not leave one part
+  // with only "True" answers. Items keep their id order within each answer.
+  function splitBalanced(list, max) {
+    const even = splitEven(list, max);
+    if (even.length < 2 || !isTrueFalseList(list)) return even;
+    const trues = list.filter((it) => answerKind(it) === 'true');
+    const falses = list.filter((it) => answerKind(it) === 'false');
+    const sizes = even.map((part) => part.length);
+    const exact = sizes.map((size) => (size * trues.length) / list.length);
+    const quota = exact.map((x) => Math.floor(x));
+    let left = trues.length - quota.reduce((a, b) => a + b, 0);
+    const byRemainder = exact
+      .map((x, i) => ({ i, r: x - Math.floor(x) }))
+      .sort((a, b) => b.r - a.r || a.i - b.i);
+    for (const { i } of byRemainder) {
+      if (left <= 0) break;
+      quota[i] += 1;
+      left -= 1;
+    }
+    let t = 0;
+    let f = 0;
+    return sizes.map((size, i) => {
+      const part = trues
+        .slice(t, t + quota[i])
+        .concat(falses.slice(f, f + size - quota[i]));
+      t += quota[i];
+      f += size - quota[i];
+      return part.sort((a, b) => itemId(a) - itemId(b));
+    });
+  }
+
+  function hasOneAnswerOnly(list) {
+    if (list.length < 2 || !isTrueFalseList(list)) return false;
+    return list.every((it) => answerKind(it) === answerKind(list[0]));
+  }
+
+  // The "Mixed" lesson gathers small themes, so all its answers can be the
+  // same (8 "False" out of 8 feels like a trick). It then borrows a couple of
+  // questions with the other answer from the themed group that has the most of
+  // them, when that group keeps both answers and the same number of lessons.
+  function borrowForMixed(mixed, themed, o) {
+    if (!hasOneAnswerOnly(mixed)) return mixed;
+    const want = answerKind(mixed[0]) === 'true' ? 'false' : 'true';
+    const BORROW = 2;
+    let best = null;
+    for (const group of themed) {
+      const others = group.list.filter((it) => answerKind(it) === want);
+      const keep = group.list.length - BORROW;
+      if (others.length - BORROW < 1) continue;
+      if (keep < o.lessonMin) continue;
+      if (
+        Math.ceil(keep / o.lessonMax) !==
+        Math.ceil(group.list.length / o.lessonMax)
+      )
+        continue;
+      if (!best || others.length > best.others.length) best = { group, others };
+    }
+    if (!best) return mixed;
+    const taken = best.others.slice(-BORROW);
+    best.group.list = best.group.list.filter((it) => !taken.includes(it));
+    return mixed.concat(taken).sort((a, b) => itemId(a) - itemId(b));
+  }
+
   // Question order inside a lesson: open with a "True" question (a first
   // "False" feels like a trap), then alternate so that no answer comes three
   // times in a row while the other one is still left. Items keep their id order
@@ -4690,13 +4772,14 @@ Merci !`
       themed.splice(smallest, 1);
     }
     mixed.sort((a, b) => itemId(a) - itemId(b));
+    mixed = borrowForMixed(mixed, themed, o);
 
     const groups = themed.slice();
     if (mixed.length > 0) groups.push({ theme: MIXED_THEME, list: mixed });
 
     const lessons = [];
     for (const group of groups) {
-      const parts = splitEven(group.list, o.lessonMax);
+      const parts = splitBalanced(group.list, o.lessonMax);
       parts.forEach((part, index) => {
         lessons.push({
           id: `${level.key}:${slug(group.theme)}${parts.length > 1 ? `-${index + 1}` : ''}`,
@@ -4784,6 +4867,52 @@ Merci !`
     return 1;
   }
 
+  // A lesson counts as done from 2 stars (the lesson pass mark).
+  function isLessonDone(progress, lesson, opts) {
+    const lessons = progress && progress.lessons ? progress.lessons : {};
+    const entry = lesson ? lessons[lesson.id] : null;
+    if (!entry || !(Number(entry.completedAt) > 0)) return false;
+    const total = toInt(entry.total, 0) || (lesson.itemIds || []).length;
+    return lessonStars(entry.bestCorrect, total, opts) >= 2;
+  }
+
+  // { done, total, nextId }: nextId is the first lesson not done yet ('' when
+  // every lesson of the level is done).
+  function levelLessonProgress(lessons, progress, opts) {
+    const list = Array.isArray(lessons) ? lessons : [];
+    let done = 0;
+    let nextId = '';
+    for (const lesson of list) {
+      if (isLessonDone(progress, lesson, opts)) done += 1;
+      else if (!nextId) nextId = lesson.id;
+    }
+    return { done, total: list.length, nextId };
+  }
+
+  // Where "Continue" leads: the next lesson of the first open level not
+  // passed yet, or its exam once every lesson is done. null when all is passed.
+  function nextStep(items, progress, opts) {
+    for (const key of LEVEL_KEYS) {
+      if (isLevelPassed(progress, key)) continue;
+      if (!isLevelUnlocked(progress, key)) return null;
+      const lessons = getLessons(items, key, opts);
+      const { nextId } = levelLessonProgress(lessons, progress, opts);
+      if (nextId) return { kind: 'lesson', level: key, lessonId: nextId };
+      return { kind: 'exam', level: key, lessonId: '' };
+    }
+    return null;
+  }
+
+  // True once the player has done anything in the path.
+  function hasStarted(progress) {
+    const p = progress && typeof progress === 'object' ? progress : {};
+    return (
+      Object.keys(p.lessons || {}).length > 0 ||
+      Object.keys(p.levels || {}).length > 0 ||
+      !!(p.current && p.current.lessonId)
+    );
+  }
+
   function countPassedLevels(progress) {
     return LEVEL_KEYS.filter((key) => isLevelPassed(progress, key)).length;
   }
@@ -4809,6 +4938,11 @@ Merci !`
     lessonPassMark,
     lessonStars,
     balanceAnswers,
+    splitBalanced,
+    isLessonDone,
+    levelLessonProgress,
+    nextStep,
+    hasStarted,
     countPassedLevels
   };
 });
@@ -4956,7 +5090,30 @@ Merci !`
       };
     });
 
+    // A lesson left midway: { lessonId, ids, answers: [{ id, picked, isCorrect }], savedAt }.
+    // Kept only when it is consistent, so it can be resumed safely.
+    const cur = normalizeLearningPathCurrent(src.current);
+    if (cur) out.current = cur;
+
     return out;
+  }
+
+  function normalizeLearningPathCurrent(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const lessonId = String(raw.lessonId || '').slice(0, 80);
+    if (!/^[a-z]+:[a-z0-9-]+$/.test(lessonId)) return null;
+    if (!Array.isArray(raw.ids) || !raw.ids.length || raw.ids.length > 50) return null;
+    const ids = raw.ids.map(Number);
+    if (!ids.every((n) => Number.isInteger(n) && n > 0)) return null;
+    const answersRaw = Array.isArray(raw.answers) ? raw.answers : [];
+    if (answersRaw.length > ids.length) return null;
+    const answers = [];
+    for (let i = 0; i < answersRaw.length; i += 1) {
+      const a = answersRaw[i] && typeof answersRaw[i] === 'object' ? answersRaw[i] : null;
+      if (!a || Number(a.id) !== ids[i]) return null;
+      answers.push({ id: ids[i], picked: a.picked === true, isCorrect: a.isCorrect === true });
+    }
+    return { lessonId, ids, answers, savedAt: clampNonNegativeInt(raw.savedAt) };
   }
 
   // ============================================
@@ -7049,6 +7206,29 @@ Merci !`
       bestCorrect: Math.max(prev.bestCorrect, clampNonNegativeInt(correct)),
       total: clampNonNegativeInt(total)
     };
+    if (lp.current && lp.current.lessonId === id) delete lp.current;
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  // Saves the lesson being played, so it can be resumed after leaving.
+  StorageManager.prototype.saveLearningPathCurrent = function (current) {
+    if (!this.data) return;
+    const cur = normalizeLearningPathCurrent(
+      Object.assign({}, current || {}, { savedAt: now() })
+    );
+    if (!cur) return;
+    const lp = normalizeLearningPath(this.data.learningPath);
+    lp.current = cur;
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  StorageManager.prototype.clearLearningPathCurrent = function () {
+    if (!this.data) return;
+    const lp = normalizeLearningPath(this.data.learningPath);
+    if (!lp.current) return;
+    delete lp.current;
     this.data.learningPath = lp;
     this._save();
   };
@@ -10320,6 +10500,16 @@ Merci !`
       typeof window !== "undefined" &&
       window.WT_UI_Path
     );
+    // Once the learning path is started, the landing offers to continue it.
+    let pathStarted = false;
+    if (pathEnabled && window.WT_PathLogic && ui.storage && typeof ui.storage.getLearningPath === "function") {
+      try {
+        pathStarted = window.WT_PathLogic.hasStarted(ui.storage.getLearningPath());
+      } catch (_) {
+        pathStarted = false;
+      }
+    }
+    const pathLabel = pathStarted && landing.pathContinueCta ? landing.pathContinueCta : landing.pathCta;
     const cfg = ui.config || {};
     const poolSize = clampInt(cfg?.game?.poolSize, 1, 9999);
     const maxChances = clampInt(cfg?.game?.maxChances, 1, 99);
@@ -10990,7 +11180,7 @@ ${(() => {
 
     ${((b >= 1 && landing.dailyQuestionCta) || (pathEnabled && landing.pathCta)) ? `
       <div class="wt-landing-followup">
-        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="wt-text-action" data-action="path-open"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.pathCta)}</button>` : ''}
+        ${(pathEnabled && landing.pathCta) ? `<button type="button" class="${pathStarted ? 'wt-btn wt-btn--secondary wt-landing-path-continue' : 'wt-text-action'}" data-action="${pathStarted ? 'path-continue' : 'path-open'}"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(pathLabel)}</button>` : ''}
         ${(b >= 1 && landing.dailyQuestionCta) ? `<button type="button" class="wt-text-action" data-action="open-daily-question"${Number(ui._runtime?.contentTotal) > 0 ? '' : ' disabled'}>${escapeHtml(landing.dailyQuestionCta)}</button>` : ''}
       </div>
     ` : ''}
@@ -11208,20 +11398,76 @@ ${(() => {
     if (lessonAccess(ui, found.lesson, found.index, progress, helpers) !== 'ok') {
       return goHome(ui);
     }
+    const saved = savedLesson(ui, progress, found.lesson);
+    const answers = saved ? saved.answers.map((a) => ({ id: a.id, picked: a.picked, isCorrect: a.isCorrect })) : [];
     ui._path = {
       view: 'quiz',
       kind: 'lesson',
       level: found.lesson.level,
       lessonId: found.lesson.id,
       ids: found.lesson.itemIds.slice(),
-      index: 0,
-      answers: [],
+      index: answers.length,
+      answers,
       feedback: null
     };
-    track(ui, 'lesson_start', { level: found.lesson.level, lesson: found.lesson.id });
+    track(ui, 'lesson_start', {
+      level: found.lesson.level,
+      lesson: found.lesson.id,
+      resumed: saved ? 'yes' : 'no'
+    });
     if (ui.state !== states().PATH) ui.setState(states().PATH);
-    else ui.render();
+    // Left on the last answer: the lesson only needs its result.
+    if (answers.length >= ui._path.ids.length) {
+      finishLesson(ui);
+    } else {
+      ui.render();
+    }
     scrollTop();
+  }
+
+  // The answers of this lesson saved when it was left midway, or null.
+  // A saved lesson whose questions no longer match is dropped.
+  function savedLesson(ui, progress, lesson) {
+    const cur = progress && progress.current;
+    if (!cur || cur.lessonId !== lesson.id) return null;
+    const same =
+      Array.isArray(cur.ids) &&
+      cur.ids.length === lesson.itemIds.length &&
+      cur.ids.every((id, i) => Number(id) === Number(lesson.itemIds[i]));
+    if (!same) {
+      clearCurrent(ui);
+      return null;
+    }
+    return Array.isArray(cur.answers) && cur.answers.length > 0 ? cur : null;
+  }
+
+  function clearCurrent(ui) {
+    try {
+      if (ui.storage && typeof ui.storage.clearLearningPathCurrent === 'function') {
+        ui.storage.clearLearningPathCurrent();
+      }
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  // "Continue": the lesson left midway, else the next lesson to do. When the
+  // next step is an exam or needs full access, the path page shows it.
+  function continuePath(ui, helpers) {
+    const progress = getProgress(ui);
+    const cur = progress.current;
+    const fromSaved = cur ? findLesson(ui, cur.lessonId) : null;
+    if (fromSaved && lessonAccess(ui, fromSaved.lesson, fromSaved.index, progress, helpers) === 'ok') {
+      return startLesson(ui, fromSaved.lesson.id, helpers);
+    }
+    const step = Logic.nextStep(getItems(ui), progress, getCfg(ui));
+    if (step && step.kind === 'lesson') {
+      const found = findLesson(ui, step.lessonId);
+      if (found && lessonAccess(ui, found.lesson, found.index, progress, helpers) === 'ok') {
+        return startLesson(ui, found.lesson.id, helpers);
+      }
+    }
+    return open(ui);
   }
 
   function startExam(ui, levelKey, helpers) {
@@ -11268,6 +11514,14 @@ ${(() => {
     if (p.kind === 'lesson') {
       p.feedback = { id, picked, isCorrect };
       playSound(isCorrect ? 'correct' : 'wrong');
+      // Keep the lesson so far, so leaving does not lose it.
+      try {
+        if (ui.storage && typeof ui.storage.saveLearningPathCurrent === 'function') {
+          ui.storage.saveLearningPathCurrent({ lessonId: p.lessonId, ids: p.ids, answers: p.answers });
+        }
+      } catch (_) {
+        /* silent */
+      }
     } else {
       p.index += 1;
       if (p.index >= p.ids.length) finishExam(ui);
@@ -11367,9 +11621,10 @@ ${(() => {
 
   function leave(ui) {
     const p = ui._path;
-    if (p && p.view === 'quiz' && Array.isArray(p.answers) && p.answers.length > 0) {
+    // A lesson is kept and can be resumed; only an exam is lost when left.
+    if (p && p.view === 'quiz' && p.kind === 'exam' && Array.isArray(p.answers) && p.answers.length > 0) {
       const msg = String(getWording(ui).leaveConfirm || '').trim();
-      if (msg && typeof confirm === 'function' && !confirm(msg)) return;
+      if (msg && typeof window.confirm === 'function' && !window.confirm(msg)) return;
     }
     goHome(ui);
   }
@@ -11389,6 +11644,9 @@ ${(() => {
     switch (action) {
       case 'path-open':
         open(ui);
+        return true;
+      case 'path-continue':
+        continuePath(ui, helpers);
         return true;
       case 'path-home':
         leave(ui);
@@ -11426,7 +11684,7 @@ ${(() => {
     return `<span class="wt-path-stars" aria-hidden="true">${visible}</span><span class="sr-only">${esc(fill(w.starsLabelTemplate, { stars: n }))}</span>`;
   }
 
-  function renderLessonRow(ui, h, lesson, progress, access) {
+  function renderLessonRow(ui, h, lesson, progress, access, isNext) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
     const title = `<span class="wt-path-lesson__title">${esc(lessonTitle(w, lesson))}</span>`;
@@ -11444,9 +11702,17 @@ ${(() => {
     const played = !!(done && done.completedAt > 0);
     const total = played ? done.total || lesson.itemIds.length : lesson.itemIds.length;
     const stars = played ? Logic.lessonStars(done.bestCorrect, total, getCfg(ui)) : 0;
+    const cur = progress.current;
+    const resumeAt =
+      cur && cur.lessonId === lesson.id && cur.ids.length === lesson.itemIds.length
+        ? cur.answers.length
+        : 0;
     let meta = '';
     let state = '';
-    if (!played) {
+    if (resumeAt > 0) {
+      state = ' is-resume';
+      meta = esc(fill(w.resumeTemplate, { n: resumeAt, total: lesson.itemIds.length }));
+    } else if (!played) {
       meta = esc(fill(w.lessonSizeTemplate, { count: lesson.itemIds.length }));
     } else if (stars >= 2) {
       state = ' is-done';
@@ -11455,14 +11721,34 @@ ${(() => {
       state = ' is-redo';
       meta = esc(fill(w.lessonRedoTemplate, { correct: done.bestCorrect, total }));
     }
+    if (isNext) {
+      state += ' is-next';
+      meta = `<span class="wt-path-lesson__badge">${esc(String(w.nextBadge || ''))}</span> ${meta}`;
+    }
     return `
       <li>
-        <button type="button" class="wt-path-lesson${state}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}">
+        <button type="button" class="wt-path-lesson${state}" data-action="path-start-lesson" data-path-lesson="${esc(lesson.id)}"${isNext ? ' aria-current="step"' : ''}>
           ${title}
           <span class="wt-path-lesson__meta">${meta}</span>
         </button>
       </li>
     `;
+  }
+
+  function levelProgressHtml(w, esc, lessons, progress, cfg) {
+    const lp = Logic.levelLessonProgress(lessons, progress, cfg);
+    if (!lp.total) return { html: '', nextId: '' };
+    const pct = Math.round((lp.done / lp.total) * 100);
+    const label = fill(w.progressTemplate, { done: lp.done, total: lp.total });
+    return {
+      nextId: lp.nextId,
+      html: `
+        <span class="wt-path-level__progress">
+          <span class="wt-progress" role="img" aria-label="${esc(label)}"><span class="wt-progress__fill" style="width:${pct}%"></span></span>
+          <span class="wt-path-level__count" aria-hidden="true">${esc(label)}</span>
+        </span>
+      `
+    };
   }
 
   function renderHome(ui, h) {
@@ -11489,13 +11775,19 @@ ${(() => {
       const levelProgress = (progress.levels && progress.levels[key]) || null;
 
       let bodyHtml = '';
+      let progressHtml = '';
       if (access === 'locked') {
         const prev = Logic.LEVEL_KEYS[index - 1] || '';
         bodyHtml = `<p class="wt-path-level__note">${esc(fill(w.lockedTemplate, { level: levelName(w, prev) }))}</p>`;
       } else if (access === 'full-access') {
         const lessons = Logic.getLessons(items, key, cfg);
+        const lp = levelProgressHtml(w, esc, lessons, progress, cfg);
+        progressHtml = lp.html;
         const lessonsHtml = lessons
-          .map((lesson, i) => renderLessonRow(ui, h, lesson, progress, lessonAccess(ui, lesson, i, progress, h)))
+          .map((lesson, i) => {
+            const a = lessonAccess(ui, lesson, i, progress, h);
+            return renderLessonRow(ui, h, lesson, progress, a, a === 'ok' && lesson.id === lp.nextId);
+          })
           .join('');
         bodyHtml = `
           <p class="wt-path-level__label">${esc(String(w.lessonsLabel || ''))}</p>
@@ -11505,8 +11797,10 @@ ${(() => {
         `;
       } else {
         const lessons = Logic.getLessons(items, key, cfg);
+        const lp = levelProgressHtml(w, esc, lessons, progress, cfg);
+        progressHtml = lp.html;
         const lessonsHtml = lessons
-          .map((lesson) => renderLessonRow(ui, h, lesson, progress, 'ok'))
+          .map((lesson) => renderLessonRow(ui, h, lesson, progress, 'ok', !passed && lesson.id === lp.nextId))
           .join('');
 
         const examSize = Math.min(
@@ -11541,6 +11835,7 @@ ${(() => {
             <span class="wt-path-level__name">${esc(`${index + 1}. ${name}`)}</span>
             ${badge}
             <span class="wt-path-level__line">${esc(line)}</span>
+            ${progressHtml}
           </summary>
           <div class="wt-path-level__body">${bodyHtml}</div>
         </details>
@@ -11575,7 +11870,8 @@ ${(() => {
       diagram = window.WT_Court && item.diagram !== false
         ? window.WT_Court.svgFor(
             h.extractTagsFromItem(item),
-            String(document.documentElement.lang || '').slice(0, 2)
+            String(document.documentElement.lang || '').slice(0, 2),
+            item.diagram
           )
         : '';
     } catch (_) {
@@ -14361,8 +14657,11 @@ ${(() => {
       kitchen: 'Court diagram: the non-volley zone (kitchen) is highlighted',
       serving: 'Court diagram: the serve goes diagonally to the opposite service court',
       lines: 'Court diagram: a ball touching a line is in',
-      faults: 'Court diagram: the net and the kitchen lines are highlighted',
+      faults: 'Court diagram: the rally stops at the fault',
       scoring: 'Scoreboard example: server score, receiver score, server number',
+      'scoring-singles': 'Singles scoreboard example: server score, receiver score',
+      ball: 'Drawing of a pickleball ball with its holes',
+      paddle: 'Drawing of a pickleball paddle: hitting surface, edge and handle',
       court: 'Court diagram: 20 feet wide, 44 feet long, kitchen 7 feet',
       rally: 'Court diagram: a rally across the net',
       changes: 'Court diagram: 2026 rule changes'
@@ -14371,8 +14670,11 @@ ${(() => {
       kitchen: 'Schéma du terrain : la zone de non-volée (cuisine) est en surbrillance',
       serving: 'Schéma du terrain : le service va en diagonale vers le carré de service opposé',
       lines: 'Schéma du terrain : une balle qui touche une ligne est bonne',
-      faults: 'Schéma du terrain : le filet et les lignes de la cuisine sont en surbrillance',
+      faults: "Schéma du terrain : l'échange s'arrête sur la faute",
       scoring: 'Exemple de tableau de score : score du serveur, du relanceur, numéro du serveur',
+      'scoring-singles': 'Exemple de score en simple : score du serveur, du relanceur',
+      ball: 'Dessin d\'une balle de pickleball avec ses trous',
+      paddle: 'Dessin d\'une raquette de pickleball : surface de frappe, bord et manche',
       court: 'Schéma du terrain : 6,10 m de large, 13,40 m de long, cuisine 2,13 m',
       rally: 'Schéma du terrain : un échange par-dessus le filet',
       changes: 'Schéma du terrain : changements de règles 2026'
@@ -14421,13 +14723,30 @@ ${(() => {
           `<rect x="10" y="5" width="100" height="220" fill="none" stroke="${HI}" stroke-width="4"/>` +
           ball(110, 60)
       }),
+    // The rally path ends on a cross: play stops at the fault.
     faults: () =>
       base({
         over:
-          `<line x1="4" y1="115" x2="116" y2="115" stroke="${HI}" stroke-width="4"/>` +
-          `<line x1="10" y1="80" x2="110" y2="80" stroke="${HI}" stroke-width="4"/>` +
-          `<line x1="10" y1="150" x2="110" y2="150" stroke="${HI}" stroke-width="4"/>`
+          `<path d="M38 205 L84 40" stroke="${HI}" stroke-width="3" stroke-dasharray="6 4" fill="none"/>` +
+          ball(84, 40) +
+          `<g stroke="#ef4444" stroke-width="5" stroke-linecap="round">` +
+          `<line x1="70" y1="58" x2="98" y2="86"/><line x1="98" y1="58" x2="70" y2="86"/></g>`
       }),
+    ball: () =>
+      `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
+      `<circle cx="60" cy="115" r="46" fill="#d9f03c" stroke="#fff" stroke-width="2"/>` +
+      `<g fill="#15803d">` +
+      [
+        [60, 85], [60, 145], [30, 115], [90, 115], [60, 115],
+        [40, 95], [80, 95], [40, 135], [80, 135]
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`)
+        .join('') +
+      `</g>`,
+    paddle: () =>
+      `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
+      `<rect x="22" y="20" width="76" height="120" rx="30" fill="${COURT}" stroke="${HI}" stroke-width="5"/>` +
+      `<rect x="51" y="138" width="18" height="74" rx="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>`,
     court: () =>
       base({
         over:
@@ -14448,12 +14767,19 @@ ${(() => {
       })
   };
 
-  function scoreboard() {
+  // Doubles: three numbers. Singles: two numbers (no server number).
+  const SCORE_CAPTIONS = {
+    en: { doubles: 'server · receiver · #', singles: 'server · receiver' },
+    fr: { doubles: 'serveur · relanceur · n°', singles: 'serveur · relanceur' }
+  };
+
+  function scoreboard(lang, singles) {
+    const captions = SCORE_CAPTIONS[lang === 'fr' ? 'fr' : 'en'];
     return (
       `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
       `<rect x="8" y="70" width="104" height="80" rx="8" fill="#0f172a"/>` +
-      `<text x="60" y="118" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">7-4-2</text>` +
-      `<text x="60" y="140" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">server · receiver · #</text>`
+      `<text x="60" y="118" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">${singles ? '7-4' : '7-4-2'}</text>` +
+      `<text x="60" y="140" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">${singles ? captions.singles : captions.doubles}</text>`
     );
   }
 
@@ -14465,18 +14791,31 @@ ${(() => {
     return '';
   }
 
-  function svgFor(tags, lang) {
-    const topic = topicFor(tags);
+  const TOPICS = Object.keys(LABELS.en);
+
+  // `override`: a question can name its drawing ("diagram": "ball") when the
+  // one from its tags would not match it, e.g. a ball question in the
+  // "Court & Equipment" theme. A singles-only score question gets the
+  // two-number scoreboard.
+  function svgFor(tags, lang, override) {
+    let topic = typeof override === 'string' && TOPICS.includes(override) ? override : topicFor(tags);
     if (!topic) return '';
+    if (topic === 'scoring') {
+      const list = Array.isArray(tags) ? tags.map(String) : [];
+      if (list.includes('Singles') && !list.includes('Doubles')) topic = 'scoring-singles';
+    }
     const labels = LABELS[lang === 'fr' ? 'fr' : 'en'];
-    const body = topic === 'scoring' ? scoreboard() : DRAW[topic]();
+    const body =
+      topic === 'scoring' || topic === 'scoring-singles'
+        ? scoreboard(lang, topic === 'scoring-singles')
+        : DRAW[topic]();
     return (
       `<svg class="wt-court-diagram" data-topic="${topic}" viewBox="0 0 120 230" role="img" ` +
       `aria-label="${labels[topic]}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
     );
   }
 
-  window.WT_Court = { topicFor, svgFor, TOPIC_BY_TAG };
+  window.WT_Court = { topicFor, svgFor, TOPIC_BY_TAG, TOPICS };
 })();
 
 /* ===== score-card.js ===== */
@@ -26288,11 +26627,13 @@ ${questionAudioHtml}
       let courtDiagramHtml = '';
       try {
         // An item can opt out with "diagram": false (e.g. serve-motion rules,
-        // where the serve-direction drawing would be misleading).
+        // where the serve-direction drawing would be misleading), or name its own
+        // drawing, e.g. "diagram": "ball" for a ball question.
         courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
-              String(document.documentElement.lang || '').slice(0, 2)
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
             )
           : '';
       } catch (_) {

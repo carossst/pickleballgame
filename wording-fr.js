@@ -213,6 +213,7 @@
 
     landing: {
       pathCta: 'Apprendre les règles en 3 niveaux',
+      pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
       dailyQuestionReady: 'Une question et son explication. Sans utiliser de partie.',
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
@@ -1232,6 +1233,9 @@ Merci !`
       lessonDoneTemplate: '{correct}/{total}',
       lessonRedoTemplate: 'À refaire · {correct}/{total}',
       lessonPaidLabel: 'Accès complet',
+      progressTemplate: 'Leçons réussies : {done} sur {total}',
+      nextBadge: 'À suivre',
+      resumeTemplate: 'Reprendre · {n}/{total}',
       starsLabelTemplate: 'Étoiles : {stars} sur 3',
       examTitle: 'Examen du niveau',
       examLineTemplate:
@@ -1281,7 +1285,7 @@ Merci !`
       ruleLabel: 'Règle',
       next: 'Suivant',
       seeResult: 'Voir mon résultat',
-      leaveConfirm: 'Quitter maintenant ? Cette leçon ou cet examen ne comptera pas.',
+      leaveConfirm: "Quitter l'examen maintenant ? Il ne comptera pas.",
       lessonPerfectTitle: 'Leçon parfaite',
       lessonPassTitle: 'Leçon réussie',
       lessonRedoTitle: 'Presque',

@@ -1046,6 +1046,7 @@
     {
       "id": 51,
       "correctAnswer": false,
+      "diagram": "scoring-singles",
       "tags": [
         "Score & Readiness",
         "Easy",
@@ -1423,6 +1424,7 @@
     {
       "id": 70,
       "correctAnswer": false,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1443,6 +1445,7 @@
     {
       "id": 71,
       "correctAnswer": false,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Easy",
@@ -1503,6 +1506,7 @@
     {
       "id": 74,
       "correctAnswer": false,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1523,6 +1527,7 @@
     {
       "id": 75,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1543,6 +1548,7 @@
     {
       "id": 76,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1563,6 +1569,7 @@
     {
       "id": 77,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1643,6 +1650,7 @@
     {
       "id": 81,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1703,6 +1711,7 @@
     {
       "id": 84,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1763,6 +1772,7 @@
     {
       "id": 87,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1783,6 +1793,7 @@
     {
       "id": 88,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1803,6 +1814,7 @@
     {
       "id": 89,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1823,6 +1835,7 @@
     {
       "id": 90,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1843,6 +1856,7 @@
     {
       "id": 91,
       "correctAnswer": true,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1863,6 +1877,7 @@
     {
       "id": 92,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1883,6 +1898,7 @@
     {
       "id": 93,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1903,6 +1919,7 @@
     {
       "id": 94,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1923,6 +1940,7 @@
     {
       "id": 95,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Hard",
@@ -1943,6 +1961,7 @@
     {
       "id": 96,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1963,6 +1982,7 @@
     {
       "id": 97,
       "correctAnswer": true,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -1983,6 +2003,7 @@
     {
       "id": 98,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -2003,6 +2024,7 @@
     {
       "id": 99,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -2023,6 +2045,7 @@
     {
       "id": 100,
       "correctAnswer": false,
+      "diagram": "paddle",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -2043,6 +2066,7 @@
     {
       "id": 101,
       "correctAnswer": false,
+      "diagram": "ball",
       "tags": [
         "Court & Equipment",
         "Intermediate",
@@ -2502,6 +2526,7 @@
     {
       "id": 124,
       "correctAnswer": true,
+      "diagram": "kitchen",
       "tags": [
         "Faults & Dead Ball",
         "Intermediate",
