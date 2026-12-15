@@ -142,7 +142,7 @@ These rules are now part of the working contract for Pickleball.
 The source files remain modular for maintenance, while production entry pages use generated assets:
 
 - Edit the numbered UI sources in `ui/`. They share a single scope and are assembled into `ui.js` by `npm run generate:ui`.
-- `npm run generate:bundle` assembles `ui.js` and then builds `app.bundle.js` from the ordered browser scripts.
+- `npm run generate:bundle` assembles `ui.js` and then builds a minified `app.bundle.js` from the ordered browser scripts (needs `npm ci` once, for `esbuild`).
 - `style.css` is generated from the modular files under `styles/` with `npm run generate:css`
 - `npm run build:assets` regenerates all three files.
 - CI fails if any generated asset is stale.
