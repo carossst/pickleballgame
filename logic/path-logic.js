@@ -43,7 +43,9 @@
     lessonMin: 5,
     lessonMax: 10,
     examSize: 20,
-    passRatio: 0.8
+    passRatio: 0.8,
+    lessonPassRatio: 0.7,
+    freeLessonsPerLevel: 1
   });
 
   function toInt(n, fallback) {
@@ -65,7 +67,25 @@
       Number.isFinite(rawRatio) && rawRatio > 0 && rawRatio <= 1
         ? rawRatio
         : DEFAULTS.passRatio;
-    return { lessonMin, lessonMax, examSize, passRatio };
+    const rawLessonRatio = Number(o.lessonPassRatio);
+    const lessonPassRatio =
+      Number.isFinite(rawLessonRatio) &&
+      rawLessonRatio > 0 &&
+      rawLessonRatio <= 1
+        ? rawLessonRatio
+        : DEFAULTS.lessonPassRatio;
+    const freeLessonsPerLevel = Math.max(
+      0,
+      toInt(o.freeLessonsPerLevel, DEFAULTS.freeLessonsPerLevel)
+    );
+    return {
+      lessonMin,
+      lessonMax,
+      examSize,
+      passRatio,
+      lessonPassRatio,
+      freeLessonsPerLevel
+    };
   }
 
   function getLevel(levelKey) {
@@ -135,6 +155,33 @@
     return out;
   }
 
+  // Question order inside a lesson: open with a "True" question (a first
+  // "False" feels like a trap), then alternate so that no answer comes three
+  // times in a row while the other one is still left. Items keep their id order
+  // within each answer. Lists without true/false answers keep their order.
+  function balanceAnswers(list) {
+    const trues = list.filter((it) => it && it.correctAnswer === true);
+    const falses = list.filter((it) => it && it.correctAnswer === false);
+    if (!trues.length || !falses.length) return list.slice();
+    if (trues.length + falses.length !== list.length) return list.slice();
+
+    const out = [trues.shift()];
+    while (trues.length || falses.length) {
+      const last = out[out.length - 1].correctAnswer;
+      const prev = out.length > 1 ? out[out.length - 2].correctAnswer : null;
+      const sameRun = prev === last;
+      let pickTrue;
+      if (!trues.length) pickTrue = false;
+      else if (!falses.length) pickTrue = true;
+      else if (sameRun) pickTrue = !last;
+      else if (trues.length !== falses.length)
+        pickTrue = trues.length > falses.length;
+      else pickTrue = !last;
+      out.push(pickTrue ? trues.shift() : falses.shift());
+    }
+    return out;
+  }
+
   // Lessons of one level: one theme per lesson, small themes merged into a
   // "Mixed" lesson, big themes split evenly. Deterministic (sorted by id).
   function getLessons(items, levelKey, opts) {
@@ -193,7 +240,7 @@
           theme: group.theme,
           part: parts.length > 1 ? index + 1 : 0,
           parts: parts.length > 1 ? parts.length : 0,
-          itemIds: part.map(itemId)
+          itemIds: balanceAnswers(part).map(itemId)
         });
       });
     }
@@ -248,6 +295,31 @@
     return freeLevels.map(String).includes(String(levelKey || ''));
   }
 
+  // A level that is not free still lets everyone try its first lesson(s).
+  function isLessonFree(levelKey, lessonIndex, opts) {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    if (isLevelFree(levelKey, o.freeLevels)) return true;
+    const index = toInt(lessonIndex, -1);
+    return index >= 0 && index < readOptions(o).freeLessonsPerLevel;
+  }
+
+  // Lesson result: 3 stars all right, 2 stars at the lesson pass mark,
+  // 1 star below it (the lesson is worth redoing). 0 when nothing was played.
+  function lessonPassMark(total, opts) {
+    const o = readOptions(opts);
+    const t = Math.max(0, toInt(total, 0));
+    return Math.ceil(t * o.lessonPassRatio - 1e-9);
+  }
+
+  function lessonStars(correct, total, opts) {
+    const t = Math.max(0, toInt(total, 0));
+    if (t === 0) return 0;
+    const c = Math.min(t, Math.max(0, toInt(correct, 0)));
+    if (c === t) return 3;
+    if (c >= lessonPassMark(t, opts)) return 2;
+    return 1;
+  }
+
   function countPassedLevels(progress) {
     return LEVEL_KEYS.filter((key) => isLevelPassed(progress, key)).length;
   }
@@ -269,6 +341,10 @@
     isLevelPassed,
     isLevelUnlocked,
     isLevelFree,
+    isLessonFree,
+    lessonPassMark,
+    lessonStars,
+    balanceAnswers,
     countPassedLevels
   };
 });

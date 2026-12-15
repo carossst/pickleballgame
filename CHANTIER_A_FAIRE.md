@@ -103,7 +103,7 @@ Le jeu possède maintenant une boucle complète : découvrir, jouer, comprendre 
 4. **Contenu de la newsletter.** `NEWSLETTER_CONTENU.md` contient 11 questions sur la zone de non-volée tirées du règlement 2026 (aussi dans `drafts/kitchen-questions-draft.json`, non lues par le jeu), le format d'e-mail et un rythme (un e-mail par semaine au maximum). Les utiliser aussi en posts.
 5. **Rapid Fire, pistes non faites** : une vraie capsule à attraper, un boss à points doublés (le Worker ne valide pas les scores du Rapid Fire aujourd'hui, à revérifier avant), un son pour les vagues. Ne pas toucher à la vitesse.
 6. **Écran d'accueil : encore chargé ?** Après l'allègement, voir avec les chiffres s'il faut retirer d'autres blocs (défi du jour, classement, installation).
-7. ~~**Minification du bundle**~~ : fait le 14/12/2026 (version 4.3.74). `scripts/generate-app-bundle.mjs` minifie avec `esbuild` (espaces, commentaires, code mort ; noms de variables gardés). Les fichiers sources restent lisibles.
+7. ~~**Minification du bundle**~~ : fait le 15/12/2026 (version 4.3.77). `scripts/generate-app-bundle.mjs` minifie avec `esbuild` (espaces, commentaires, code mort ; noms de variables gardés). Les fichiers sources restent lisibles.
 8. **Poursuivre le découpage de `ui.js`** (5 fichiers sous `ui/`, de 1 200 à 3 000 lignes). Une extraction par PR, sans changement de comportement. Non prioritaire.
 
 ## Hors code (pour la propriétaire)

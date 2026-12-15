@@ -11,6 +11,9 @@ const {
   scoreExam,
   isLevelUnlocked,
   isLevelFree,
+  isLessonFree,
+  lessonStars,
+  balanceAnswers,
   countPassedLevels
 } = require('../logic/path-logic.js');
 
@@ -110,4 +113,62 @@ test('free levels come from config', () => {
   expect(isLevelFree('beginner', ['beginner'])).toBe(true);
   expect(isLevelFree('advanced', ['beginner'])).toBe(false);
   expect(isLevelFree('beginner', null)).toBe(false);
+});
+
+test('every lesson with a True question opens with one', () => {
+  const byId = new Map(items.map((it) => [Number(it.id), it]));
+  LEVEL_KEYS.forEach((key) => {
+    getLessons(items, key).forEach((lesson) => {
+      const answers = lesson.itemIds.map((id) => byId.get(id).correctAnswer);
+      if (answers.includes(true)) expect(answers[0]).toBe(true);
+    });
+  });
+});
+
+test('lessons avoid three same answers in a row while the other is left', () => {
+  const byId = new Map(items.map((it) => [Number(it.id), it]));
+  LEVEL_KEYS.forEach((key) => {
+    getLessons(items, key).forEach((lesson) => {
+      const answers = lesson.itemIds.map((id) => byId.get(id).correctAnswer);
+      for (let i = 2; i < answers.length; i += 1) {
+        const run =
+          answers[i] === answers[i - 1] && answers[i] === answers[i - 2];
+        if (run) {
+          expect(answers.slice(i).every((a) => a === answers[i])).toBe(true);
+        }
+      }
+    });
+  });
+});
+
+test('balancing keeps the same questions in a lesson', () => {
+  const list = [
+    { id: 1, correctAnswer: false },
+    { id: 2, correctAnswer: false },
+    { id: 3, correctAnswer: false },
+    { id: 4, correctAnswer: true },
+    { id: 5, correctAnswer: true }
+  ];
+  expect(balanceAnswers(list).map((it) => it.id)).toEqual([4, 1, 2, 5, 3]);
+  const noAnswers = [{ id: 7 }, { id: 8 }];
+  expect(balanceAnswers(noAnswers).map((it) => it.id)).toEqual([7, 8]);
+});
+
+test('the first lesson of a paid level is free to try', () => {
+  const cfg = { freeLevels: ['beginner'] };
+  expect(isLessonFree('beginner', 4, cfg)).toBe(true);
+  expect(isLessonFree('intermediate', 0, cfg)).toBe(true);
+  expect(isLessonFree('intermediate', 1, cfg)).toBe(false);
+  expect(isLessonFree('advanced', 0, { ...cfg, freeLessonsPerLevel: 0 })).toBe(
+    false
+  );
+});
+
+test('lesson stars: all right, pass mark, or to redo', () => {
+  expect(lessonStars(9, 9)).toBe(3);
+  expect(lessonStars(7, 9)).toBe(2);
+  expect(lessonStars(6, 9)).toBe(1);
+  expect(lessonStars(5, 7)).toBe(2);
+  expect(lessonStars(4, 7)).toBe(1);
+  expect(lessonStars(0, 0)).toBe(0);
 });

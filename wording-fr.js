@@ -1229,14 +1229,18 @@ Merci !`
       passedBadge: 'Réussi',
       lessonsLabel: 'Leçons',
       lessonSizeTemplate: '{count} questions',
-      lessonDoneTemplate: 'Terminée · {correct}/{total}',
+      lessonDoneTemplate: '{correct}/{total}',
+      lessonRedoTemplate: 'À refaire · {correct}/{total}',
+      lessonPaidLabel: 'Accès complet',
+      starsLabelTemplate: 'Étoiles : {stars} sur 3',
       examTitle: 'Examen du niveau',
       examLineTemplate:
         '{size} questions, réussi avec {needed} bonnes réponses. Sans chrono, sans vies.',
       examBestTemplate: 'Meilleur score : {correct}/{total}',
       examCta: 'Passer l’examen',
       lockedTemplate: 'Réussissez l’examen {level} pour ouvrir ce niveau.',
-      fullAccessLine: 'Inclus dans l’accès complet.',
+      fullAccessLine:
+        'La première leçon est offerte. Les autres leçons et l’examen du niveau sont inclus dans l’accès complet.',
       fullAccessCta: 'Voir l’accès complet',
       levels: {
         beginner: {
@@ -1278,12 +1282,19 @@ Merci !`
       next: 'Suivant',
       seeResult: 'Voir mon résultat',
       leaveConfirm: 'Quitter maintenant ? Cette leçon ou cet examen ne comptera pas.',
-      lessonDoneTitle: 'Leçon terminée',
+      lessonPerfectTitle: 'Leçon parfaite',
+      lessonPassTitle: 'Leçon réussie',
+      lessonRedoTitle: 'Presque',
       lessonDoneLineTemplate: 'Vous avez {correct} bonnes réponses sur {total}.',
+      lessonRedoLineTemplate:
+        'Vous avez {correct} bonnes réponses sur {total}. Refaites-la et visez {needed} pour la réussir.',
       nextLessonCta: 'Leçon suivante',
       retryLessonCta: 'Refaire cette leçon',
       examPassTitleTemplate: 'Niveau {level} réussi',
       examPassLineTemplate: '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert.',
+      examPassTryLineTemplate:
+        '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert, et sa première leçon est offerte.',
+      startLevelCtaTemplate: 'Commencer le niveau {level}',
       examPassLastLineTemplate:
         '{correct}/{total} bonnes réponses. Vous avez terminé les trois niveaux.',
       examFailTitle: 'Pas encore',
@@ -1291,6 +1302,8 @@ Merci !`
         '{correct}/{total} bonnes réponses. Il en faut {needed} pour réussir.',
       retakeExamCta: 'Repasser l’examen',
       reviewTitle: 'Vos erreurs',
+      reviewToggleTemplate: 'Voir mes {count} erreurs',
+      reviewToggleOne: 'Voir mon erreur',
       reviewNone: 'Aucune erreur. Bravo.',
       yourAnswerTemplate: 'Votre réponse : {answer}'
     },
