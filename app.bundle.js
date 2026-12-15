@@ -1725,6 +1725,7 @@
       tierPracticeAll: 'All fixed!',
       bonusChip: '+{bonus} bonus point{pluralS} from your streak',
       shareChallenge: 'Challenge a friend',
+      shareDailyResult: 'Share my daily result',
       nextGameTicketLine: 'Score {target} points to earn one Rapid Fire ticket.',
       title: '',
 
@@ -2022,6 +2023,18 @@ Try this one:
 {url}`,
       scoreChallengeWithBest: 'I scored {score}. Can you beat me?',
       scoreChallengeWithoutBest: "What's your best score so far?",
+
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Pickleball Rules Quiz daily challenge, {date}
+{result}
+{grid}
+
+Same questions for you:
+{url}`,
+      dailyCleared: 'Challenge cleared: {score} points (target {target}).',
+      dailyMissed: '{score} points, target {target}. Can you beat it?',
+      dailyRightMark: '🟩',
+      dailyWrongMark: '🟥',
 
       teaserTrap: "Looks obvious... until it isn't.",
       teaserTrue: 'Sometimes the obvious answer is right.',
@@ -3117,6 +3130,7 @@ Thanks!`
       tierPracticeAll: 'Toutes corrigées !',
       bonusChip: '+{bonus} point{pluralS} bonus grâce à votre série',
       shareChallenge: 'Défier un ami',
+      shareDailyResult: 'Partager mon résultat du jour',
       nextGameTicketLine: 'Marquez {target} points pour gagner un jeton Mode Rapide.',
 
       practiceCta: 'Revoir mes erreurs',
@@ -3340,6 +3354,18 @@ Essayez celle-ci :
 {url}`,
       scoreChallengeWithBest: 'J’ai fait {score}. Tu fais mieux ?',
       scoreChallengeWithoutBest: 'Tu veux essayer ?',
+
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Défi du jour Quiz Pickleball, {date}
+{result}
+{grid}
+
+Mêmes questions pour toi :
+{url}`,
+      dailyCleared: 'Défi réussi : {score} points (objectif {target}).',
+      dailyMissed: '{score} points, objectif {target}. Tu fais mieux ?',
+      dailyRightMark: '🟩',
+      dailyWrongMark: '🟥',
 
       teaserTrap: "Ça paraît évident... jusqu'à ce que non.",
       teaserTrue: 'Parfois la réponse évidente est la bonne.',
@@ -10009,12 +10035,21 @@ Merci !`
           <button type="button" class="wt-btn wt-btn--secondary" data-action="open-newsletter">${escapeHtml(String(newsletterW.landingCta || newsletterW.link))}</button>
         </div>`
       : "";
-    const challengeLabel = String(end.shareChallenge || focusedShareLabel || "").trim();
+    // Daily challenge run: the share sends a short result (score, target, right/wrong
+    // squares, link to the same questions), so the button says so on every end screen.
+    const isDailyRun = !!(isRun && String(lastRun.challengeKind || "") === "DAILY");
+    const dailyShareLabel = isDailyRun ? String(end.shareDailyResult || "").trim() : "";
+    const challengeLabel = String(dailyShareLabel || end.shareChallenge || focusedShareLabel || "").trim();
     const focusedShareHtml = (focusedRunEnd && shareEnabled && challengeLabel)
       ? `<div class="wt-end-sharerow">
           <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(challengeLabel)}</button>
           ${(scoreFP > 0 && shareCardLabel) ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="share-card" data-score="${scoreFP}">${escapeHtml(shareCardLabel)}</button>` : ``}
           ${shareExtrasOk && focusedInstagramLabel ? `<a class="wt-btn wt-btn--secondary" href="${focusedInstagramHref}">${escapeHtml(focusedInstagramLabel)}</a>` : ``}
+        </div>`
+      : "";
+    const dailyShareHtml = (!focusedRunEnd && isDailyRun && shareEnabled && dailyShareLabel)
+      ? `<div class="wt-end-sharerow">
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="${focusedShareCanNative ? "share-native" : "copy-share"}">${escapeHtml(dailyShareLabel)}</button>
         </div>`
       : "";
 
@@ -10160,6 +10195,7 @@ Merci !`
     <span class="wt-end-ticketgoal__track" aria-hidden="true">${Array.from({ length: Math.min(8, Math.max(1, dailyTargetScore)) }, (_, i) => `<i class="${i === Math.min(8, Math.max(1, dailyTargetScore)) - 1 ? "is-goal" : ""}"></i>`).join("")}</span>
   </div>` : ``}
   ${focusedShareHtml}
+  ${dailyShareHtml}
   ${shareCardOnlyHtml}
   ${rulesGuideEndBlock}
   ${newsletterLinkHtml}
@@ -11942,6 +11978,15 @@ ${(() => {
       funFact = "";
     }
 
+    // Daily challenge: a short result with no answer in it, like a daily word game.
+    // Everyone gets the same questions that day, and the link replays them.
+    const dailyText = buildDailyResultText(share, lastRun, url, clampInt);
+    if (dailyText) {
+      ui._runtime = ui._runtime || {};
+      ui._runtime.lastShareText = dailyText;
+      return dailyText;
+    }
+
     const template = String(share.template || "").trim();
     if (!template) return "";
 
@@ -11959,6 +12004,52 @@ ${(() => {
     ui._runtime.lastShareText = text;
 
     return text;
+  }
+
+  function formatDayKey(dayKey) {
+    const key = String(dayKey || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return "";
+    try {
+      const locale = window.WT_I18N && typeof window.WT_I18N.getLocale === "function"
+        ? String(window.WT_I18N.getLocale() || "").trim() || "en"
+        : "en";
+      // The day key is a UTC date, shared by every player: format it in UTC too.
+      return new Date(`${key}T12:00:00Z`).toLocaleDateString(locale, {
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+      });
+    } catch (_) {
+      return key;
+    }
+  }
+
+  function buildDailyResultText(share, lastRun, url, clampInt) {
+    const run = lastRun || {};
+    if (String(run.challengeKind || "") !== "DAILY") return "";
+    const template = String(share.dailyTemplate || "").trim();
+    const target = clampInt(run.dailyTargetScore, 0, 99999);
+    if (!template || target <= 0) return "";
+
+    const score = clampInt(run.scoreFP, 0, 99999);
+    const cleared = run.dailyChallengeCompleted === true;
+    const resultTpl = String(cleared ? share.dailyCleared : share.dailyMissed || "").trim();
+    const result = resultTpl
+      .replaceAll("{score}", String(score))
+      .replaceAll("{target}", String(target));
+
+    const outcomes = Array.isArray(run.outcomes) ? run.outcomes.slice(0, 30) : [];
+    const right = String(share.dailyRightMark || "").trim();
+    const wrong = String(share.dailyWrongMark || "").trim();
+    const grid = (right && wrong) ? outcomes.map((ok) => (ok === true ? right : wrong)).join("") : "";
+
+    return template
+      .replaceAll("{date}", formatDayKey(run.dailyTicketDayKey))
+      .replaceAll("{result}", result)
+      .replaceAll("{grid}", grid)
+      .replaceAll("{url}", url)
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
   }
 
   async function copy(ui, helpers) {
@@ -12039,6 +12130,7 @@ ${(() => {
 
   window.WT_UI_Share = {
     getShareText,
+    buildDailyResultText,
     copy,
     sendEmail,
     shareNative
@@ -22686,6 +22778,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       outcomes: Array.isArray(this._runtime.runOutcomes)
         ? this._runtime.runOutcomes.slice()
         : [],
+      // DAILY or FRIEND when the run used a fixed deck; read by the share text.
+      challengeKind: mode === MODES.RUN ? String(this._runtime?.challengeKind || '') : '',
       poolCompleteCelebration: !!this._runtime?.poolCompleteCelebrationPending,
       levelProgress
     };
