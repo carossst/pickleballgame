@@ -135,6 +135,7 @@
         'Impossible de charger les données du jeu. Vérifiez votre connexion puis actualisez la page.',
       momentumAria: 'Progression vers les points doubles {filled}/{segments}',
       doublePoints: 'Points doubles actifs jusqu’à la prochaine erreur',
+      momentumHint: '{n} bonnes réponses de suite = points doubles',
       comboSummary: '{correct} bonnes réponses · {bonus} points bonus',
       comboRule: '4 bonnes réponses de suite activent les points doubles jusqu’à la prochaine erreur.'
     },

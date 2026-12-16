@@ -179,5 +179,142 @@
     );
   }
 
-  window.WT_Court = { topicFor, svgFor, TOPIC_BY_TAG, TOPICS };
+  // ---- Question art -------------------------------------------------------
+  // A neutral picture shown above the statement while the player thinks. It
+  // names the theme and shows where on the court it happens, with no arrow,
+  // number or "in/out" mark, so it never hints at the answer.
+  const ART_TOPIC_BY_TAG = [
+    ['Non-Volley Zone', 'kitchen'],
+    ['Serving Rules', 'serving'],
+    ['Line Calls', 'lines'],
+    ['Faults & Dead Ball', 'faults'],
+    ['Score & Readiness', 'scoring'],
+    ['The Net', 'net'],
+    ['Rally Situations', 'rally'],
+    ['Court & Equipment', 'court'],
+    ['Player Conduct & Apparel', 'conduct'],
+    ['2026 Changes', 'changes']
+  ];
+
+  const ART_LABELS = {
+    en: {
+      kitchen: 'The kitchen',
+      serving: 'Serving',
+      lines: 'Line calls',
+      faults: 'Faults',
+      scoring: 'Score',
+      net: 'The net',
+      rally: 'The rally',
+      court: 'Court and equipment',
+      conduct: 'Player conduct',
+      changes: '2026 changes',
+      ball: 'The ball',
+      paddle: 'The paddle',
+      rules: 'Rules'
+    },
+    fr: {
+      kitchen: 'La cuisine',
+      serving: 'Le service',
+      lines: 'Les lignes',
+      faults: 'Les fautes',
+      scoring: 'Le score',
+      net: 'Le filet',
+      rally: "L'échange",
+      court: 'Terrain et matériel',
+      conduct: 'Comportement',
+      changes: 'Changements 2026',
+      ball: 'La balle',
+      paddle: 'La raquette',
+      rules: 'Règles'
+    }
+  };
+
+  // Side view of the court, lying flat: 5 units per foot, court x 5..225,
+  // y 10..110, net at x 115, kitchen lines at x 80 and 150.
+  function flatCourt(opts) {
+    const o = opts || {};
+    const lineColor = o.lines ? HI : LINE;
+    const netColor = o.net ? HI : LINE;
+    return (
+      `<rect x="0" y="0" width="230" height="120" rx="10" fill="#15803d"/>` +
+      `<rect x="5" y="10" width="220" height="100" fill="${COURT}"/>` +
+      (o.kitchen
+        ? `<rect x="80" y="10" width="70" height="100" fill="#facc15" opacity="0.92"/>`
+        : '') +
+      `<g stroke="${lineColor}" stroke-width="${o.lines ? 3 : 2}" fill="none">` +
+      `<rect x="5" y="10" width="220" height="100"/>` +
+      `<line x1="80" y1="10" x2="80" y2="110"/><line x1="150" y1="10" x2="150" y2="110"/>` +
+      `<line x1="5" y1="60" x2="80" y2="60"/><line x1="150" y1="60" x2="225" y2="60"/></g>` +
+      `<line x1="115" y1="3" x2="115" y2="117" stroke="${netColor}" stroke-width="${o.net ? 5 : 3}" stroke-dasharray="4 3"/>` +
+      (o.over || '')
+    );
+  }
+
+  const ART = {
+    kitchen: () => flatCourt({ kitchen: true }),
+    serving: () => flatCourt({ over: ball(14, 86) }),
+    lines: () => flatCourt({ lines: true }),
+    faults: () => flatCourt({ net: true }),
+    net: () => flatCourt({ net: true }),
+    rally: () => flatCourt({ over: ball(115, 34) }),
+    court: () => flatCourt(),
+    conduct: () => flatCourt(),
+    rules: () => flatCourt(),
+    changes: () =>
+      flatCourt({
+        over: `<text x="115" y="72" fill="#fff" stroke="${COURT}" stroke-width="4" paint-order="stroke" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="30" text-anchor="middle">2026</text>`
+      }),
+    scoring: () =>
+      `<rect x="0" y="0" width="230" height="120" rx="10" fill="#15803d"/>` +
+      `<rect x="45" y="22" width="140" height="76" rx="10" fill="#0f172a"/>` +
+      `<text x="115" y="72" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="30" text-anchor="middle">? - ? - ?</text>`,
+    ball: () =>
+      `<rect x="0" y="0" width="230" height="120" rx="10" fill="#15803d"/>` +
+      `<circle cx="115" cy="60" r="42" fill="#d9f03c" stroke="#fff" stroke-width="2"/>` +
+      `<g fill="#15803d">` +
+      [[115, 32], [115, 88], [87, 60], [143, 60], [115, 60], [96, 41], [134, 41], [96, 79], [134, 79]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`)
+        .join('') +
+      `</g>`,
+    paddle: () =>
+      `<rect x="0" y="0" width="230" height="120" rx="10" fill="#15803d"/>` +
+      `<rect x="40" y="22" width="110" height="76" rx="28" fill="${COURT}" stroke="${HI}" stroke-width="5"/>` +
+      `<rect x="148" y="51" width="50" height="18" rx="6" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>`
+  };
+
+  const ART_TOPICS = Object.keys(ART);
+
+  function artTopicFor(tags, override) {
+    if (override === 'ball' || override === 'paddle') return override;
+    const list = Array.isArray(tags) ? tags.map(String) : [];
+    for (const [tag, topic] of ART_TOPIC_BY_TAG) {
+      if (list.includes(tag)) return topic;
+    }
+    return 'rules';
+  }
+
+  // Returns a <figure> with the picture and the theme name. The picture is
+  // decorative (the caption carries the meaning for screen readers).
+  function questionArt(tags, lang, override) {
+    const topic = artTopicFor(tags, override);
+    const draw = ART[topic] || ART.rules;
+    const labels = ART_LABELS[lang === 'fr' ? 'fr' : 'en'];
+    const label = labels[topic] || labels.rules;
+    return (
+      `<figure class="wt-q-art" data-topic="${topic}">` +
+      `<svg class="wt-q-art__img" viewBox="0 0 230 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${draw()}</svg>` +
+      `<figcaption class="wt-q-art__label">${label}</figcaption>` +
+      `</figure>`
+    );
+  }
+
+  window.WT_Court = {
+    topicFor,
+    svgFor,
+    TOPIC_BY_TAG,
+    TOPICS,
+    artTopicFor,
+    questionArt,
+    ART_TOPICS
+  };
 })();

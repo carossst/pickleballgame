@@ -133,6 +133,7 @@
         'Unable to load game data. Please check your connection and refresh.',
       momentumAria: 'Double points progress {filled}/{segments}',
       doublePoints: 'Double points active until your next mistake',
+      momentumHint: '{n} right in a row = double points',
       comboSummary: '{correct} correct answers · {bonus} bonus points',
       comboRule: '4 correct answers in a row unlock double points until your next mistake.'
     },

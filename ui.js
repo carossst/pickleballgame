@@ -11100,6 +11100,18 @@ UI.prototype.render = function () {
       momentumLevel
     );
 
+    // Plain words under the bar, so the ×2 goal is clear on a phone too
+    // (the rule used to live only in a hover tooltip).
+    const momentumActive =
+      !!momentumState && momentumState.streak >= momentumState.segments;
+    const momentumHintText = momentumState
+      ? momentumActive
+        ? String(wAll.system?.doublePoints || '').trim()
+        : fillTemplate(String(wAll.system?.momentumHint || '').trim(), {
+            n: momentumState.segments
+          })
+      : '';
+
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
@@ -11121,6 +11133,11 @@ UI.prototype.render = function () {
               : `<span class="wt-momentum__goal" aria-hidden="true">×2</span>`
           }
         </div>
+        ${
+          momentumHintText
+            ? `<p class="wt-momentum__hint${momentumActive ? ' wt-momentum__hint--on' : ''}">${escapeHtml(momentumHintText)}</p>`
+            : ''
+        }
       `
       : '';
 
@@ -11334,6 +11351,26 @@ UI.prototype.render = function () {
       ? ` aria-describedby="${questionPromptId}"`
       : '';
 
+    // Neutral theme picture above the statement (no hint at the answer).
+    // Not during feedback, which has its own explanatory drawing, nor in
+    // Rapid Fire, where the statement falls down a lane.
+    let questionArtHtml = '';
+    try {
+      questionArtHtml =
+        window.WT_Court &&
+        typeof window.WT_Court.questionArt === 'function' &&
+        modeNow !== 'BONUS' &&
+        this._runtime?.feedbackPending !== true
+          ? window.WT_Court.questionArt(
+              extractTagsFromItem(item),
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
+            )
+          : '';
+    } catch (_) {
+      questionArtHtml = '';
+    }
+
     const questionHtml = `
 
 
@@ -11347,6 +11384,7 @@ ${
     : ``
 }
 ${questionAudioHtml}
+${questionArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row">
     <span id="${questionTextId}" class="wt-term-word">${escapeHtml(questionText)}</span>

@@ -695,7 +695,23 @@
     const counter = fill(w.counterTemplate, { n: p.index + 1, total: p.ids.length });
     const pct = Math.round((p.index / Math.max(1, p.ids.length)) * 100);
 
+    // Neutral theme picture while the player thinks (same as the main game).
+    let artHtml = '';
+    try {
+      artHtml =
+        !p.feedback && window.WT_Court && typeof window.WT_Court.questionArt === 'function'
+          ? window.WT_Court.questionArt(
+              typeof h.extractTagsFromItem === 'function' ? h.extractTagsFromItem(item) : [],
+              String(document.documentElement.lang || '').slice(0, 2),
+              item.diagram
+            )
+          : '';
+    } catch (_) {
+      artHtml = '';
+    }
+
     const questionHtml = `
+      ${artHtml}
       <div class="wt-terms-box">
         <div class="wt-term-row"><span id="wt-question-text" class="wt-term-word">${esc(String(item.question || ''))}</span></div>
       </div>
