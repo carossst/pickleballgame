@@ -3640,7 +3640,7 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   color: rgb(var(--text));
 }
 
-.wt-home-lead {
+.wt-card--levels-home .wt-home-lead {
   margin: 0 auto var(--space-14);
   max-width: 34em;
   text-align: center;

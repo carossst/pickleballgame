@@ -760,7 +760,7 @@
           if (lv.access === "full-access") {
             status = lv.done > 0 ? `${String(landing.roadFullAccess || "")} · ${lessons}` : String(landing.roadFirstLessonFree || "");
           } else if (lv.free && !pathHome.premium && lv.done === 0) {
-            status = `${String(landing.roadFree || "")} · ${lessons}`;
+            status = lessons ? `${String(landing.roadFree || "")} · ${lessons}` : String(landing.roadFree || "");
           } else {
             status = lessons;
           }
@@ -779,7 +779,7 @@
       // Quiet links under the levels.
       const links = [];
       if (!runsExhausted && mainAction !== "start-run") {
-        links.push(`<button type="button" class="wt-text-action" data-action="start-run">${escapeHtml(String(landing.quickGameCta || ""))}</button>`);
+        links.push(`<button type="button" class="wt-text-action" data-action="start-run"${contentReady ? "" : " disabled"}>${escapeHtml(String(landing.quickGameCta || ""))}</button>`);
       }
       if (b >= 1 && landing.dailyQuestionCta) {
         links.push(`<button type="button" class="wt-text-action" data-action="open-daily-question">${escapeHtml(String(landing.dailyQuestionCta))}</button>`);
