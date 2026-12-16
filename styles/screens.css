@@ -3800,7 +3800,7 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
 /* 4.3.84: the +1 is a small white badge with green text, so it stays
    readable, and shows above the question so it never covers the words. */
 .wt-fx-plus {
-  top: 10%;
+  top: 19%;
   padding: 0 12px;
   border: 2px solid rgb(var(--success) / 0.7);
   border-radius: 999px;
