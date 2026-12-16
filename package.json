@@ -9,6 +9,7 @@
     "generate:bundle": "npm run generate:ui && node scripts/generate-app-bundle.mjs",
     "generate:css": "node scripts/generate-css.mjs",
     "build:assets": "npm run generate:bundle && npm run generate:css",
+    "shared:sync": "node scripts/sync-shared.mjs",
     "publish:seo": "npm run generate:seo-pages && npm run generate:sitemap",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

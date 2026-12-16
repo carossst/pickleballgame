@@ -21,6 +21,11 @@
       <path d="M12.2 7.2a4 4 0 0 1 0 5.6"></path>
       <path d="M14.8 4.8a7.4 7.4 0 0 1 0 10.4"></path>
     `,
+    target: `
+      <circle cx="10" cy="10" r="6.5"></circle>
+      <circle cx="10" cy="10" r="3.2"></circle>
+      <circle cx="10" cy="10" r="0.9" fill="currentColor" stroke="none"></circle>
+    `,
     "chevron-right": `
       <path d="M7 5l6 5-6 5"></path>
     `,
