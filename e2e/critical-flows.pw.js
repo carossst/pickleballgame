@@ -777,7 +777,7 @@ test('learning path: a lesson left midway resumes from the home page', async ({
     window.sessionStorage.clear();
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const openPath = page.locator('[data-action="path-open"]');
+  const openPath = page.locator('[data-action="path-open"]').first();
   await expect(openPath).toBeEnabled({ timeout: 15000 });
   await openPath.click();
 
