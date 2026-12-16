@@ -220,6 +220,65 @@
     }
    },
    "id": 211
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "Non-Volley Zone",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "If you hit a winning smash out of the air and your momentum makes you touch the non-volley zone (NVZ/kitchen) line after the ball is dead, you still win the rally.",
+     "explanationShort": "It's a fault: the line is part of the NVZ.\nThe volley lasts until your momentum stops, even if the ball is already dead.\n2026 USA Pickleball Official Rulebook, Rules 11.A.2 and 9.B.1."
+    },
+    "fr": {
+     "question": "Si tu smashes de volée un coup gagnant et que ton élan te fait toucher la ligne de la zone de non-volée (ZNV/kitchen) après que la balle est morte, tu gagnes quand même l'échange.",
+     "explanationShort": "C'est une faute : la ligne fait partie de la ZNV.\nLa volée dure jusqu'à ce que ton élan s'arrête, même si la balle est déjà morte.\nRèglement officiel USA Pickleball 2026, règles 11.A.2 et 9.B.1."
+    }
+   },
+   "id": 212
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "Non-Volley Zone",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "A player standing in the non-volley zone (NVZ/kitchen) who jumps backward and smashes the ball in the air, before both feet land outside the NVZ, commits a fault.",
+     "explanationShort": "After touching the NVZ, both feet must land outside the zone before you volley.\nJumping backward is not enough if you hit the ball while still in the air.\n2026 USA Pickleball Official Rulebook, Rule 11.A.3."
+    },
+    "fr": {
+     "question": "Un joueur dans la zone de non-volée (ZNV/kitchen) qui saute en arrière et smashe la balle en l'air, avant que ses deux pieds retouchent le sol hors de la ZNV, commet une faute.",
+     "explanationShort": "Après avoir touché la ZNV, les deux pieds doivent retoucher le sol hors de la zone avant de volleyer.\nSauter en arrière ne suffit pas si tu frappes la balle encore en l'air.\nRèglement officiel USA Pickleball 2026, règle 11.A.3."
+    }
+   },
+   "id": 213
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "Serving Rules",
+    "Intermediate",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In doubles, the server's partner must stand behind the baseline during the serve.",
+     "explanationShort": "Only the server must have their feet behind the baseline.\nTheir partner may stand anywhere on their side of the net, even at the kitchen line; the rulebook only sets their half of the court (right or left) by the score.\n2026 USA Pickleball Official Rulebook, Rule 5.B.3."
+    },
+    "fr": {
+     "question": "En double, le partenaire du serveur doit se tenir derrière la ligne de fond pendant le service.",
+     "explanationShort": "Seul le serveur doit avoir les pieds derrière la ligne de fond.\nSon partenaire peut se placer où il veut de son côté du filet, même à la ligne de la cuisine ; le règlement fixe seulement sa moitié de terrain (droite ou gauche) selon le score.\nRèglement officiel USA Pickleball 2026, règle 5.B.3."
+    }
+   },
+   "id": 214
   }
  ]
 }

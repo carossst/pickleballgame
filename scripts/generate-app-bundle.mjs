@@ -37,6 +37,7 @@ const SOURCES = [
   "rapidfire-fx.js",
   "end-fx.js",
   "play-fx.js",
+  "daily-habit.js",
   "rules-link.js",
   "ui.js",
   "pwa.js",
