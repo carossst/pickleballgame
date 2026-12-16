@@ -805,7 +805,7 @@ test('learning path: a lesson left midway resumes from the home page', async ({
 
   await page.locator('[data-action="go-home"]').first().click();
   const continuePath = page.locator('[data-action="path-continue"]');
-  await expect(continuePath).toContainText('Continue: Score and readiness');
+  await expect(continuePath).toHaveText('Continue the Beginner level');
   await continuePath.click();
   await expect(page.locator('.wt-path-quiz__counter')).toHaveText(
     'Question 3 of 7'

@@ -717,10 +717,11 @@
       let mainAction = "path-continue";
       let mainLabel = "";
       let mainExtra = "";
+      let nextLine = "";
       if (next.kind === "lesson") {
-        mainLabel = (pathHome.started && contentReady)
-          ? fillTemplate(String(landing.homeContinueTemplate || ""), { lesson: next.title })
-          : fillTemplate(String(landing.homeStartTemplate || ""), { level: next.levelName });
+        const resume = pathHome.started && contentReady;
+        mainLabel = fillTemplate(String((resume ? landing.homeContinueTemplate : landing.homeStartTemplate) || ""), { level: next.levelName });
+        if (resume && next.title) nextLine = fillTemplate(String(landing.homeNextLessonTemplate || ""), { lesson: next.title });
       } else if (next.kind === "exam") {
         mainAction = "path-start-exam";
         mainExtra = ` data-path-level="${escapeHtml(next.level)}"`;
@@ -818,6 +819,7 @@ ${landingHeaderRowHtml}
     <div class="wt-actions">
       <button class="wt-btn wt-btn--primary" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
+    ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
 
     <ol class="wt-road" aria-label="${escapeHtml(String(landing.roadAria || ""))}">${roadHtml}</ol>
     ${offerHtml}

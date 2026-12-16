@@ -431,13 +431,13 @@ function levelsHomeUi(runCompletes, options = {}) {
     homeTitle: 'Pickleball rules in 3 levels',
     homeLead: 'Short lessons.',
     homeStartTemplate: 'Start the {level} level',
-    homeContinueTemplate: 'Continue: {lesson}',
+    homeContinueTemplate: 'Continue the {level} level',
     homeExamTemplate: 'Take the {level} exam',
     homePaidTemplate: 'Unlock the {level} level',
     homeDoneCta: 'Play a quick game',
     quickGameCta: 'Quick game',
     roadPassedTemplate: 'Passed · {correct}/{total}',
-    roadLessonsTemplate: '{done} of {total} lessons',
+    roadLessonsTemplate: '{done}/{total} lessons',
     roadFree: 'Free',
     roadFullAccess: 'Full access',
     roadLockedTemplate: 'After the {level} exam',
@@ -512,7 +512,7 @@ test('levels home leads a new player into the first level, with one main button'
   expect(html).toContain('data-action="path-continue"');
   expect(html).toContain('Start the Beginner level');
   expect(html.match(/class="wt-road__item/g)).toHaveLength(3);
-  expect(html).toContain('Free · 0 of 10 lessons');
+  expect(html).toContain('Free · 0/10 lessons');
   expect(html).toContain('Full access');
   expect(html).toContain('data-action="start-run"');
   expect(html).toContain('Beginner is free.');
