@@ -181,9 +181,15 @@ test('statement box keeps the verdict colour while the feedback is shown', async
   const heightLate = (await page.locator('.wt-terms-box').boundingBox()).height;
   expect(heightLate).toBe(heightEarly);
   await expect(page.locator('.wt-feedback--ok')).toBeVisible();
+  // 4.3.84: the verdict is a pale green tint with a green border on the
+  // white card, kept for as long as the feedback shows.
   await expect(page.locator('.wt-terms-box')).toHaveCSS(
     'background-color',
-    'rgb(21, 128, 61)'
+    'rgba(22, 163, 74, 0.1)'
+  );
+  await expect(page.locator('.wt-terms-box')).toHaveCSS(
+    'border-top-width',
+    '2px'
   );
 });
 
@@ -505,7 +511,9 @@ test('question statement is readable: text contrasts with its box', async ({
   });
   expect(colors.background).not.toBe(colors.text);
   expect(colors.background).not.toBe('rgba(0, 0, 0, 0)');
-  expect(colors.background).not.toBe('rgb(255, 255, 255)');
+  // 4.3.84: the statement is dark text on a white card, so the text must
+  // never be white.
+  expect(colors.text).not.toBe('rgb(255, 255, 255)');
 });
 
 test('four green bars activate double points and a mistake clears them', async ({
