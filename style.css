@@ -6802,6 +6802,82 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   gap: var(--space-4) var(--space-18);
 }
 
+/* 4.3.85: the question of the day is a card on the home again, with the
+   series of days and a calendar reminder. */
+.wt-daily-card {
+  margin: var(--space-12) 0 var(--space-4);
+  padding: var(--space-12) var(--space-14);
+  border: 1px solid rgb(var(--border));
+  border-left: 4px solid rgb(var(--primary));
+  border-radius: 14px;
+  background: rgb(var(--surface));
+  text-align: left;
+}
+
+.wt-daily-card.is-done {
+  border-left-color: rgb(var(--success));
+}
+
+.wt-daily-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.wt-daily-card__title {
+  margin: 0;
+  font-size: var(--fs-md, 1.05rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wt-daily-card__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 2.2em;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(var(--primary) / 0.12);
+  color: rgb(var(--primary-dark));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wt-daily-card.is-done .wt-daily-card__streak {
+  background: rgb(var(--success) / 0.12);
+  color: rgb(var(--success-dark));
+}
+
+.wt-daily-card__line {
+  margin: var(--space-4) 0 var(--space-8);
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+}
+
+.wt-daily-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-14);
+}
+
+.wt-daily-card__cta {
+  min-height: 44px;
+}
+
+.wt-daily-card__remind {
+  font-size: var(--fs-sm);
+}
+
+.wt-daily-card__note {
+  margin: var(--space-8) 0 0;
+  font-size: var(--fs-xs);
+  color: rgb(var(--text-muted));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .wt-road__item.is-current .wt-road__mark {
     animation: wt-road-pulse 2.4s ease-in-out infinite;

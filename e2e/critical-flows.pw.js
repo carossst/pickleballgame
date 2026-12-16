@@ -95,9 +95,11 @@ test('first challenge, second free CTA and daily question have distinct scores a
 
   await page.clock.setFixedTime(new Date('2026-11-18T18:00:00Z'));
   await page.reload();
-  const question = page.getByRole('button', {
-    name: 'Question du jour gratuite'
-  });
+  // 4.3.85: the question of the day is a card on the home.
+  const question = page.locator(
+    '.wt-daily-card [data-action="open-daily-question"]'
+  );
+  await expect(question).toHaveText('Répondre');
   await question.click();
   const readRuns = () =>
     page.evaluate(
@@ -118,6 +120,11 @@ test('first challenge, second free CTA and daily question have distinct scores a
   ).toHaveLength(1);
   await page.keyboard.press('Escape');
   await expect(question).toBeFocused();
+  // The card now says the day is done and starts the series.
+  await expect(question).toHaveText('Revoir la réponse');
+  await expect(page.locator('.wt-daily-card')).toContainText(
+    'Série de 1 jour'
+  );
   await page.reload();
   await question.click();
   await expect(

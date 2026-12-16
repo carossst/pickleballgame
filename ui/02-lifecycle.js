@@ -2110,6 +2110,11 @@ function UI({ storage, game, config, wording }) {
       if (this._runtime) this._runtime._lastFocusBeforeModal = null;
 
       if (modalKey === 'daily-question') {
+        // The home card now shows "done today" and the new series length.
+        if (this._runtime?.dailyHabitChanged && this.state === STATES.LANDING) {
+          this._runtime.dailyHabitChanged = false;
+          try { this.render(); } catch (_) { /* silent */ }
+        }
         this.appEl?.querySelector('[data-action="open-daily-question"]')?.focus();
       } else if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
         prev.focus();
@@ -2153,6 +2158,9 @@ function UI({ storage, game, config, wording }) {
       saved = { day, id: item.id, choice };
       this._runtime.dailyQuestionAnswer = saved;
       try { window.localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+      // Daily habit: one missed day per week keeps the series (daily-habit.js).
+      try { window.WT_DailyHabit?.record(`${this.config.storage.storageKey}:daily-habit`, day); } catch (_) {}
+      this._runtime.dailyHabitChanged = true;
       window.WT_Analytics?.trackFunnel('daily_question_complete', window.WT_Analytics.inferUiContext(this));
     } else if (typeof choice !== 'boolean') {
       window.WT_Analytics?.trackFunnel('daily_question_open', window.WT_Analytics.inferUiContext(this));
