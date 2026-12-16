@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 const { readFile } = require('node:fs/promises');
 
 const pages = [
-  { path: '/', landing: 'Start', lang: 'en' },
-  { path: '/fr.html', landing: 'Commencer', lang: 'fr' }
+  { path: '/', landing: 'Start the Beginner level', lang: 'en' },
+  { path: '/fr.html', landing: 'Commencer le niveau Débutant', lang: 'fr' }
 ];
 
 for (const spec of pages) {
@@ -49,14 +49,17 @@ for (const spec of pages) {
 
 test('language switch navigates to the French entry page', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#app')).toContainText('Start', { timeout: 15000 });
+  await expect(page.locator('#app')).toContainText('Start the Beginner level', {
+    timeout: 15000
+  });
   const switcher = page.locator('[data-wt-locale-swap-to="fr"]');
   await expect(switcher).toBeVisible();
   await switcher.click();
   await expect(page).toHaveURL(/\/fr\.html(?:[?#].*)?$/);
-  await expect(page.locator('#app')).toContainText('Commencer', {
-    timeout: 15000
-  });
+  await expect(page.locator('#app')).toContainText(
+    'Commencer le niveau Débutant',
+    { timeout: 15000 }
+  );
 });
 
 test('critical PWA assets are published', async ({ request }) => {
@@ -79,7 +82,10 @@ test('mobile landing stays within the viewport and keeps the primary CTA usable'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  const start = page.getByRole('button', { name: 'Start', exact: true });
+  const start = page.getByRole('button', {
+    name: 'Start the Beginner level',
+    exact: true
+  });
   await expect(start).toBeVisible({ timeout: 15000 });
   const box = await start.boundingBox();
   expect(box).toBeTruthy();
@@ -352,7 +358,10 @@ test('French PWA shows a waiting update and activates it on request', async ({
     )
     .toContain(`v=${version}`);
   await expect(
-    page.getByRole('button', { name: 'Commencer', exact: true })
+    page.getByRole('button', {
+      name: 'Commencer le niveau Débutant',
+      exact: true
+    })
   ).toBeVisible();
 });
 

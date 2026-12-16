@@ -697,6 +697,153 @@
     );
     const hasLeaderboardSection = Boolean(leaderboardLandingHtml);
 
+    // ============================================
+    // Levels home: the learning path is the offer, so it leads the page.
+    // One main button (the next step of the path), the 3 levels, then a few
+    // quiet links. Visitors from an SEO page keep the quiz landing below.
+    // ============================================
+    const pathHome = (pathEnabled && !seoContext && !isPostPaywallVariant && typeof window.WT_UI_Path.homeModel === "function")
+      ? (() => {
+        try { return window.WT_UI_Path.homeModel(ui, helpers); } catch (_) { return null; }
+      })()
+      : null;
+
+    if (pathHome) {
+      // Before the questions load, show the first step, greyed out.
+      const contentReady = Number(ui._runtime?.contentTotal) > 0;
+      const next = contentReady
+        ? (pathHome.next || { kind: "done" })
+        : { kind: "lesson", level: "beginner", levelName: (pathHome.levels[0] && pathHome.levels[0].name) || "" };
+      let mainAction = "path-continue";
+      let mainLabel = "";
+      let mainExtra = "";
+      if (next.kind === "lesson") {
+        mainLabel = (pathHome.started && contentReady)
+          ? fillTemplate(String(landing.homeContinueTemplate || ""), { lesson: next.title })
+          : fillTemplate(String(landing.homeStartTemplate || ""), { level: next.levelName });
+      } else if (next.kind === "exam") {
+        mainAction = "path-start-exam";
+        mainExtra = ` data-path-level="${escapeHtml(next.level)}"`;
+        mainLabel = fillTemplate(String(landing.homeExamTemplate || ""), { level: next.levelName });
+      } else if (next.kind === "paid") {
+        mainAction = "open-paywall";
+        mainLabel = fillTemplate(String(landing.homePaidTemplate || ""), { level: next.levelName });
+      } else {
+        mainAction = runsExhausted ? "open-paywall" : "start-run";
+        mainLabel = runsExhausted ? String(landing.postPaywallCta || "") : String(landing.homeDoneCta || "");
+      }
+
+      const roadHtml = pathHome.levels.map((lv) => {
+        let status = "";
+        let cls = "";
+        let mark = String(lv.index + 1);
+        if (lv.passed) {
+          cls = " is-passed";
+          mark = "✓";
+          status = lv.examCorrect != null
+            ? fillTemplate(String(landing.roadPassedTemplate || ""), { correct: lv.examCorrect, total: lv.examTotal })
+            : String(landing.roadPassed || "");
+        } else if (lv.access === "locked") {
+          cls = " is-locked";
+          if (!lv.free && !pathHome.premium) {
+            status = String(landing.roadFullAccess || "");
+          } else {
+            const prev = pathHome.levels[lv.index - 1];
+            status = fillTemplate(String(landing.roadLockedTemplate || ""), { level: prev ? prev.name : "" });
+          }
+        } else {
+          cls = lv.current ? " is-current" : "";
+          const lessons = lv.total > 0
+            ? fillTemplate(String(landing.roadLessonsTemplate || ""), { done: lv.done, total: lv.total })
+            : "";
+          if (lv.access === "full-access") {
+            status = lv.done > 0 ? `${String(landing.roadFullAccess || "")} · ${lessons}` : String(landing.roadFirstLessonFree || "");
+          } else if (lv.free && !pathHome.premium && lv.done === 0) {
+            status = `${String(landing.roadFree || "")} · ${lessons}`;
+          } else {
+            status = lessons;
+          }
+        }
+        return `
+          <li class="wt-road__item${cls}">
+            <button type="button" class="wt-road__step" data-action="path-open" data-path-level="${escapeHtml(lv.key)}">
+              <span class="wt-road__mark" aria-hidden="true">${escapeHtml(mark)}</span>
+              <span class="wt-road__name">${escapeHtml(lv.name)}</span>
+              <span class="wt-road__status">${escapeHtml(status)}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      // Quiet links under the levels.
+      const links = [];
+      if (!runsExhausted && mainAction !== "start-run") {
+        links.push(`<button type="button" class="wt-text-action" data-action="start-run">${escapeHtml(String(landing.quickGameCta || ""))}</button>`);
+      }
+      if (b >= 1 && landing.dailyQuestionCta) {
+        links.push(`<button type="button" class="wt-text-action" data-action="open-daily-question">${escapeHtml(String(landing.dailyQuestionCta))}</button>`);
+      }
+      const practiceLabel = (() => {
+        if (!Number.isFinite(runCompletes) || runCompletes < 1) return "";
+        const minWrong = clampInt(Number(cfg?.mistakesOnly?.minWrongItemsToShowToggle), 1, 9999);
+        let mistakesCount = 0;
+        try { mistakesCount = Number(ui.storage.getActiveMistakesCount()); } catch (_) { mistakesCount = 0; }
+        if (!Number.isFinite(mistakesCount) || mistakesCount < minWrong) return "";
+        if (!premium && ui.storage && typeof ui.storage.getPracticeRunsRemaining === "function") {
+          let remaining = 0;
+          try { remaining = Number(ui.storage.getPracticeRunsRemaining()); } catch (_) { remaining = 0; }
+          if (!Number.isFinite(remaining) || remaining <= 0) return "";
+        }
+        const tpl = String(landing.practiceCtaTemplate || "").trim();
+        return tpl ? fillTemplate(tpl, { count: String(mistakesCount), pluralS: mistakesCount > 1 ? "s" : "" }) : "";
+      })();
+      if (practiceLabel) {
+        links.push(`<button type="button" class="wt-text-action" data-action="start-practice">${escapeHtml(practiceLabel)}</button>`);
+      }
+
+      const showOffer = !pathHome.premium && mainAction !== "open-paywall" && String(landing.offerLine || "").trim();
+      const offerHtml = showOffer ? `
+        <p class="wt-road-offer">
+          <span>${escapeHtml(String(landing.offerLine || ""))}</span>
+          ${landing.offerCta ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(String(landing.offerCta))}</button>` : ""}
+        </p>
+      ` : "";
+
+      return `
+  <div class="wt-card wt-card--landing wt-card--levels-home">
+${landingHeaderRowHtml}
+    <h1 class="wt-home-title">${escapeHtml(String(landing.homeTitle || ""))}</h1>
+    <p class="wt-sub wt-home-lead">${escapeHtml(String(landing.homeLead || ""))}</p>
+
+    <div class="wt-actions">
+      <button class="wt-btn wt-btn--primary" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
+    </div>
+
+    <ol class="wt-road" aria-label="${escapeHtml(String(landing.roadAria || ""))}">${roadHtml}</ol>
+    ${offerHtml}
+    ${landingUrgencyHtml}
+
+    ${links.length ? `<div class="wt-landing-followup wt-home-links">${links.join("")}</div>` : ""}
+
+    ${(pathHome.premium && primaryInsightHtml) ? `
+      <section class="wt-landing-dashboard">
+        <div class="wt-landing-dashboard__grid wt-landing-dashboard__grid--single">
+          <div class="wt-landing-dashboard__spotlight">${primaryInsightHtml}</div>
+        </div>
+      </section>
+    ` : ``}
+
+    ${hasLeaderboardSection ? `
+      <section class="wt-landing-leaderboard-section">
+        ${leaderboardLandingHtml}
+      </section>
+    ` : ``}
+
+    ${postCompletionHtml}
+  </div>
+`;
+    }
+
     return `
   <div class="wt-card wt-card--landing">
 

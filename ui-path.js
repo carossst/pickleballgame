@@ -156,8 +156,9 @@
   // Navigation
   // ============================================
 
-  function open(ui) {
-    ui._path = { view: 'home' };
+  function open(ui, focusLevel) {
+    const focus = Logic.getLevel(String(focusLevel || '')) ? String(focusLevel) : '';
+    ui._path = focus ? { view: 'home', focus } : { view: 'home' };
     track(ui, 'path_open', { from_state: String(ui.state || '').toLowerCase() });
     if (ui.state === states().PATH) {
       ui.render();
@@ -296,6 +297,15 @@
     if (p.kind === 'lesson') {
       p.feedback = { id, picked, isCorrect };
       playSound(isCorrect ? 'correct' : 'wrong');
+      try {
+        if (window.WT_PlayFx && typeof window.WT_PlayFx.note === 'function') {
+          let streak = 0;
+          for (let i = p.answers.length - 1; i >= 0 && p.answers[i].isCorrect; i -= 1) streak += 1;
+          window.WT_PlayFx.note({ correct: isCorrect, streak, key: `${p.lessonId}:${p.index}` });
+        }
+      } catch (_) {
+        /* silent */
+      }
       // Keep the lesson so far, so leaving does not lose it.
       try {
         if (ui.storage && typeof ui.storage.saveLearningPathCurrent === 'function') {
@@ -425,7 +435,7 @@
     const target = el && typeof el.getAttribute === 'function' ? el : null;
     switch (action) {
       case 'path-open':
-        open(ui);
+        open(ui, target ? target.getAttribute('data-path-level') : '');
         return true;
       case 'path-continue':
         continuePath(ui, helpers);
@@ -454,6 +464,66 @@
       default:
         return false;
     }
+  }
+
+
+  // ============================================
+  // Home page summary (read by the landing screen)
+  // ============================================
+
+  // Where each level stands and what the main button should do next.
+  // next.kind: 'lesson' | 'exam' | 'paid' | 'done'
+  function homeModel(ui, helpers) {
+    const w = getWording(ui);
+    const cfg = getCfg(ui);
+    const items = getItems(ui);
+    const progress = getProgress(ui);
+    const started = Logic.hasStarted(progress);
+
+    let currentKey = '';
+    const levels = Logic.LEVEL_KEYS.map((key, index) => {
+      const passed = Logic.isLevelPassed(progress, key);
+      const access = levelAccess(ui, key, progress, helpers);
+      const lp = Logic.levelLessonProgress(Logic.getLessons(items, key, cfg), progress, cfg);
+      const lv = (progress.levels && progress.levels[key]) || null;
+      if (!passed && access !== 'locked' && !currentKey) currentKey = key;
+      return {
+        key,
+        index,
+        name: levelName(w, key),
+        passed,
+        access,
+        free: Logic.isLevelFree(key, cfg.freeLevels),
+        done: lp.done,
+        total: lp.total,
+        examCorrect: lv && lv.examAttempts > 0 ? Number(lv.bestExamCorrect) || 0 : null,
+        examTotal: lv && lv.examTotal ? Number(lv.examTotal) : Number(cfg.examSize) || Logic.DEFAULTS.examSize
+      };
+    });
+    levels.forEach((l) => {
+      l.current = l.key === currentKey;
+    });
+
+    let next = { kind: 'done', level: '' };
+    const cur = progress.current;
+    const fromSaved = cur ? findLesson(ui, cur.lessonId) : null;
+    if (fromSaved && lessonAccess(ui, fromSaved.lesson, fromSaved.index, progress, helpers) === 'ok') {
+      next = { kind: 'lesson', level: fromSaved.lesson.level, title: lessonTitle(w, fromSaved.lesson), levelName: levelName(w, fromSaved.lesson.level) };
+    } else {
+      const step = Logic.nextStep(items, progress, cfg);
+      if (step && step.kind === 'lesson') {
+        const found = findLesson(ui, step.lessonId);
+        next = found && lessonAccess(ui, found.lesson, found.index, progress, helpers) === 'ok'
+          ? { kind: 'lesson', level: step.level, title: lessonTitle(w, found.lesson), levelName: levelName(w, step.level) }
+          : { kind: 'paid', level: step.level, levelName: levelName(w, step.level) };
+      } else if (step && step.kind === 'exam') {
+        next = levelAccess(ui, step.level, progress, helpers) === 'ok'
+          ? { kind: 'exam', level: step.level, levelName: levelName(w, step.level) }
+          : { kind: 'paid', level: step.level, levelName: levelName(w, step.level) };
+      }
+    }
+
+    return { started, levels, next, premium: isPremium(ui, helpers) };
   }
 
   // ============================================
@@ -542,7 +612,9 @@
 
     // The level to show open: the first one not passed yet that can be played.
     let focusKey = '';
-    for (const key of Logic.LEVEL_KEYS) {
+    const asked = ui._path && ui._path.focus ? String(ui._path.focus) : '';
+    if (asked && Logic.isLevelUnlocked(progress, asked)) focusKey = asked;
+    for (const key of focusKey ? [] : Logic.LEVEL_KEYS) {
       if (!Logic.isLevelPassed(progress, key) && Logic.isLevelUnlocked(progress, key)) {
         focusKey = key;
         break;
@@ -604,6 +676,15 @@
             <button type="button" class="wt-btn ${passed ? 'wt-btn--secondary' : 'wt-btn--primary'}" data-action="path-start-exam" data-path-level="${esc(key)}">${esc(String(w.examCta || ''))}</button>
           </div>
         `;
+      }
+
+      // A level passed by its exam alone would read "Lessons done: 0 of 10"
+      // next to "Passed": show the exam score instead.
+      if (passed && levelProgress && levelProgress.bestExamCorrect > 0) {
+        const lp = Logic.levelLessonProgress(Logic.getLessons(items, key, cfg), progress, cfg);
+        if (lp.done < lp.total) {
+          progressHtml = `<span class="wt-path-level__progress"><span class="wt-path-level__count">${esc(fill(w.examBestTemplate, { correct: levelProgress.bestExamCorrect, total: levelProgress.examTotal || cfg.examSize || Logic.DEFAULTS.examSize }))}</span></span>`;
+        }
       }
 
       const badge = passed
@@ -901,5 +982,5 @@
     return renderHome(ui, h);
   }
 
-  window.WT_UI_Path = { open, render, handleAction };
+  window.WT_UI_Path = { open, render, handleAction, homeModel };
 })();

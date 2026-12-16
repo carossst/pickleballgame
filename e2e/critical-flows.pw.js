@@ -6,17 +6,12 @@ async function startFreshRun(page, path = '/') {
     window.sessionStorage.clear();
   });
   await page.goto(path, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#app')).toContainText(
-    path === '/fr.html' ? 'Commencer' : 'Start',
-    { timeout: 15000 }
-  );
-
   await page
     .getByRole('button', {
-      name: path === '/fr.html' ? 'Commencer' : 'Start',
+      name: path === '/fr.html' ? 'Partie rapide' : 'Quick game',
       exact: true
     })
-    .click();
+    .click({ timeout: 15000 });
 
   const modalStart = page.locator('[data-action="start-run"]');
   if (await modalStart.isVisible().catch(() => false)) {
@@ -75,7 +70,9 @@ test('first challenge, second free CTA and daily question have distinct scores a
     };
   });
   await page.goto('/fr.html?wt-source=coach-pilote-fr');
-  await page.getByRole('button', { name: 'Commencer', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Partie rapide', exact: true })
+    .click();
   for (const choice of ['false', 'true', 'false', 'false', 'true']) {
     await page.locator(`[data-action="answer-${choice}"]`).click();
     await expect(page.locator('.wt-feedback--ok')).toBeVisible();
@@ -291,7 +288,7 @@ test('Rapid Fire: paddle, wave banner and life capsule', async ({ page }) => {
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page
-    .getByRole('button', { name: 'Start', exact: true })
+    .getByRole('button', { name: 'Quick game', exact: true })
     .click({ timeout: 15000 });
   await expect(page.locator('[data-action="answer-true"]')).toBeVisible({
     timeout: 15000
@@ -444,7 +441,7 @@ test('French newsletter form posts the configured Kit fields (request intercepte
   });
   await page.goto('/fr.html', { waitUntil: 'domcontentloaded' });
   await page
-    .getByRole('button', { name: 'Commencer', exact: true })
+    .getByRole('button', { name: 'Partie rapide', exact: true })
     .click({ timeout: 15000 });
   for (let i = 0; i < 8; i++) {
     if (await page.locator('.wt-card--end').isVisible()) break;
@@ -611,7 +608,7 @@ test('French version links to the rules guide of bonjourpickleball.fr, English d
     )
   ).toHaveCount(1);
   await page
-    .getByRole('button', { name: 'Commencer', exact: true })
+    .getByRole('button', { name: 'Partie rapide', exact: true })
     .click({ timeout: 15000 });
   await page.locator('[data-action="answer-true"]').click({ timeout: 5000 });
   await expect(
@@ -713,7 +710,7 @@ test('learning path: a perfect first lesson, then the exam opens the next level'
     window.sessionStorage.clear();
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const openPath = page.locator('[data-action="path-open"]');
+  const openPath = page.locator('[data-action="path-open"]').first();
   await expect(openPath).toBeEnabled({ timeout: 15000 });
   await openPath.click();
   await expect(page.locator('#app')).toContainText(
@@ -808,7 +805,7 @@ test('learning path: a lesson left midway resumes from the home page', async ({
 
   await page.locator('[data-action="go-home"]').first().click();
   const continuePath = page.locator('[data-action="path-continue"]');
-  await expect(continuePath).toHaveText('Continue the path');
+  await expect(continuePath).toContainText('Continue: Score and readiness');
   await continuePath.click();
   await expect(page.locator('.wt-path-quiz__counter')).toHaveText(
     'Question 3 of 7'

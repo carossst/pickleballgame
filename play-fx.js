@@ -16,6 +16,7 @@
 
   let pending = null;
   let lastQuestionKey = '';
+  let lastPathKey = '';
 
   function note(info) {
     pending = Object.assign({ at: Date.now() }, info || {});
@@ -40,17 +41,22 @@
     return node;
   }
 
-  function onFeedback(feedback) {
+  function onFeedback(feedback, inPath) {
     feedback.setAttribute('data-fx', '1');
     const card = feedback.closest('.wt-card');
     const info = pending && Date.now() - pending.at < 3000 ? pending : null;
     pending = null;
+    // A lesson card is drawn again after each save: play its answer only once.
+    if (inPath) {
+      if (!info || !info.key || info.key === lastPathKey) return;
+      lastPathKey = info.key;
+    }
     if (!card || reduced()) return;
     const ok = info ? info.correct === true : feedback.classList.contains('wt-feedback--ok');
     const layer = layerFor(card);
 
     if (ok) {
-      const pill = document.querySelector('.wt-pill__delta--score');
+      const pill = inPath ? null : document.querySelector('.wt-pill__delta--score');
       const delta = pill ? String(pill.textContent || '').trim() : '+1';
       layer.appendChild(el('wt-fx-plus', delta || '+1'));
       layer.appendChild(el('wt-fx-ball wt-fx-ball--ok'));
@@ -83,8 +89,10 @@
     const root = document.getElementById('app') || document.body;
     if (!root || document.querySelector('[data-wt-mode="bonus"]')) return;
     const feedback = root.querySelector('.wt-card[role="status"] .wt-feedback:not([data-fx])');
-    if (feedback) return onFeedback(feedback);
-    const answer = root.querySelector('[data-action="answer-true"]');
+    if (feedback) return onFeedback(feedback, false);
+    const pathFeedback = root.querySelector('.wt-path-quiz .wt-feedback:not([data-fx])');
+    if (pathFeedback) return onFeedback(pathFeedback, true);
+    const answer = root.querySelector('[data-action="answer-true"], [data-action="path-answer-true"]');
     const card = answer && answer.closest('.wt-card');
     if (card && card.getAttribute('role') !== 'status') onQuestion(card);
   }

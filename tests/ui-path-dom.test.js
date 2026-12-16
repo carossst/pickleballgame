@@ -447,3 +447,77 @@ test('an exam left midway still asks first, since it is not kept', () => {
   expect(asked).toBe(1);
   expect(ui._path.view).toBe('quiz');
 });
+
+test('the home summary leads a new player to the first beginner lesson', () => {
+  const win = loadPath();
+  const { ui, helpers } = createUi(win);
+
+  const model = win.WT_UI_Path.homeModel(ui, helpers);
+
+  expect(model.started).toBe(false);
+  expect(model.next.kind).toBe('lesson');
+  expect(model.next.level).toBe('beginner');
+  expect(model.levels.map((l) => l.access)).toEqual(['ok', 'locked', 'locked']);
+  expect(model.levels[0].current).toBe(true);
+});
+
+test('after the beginner exam, the home summary shows the score and asks for full access', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-exam',
+    el({ 'data-path-level': 'beginner' }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 20);
+  // The free first lesson of Intermediate comes first.
+  let model = win.WT_UI_Path.homeModel(ui, helpers);
+  expect(model.levels[0].passed).toBe(true);
+  expect(model.levels[0].examCorrect).toBe(20);
+  expect(model.next).toMatchObject({ kind: 'lesson', level: 'intermediate' });
+
+  const first = model.levels[1];
+  expect(first.access).toBe('full-access');
+  win.WT_UI_Path.handleAction(ui, 'path-continue', null, helpers);
+  answerAll(win, ui, helpers, items, 10);
+  model = win.WT_UI_Path.homeModel(ui, helpers);
+  expect(model.next).toMatchObject({ kind: 'paid', level: 'intermediate' });
+});
+
+test('a level passed by its exam alone shows the exam score, not zero lessons', () => {
+  const win = loadPath();
+  const { ui, helpers, items } = createUi(win);
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-exam',
+    el({ 'data-path-level': 'beginner' }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 18);
+  win.WT_UI_Path.handleAction(ui, 'path-open', null, helpers);
+
+  const beginnerSummary = ui.html
+    .split('2. Intermediate')[0]
+    .match(/<summary[\s\S]*?<\/summary>/)[0];
+  expect(beginnerSummary).toContain('Best score: 18/20');
+  expect(beginnerSummary).not.toContain('Lessons done: 0');
+});
+
+test('opening the path from a level tile opens that level', () => {
+  const win = loadPath();
+  const { ui, helpers } = createUi(win, { premium: true });
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-open',
+    el({ 'data-path-level': 'intermediate' }),
+    helpers
+  );
+  // Intermediate is still locked: the open level stays Beginner.
+  expect(ui.html).toMatch(
+    /<details class="wt-path-level" open>\s*<summary class="wt-path-level__summary">\s*<span class="wt-path-level__name">1\. Beginner/
+  );
+});
