@@ -560,6 +560,8 @@
       : "";
 
     const chestAria = String(ui.wording?.secretBonus?.chestAria || "").trim();
+    // Says what the token counter is for, once the counter shows.
+    const chestLabel = String(ui.wording?.secretBonus?.chestLabel || "").trim();
     const ticketBadgeAriaTpl = String(ui.wording?.secretBonus?.ticketBadgeAriaTemplate || "").trim();
     const chestTeaseClass = (!hasSolvedSecretChestHint(ui.storage)) ? " wt-btn-icon--tease" : "";
     let ticketBalance = 0;
@@ -674,7 +676,7 @@
             class="wt-btn-icon${showTicketBadge ? " wt-btn-icon--has-counter" : ""}${chestTeaseClass}"
             aria-label="${escapeHtml(chestAria)}"
             title="${escapeHtml(chestTitle)}"
-          >${renderIcon("zap")}${showTicketBadge ? `<span class="wt-btn-icon__counter" aria-hidden="true">${escapeHtml(ticketBadgeText)}</span>` : ``}</button>
+          >${renderIcon("zap")}${showTicketBadge ? `<span class="wt-btn-icon__counter" aria-hidden="true">${escapeHtml(ticketBadgeText)}</span>` : ``}${showTicketBadge && chestLabel ? `<span class="wt-btn-icon__label" aria-hidden="true">${escapeHtml(chestLabel)}</span>` : ``}</button>
         ` : ``}
       </div>
     </div>

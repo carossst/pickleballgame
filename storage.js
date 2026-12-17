@@ -145,7 +145,19 @@
     const cur = normalizeLearningPathCurrent(src.current);
     if (cur) out.current = cur;
 
+    // Name printed on the end-of-path certificate. Kept on this device only.
+    const certName = normalizeCertName(src.certName);
+    if (certName) out.certName = certName;
+
     return out;
+  }
+
+  function normalizeCertName(raw) {
+    return String(raw == null ? '' : raw)
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 60);
   }
 
   function normalizeLearningPathCurrent(raw) {
@@ -2279,6 +2291,17 @@
     const lp = normalizeLearningPath(this.data.learningPath);
     if (!lp.current) return;
     delete lp.current;
+    this.data.learningPath = lp;
+    this._save();
+  };
+
+  StorageManager.prototype.setLearningPathCertName = function (name) {
+    if (!this.data) return;
+    const lp = normalizeLearningPath(this.data.learningPath);
+    const next = normalizeCertName(name);
+    if ((lp.certName || '') === next) return;
+    if (next) lp.certName = next;
+    else delete lp.certName;
     this.data.learningPath = lp;
     this._save();
   };

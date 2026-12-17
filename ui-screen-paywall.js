@@ -236,8 +236,14 @@
         })
         : "";
     const mistakeHeadlineTpl = String(pay.mistakeHeadlineTemplate || "").trim();
+    // Opened from the 3-level path: speak about the levels, not the last quick game.
+    const fromPath = String(ui._nav?.paywallFromState || "") === "PATH";
+    const pathHeadline = String(pay.pathHeadline || "").trim();
+    const pathLine = String(pay.pathLine || "").trim();
     const headline =
-      (mistakeCount > 0 && mistakeHeadlineTpl)
+      (fromPath && pathHeadline)
+        ? pathHeadline
+        : (mistakeCount > 0 && mistakeHeadlineTpl)
         ? fillTemplate(mistakeHeadlineTpl, {
           mistakes: String(mistakeCount),
           pluralS: mistakeCount === 1 ? "" : "s"
@@ -251,6 +257,7 @@
         : "");
 
     const progressLine2 = (() => {
+      if (fromPath && pathLine) return "";
       const t = String(progressLine2Raw || "").trim();
       if (!t) return "";
       // Defensive de-dup:
@@ -437,7 +444,7 @@
       <div class="wt-paywall-hero${isLastFree ? " wt-paywall-hero--lastfree" : ""}">
         ${renderBrandingRow(cfg, true)}
         <h1 class="wt-h1">${escapeHtml(headline)}</h1>
-        ${progressLine1 ? `<p class="wt-muted wt-copy-lead">${escapeHtml(progressLine1)}</p>` : ``}
+        ${(fromPath && pathLine) ? `<p class="wt-muted wt-copy-lead">${escapeHtml(pathLine)}</p>` : progressLine1 ? `<p class="wt-muted wt-copy-lead">${escapeHtml(progressLine1)}</p>` : ``}
         ${progressLine2 ? `<p class="wt-muted wt-copy-follow">${escapeHtml(progressLine2)}</p>` : ``}
       </div>
 

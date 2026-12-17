@@ -213,3 +213,49 @@ test('paywall renders conversion reassurance, locked preview, and not-ready acti
   expect(html).toContain('data-action="open-waitlist"');
   expect(html).toContain('Get updates instead');
 });
+
+test('paywall opened from the 3-level path talks about the levels, not the last game', () => {
+  const paywall = loadPaywallModule();
+  const html = paywall.render(
+    {
+      config: {
+        currency: 'USD',
+        earlyPriceCents: 499,
+        standardPriceCents: 699,
+        game: { poolSize: 200 }
+      },
+      wording: {
+        system: { notNow: 'Not now' },
+        landing: {},
+        howto: {},
+        paywall: {
+          headline: 'Unlock',
+          mistakeHeadlineTemplate: 'Fix the {mistakes} traps.',
+          progressLine1: 'Seen {seen}. {remaining} left.',
+          mistakeLineTemplate: 'You missed {mistakes} traps.',
+          pathHeadline: 'Finish all 3 levels.',
+          pathLine:
+            'Full access opens every lesson, the exams and the certificate.',
+          compactBullets: ['**All 3 levels**'],
+          ctaStandard: 'Unlock'
+        }
+      },
+      storage: {
+        getSeenItemIds() {
+          return [1, 2, 3];
+        }
+      },
+      _nav: { paywallFromState: 'PATH' },
+      _runtime: { lastRun: { scoreFP: 4, mistakeIds: [10, 11] } }
+    },
+    buildHelpers()
+  );
+
+  expect(html).toContain('Finish all 3 levels.');
+  expect(html).toContain(
+    'Full access opens every lesson, the exams and the certificate.'
+  );
+  expect(html).not.toContain('Fix the 2 traps.');
+  expect(html).not.toContain('You missed 2 traps.');
+  expect(html).not.toContain('Seen 3.');
+});

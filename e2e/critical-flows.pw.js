@@ -122,9 +122,7 @@ test('first challenge, second free CTA and daily question have distinct scores a
   await expect(question).toBeFocused();
   // The card now says the day is done and starts the series.
   await expect(question).toHaveText('Revoir la réponse');
-  await expect(page.locator('.wt-daily-card')).toContainText(
-    'Série de 1 jour'
-  );
+  await expect(page.locator('.wt-daily-card')).toContainText('Série de 1 jour');
   await page.reload();
   await question.click();
   await expect(
@@ -825,4 +823,172 @@ test('learning path: a lesson left midway resumes from the home page', async ({
   await expect(page.locator('.wt-path-quiz__counter')).toHaveText(
     'Question 3 of 7'
   );
+});
+
+// Writes the learning path straight into the saved game, then reloads.
+async function seedLearningPath(page, path, learningPath) {
+  await page.addInitScript(() => {
+    if (!window.sessionStorage.getItem('wt-e2e-cleared')) {
+      window.localStorage.clear();
+      window.sessionStorage.setItem('wt-e2e-cleared', '1');
+    }
+  });
+  await page.goto(path, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-action="path-open"]').first()).toBeEnabled({
+    timeout: 15000
+  });
+  await page.evaluate((lp) => {
+    const key = window.WT_CONFIG.storage.storageKey;
+    const json = JSON.parse(window.localStorage.getItem(key));
+    const holder = json && json.data ? json.data : json;
+    holder.learningPath = lp;
+    window.localStorage.setItem(key, JSON.stringify(json));
+  }, learningPath);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+}
+
+function passedLevel(correct) {
+  return {
+    examAttempts: 1,
+    bestExamCorrect: correct,
+    examTotal: 20,
+    examPassedAt: Date.UTC(2026, 11, 17, 12)
+  };
+}
+
+test('learning path: the certificate fits a phone and shows the typed name', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await seedLearningPath(page, '/fr.html', {
+    lessons: {},
+    levels: {
+      beginner: passedLevel(18),
+      intermediate: passedLevel(17),
+      advanced: passedLevel(19)
+    }
+  });
+  await page.locator('[data-action="path-open"]').first().click();
+  await expect(page.locator('#app')).toContainText(
+    'Les 3 niveaux sont réussis. Votre certificat est prêt.'
+  );
+  await page.locator('[data-action="path-certificate"]').click();
+
+  const cert = page.locator('.wt-path-cert');
+  await expect(cert).toContainText(
+    'a réussi les 3 niveaux : Débutant, Intermédiaire et Avancé.'
+  );
+  await expect(cert).toContainText('Examen Avancé : 19/20');
+  await expect(cert).toContainText('17 décembre 2026');
+
+  await page.locator('#wt-path-cert-input').fill('Caroline Stromboni-Duval');
+  await expect(page.locator('#wt-path-cert-name')).toHaveText(
+    'Caroline Stromboni-Duval'
+  );
+
+  // Nothing sticks out sideways on a narrow phone.
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  const box = await cert.boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(360);
+
+  // The name is kept after leaving and coming back.
+  await page.locator('[data-action="path-home"]').first().click();
+  await page.locator('[data-action="path-certificate"]').click();
+  await expect(page.locator('#wt-path-cert-input')).toHaveValue(
+    'Caroline Stromboni-Duval'
+  );
+});
+
+test('learning path: full access from the path speaks about the levels, in French prices', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await seedLearningPath(page, '/fr.html', {
+    lessons: {},
+    levels: { beginner: passedLevel(18) }
+  });
+  await expect(page.locator('.wt-branding-name').first()).toHaveText(
+    'Défi des règles du pickleball'
+  );
+  await page.locator('[data-action="path-open"]').first().click();
+  await page
+    .locator('details.wt-path-level', { hasText: 'Intermédiaire' })
+    .locator('[data-action="open-paywall"]')
+    .click();
+
+  const app = page.locator('#app');
+  await expect(app).toContainText('Allez au bout des 3 niveaux.');
+  await expect(app).toContainText(
+    'Les 3 niveaux en entier, examens et certificat compris'
+  );
+  await expect(app).not.toContainText('$4.99');
+  await expect(app).not.toContainText('$6.99');
+  await expect(app).toContainText(/[46],99\s\$/);
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // "Pas maintenant" goes back to the levels.
+  await page.locator('[data-action="go-home"]').first().click();
+  await expect(app).toContainText('Intermédiaire');
+  await expect(page.locator('.wt-path-levels')).toBeVisible();
+});
+
+test('Rapid Fire button names its mode next to the token counter, on a phone', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route('**/app.bundle.js*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /landingAfterRuns:\s*2/,
+      'landingAfterRuns: 0'
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.addInitScript(() => {
+    if (!window.sessionStorage.getItem('wt-e2e-cleared')) {
+      window.localStorage.clear();
+      window.sessionStorage.setItem('wt-e2e-cleared', '1');
+    }
+  });
+  await page.goto('/fr.html', { waitUntil: 'domcontentloaded' });
+  const chest = page.locator('.wt-landing-hero [data-wt-secret="chest"]');
+  await expect(chest).toBeVisible({ timeout: 15000 });
+  // The counter shows once a game has been finished.
+  await page.evaluate(() => {
+    const key = window.WT_CONFIG.storage.storageKey;
+    const json = JSON.parse(window.localStorage.getItem(key));
+    const holder = json && json.data ? json.data : json;
+    holder.counters = Object.assign({}, holder.counters, { runCompletes: 1 });
+    window.localStorage.setItem(key, JSON.stringify(json));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(chest.locator('.wt-btn-icon__counter')).toBeVisible({
+    timeout: 15000
+  });
+  {
+    const label = chest.locator('.wt-btn-icon__label');
+    await expect(label).toHaveText('Mode Rapide');
+    const labelBox = await label.boundingBox();
+    expect(labelBox.x).toBeGreaterThanOrEqual(0);
+    expect(labelBox.x + labelBox.width).toBeLessThanOrEqual(360);
+    const brandBox = await page
+      .locator('.wt-landing-hero .wt-branding-name')
+      .boundingBox();
+    const apart =
+      brandBox.x + brandBox.width <= labelBox.x ||
+      brandBox.y + brandBox.height <= labelBox.y ||
+      labelBox.y + labelBox.height <= brandBox.y;
+    expect(apart).toBe(true);
+  }
 });
