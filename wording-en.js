@@ -140,7 +140,7 @@
 
     footer: {
       rulebookNote: 'USA Pickleball rulebook',
-      copyNotice: 'Original content. Please do not copy or redistribute this quiz without permission. Further unauthorized distribution may be reported.',
+      copyNotice: 'Original content, please don’t copy it.',
       contact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms',
@@ -226,8 +226,10 @@
       roadFullAccess: 'Full access',
       roadLockedTemplate: 'After the {level} exam',
       roadFirstLessonFree: 'First lesson free',
-      offerLine: 'Beginner is free. Intermediate and Advanced come with full access.',
+      roadFirstLessonFreeLocked: 'First lesson free',
+      offerLine: 'Beginner is free, and so is the first lesson of Intermediate and Advanced.',
       offerCta: 'See full access',
+      offerCtaPriceTemplate: 'See full access · ${amount}',
       pathCta: 'Learn the rules in 3 levels',
       pathContinueCta: 'Continue the path',
       dailyQuestionCta: 'Free question of the day',

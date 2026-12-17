@@ -142,7 +142,7 @@
 
     footer: {
       rulebookNote: 'Règlement officiel USA Pickleball',
-      copyNotice: 'Contenu original. Merci de ne pas copier ni redistribuer ce quiz sans autorisation. Toute nouvelle diffusion non autorisée pourra faire l’objet d’un signalement.',
+      copyNotice: 'Contenu original, merci de ne pas le copier.',
       contact: 'Contact',
       privacy: 'Confidentialité',
       terms: 'Conditions',
@@ -228,8 +228,10 @@
       roadFullAccess: 'Accès complet',
       roadLockedTemplate: 'Après l’examen {level}',
       roadFirstLessonFree: '1re leçon offerte',
-      offerLine: 'Le niveau Débutant est gratuit. Intermédiaire et Avancé sont dans l’accès complet.',
+      roadFirstLessonFreeLocked: '1re leçon offerte',
+      offerLine: 'Débutant est gratuit, comme la 1re leçon d’Intermédiaire et d’Avancé.',
       offerCta: 'Voir l’accès complet',
+      offerCtaPriceTemplate: 'Voir l’accès complet · {amountComma} $',
       pathCta: 'Apprendre les règles en 3 niveaux',
       pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
