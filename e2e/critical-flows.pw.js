@@ -917,9 +917,14 @@ test('learning path: full access from the path speaks about the levels, in Frenc
     'Défi des règles du pickleball'
   );
   await page.locator('[data-action="path-open"]').first().click();
-  await page
-    .locator('details.wt-path-level', { hasText: 'Intermédiaire' })
-    .locator('[data-action="open-paywall"]')
+  const intermediate = page.locator('details.wt-path-level').filter({
+    has: page.locator('.wt-path-level__name', { hasText: 'Intermédiaire' })
+  });
+  if (!(await intermediate.evaluate((el) => el.open))) {
+    await intermediate.locator('summary').click();
+  }
+  await intermediate
+    .locator('button.wt-btn[data-action="open-paywall"]')
     .click();
 
   const app = page.locator('#app');
