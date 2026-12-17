@@ -413,12 +413,153 @@
 
   function leave(ui) {
     const p = ui._path;
+    if (p && p.view === 'certificate') saveCertName(ui);
     // A lesson is kept and can be resumed; only an exam is lost when left.
     if (p && p.view === 'quiz' && p.kind === 'exam' && Array.isArray(p.answers) && p.answers.length > 0) {
       const msg = String(getWording(ui).leaveConfirm || '').trim();
       if (msg && typeof window.confirm === 'function' && !window.confirm(msg)) return;
     }
     goHome(ui);
+  }
+
+  // ============================================
+  // Certificate (all three levels passed)
+  // ============================================
+
+  function locale() {
+    try {
+      if (window.WT_I18N && typeof window.WT_I18N.getLocale === 'function') {
+        return String(window.WT_I18N.getLocale() || 'en').toLowerCase() === 'fr' ? 'fr' : 'en';
+      }
+    } catch (_) {
+      /* silent */
+    }
+    return 'en';
+  }
+
+  function allPassed(progress) {
+    return Logic.LEVEL_KEYS.every((key) => Logic.isLevelPassed(progress, key));
+  }
+
+  function certName(ui) {
+    const p = ui._path;
+    if (p && typeof p.certName === 'string') return p.certName;
+    const progress = getProgress(ui);
+    return typeof progress.certName === 'string' ? progress.certName : '';
+  }
+
+  function saveCertName(ui) {
+    const p = ui._path;
+    if (!p || typeof p.certName !== 'string') return;
+    try {
+      if (ui.storage && typeof ui.storage.setLearningPathCertName === 'function') {
+        ui.storage.setLearningPathCertName(p.certName);
+      }
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  function certData(ui) {
+    const progress = getProgress(ui);
+    const entry = (progress.levels && progress.levels.advanced) || {};
+    const total = Number(entry.examTotal) || Number(getCfg(ui).examSize) || Logic.DEFAULTS.examSize;
+    return {
+      correct: Number(entry.bestExamCorrect) || 0,
+      total,
+      passedAt: Number(entry.examPassedAt) || 0
+    };
+  }
+
+  function formatDate(ms) {
+    if (!ms) return '';
+    try {
+      return new Date(ms).toLocaleDateString(locale() === 'fr' ? 'fr-FR' : 'en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function openCertificate(ui) {
+    if (!allPassed(getProgress(ui))) return goHome(ui);
+    ui._path = { view: 'certificate', certName: certName(ui) };
+    track(ui, 'certificate_view', {});
+    ui.render();
+    scrollTop();
+  }
+
+  function setShareStatus(text) {
+    try {
+      const el = document.getElementById('wt-path-cert-status');
+      if (el) el.textContent = String(text || '');
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  async function shareCertificate(ui) {
+    const w = getWording(ui);
+    const data = certData(ui);
+    const cfg = (ui && ui.config) || window.WT_CONFIG || {};
+    const urls = (cfg.identity && cfg.identity.appUrlsByLocale) || {};
+    const base = String(urls[locale()] || (cfg.identity && cfg.identity.appUrl) || '').trim();
+    const url = base ? `${base}${base.indexOf('?') >= 0 ? '&' : '?'}wt-source=certificate` : '';
+    const text = fill(w.certificateShareTemplate, { correct: data.correct, total: data.total, url }).trim();
+    if (!text) return;
+    track(ui, 'certificate_share', {});
+    let done = '';
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({ text });
+        done = 'shared';
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        done = 'copied';
+      }
+    } catch (err) {
+      // Closing the share sheet is not a failure.
+      if (err && err.name === 'AbortError') return;
+      done = '';
+    }
+    if (done === 'copied') setShareStatus(w.certificateCopied);
+    else if (!done) setShareStatus(w.certificateShareFailed);
+  }
+
+  function printCertificate(ui) {
+    track(ui, 'certificate_print', {});
+    try {
+      if (typeof window.print === 'function') window.print();
+    } catch (_) {
+      /* silent */
+    }
+  }
+
+  // The name field updates the certificate as the player types. It is saved
+  // when the field is left or a button is pressed: saving re-renders the
+  // screen, which would close the keyboard in the middle of a word.
+  let certUi = null;
+  let certListening = false;
+  function listenCertName(ui) {
+    certUi = ui;
+    if (certListening || typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+    certListening = true;
+    document.addEventListener('input', (e) => {
+      const t = e && e.target;
+      if (!t || t.id !== 'wt-path-cert-input' || !certUi || !certUi._path) return;
+      certUi._path.certName = String(t.value || '').slice(0, 60);
+      const nameEl = document.getElementById('wt-path-cert-name');
+      if (nameEl) nameEl.textContent = certUi._path.certName.trim();
+    });
+    document.addEventListener('change', (e) => {
+      const t = e && e.target;
+      if (!t || t.id !== 'wt-path-cert-input' || !certUi) return;
+      const ui = certUi;
+      setTimeout(() => saveCertName(ui), 300);
+    });
   }
 
   function nextLesson(ui, helpers) {
@@ -460,6 +601,17 @@
         return true;
       case 'path-next-lesson':
         nextLesson(ui, helpers);
+        return true;
+      case 'path-certificate':
+        openCertificate(ui);
+        return true;
+      case 'path-print':
+        saveCertName(ui);
+        printCertificate(ui);
+        return true;
+      case 'path-share-certificate':
+        saveCertName(ui);
+        shareCertificate(ui);
         return true;
       default:
         return false;
@@ -706,6 +858,13 @@
     }).join('');
 
     const showPlacement = !Logic.isLevelPassed(progress, 'beginner');
+    const certHtml = allPassed(progress)
+      ? `
+          <div class="wt-path-cert-ready">
+            <p class="wt-path-cert-ready__line">${esc(String(w.certificateReadyLine || ''))}</p>
+            <button type="button" class="wt-btn wt-btn--primary" data-action="path-certificate">${esc(String(w.certificateCta || ''))}</button>
+          </div>`
+      : '';
 
     return `
       <div class="wt-container" data-wt-state="path">
@@ -716,6 +875,7 @@
           <h1 class="wt-path__title">${esc(String(w.title || ''))}</h1>
           <p class="wt-path__intro">${esc(String(w.intro || ''))}</p>
           ${showPlacement ? `<p class="wt-path__placement">${esc(String(w.placement || ''))}</p>` : ''}
+          ${certHtml}
           <div class="wt-path-levels">${levelsHtml}</div>
         </div>
       </div>
@@ -934,7 +1094,12 @@
         `;
       } else {
         line = fill(w.examPassLastLineTemplate, { correct: p.correct, total: p.total });
-        actions = `<button type="button" class="wt-btn wt-btn--primary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+        actions = allPassed(getProgress(ui))
+          ? `
+          <button type="button" class="wt-btn wt-btn--primary" data-action="path-certificate">${esc(String(w.certificateCta || ''))}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+        `
+          : `<button type="button" class="wt-btn wt-btn--primary" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
       }
     } else {
       title = String(w.examFailTitle || '');
@@ -966,6 +1131,49 @@
     `;
   }
 
+  function renderCertificate(ui, h) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    if (!allPassed(getProgress(ui))) {
+      ui._path = { view: 'home' };
+      return renderHome(ui, h);
+    }
+    listenCertName(ui);
+    const data = certData(ui);
+    const name = certName(ui);
+    const date = formatDate(data.passedAt);
+    return `
+      <div class="wt-container" data-wt-state="path">
+        <div class="wt-card wt-path wt-path-cert-wrap">
+          <div class="wt-path__top wt-path-noprint">
+            <button type="button" class="wt-text-action" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+          </div>
+          <div class="wt-path-cert-field wt-path-noprint">
+            <label class="wt-path-cert-field__label" for="wt-path-cert-input">${esc(String(w.certificateNameLabel || ''))}</label>
+            <input id="wt-path-cert-input" class="wt-input wt-path-cert-field__input" type="text" maxlength="60" autocomplete="name"
+              placeholder="${esc(String(w.certificateNamePlaceholder || ''))}" value="${esc(name)}">
+            <p class="wt-path-cert-field__note">${esc(String(w.certificateNameNote || ''))}</p>
+          </div>
+          <article class="wt-path-cert" aria-label="${esc(String(w.certificateKicker || ''))}">
+            <p class="wt-path-cert__kicker">${esc(String(w.certificateKicker || ''))}</p>
+            <h1 class="wt-path-cert__title">${esc(String(w.certificateHeading || ''))}</h1>
+            <p class="wt-path-cert__name" id="wt-path-cert-name">${esc(name.trim())}</p>
+            <p class="wt-path-cert__line">${esc(String(w.certificateLevelsLine || ''))}</p>
+            <p class="wt-path-cert__score">${esc(fill(w.certificateScoreTemplate, { correct: data.correct, total: data.total }))}</p>
+            ${date ? `<p class="wt-path-cert__date">${esc(fill(w.certificateDateTemplate, { date }))}</p>` : ''}
+            <p class="wt-path-cert__by">${esc(String(w.certificateBy || ''))}</p>
+            <p class="wt-path-cert__disclaimer">${esc(String(w.certificateDisclaimer || ''))}</p>
+          </article>
+          <div class="wt-path-result__actions wt-path-noprint">
+            <button type="button" class="wt-btn wt-btn--primary" data-action="path-share-certificate">${esc(String(w.certificateShareCta || ''))}</button>
+            <button type="button" class="wt-btn wt-btn--secondary" data-action="path-print">${esc(String(w.certificatePrintCta || ''))}</button>
+          </div>
+          <p class="wt-path-cert__status wt-path-noprint" id="wt-path-cert-status" role="status"></p>
+        </div>
+      </div>
+    `;
+  }
+
   function render(ui, helpers) {
     const h = helpers || {};
     if (
@@ -979,6 +1187,7 @@
     const view = ui._path.view;
     if (view === 'quiz') return renderQuiz(ui, h);
     if (view === 'result') return renderResult(ui, h);
+    if (view === 'certificate') return renderCertificate(ui, h);
     return renderHome(ui, h);
   }
 

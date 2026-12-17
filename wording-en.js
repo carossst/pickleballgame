@@ -7,6 +7,7 @@
   window.WT_WORDING_ALL = window.WT_WORDING_ALL || {};
   window.WT_WORDING_ALL.en = {
     brand: {
+      appName: 'Pickleball Rules Quiz',
       creatorLine: 'An indie game by Carole',
       creatorLineHtml:
         'An indie game by <a href="./press.html">Carole</a><br><a href="https://www.bonjourpickleball.fr/pickleball-france-trip/" target="_blank" rel="noopener">Bonjour Pickleball</a>'
@@ -581,6 +582,7 @@
       chestAria: 'Rapid Fire Mode',
       ticketBadgeAriaTemplate: 'Rapid Fire tickets: {tickets}/{cap}',
       chestHint: '',
+      chestLabel: 'Rapid Fire',
       starterTicketToast: '1 Rapid Fire ticket added. You can use it now.',
       noSeenWordsToast:
         'Rapid Fire is empty for now. Play a few games first and build your pool.',
@@ -910,6 +912,9 @@
     paywall: {
       headline: 'Keep playing. Know the rules with confidence.',
       headlineLastFree: 'Your free games are used. Keep playing with full access.',
+      pathHeadline: 'Finish all 3 levels.',
+      pathLine:
+        'The first lesson of each level is free. Full access opens every lesson, the exams and the certificate.',
       mistakeHeadlineTemplate: 'Fix the {mistakes} rule trap{pluralS} you just missed.',
 
       progressLine1:
@@ -924,8 +929,8 @@
       trustTitle: '',
       compactTitle: 'What unlocks',
       compactBullets: [
-        '**Practice the mistakes you just made**',
-        '**Unlock all 200 rule traps**',
+        '**All 3 levels, with exams and certificate**',
+        '**All 200 rule traps and Mistakes Mode**',
         '**Unlimited games**'
       ],
 
@@ -1274,7 +1279,7 @@ Thanks!`
         },
         intermediate: {
           name: 'Intermediate',
-          line: 'Court, rally situations, the net and player conduct.'
+          line: 'Score and serve in depth, then court, rallies, the net and conduct.'
         },
         advanced: {
           name: 'Advanced',
@@ -1329,7 +1334,25 @@ Thanks!`
       reviewToggleTemplate: 'See my {count} mistakes',
       reviewToggleOne: 'See my mistake',
       reviewNone: 'No mistakes. Well played.',
-      yourAnswerTemplate: 'Your answer: {answer}'
+      yourAnswerTemplate: 'Your answer: {answer}',
+      certificateCta: 'See my certificate',
+      certificateReadyLine: 'All 3 levels passed. Your certificate is ready.',
+      certificateNameLabel: 'Your name on the certificate',
+      certificateNamePlaceholder: 'First Last',
+      certificateNameNote: 'It stays on this device.',
+      certificateKicker: 'Certificate',
+      certificateHeading: 'Pickleball rules',
+      certificateLevelsLine: 'passed all 3 levels: Beginner, Intermediate and Advanced.',
+      certificateScoreTemplate: 'Advanced exam: {correct}/{total}',
+      certificateDateTemplate: '{date}',
+      certificateBy: 'Pickleball Rules Quiz',
+      certificateDisclaimer: 'A game certificate, not an official certification.',
+      certificateShareCta: 'Share',
+      certificatePrintCta: 'Print or PDF',
+      certificateShareTemplate:
+        'I passed all 3 levels of the Pickleball Rules Quiz ({correct}/{total} on the Advanced exam). Your turn: {url}',
+      certificateCopied: 'Text copied, ready to paste.',
+      certificateShareFailed: 'Sharing does not work on this device.'
     },
 
     notFound: {
