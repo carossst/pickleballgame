@@ -381,23 +381,36 @@ test('poster for a club shows its name and tags the QR code', async ({
   await expect(page.locator('#poster-qr svg')).toBeVisible();
 });
 
-test('clubs page builds tagged links from a club name', async ({ page }) => {
-  await page.goto('/clubs/?lang=en', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#clubs-results')).toBeHidden();
-  await page.locator('#club-name').fill('Évry Pickle');
-  await expect(page.locator('#clubs-results')).toBeVisible();
-  await expect(page.locator('#clubs-results')).toContainText(
-    'club-evry-pickle'
-  );
-  await expect(page.locator('#clubs-qr')).toHaveAttribute(
-    'data-url',
-    'https://www.pickleballrulesquiz.com/?wt-source=club-evry-pickle'
-  );
-  await page.locator('#club-kind').selectOption('coach');
-  await expect(page.locator('#clubs-results')).toContainText(
-    'coach-evry-pickle'
-  );
-});
+for (const { lang, help } of [
+  { lang: 'fr', help: 'quiz général en cinq questions' },
+  { lang: 'en', help: 'five-question general quiz' }
+]) {
+  test(`clubs : partie générale et attribution en ${lang}`, async ({ page }) => {
+    await page.goto(`/clubs/?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+    const results = page.locator('#clubs-results');
+    await expect(results).toBeHidden();
+    await page.locator('#club-name').fill('Évry Pickle');
+    for (const kind of ['club', 'coach']) {
+      await page.locator('#club-kind').selectOption(kind);
+      const tag = kind + '-evry-pickle';
+      const url = 'https://www.pickleballrulesquiz.com/' +
+        (lang === 'fr' ? 'fr.html' : '') + '?wt-source=' + tag;
+      await expect(results).toBeVisible();
+      await expect(results).toContainText(tag);
+      await expect(results).toContainText(help);
+      await expect(results).not.toContainText(/par thème|by topic/i);
+      const links = results.locator('input');
+      await expect(links).toHaveCount(2);
+      await expect(links.first()).toHaveValue(url);
+      const poster = new URL(await links.last().inputValue());
+      expect(poster.pathname).toBe('/poster/');
+      expect(poster.searchParams.get(kind)).toBe('Évry Pickle');
+      expect(await results.locator('textarea').inputValue()).toContain(url);
+      await expect(results.locator('#clubs-qr')).toHaveAttribute('data-url', url);
+      await expect(results.locator('#clubs-qr svg')).toBeVisible();
+    }
+  });
+}
 
 test('newsletter confirmation page: French by default, English on request, tagged play link', async ({
   page
