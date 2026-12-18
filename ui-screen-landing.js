@@ -560,6 +560,8 @@
       : "";
 
     const chestAria = String(ui.wording?.secretBonus?.chestAria || "").trim();
+    // Says what the token counter is for, once the counter shows.
+    const chestLabel = String(ui.wording?.secretBonus?.chestLabel || "").trim();
     const ticketBadgeAriaTpl = String(ui.wording?.secretBonus?.ticketBadgeAriaTemplate || "").trim();
     const chestTeaseClass = (!hasSolvedSecretChestHint(ui.storage)) ? " wt-btn-icon--tease" : "";
     let ticketBalance = 0;
@@ -674,7 +676,7 @@
             class="wt-btn-icon${showTicketBadge ? " wt-btn-icon--has-counter" : ""}${chestTeaseClass}"
             aria-label="${escapeHtml(chestAria)}"
             title="${escapeHtml(chestTitle)}"
-          >${renderIcon("zap")}${showTicketBadge ? `<span class="wt-btn-icon__counter" aria-hidden="true">${escapeHtml(ticketBadgeText)}</span>` : ``}</button>
+          >${renderIcon("zap")}${showTicketBadge ? `<span class="wt-btn-icon__counter" aria-hidden="true">${escapeHtml(ticketBadgeText)}</span>` : ``}${showTicketBadge && chestLabel ? `<span class="wt-btn-icon__label" aria-hidden="true">${escapeHtml(chestLabel)}</span>` : ``}</button>
         ` : ``}
       </div>
     </div>
@@ -747,7 +749,10 @@
         } else if (lv.access === "locked") {
           cls = " is-locked";
           if (!lv.free && !pathHome.premium) {
-            status = String(landing.roadFullAccess || "");
+            const freeLessons = Number(cfg?.learningPath?.freeLessonsPerLevel ?? cfg?.freeLessonsPerLevel ?? 0);
+            status = freeLessons > 0 && landing.roadFirstLessonFreeLocked
+              ? String(landing.roadFirstLessonFreeLocked)
+              : String(landing.roadFullAccess || "");
           } else {
             const prev = pathHome.levels[lv.index - 1];
             status = fillTemplate(String(landing.roadLockedTemplate || ""), { level: prev ? prev.name : "" });
@@ -830,10 +835,26 @@
       }
 
       const showOffer = !pathHome.premium && mainAction !== "open-paywall" && String(landing.offerLine || "").trim();
+      // Price next to the offer: the one the paywall charges right now (early window or standard).
+      const offerCtaLabel = (() => {
+        const base = String(landing.offerCta || "");
+        const tpl = String(landing.offerCtaPriceTemplate || "").trim();
+        let early = false;
+        if (ui.storage && typeof ui.storage.getEarlyPriceState === "function") {
+          try {
+            const ep = ui.storage.getEarlyPriceState() || null;
+            early = !!(ep && String(ep.phase || "").toUpperCase() === "EARLY" && Number(ep.remainingMs || 0) > 0);
+          } catch (_) { early = false; }
+        }
+        const cents = Number(early ? cfg.earlyPriceCents : cfg.standardPriceCents);
+        if (!tpl || !Number.isFinite(cents) || cents <= 0) return base;
+        const amount = (cents / 100).toFixed(2);
+        return fillTemplate(tpl, { amount, amountComma: amount.replace(".", ",") });
+      })();
       const offerHtml = showOffer ? `
         <p class="wt-road-offer">
           <span>${escapeHtml(String(landing.offerLine || ""))}</span>
-          ${landing.offerCta ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(String(landing.offerCta))}</button>` : ""}
+          ${offerCtaLabel ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(offerCtaLabel)}</button>` : ""}
         </p>
       ` : "";
 

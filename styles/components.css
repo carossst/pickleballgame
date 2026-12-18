@@ -477,6 +477,18 @@ button.wt-level-chip {
   position: relative;
 }
 
+.wt-btn-icon__label {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1;
+  color: rgb(var(--text-muted));
+  pointer-events: none;
+}
+
 .wt-btn-icon__counter {
   position: absolute;
   right: -4px;

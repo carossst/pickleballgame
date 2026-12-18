@@ -75,6 +75,9 @@ function createUi(win, { premium = false } = {}) {
       clearLearningPathCurrent: () => {
         delete learningPath.current;
       },
+      setLearningPathCertName: (name) => {
+        learningPath.certName = String(name || '').trim();
+      },
       recordLearningPathExam: (level, correct, total, passed) => {
         learningPath.levels[level] = {
           examAttempts: 1,
@@ -520,4 +523,89 @@ test('opening the path from a level tile opens that level', () => {
   expect(ui.html).toMatch(
     /<details class="wt-path-level" open>\s*<summary class="wt-path-level__summary">\s*<span class="wt-path-level__name">1\. Beginner/
   );
+});
+
+function passAll(learningPath) {
+  for (const key of ['beginner', 'intermediate', 'advanced']) {
+    learningPath.levels[key] = {
+      examAttempts: 1,
+      bestExamCorrect: key === 'advanced' ? 18 : 17,
+      examTotal: 20,
+      examPassedAt: Date.UTC(2026, 11, 17, 12)
+    };
+  }
+}
+
+test('passing the advanced exam leads to the certificate', () => {
+  const win = loadPath();
+  const { ui, helpers, items, learningPath } = createUi(win, { premium: true });
+  learningPath.levels.beginner = {
+    examAttempts: 1,
+    bestExamCorrect: 17,
+    examTotal: 20,
+    examPassedAt: 1
+  };
+  learningPath.levels.intermediate = {
+    examAttempts: 1,
+    bestExamCorrect: 17,
+    examTotal: 20,
+    examPassedAt: 1
+  };
+
+  win.WT_UI_Path.handleAction(
+    ui,
+    'path-start-exam',
+    el({ 'data-path-level': 'advanced' }),
+    helpers
+  );
+  answerAll(win, ui, helpers, items, 20);
+
+  expect(ui.html).toContain('You have finished all three levels');
+  expect(ui.html).toContain('data-action="path-certificate"');
+  expect(ui.html).toContain('See my certificate');
+
+  win.WT_UI_Path.handleAction(ui, 'path-certificate', null, helpers);
+  expect(ui._path.view).toBe('certificate');
+  expect(ui.html).toContain(
+    'passed all 3 levels: Beginner, Intermediate and Advanced.'
+  );
+  expect(ui.html).toContain('Advanced exam: 20/20');
+  expect(ui.html).toContain(
+    'A game certificate, not an official certification.'
+  );
+  expect(ui.html).toContain('data-action="path-share-certificate"');
+  expect(ui.html).toContain('data-action="path-print"');
+});
+
+test('the certificate shows the saved name and keeps a new one when leaving', () => {
+  const win = loadPath();
+  const { ui, helpers, learningPath } = createUi(win);
+  passAll(learningPath);
+  learningPath.certName = 'Caro <b>S</b>';
+
+  win.WT_UI_Path.handleAction(ui, 'path-open', null, helpers);
+  expect(ui.html).toContain('All 3 levels passed. Your certificate is ready.');
+
+  win.WT_UI_Path.handleAction(ui, 'path-certificate', null, helpers);
+  expect(ui.html).toContain(
+    'id="wt-path-cert-name">Caro &lt;b&gt;S&lt;/b&gt;</p>'
+  );
+  expect(ui.html).toContain('Advanced exam: 18/20');
+  expect(ui.html).toContain('December 17, 2026');
+
+  ui._path.certName = 'Laura';
+  win.WT_UI_Path.handleAction(ui, 'path-home', null, helpers);
+  expect(learningPath.certName).toBe('Laura');
+  expect(ui._path.view).toBe('home');
+});
+
+test('the certificate is not reachable before the three levels are passed', () => {
+  const win = loadPath();
+  const { ui, helpers } = createUi(win);
+
+  win.WT_UI_Path.handleAction(ui, 'path-open', null, helpers);
+  expect(ui.html).not.toContain('data-action="path-certificate"');
+
+  win.WT_UI_Path.handleAction(ui, 'path-certificate', null, helpers);
+  expect(ui._path.view).toBe('home');
 });

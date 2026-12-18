@@ -593,7 +593,17 @@ void (function () {
     const n = Number(cents);
     if (!Number.isFinite(n)) return '';
     const dollars = (n / 100).toFixed(2);
-    if (currency === 'USD') return `$${dollars}`;
+    // French writes prices as "6,99 $", like the buttons do.
+    let fr = false;
+    try {
+      fr =
+        !!window.WT_I18N &&
+        typeof window.WT_I18N.getLocale === 'function' &&
+        String(window.WT_I18N.getLocale() || '').toLowerCase() === 'fr';
+    } catch (_) {
+      fr = false;
+    }
+    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$` : `$${dollars}`;
     return `${dollars} ${currency}`;
   }
 
@@ -1335,7 +1345,9 @@ void (function () {
 
   function renderBrandingRow(config, showText, forceNoLink) {
     const logoUrl = String(config?.identity?.uiLogoUrl || '').trim();
-    const appName = String(config?.identity?.appName || '').trim();
+    // The French page shows its French name; other pages keep the config name.
+    const localName = String(window.WT_WORDING?.brand?.appName || '').trim();
+    const appName = localName || String(config?.identity?.appName || '').trim();
 
     if (!logoUrl) return '';
 

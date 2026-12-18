@@ -10,6 +10,7 @@
   window.WT_WORDING_ALL = window.WT_WORDING_ALL || {};
   window.WT_WORDING_ALL.fr = {
     brand: {
+      appName: 'Défi des règles du pickleball',
       creatorLine: 'Un jeu indépendant créé par Carole',
       creatorLineHtml:
         'Un jeu indépendant créé par <a href="./press.html">Carole</a><br><a href="https://bonjourpickleball.fr/" target="_blank" rel="noopener">Bonjour Pickleball</a>'
@@ -142,7 +143,7 @@
 
     footer: {
       rulebookNote: 'Règlement officiel USA Pickleball',
-      copyNotice: 'Contenu original. Merci de ne pas copier ni redistribuer ce quiz sans autorisation. Toute nouvelle diffusion non autorisée pourra faire l’objet d’un signalement.',
+      copyNotice: 'Contenu original, merci de ne pas le copier.',
       contact: 'Contact',
       privacy: 'Confidentialité',
       terms: 'Conditions',
@@ -228,8 +229,10 @@
       roadFullAccess: 'Accès complet',
       roadLockedTemplate: 'Après l’examen {level}',
       roadFirstLessonFree: '1re leçon offerte',
-      offerLine: 'Le niveau Débutant est gratuit. Intermédiaire et Avancé sont dans l’accès complet.',
+      roadFirstLessonFreeLocked: '1re leçon offerte',
+      offerLine: 'Débutant est gratuit, comme la 1re leçon d’Intermédiaire et d’Avancé.',
       offerCta: 'Voir l’accès complet',
+      offerCtaPriceTemplate: 'Voir l’accès complet · {amountComma} $',
       pathCta: 'Apprendre les règles en 3 niveaux',
       pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
@@ -585,6 +588,7 @@
       chestAria: 'Mode Rapide',
       ticketBadgeAriaTemplate: 'Jetons Mode Rapide : {tickets}/{cap}',
       chestHint: '',
+      chestLabel: 'Mode Rapide',
       starterTicketToast:
         "1 jeton Mode Rapide ajouté. Vous pouvez l'utiliser maintenant.",
       noSeenWordsToast:
@@ -923,6 +927,9 @@
     paywall: {
       headline: 'Continuez à jouer. Jouez en confiance.',
       headlineLastFree: 'Vos parties gratuites sont terminées. Continuez avec le jeu complet.',
+      pathHeadline: 'Allez au bout des 3 niveaux.',
+      pathLine:
+        'La première leçon de chaque niveau est offerte. L’accès complet ouvre toutes les leçons, les examens et le certificat.',
       mistakeHeadlineTemplate:
         'Revoyez les {mistakes} question{pluralS} ratée{pluralS}.',
 
@@ -938,8 +945,8 @@
       trustTitle: '',
       compactTitle: 'Ce qui se débloque',
       compactBullets: [
-        '**Travaillez les erreurs que vous venez de faire**',
-        '**Débloquez les 200 questions sur les règles**',
+        '**Les 3 niveaux en entier, examens et certificat compris**',
+        '**Les 200 questions et le Mode Erreurs**',
         '**Parties illimitées**'
       ],
 
@@ -1301,7 +1308,7 @@ Merci !`
         },
         intermediate: {
           name: 'Intermédiaire',
-          line: 'Le terrain, les situations d’échange, le filet et la conduite des joueurs.'
+          line: 'Le score et le service en détail, puis le terrain, l’échange, le filet et la conduite.'
         },
         advanced: {
           name: 'Avancé',
@@ -1357,7 +1364,25 @@ Merci !`
       reviewToggleTemplate: 'Voir mes {count} erreurs',
       reviewToggleOne: 'Voir mon erreur',
       reviewNone: 'Aucune erreur. Bravo.',
-      yourAnswerTemplate: 'Votre réponse : {answer}'
+      yourAnswerTemplate: 'Votre réponse : {answer}',
+      certificateCta: 'Voir mon certificat',
+      certificateReadyLine: 'Les 3 niveaux sont réussis. Votre certificat est prêt.',
+      certificateNameLabel: 'Votre nom sur le certificat',
+      certificateNamePlaceholder: 'Prénom Nom',
+      certificateNameNote: 'Il reste sur cet appareil.',
+      certificateKicker: 'Certificat',
+      certificateHeading: 'Règles du pickleball',
+      certificateLevelsLine: 'a réussi les 3 niveaux : Débutant, Intermédiaire et Avancé.',
+      certificateScoreTemplate: 'Examen Avancé : {correct}/{total}',
+      certificateDateTemplate: 'Le {date}',
+      certificateBy: 'Défi des règles du pickleball',
+      certificateDisclaimer: 'Certificat de jeu, sans valeur officielle.',
+      certificateShareCta: 'Partager',
+      certificatePrintCta: 'Imprimer ou PDF',
+      certificateShareTemplate:
+        'J’ai réussi les 3 niveaux du Défi des règles du pickleball ({correct}/{total} à l’examen Avancé). À vous : {url}',
+      certificateCopied: 'Texte copié, prêt à coller.',
+      certificateShareFailed: 'Le partage ne marche pas sur cet appareil.'
     },
 
     notFound: {

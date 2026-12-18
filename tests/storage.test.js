@@ -534,6 +534,19 @@ test('learning path keeps lesson bests and the first exam pass', () => {
   expect(levels.beginner.examPassedAt > 0).toBe(true);
 });
 
+test('learning path keeps the certificate name, cleaned and short', () => {
+  const { storage } = createStorageManager();
+
+  storage.setLearningPathCertName('  Caro\n  Stromboni  ');
+  expect(storage.getLearningPath().certName).toBe('Caro Stromboni');
+
+  storage.setLearningPathCertName('x'.repeat(80));
+  expect(storage.getLearningPath().certName).toHaveLength(60);
+
+  storage.setLearningPathCertName('   ');
+  expect(storage.getLearningPath()).not.toHaveProperty('certName');
+});
+
 test('learning path keeps a lesson left midway until it is finished', () => {
   const { storage } = createStorageManager();
 

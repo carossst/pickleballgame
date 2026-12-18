@@ -538,3 +538,33 @@ test('levels home sends a free player with no games left to full access, not to 
   expect(html).not.toContain('data-action="start-run"');
   expect(html).not.toContain('claim-share-bonus');
 });
+
+test('levels home shows the free first lesson on paid levels and the price next to full access', () => {
+  const modules = loadLandingWithPath({
+    started: false,
+    premium: false,
+    levels: LEVELS_FRESH,
+    next: {
+      kind: 'lesson',
+      level: 'beginner',
+      levelName: 'Beginner',
+      title: 'The score'
+    }
+  });
+  const ui = levelsHomeUi(0);
+  ui.config.learningPath = { enabled: true, freeLessonsPerLevel: 1 };
+  ui.config.standardPriceCents = 699;
+  ui.config.earlyPriceCents = 499;
+  Object.assign(ui.wording.landing, {
+    roadFirstLessonFreeLocked: 'First lesson free',
+    offerCtaPriceTemplate: 'See full access · ${amount}'
+  });
+  const html = modules.renderLanding(
+    ui,
+    buildHelpers(modules.renderLeaderboardLandingCard)
+  );
+
+  expect(html.match(/First lesson free/g)).toHaveLength(2);
+  expect(html).not.toContain('>Full access<');
+  expect(html).toContain('See full access · $6.99');
+});
