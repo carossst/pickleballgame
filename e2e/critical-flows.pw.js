@@ -997,3 +997,88 @@ test('Rapid Fire button names its mode next to the token counter, on a phone', a
     expect(apart).toBe(true);
   }
 });
+
+test('exam ignores double taps and asks before browser Back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr.html');
+  await page.locator('[data-action="path-open"]').first().click();
+  await page.locator('[data-action="path-placement"]').click();
+  await page.locator('[data-action="path-answer-true"]').dblclick({ delay: 55 });
+  const counter = page.locator('.wt-path-quiz__counter');
+  await expect(counter).toHaveText('Question 2 sur 20');
+  const messages = [];
+  page.on('dialog', async d => {
+    messages.push(d.message());
+    if (messages.length === 1) await d.dismiss();
+    else await d.accept();
+  });
+  await page.goBack();
+  await expect.poll(() => messages.length).toBe(1);
+  await expect(counter).toHaveText('Question 2 sur 20');
+  await page.goBack();
+  await expect(page.locator('[data-action="path-continue"]')).toBeVisible();
+  expect(messages).toHaveLength(2);
+});
+
+test('small phone supports both actions, independent lessons and mistake review', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/fr.html');
+  const action = name => page.locator('[data-action="' + name + '"]').first();
+  await expect(action('start-run')).toBeInViewport({ ratio: 1 });
+  await action('path-continue').click();
+  await expect(action('path-answer-true')).toBeInViewport({ ratio: 1 });
+  await action('path-answer-false').click();
+  await action('path-home').click();
+  await page.locator('[data-action="path-start-lesson"]').nth(1).click();
+  await action('path-answer-true').click();
+  await page.reload();
+  await action('path-open').click();
+  await expect(page.locator('.wt-path-lesson.is-resume')).toHaveCount(2);
+  await action('path-start-lesson').click();
+  await expect(page.locator('.wt-path-quiz__counter')).toHaveText('Question 2 sur 7');
+  for (let i = 0; i < 6; i++) {
+    await action('path-answer-true').click();
+    await action('path-next').click();
+  }
+  await expect(page.locator('.wt-breakdown')).toBeVisible();
+  const summary = await page.locator('.wt-path-result__line').innerText();
+  const progress = () => page.evaluate(() =>
+    JSON.parse(localStorage.getItem(window.WT_CONFIG.storage.storageKey)).learningPath
+  );
+  const saved = await progress();
+  expect(saved.lessons['beginner:score-and-readiness-1']).toBeTruthy();
+  await action('path-review').click();
+  await expect(page.locator('[data-wt-path-kind="review"]')).toBeVisible();
+  for (let i = 0; i < 7 && await action('path-answer-true').isVisible(); i++) {
+    await action('path-answer-true').click();
+    await action('path-next').click();
+  }
+  await expect(page.locator('.wt-path-result__line')).not.toHaveText(summary);
+  await action('path-home').click();
+  expect(await progress()).toEqual(saved);
+  await expect(page.locator('.wt-path-lesson.is-resume')).toHaveCount(1);
+});
+
+test('intro price begins on opening, expires once and stays expired', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/fr.html');
+  const offer = page.locator('.wt-road-offer');
+  await expect(offer).toContainText('4,99 $ US pendant 15 min, puis 6,99 $ US');
+  await page.clock.fastForward('16:00');
+  await offer.locator('button').click();
+  await expect(page.locator('[data-action="checkout-early"]')).toContainText('4,99');
+  await page.clock.fastForward('15:02');
+  await expect(page.locator('[data-action="checkout-standard"]')).toContainText('6,99');
+  await page.reload();
+  await expect(offer).toContainText('6,99');
+  await expect(offer).not.toContainText('4,99');
+});
+
+test('answer screen exposes question and streak to assistive technology', async ({ page }) => {
+  const AxeBuilder = require('@axe-core/playwright').default;
+  await startFreshRun(page, '/fr.html');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.wt-momentum')).toHaveAttribute('aria-valuenow', '0');
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations.filter(v => ['critical', 'serious'].includes(v.impact))).toEqual([]);
+});

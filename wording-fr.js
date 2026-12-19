@@ -212,8 +212,8 @@
     },
 
     landing: {
-      homeTitle: 'Les règles du pickleball en 3 niveaux',
-      homeLead: 'Des leçons de 5 à 10 questions. La règle officielle 2026 est expliquée après chaque réponse.',
+      homeTitle: 'Maîtrisez les règles en 3 niveaux',
+      homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2026.',
       homeStartTemplate: 'Commencer le niveau {level}',
       homeContinueTemplate: 'Continuer le niveau {level}',
       homeNextLessonTemplate: 'Leçon suivante : {lesson}',
@@ -230,9 +230,11 @@
       roadLockedTemplate: 'Après l’examen {level}',
       roadFirstLessonFree: '1re leçon offerte',
       roadFirstLessonFreeLocked: '1re leçon offerte',
-      offerLine: 'Débutant est gratuit, comme la 1re leçon d’Intermédiaire et d’Avancé.',
+      firstOffer: 'Dès l’ouverture de l’offre, {early} $ US pendant {minutes} min, puis {standard} $ US.',
+      progressLabel: 'Leçons réussies',
+      offerLine: 'Tous les cours, les examens et le certificat final.',
       offerCta: 'Voir l’accès complet',
-      offerCtaPriceTemplate: 'Voir l’accès complet · {amountComma} $',
+      offerCtaPriceTemplate: 'Débloquer les 3 niveaux · {amountComma} $ US',
       pathCta: 'Apprendre les règles en 3 niveaux',
       pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
@@ -980,14 +982,14 @@
       notReadyLine: "Pas prêt aujourd'hui ?",
       notReadyCta: 'Recevoir les nouveautés',
 
-      ctaEarly: "Débloquer l'accès complet pour 4,99 $",
-      ctaStandard: "Débloquer l'accès complet pour 6,99 $",
+      ctaEarly: "Débloquer l'accès complet pour 4,99 $ US",
+      ctaStandard: "Débloquer l'accès complet pour 6,99 $ US",
       cta: "Obtenir l'accès complet",
 
       alreadyHaveCode:
         'Vous avez déjà un code de déverrouillage ? Utilisez-le ici.',
       deviceNote:
-        'Déverrouillage instantané. Pas de compte requis. Gardez votre code comme sauvegarde.',
+        'Sans compte. Gardez votre code pour réactiver le jeu sur un autre appareil.',
 
       earlyBadgeLabel: 'Prix de lancement',
       earlyLabel: 'Prix de lancement',
@@ -1278,8 +1280,13 @@ Merci !`
       title: 'Apprendre les règles en 3 niveaux',
       intro:
         'Des leçons courtes, avec la règle expliquée après chaque réponse. Réussissez l’examen d’un niveau pour ouvrir le suivant.',
+      placementCta: 'Passer directement l’examen Débutant',
+      breakdown: 'Bilan par thème',
+      reviewCta: 'Rejouer mes erreurs',
+      reviewTitleShort: 'Révision',
+      perfectTopic: 'Sans faute',
       placement:
-        'Vous connaissez déjà les bases ? Passez tout de suite l’examen Débutant. Le réussir ouvre le niveau Intermédiaire.',
+        'Vous connaissez déjà les bases ? Réussissez l’examen pour accéder au niveau Intermédiaire.',
       backHome: 'Accueil',
       backToLevels: 'Retour aux niveaux',
       passedBadge: 'Réussi',

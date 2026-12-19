@@ -781,10 +781,10 @@
         `;
       }).join("");
 
-      // Quiet links under the levels.
+      let quick = "";
       const links = [];
       if (!runsExhausted && mainAction !== "start-run") {
-        links.push(`<button type="button" class="wt-text-action" data-action="start-run"${contentReady ? "" : " disabled"}>${escapeHtml(String(landing.quickGameCta || ""))}</button>`);
+        quick = `<button type="button" class="wt-btn wt-btn--secondary wt-quick" data-action="start-run"${contentReady ? "" : " disabled"}>${escapeHtml(String(landing.quickGameCta || ""))}</button>`;
       }
       // Daily card: the question of the day, the series and a calendar reminder.
       let dailyCardHtml = "";
@@ -836,6 +836,7 @@
 
       const showOffer = !pathHome.premium && mainAction !== "open-paywall" && String(landing.offerLine || "").trim();
       // Price next to the offer: the one the paywall charges right now (early window or standard).
+      let intro = "";
       const offerCtaLabel = (() => {
         const base = String(landing.offerCta || "");
         const tpl = String(landing.offerCtaPriceTemplate || "").trim();
@@ -843,10 +844,17 @@
         if (ui.storage && typeof ui.storage.getEarlyPriceState === "function") {
           try {
             const ep = ui.storage.getEarlyPriceState() || null;
+            if (ep && !ep.startedAt && landing.firstOffer && cfg.earlyPriceWindowMs > 0 && cfg.earlyPriceCents > 0 && cfg.standardPriceCents > cfg.earlyPriceCents) {
+              const amountFor = cents => (cents / 100).toFixed(2).replace(".", tpl.includes("{amountComma}") ? "," : ".");
+              intro = fillTemplate(landing.firstOffer, {
+                early: amountFor(cfg.earlyPriceCents), standard: amountFor(cfg.standardPriceCents),
+                minutes: cfg.earlyPriceWindowMs / 60000
+              });
+            }
             early = !!(ep && String(ep.phase || "").toUpperCase() === "EARLY" && Number(ep.remainingMs || 0) > 0);
           } catch (_) { early = false; }
         }
-        const cents = Number(early ? cfg.earlyPriceCents : cfg.standardPriceCents);
+        const cents = Number(early || intro ? cfg.earlyPriceCents : cfg.standardPriceCents);
         if (!tpl || !Number.isFinite(cents) || cents <= 0) return base;
         const amount = (cents / 100).toFixed(2);
         return fillTemplate(tpl, { amount, amountComma: amount.replace(".", ",") });
@@ -854,6 +862,7 @@
       const offerHtml = showOffer ? `
         <p class="wt-road-offer">
           <span>${escapeHtml(String(landing.offerLine || ""))}</span>
+          ${intro ? `<span class="wt-intro-price">${escapeHtml(intro)}</span>` : ""}
           ${offerCtaLabel ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(offerCtaLabel)}</button>` : ""}
         </p>
       ` : "";
@@ -867,10 +876,12 @@ ${landingHeaderRowHtml}
     <div class="wt-actions">
       <button class="wt-btn wt-btn--primary" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
+    ${quick}
     ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
 
     ${dailyCardHtml}
 
+    ${pathHome.started && landing.progressLabel && pathHome.levels.some(l => l.done) ? `<p class="wt-progress-summary">${escapeHtml(landing.progressLabel)} · ${Math.round(100 * pathHome.levels.reduce((n,l)=>n+l.done,0) / Math.max(1,pathHome.levels.reduce((n,l)=>n+l.total,0)))}%</p>` : ""}
     <ol class="wt-road" aria-label="${escapeHtml(String(landing.roadAria || ""))}">${roadHtml}</ol>
     ${offerHtml}
     ${landingUrgencyHtml}

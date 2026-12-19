@@ -1832,7 +1832,7 @@ UI.prototype.render = function () {
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
-          <div class="wt-momentum" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
+          <div class="wt-momentum" role="progressbar" aria-valuemin="0" aria-valuemax="${momentumState.segments}" aria-valuenow="${momentumState.filled}" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
             ${Array(momentumState.segments)
               .fill(null)
               .map(
@@ -2104,7 +2104,7 @@ ${questionAudioHtml}
 ${questionArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row">
-    <span id="${questionTextId}" class="wt-term-word">${escapeHtml(questionText)}</span>
+    <span id="${questionTextId}" role="heading" aria-level="1" class="wt-term-word">${escapeHtml(questionText)}</span>
   </div>
 </div>
 `;

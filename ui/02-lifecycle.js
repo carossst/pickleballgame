@@ -1001,7 +1001,20 @@ function UI({ storage, game, config, wording }) {
       // Browser Back => prefer returning to Home (LANDING) for in-app history entries.
       // Robustness: some mobile/PWA contexts emit popstate with a null/partial state,
       // so we also fall back to the internal hash we control (#app).
+      window.addEventListener('beforeunload', (e) => {
+        if (!window.WT_UI_Path?.examInProgress?.(self)) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
       window.addEventListener('popstate', (e) => {
+        if (window.WT_UI_Path?.examInProgress?.(self)) {
+          if (!window.WT_UI_Path.canLeave(self)) {
+            history.pushState({ wt: true, screen: STATES.PATH }, '', location.pathname + location.search + '#app');
+            return;
+          }
+          self.setState(STATES.LANDING);
+          return;
+        }
         const ignoreUntil = Number(self._nav?.ignorePopstateUntil || 0);
         if (ignoreUntil > 0 && Date.now() <= ignoreUntil) {
           return;

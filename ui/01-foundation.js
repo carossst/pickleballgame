@@ -603,7 +603,7 @@ void (function () {
     } catch (_) {
       fr = false;
     }
-    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$` : `$${dollars}`;
+    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$ US` : `$${dollars}`;
     return `${dollars} ${currency}`;
   }
 

@@ -210,8 +210,8 @@
     },
 
     landing: {
-      homeTitle: 'Pickleball rules in 3 levels',
-      homeLead: 'Short lessons of 5 to 10 questions. The official 2026 rule is explained after each answer.',
+      homeTitle: 'Master the rules in 3 levels',
+      homeLead: '5 to 10 questions per lesson. Each answer explained with the 2026 rules.',
       homeStartTemplate: 'Start the {level} level',
       homeContinueTemplate: 'Continue the {level} level',
       homeNextLessonTemplate: 'Next lesson: {lesson}',
@@ -228,9 +228,11 @@
       roadLockedTemplate: 'After the {level} exam',
       roadFirstLessonFree: 'First lesson free',
       roadFirstLessonFreeLocked: 'First lesson free',
-      offerLine: 'Beginner is free, and so is the first lesson of Intermediate and Advanced.',
+      firstOffer: 'When you open the offer, ${early} for {minutes} min, then ${standard}.',
+      progressLabel: 'Lessons passed',
+      offerLine: 'All lessons, exams and your final certificate.',
       offerCta: 'See full access',
-      offerCtaPriceTemplate: 'See full access · ${amount}',
+      offerCtaPriceTemplate: 'Unlock all 3 levels · ${amount}',
       pathCta: 'Learn the rules in 3 levels',
       pathContinueCta: 'Continue the path',
       dailyQuestionCta: 'Free question of the day',
@@ -970,7 +972,7 @@
 
       alreadyHaveCode: 'Already have a device unlock code? Use it here.',
       deviceNote:
-        'Instant unlock. No account needed. Keep your code as a backup.',
+        'No account needed. Save your code to activate the game on another device.',
 
       earlyBadgeLabel: 'Early bird',
       earlyLabel: 'Early price',
@@ -1249,8 +1251,13 @@ Thanks!`
       title: 'Learn the rules in 3 levels',
       intro:
         'Short lessons with the rule explained after every answer. Pass a level exam to open the next level.',
+      placementCta: 'Take the Beginner exam now',
+      breakdown: 'Results by topic',
+      reviewCta: 'Retry my mistakes',
+      reviewTitleShort: 'Review',
+      perfectTopic: 'Perfect',
       placement:
-        'Already know the basics? Take the Beginner exam now. Passing it opens Intermediate.',
+        'Already know the basics? Pass the exam to unlock Intermediate.',
       backHome: 'Home',
       backToLevels: 'Back to the levels',
       passedBadge: 'Passed',

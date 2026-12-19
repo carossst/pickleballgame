@@ -30,7 +30,10 @@ Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules q
 
 These are current product decisions, not implementation accidents.
 
-- `RUN` is the hero mode.
+- The home screen leads with the three-level learning path. Quick game (`RUN`) is a secondary action.
+- Each lesson has its own local checkpoint. Continue opens the most recent unfinished lesson.
+- Topic results and mistake retries are for practice. Retrying mistakes does not replace an exam result.
+- The first offer view starts a single 15-minute window at USD 4.99, followed by USD 6.99.
 - Free users get exactly `2` lifetime `RUN`s on-device.
 - Free users start with `1` Rapid Fire ticket.
 - Premium sells the full game:

@@ -211,23 +211,23 @@
   // The answers of this lesson saved when it was left midway, or null.
   // A saved lesson whose questions no longer match is dropped.
   function savedLesson(ui, progress, lesson) {
-    const cur = progress && progress.current;
+    const cur = progress?.drafts?.[lesson.id] || progress?.current;
     if (!cur || cur.lessonId !== lesson.id) return null;
     const same =
       Array.isArray(cur.ids) &&
       cur.ids.length === lesson.itemIds.length &&
       cur.ids.every((id, i) => Number(id) === Number(lesson.itemIds[i]));
     if (!same) {
-      clearCurrent(ui);
+      clearCurrent(ui, lesson.id);
       return null;
     }
     return Array.isArray(cur.answers) && cur.answers.length > 0 ? cur : null;
   }
 
-  function clearCurrent(ui) {
+  function clearCurrent(ui, id) {
     try {
       if (ui.storage && typeof ui.storage.clearLearningPathCurrent === 'function') {
-        ui.storage.clearLearningPathCurrent();
+        ui.storage.clearLearningPathCurrent(id);
       }
     } catch (_) {
       /* silent */
@@ -294,7 +294,7 @@
     const isCorrect = picked === (item.correctAnswer === true);
     p.answers.push({ id, picked, isCorrect });
 
-    if (p.kind === 'lesson') {
+    if (p.kind === 'lesson' || p.kind === 'review') {
       p.feedback = { id, picked, isCorrect };
       playSound(isCorrect ? 'correct' : 'wrong');
       try {
@@ -308,13 +308,15 @@
       }
       // Keep the lesson so far, so leaving does not lose it.
       try {
-        if (ui.storage && typeof ui.storage.saveLearningPathCurrent === 'function') {
+        if (p.kind === 'lesson' && ui.storage && typeof ui.storage.saveLearningPathCurrent === 'function') {
           ui.storage.saveLearningPathCurrent({ lessonId: p.lessonId, ids: p.ids, answers: p.answers });
         }
       } catch (_) {
         /* silent */
       }
     } else {
+      // A second tap on the newly rendered question must not submit it.
+      p.unlockAt = Date.now() + 350;
       p.index += 1;
       if (p.index >= p.ids.length) finishExam(ui);
     }
@@ -328,15 +330,29 @@
       /* silent */
     }
     ui.render();
+    if (p.kind === 'exam' && ui._path === p && typeof document !== 'undefined' && document.querySelectorAll) {
+      scrollTop();
+      const index = p.index;
+      window.setTimeout(() => {
+        if (ui._path !== p || p.index !== index) return;
+        p.unlockAt = 0;
+        document.querySelectorAll('[data-wt-path-kind="exam"] .wt-choice').forEach(btn => { btn.disabled = false; });
+      }, 350);
+    }
   }
 
   function next(ui) {
     const p = ui._path;
-    if (!p || p.view !== 'quiz' || p.kind !== 'lesson' || !p.feedback) return;
+    if (!p || p.view !== 'quiz' || p.kind === 'exam' || !p.feedback) return;
     p.feedback = null;
     p.index += 1;
     if (p.index >= p.ids.length) {
-      finishLesson(ui);
+      if (p.kind === 'review') {
+        p.view = 'result';
+        p.correct = p.answers.filter(a => a.isCorrect).length;
+        p.total = p.ids.length;
+        ui.render();
+      } else finishLesson(ui);
     } else {
       ui.render();
     }
@@ -411,15 +427,22 @@
     scrollTop();
   }
 
+  function examInProgress(ui) {
+    const p = ui._path;
+    return ui.state === states().PATH && p?.view === 'quiz' && p.kind === 'exam' && p.answers.length > 0;
+  }
+
+  function canLeave(ui) {
+    if (!examInProgress(ui)) return true;
+    const msg = String(getWording(ui).leaveConfirm || '').trim();
+    return !msg || typeof window.confirm !== 'function' || window.confirm(msg);
+  }
+
   function leave(ui) {
     const p = ui._path;
     if (p && p.view === 'certificate') saveCertName(ui);
     // A lesson is kept and can be resumed; only an exam is lost when left.
-    if (p && p.view === 'quiz' && p.kind === 'exam' && Array.isArray(p.answers) && p.answers.length > 0) {
-      const msg = String(getWording(ui).leaveConfirm || '').trim();
-      if (msg && typeof window.confirm === 'function' && !window.confirm(msg)) return;
-    }
-    goHome(ui);
+    if (canLeave(ui)) goHome(ui);
   }
 
   // ============================================
@@ -574,6 +597,7 @@
   // Returns true when the action was handled here.
   function handleAction(ui, action, el, helpers) {
     const target = el && typeof el.getAttribute === 'function' ? el : null;
+    if (target?.disabled || (target && action.startsWith('path-answer-') && ui._path?.unlockAt > Date.now())) return true;
     switch (action) {
       case 'path-open':
         open(ui, target ? target.getAttribute('data-path-level') : '');
@@ -587,6 +611,9 @@
       case 'path-start-lesson':
         startLesson(ui, target ? target.getAttribute('data-path-lesson') : '', helpers);
         return true;
+      case 'path-placement':
+        startExam(ui, 'beginner', helpers);
+        return true;
       case 'path-start-exam':
         startExam(ui, target ? target.getAttribute('data-path-level') : '', helpers);
         return true;
@@ -596,6 +623,16 @@
       case 'path-answer-false':
         answer(ui, false);
         return true;
+      case 'path-review': {
+        const result = ui._path;
+        if (result?.view !== 'result') return true;
+        const ids = result.answers.filter(a => !a.isCorrect).map(a => a.id);
+        if (!ids.length) return true;
+        ui._path = { view: 'quiz', kind: 'review', ids, index: 0, answers: [], level: result.level, lessonId: 'review' };
+        ui.render();
+        scrollTop();
+        return true;
+      }
       case 'path-next':
         next(ui);
         return true;
@@ -706,9 +743,9 @@
     const played = !!(done && done.completedAt > 0);
     const total = played ? done.total || lesson.itemIds.length : lesson.itemIds.length;
     const stars = played ? Logic.lessonStars(done.bestCorrect, total, getCfg(ui)) : 0;
-    const cur = progress.current;
+    const cur = progress.drafts?.[lesson.id] || progress.current;
     const resumeAt =
-      cur && cur.lessonId === lesson.id && cur.ids.length === lesson.itemIds.length
+      cur && cur.lessonId === lesson.id && cur.ids.length === lesson.itemIds.length && cur.ids.every((id,i) => Number(id) === Number(lesson.itemIds[i]))
         ? cur.answers.length
         : 0;
     let meta = '';
@@ -874,7 +911,7 @@
           </div>
           <h1 class="wt-path__title">${esc(String(w.title || ''))}</h1>
           <p class="wt-path__intro">${esc(String(w.intro || ''))}</p>
-          ${showPlacement ? `<p class="wt-path__placement">${esc(String(w.placement || ''))}</p>` : ''}
+          ${showPlacement ? `<p class="wt-path__placement">${esc(String(w.placement || ''))}<br><button type="button" class="wt-text-action" data-action="path-placement">${esc(w.placementCta || w.examCta)}</button></p>` : ''}
           ${certHtml}
           <div class="wt-path-levels">${levelsHtml}</div>
         </div>
@@ -930,7 +967,7 @@
         lesson: found ? lessonTitle(w, found.lesson) : ''
       });
     } else {
-      context = fill(w.examContextTemplate, { level: levelName(w, p.level) });
+      context = p.kind === 'review' ? w.reviewTitleShort : fill(w.examContextTemplate, { level: levelName(w, p.level) });
     }
 
     const counter = fill(w.counterTemplate, { n: p.index + 1, total: p.ids.length });
@@ -951,10 +988,11 @@
       artHtml = '';
     }
 
+    const lock = p.unlockAt > Date.now() ? ' disabled' : '';
     const questionHtml = `
       ${artHtml}
       <div class="wt-terms-box">
-        <div class="wt-term-row"><span id="wt-question-text" class="wt-term-word">${esc(String(item.question || ''))}</span></div>
+        <div class="wt-term-row"><span id="wt-question-text" role="heading" aria-level="1" class="wt-term-word">${esc(String(item.question || ''))}</span></div>
       </div>
     `;
 
@@ -976,8 +1014,8 @@
       lowerHtml = `
         <div class="wt-answer-zone">
           <div class="wt-choices" role="group" aria-label="${esc(counter)}">
-            <button type="button" class="wt-choice wt-choice--same" data-action="path-answer-true">${esc(String(w.trueLabel || ''))}</button>
-            <button type="button" class="wt-choice wt-choice--diff" data-action="path-answer-false">${esc(String(w.falseLabel || ''))}</button>
+            <button type="button" class="wt-choice wt-choice--same" data-action="path-answer-true"${lock}>${esc(String(w.trueLabel || ''))}</button>
+            <button type="button" class="wt-choice wt-choice--diff" data-action="path-answer-false"${lock}>${esc(String(w.falseLabel || ''))}</button>
           </div>
         </div>
       `;
@@ -1036,6 +1074,26 @@
     `;
   }
 
+  function breakdown(ui, h, answers) {
+    const w = getWording(ui);
+    const topics = new Map();
+    for (const a of answers || []) {
+      const item = getItemById(ui, a.id);
+      if (!item) continue;
+      const key = Logic.getPrimaryTheme(item);
+      const t = topics.get(key) || { label: w.themes?.[key] || key, correct: 0, total: 0 };
+      t.total++;
+      if (a.isCorrect) t.correct++;
+      topics.set(key, t);
+    }
+    const rows = [...topics.values()].sort((a,b) => a.correct/a.total - b.correct/b.total);
+    if (!rows.length) return '';
+    return `<section class="wt-breakdown"><h2>${h.escapeHtml(w.breakdown || '')}</h2>${rows.map(t =>
+      `<div><span>${h.escapeHtml(t.label)}</span><strong>${t.correct === t.total ? h.escapeHtml(w.perfectTopic || '') + ' ✓ ' : ''}${t.correct}/${t.total}</strong>
+       <progress aria-label="${h.escapeHtml(t.label)}" value="${t.correct}" max="${t.total}"></progress></div>`
+    ).join('')}</section>`;
+  }
+
   function renderResult(ui, h) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
@@ -1046,7 +1104,11 @@
 
     let starsLine = '';
 
-    if (p.kind === 'lesson') {
+    if (p.kind === 'review') {
+      title = w.reviewTitleShort;
+      line = p.correct + '/' + p.total;
+      actions = `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-home">${esc(w.backToLevels)}</button>`;
+    } else if (p.kind === 'lesson') {
       const found = findLesson(ui, p.lessonId);
       const following = found ? found.lessons[found.index + 1] : null;
       const progress = getProgress(ui);
@@ -1111,7 +1173,8 @@
     }
 
     let stateClass = '';
-    if (p.kind === 'exam') stateClass = p.passed ? ' is-passed' : ' is-failed';
+    if (p.kind === 'review') stateClass = p.correct === p.total ? ' is-passed' : ' is-redo';
+    else if (p.kind === 'exam') stateClass = p.passed ? ' is-passed' : ' is-failed';
     else stateClass = (Number(p.stars) || 0) >= 2 ? ' is-passed' : ' is-redo';
     const confetti = Number(p.celebrateUntil) > now()
       ? `<div class="wt-end-confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`
@@ -1125,6 +1188,8 @@
           ${starsLine}
           <p class="wt-path-result__line">${esc(line)}</p>
           <div class="wt-path-result__actions">${actions}</div>
+          ${breakdown(ui, h, p.answers)}
+          ${p.correct < p.total ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-review">${esc(w.reviewCta || '')} · ${p.total - p.correct}</button>` : ''}
           ${renderMistakes(ui, h, p.answers, p.kind === 'lesson')}
         </div>
       </div>
@@ -1191,5 +1256,5 @@
     return renderHome(ui, h);
   }
 
-  window.WT_UI_Path = { open, render, handleAction, homeModel };
+  window.WT_UI_Path = { open, render, handleAction, homeModel, canLeave, examInProgress };
 })();

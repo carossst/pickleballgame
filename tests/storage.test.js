@@ -582,3 +582,18 @@ test('learning path keeps a lesson left midway until it is finished', () => {
   expect(Object.keys(lp)).toEqual(['lessons', 'levels']);
   expect(lp.lessons['beginner:line-calls'].bestCorrect).toBe(3);
 });
+
+test('finishing a second lesson preserves the first legacy checkpoint', () => {
+  const { storage } = createStorageManager();
+  const first = {
+    lessonId: 'beginner:line-calls',
+    ids: [1, 2],
+    answers: [{ id: 1, picked: false, isCorrect: true }],
+    savedAt: 100
+  };
+  storage.data.learningPath = { current: first };
+  storage.saveLearningPathCurrent({ ...first, lessonId: 'beginner:serving' });
+  expect(storage.getLearningPath().current.lessonId).toBe('beginner:serving');
+  storage.recordLearningPathLesson('beginner:serving', 2, 2);
+  expect(storage.getLearningPath().current).toEqual(first);
+});

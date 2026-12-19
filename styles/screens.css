@@ -2503,7 +2503,7 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 }
 
 @keyframes wt-court-serve {
-  from { transform: translateY(10px) scale(0.97); opacity: 0; }
+  from { transform: translateY(10px) scale(0.97); }
   to { transform: none; opacity: 1; }
 }
 
@@ -3262,7 +3262,6 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
 
 @keyframes wt-fx-enter {
   from {
-    opacity: 0;
     transform: translateX(28px);
   }
   to {
@@ -4003,4 +4002,65 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   line-height: 1.3;
   text-shadow: none;
   box-shadow: var(--shadow-1);
+}
+
+/* Compact levels home and keyboard-friendly actions. */
+.wt-card--levels-home .wt-landing-header__brand { padding-right: 0; width: 100%; }
+.wt-card--levels-home .wt-branding { justify-content: center; padding-bottom: 0; }
+.wt-card--levels-home .wt-branding-name { font-size: 1.05rem; text-align: center; max-inline-size: none; }
+.wt-card--levels-home .wt-quick { width: 100%; margin-top: 12px; min-height: 46px; }
+.wt-card--levels-home .wt-home-lead { font-size: 1rem; line-height: 1.4; }
+.wt-progress-summary { text-align: center; font-weight: 700; }
+.wt-intro-price { display: block; font-weight: 600; color: rgb(var(--text)); }
+.wt-landing-top-right { right: 46px; }
+.wt-locale-toggle-host--floating { right: max(48px, env(safe-area-inset-right)); }
+.wt-sfx-toggle { width: 38px; height: 38px; }
+.wt-path-quiz__top { padding-right: 24px; }
+.wt-path-quiz__counter { flex-shrink: 0; }
+.wt-path__placement button { min-height: 44px; }
+.wt-breakdown { margin: 20px 0; text-align: left; }
+.wt-breakdown h2 { font-size: 1.1rem; }
+.wt-breakdown div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin: 12px 0; font-size: .94rem; }
+.wt-breakdown progress { width: 100%; height: 10px; accent-color: rgb(var(--court-blue)); }
+body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode='bonus']) .wt-choices .wt-choice:not(:disabled):not(.wt-choice--flash-ok):not(.wt-choice--flash-bad) {
+  --choice: var(--answer-true);
+  background: rgb(var(--choice) / .08);
+  border: 2px solid rgb(var(--choice) / .45);
+  color: rgb(var(--text-strong));
+}
+body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode='bonus']) .wt-choices .wt-choice.wt-choice--diff:not(:disabled):not(.wt-choice--flash-ok):not(.wt-choice--flash-bad) { --choice: var(--answer-false); }
+.wt-fx-layer .wt-fx-plus { top: 6px; left: auto; right: 0; font-size: 16px; padding: 0 6px; color: #125b30; background: white; animation: wt-score-pop 850ms ease-out both; }
+.wt-path-quiz .wt-fx-plus { display: none; }
+.wt-path-quiz .wt-fx-ball { top: 0; }
+.wt-path-quiz:has(.wt-fx-plus) .wt-feedback--ok {
+  position: relative;
+  padding-right: 48px;
+}
+.wt-path-quiz:has(.wt-fx-plus) .wt-feedback--ok::after {
+  content: '+1';
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: rgb(var(--success-dark));
+  font-weight: 800;
+  animation: wt-score-pop 850ms ease-out both;
+}
+@keyframes wt-score-pop { from { transform: scale(.85); } 70% { transform: scale(1.08); } to { transform: scale(0); } }
+@media (max-width: 540px) {
+  .wt-card--levels-home::before { height: clamp(68px, 21vw, 98px); }
+  .wt-card--levels-home::after { top: 28px; }
+  .wt-card--levels-home .wt-home-title { font-size: 1.35rem; margin-top: 6px; }
+  .wt-path-lesson { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .wt-path-lesson__meta { text-align: left; }
+}
+@media (max-height: 750px) {
+  .wt-q-art { margin: 4px auto 8px; gap: 3px; }
+  .wt-q-art__img { width: min(100%, 26vh); }
+  .wt-container[data-wt-state='playing'] .wt-term-row { padding: 2px 0; }
+  .wt-container[data-wt-state='playing'] .wt-terms-box .wt-term-word { font-size: 1.19rem; }
+  .wt-path-quiz .wt-progress { margin: 6px 0; }
+  .wt-path-quiz__context { margin: 5px 0; }
+  .wt-container[data-wt-state='playing']:not([data-wt-mode='bonus']) .wt-answer-zone:has(.wt-choice) {
+    position: sticky; bottom: 0; z-index: 2; background: rgb(var(--surface)); padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
 }

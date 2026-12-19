@@ -143,7 +143,17 @@
     // A lesson left midway: { lessonId, ids, answers: [{ id, picked, isCorrect }], savedAt }.
     // Kept only when it is consistent, so it can be resumed safely.
     const cur = normalizeLearningPathCurrent(src.current);
-    if (cur) out.current = cur;
+    // Migrate the previous single checkpoint without losing its position.
+    const drafts = {};
+    for (const entry of Object.values(src.drafts || {})) {
+      const draft = normalizeLearningPathCurrent(entry);
+      if (draft && draft.answers.length) drafts[draft.lessonId] = draft;
+    }
+    if (cur) drafts[cur.lessonId] = cur;
+    if (Object.keys(drafts).length) {
+      out.drafts = drafts;
+      out.current = cur || Object.values(drafts).sort((a,b) => b.savedAt - a.savedAt)[0];
+    }
 
     // Name printed on the end-of-path certificate. Kept on this device only.
     const certName = normalizeCertName(src.certName);
@@ -2268,6 +2278,7 @@
       bestCorrect: Math.max(prev.bestCorrect, clampNonNegativeInt(correct)),
       total: clampNonNegativeInt(total)
     };
+    if (lp.drafts) delete lp.drafts[id];
     if (lp.current && lp.current.lessonId === id) delete lp.current;
     this.data.learningPath = lp;
     this._save();
@@ -2286,11 +2297,13 @@
     this._save();
   };
 
-  StorageManager.prototype.clearLearningPathCurrent = function () {
+  StorageManager.prototype.clearLearningPathCurrent = function (lessonId) {
     if (!this.data) return;
     const lp = normalizeLearningPath(this.data.learningPath);
     if (!lp.current) return;
-    delete lp.current;
+    const id = lessonId || lp.current.lessonId;
+    if (lp.drafts) delete lp.drafts[id];
+    if (lp.current.lessonId === id) delete lp.current;
     this.data.learningPath = lp;
     this._save();
   };

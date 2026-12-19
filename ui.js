@@ -606,7 +606,7 @@ void (function () {
     } catch (_) {
       fr = false;
     }
-    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$` : `$${dollars}`;
+    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$ US` : `$${dollars}`;
     return `${dollars} ${currency}`;
   }
 
@@ -3614,7 +3614,20 @@ function UI({ storage, game, config, wording }) {
       // Browser Back => prefer returning to Home (LANDING) for in-app history entries.
       // Robustness: some mobile/PWA contexts emit popstate with a null/partial state,
       // so we also fall back to the internal hash we control (#app).
+      window.addEventListener('beforeunload', (e) => {
+        if (!window.WT_UI_Path?.examInProgress?.(self)) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
       window.addEventListener('popstate', (e) => {
+        if (window.WT_UI_Path?.examInProgress?.(self)) {
+          if (!window.WT_UI_Path.canLeave(self)) {
+            history.pushState({ wt: true, screen: STATES.PATH }, '', location.pathname + location.search + '#app');
+            return;
+          }
+          self.setState(STATES.LANDING);
+          return;
+        }
         const ignoreUntil = Number(self._nav?.ignorePopstateUntil || 0);
         if (ignoreUntil > 0 && Date.now() <= ignoreUntil) {
           return;
@@ -11135,7 +11148,7 @@ UI.prototype.render = function () {
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
-          <div class="wt-momentum" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
+          <div class="wt-momentum" role="progressbar" aria-valuemin="0" aria-valuemax="${momentumState.segments}" aria-valuenow="${momentumState.filled}" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
             ${Array(momentumState.segments)
               .fill(null)
               .map(
@@ -11407,7 +11420,7 @@ ${questionAudioHtml}
 ${questionArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row">
-    <span id="${questionTextId}" class="wt-term-word">${escapeHtml(questionText)}</span>
+    <span id="${questionTextId}" role="heading" aria-level="1" class="wt-term-word">${escapeHtml(questionText)}</span>
   </div>
 </div>
 `;
