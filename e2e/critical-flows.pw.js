@@ -1082,3 +1082,80 @@ test('answer screen exposes question and streak to assistive technology', async 
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.filter(v => ['critical', 'serious'].includes(v.impact))).toEqual([]);
 });
+
+const duelAction = (page, name) => page.locator('[data-action="path-' + name + '"]').first();
+
+async function playFriendRound(page, lang, rightCount) {
+  const all = require('../content.json').items;
+  const ids = [];
+  for (let i = 0; i < 5; i++) {
+    const text = (await page.locator('#wt-question-text').innerText()).trim();
+    const item = all.find(it => it.i18n[lang].question.trim() === text);
+    expect(item.tags).toContain('Easy');
+    ids.push(item.id);
+    const pick = i < rightCount ? item.correctAnswer : !item.correctAnswer;
+    await duelAction(page, 'answer-' + pick).click();
+    await duelAction(page, 'next').click();
+  }
+  expect(new Set(ids).size).toBe(5);
+  return ids;
+}
+
+test('friends on separate devices play the same five questions across languages', async ({ page, browser }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/fr.html');
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async text => { window.copiedDuel = text; } }
+  }));
+  await duelAction(page, 'duel-start').click();
+  const first = await playFriendRound(page, 'fr', 3);
+  await duelAction(page, 'duel-copy').click();
+  await expect(page.locator('#wt-duel-status')).toHaveText('Lien copié !');
+  const link = await page.evaluate(() => window.copiedDuel);
+  expect(new URL(link).search).toBe('?duel=1-' + first.join('-') + '-3');
+  const other = await browser.newPage({ viewport: { width: 360, height: 640 } });
+  try {
+    await other.goto(link);
+    await expect(other.locator('.wt-invite')).toContainText('3/5');
+    await other.locator('[data-wt-locale-swap-to="en"]').click();
+    await expect(other.locator('.wt-invite')).toContainText('Score to beat');
+    await duelAction(other, 'duel-accept').click();
+    expect(await playFriendRound(other, 'en', 4)).toEqual(first);
+    await expect(other.locator('.wt-path-result__line')).toContainText('You 4/5 · Friend 3/5');
+    await expect(other.locator('.wt-path-result h1')).toHaveText('You won!');
+    await other.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async () => { throw new Error('blocked'); } }
+    }));
+    await duelAction(other, 'duel-copy').click();
+    await expect(other.locator('#wt-duel-link')).toBeVisible();
+    expect(await other.locator('#wt-duel-link').inputValue()).toContain(first.join('-') + '-4');
+  } finally { await other.close(); }
+});
+
+test('five distinct successes earn a lasting topic badge without using a run', async ({ page }) => {
+  const logic = require('../logic/path-logic.js');
+  const bank = require('../content.json').items;
+  const ids = logic.getLevelItems(bank, 'beginner')
+    .filter(i => logic.getPrimaryTheme(i) === 'Serving Rules').slice(0, 5).map(i => i.id);
+  await page.goto('/fr.html?duel=1-' + ids.join('-') + '-5');
+  await duelAction(page, 'duel-accept').click();
+  const progress = () => page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem(window.WT_CONFIG.storage.storageKey));
+    return [data.runs, data.learningPath, data.earlyPrice];
+  });
+  const before = await progress();
+  await playFriendRound(page, 'fr', 5);
+  await expect(page.locator('.wt-earned')).toContainText('Les règles du service');
+  await expect(page.locator('.wt-path-result h1')).toHaveText('Égalité !');
+  expect(await progress()).toEqual(before);
+  await duelAction(page, 'badges').click();
+  await expect(page.locator('.wt-medal.is-earned')).toHaveCount(1);
+  await duelAction(page, 'collection-back').click();
+  await expect(duelAction(page, 'duel-share')).toBeVisible();
+  await page.goto('/fr.html?duel=1-1-1-1-1-1-9');
+  await expect(duelAction(page, 'badges')).toContainText('1 / 10');
+  await expect(duelAction(page, 'duel-accept')).toHaveCount(0);
+  await duelAction(page, 'badges').click();
+  await expect(page.locator('.wt-medal.is-earned')).toContainText('Les règles du service');
+  await expect(page.locator('.wt-medal')).toHaveCount(10);
+});

@@ -284,6 +284,97 @@
     scrollTop();
   }
 
+  function badges(ui) {
+    return Logic.topicBadges(getItems(ui), ui.storage?.getStatsByItem?.() || {});
+  }
+
+  function invitation(ui) {
+    const search = window.location?.search || '';
+    if (!search) return null;
+    const params = new URLSearchParams(search);
+    if (!params.has('duel')) return null;
+    return Logic.parseDuel(getItems(ui), params.get('duel')) || { invalid: true };
+  }
+
+  function showPathView(ui, model) {
+    ui._path = model;
+    if (ui.state === states().PATH) ui.render();
+    else ui.setState(states().PATH);
+    scrollTop();
+  }
+
+  function startDuel(ui, accept) {
+    const invite = accept ? invitation(ui) : null;
+    if (accept && (!invite || invite.invalid)) return;
+    const ids = invite ? invite.ids : Logic.buildExamIds(getItems(ui), 'beginner', { examSize: 5 });
+    if (ids.length !== 5) return;
+    showPathView(ui, {
+      view: 'quiz', kind: 'duel', lessonId: 'duel', ids,
+      opponent: invite?.score, index: 0, answers: [], feedback: null
+    });
+  }
+
+  function duelURL(p) {
+    const url = new URL(locale() === 'fr' ? './fr.html' : './index.html', window.location.href);
+    url.searchParams.set('duel', [1, ...p.ids, p.correct].join('-'));
+    return url.href;
+  }
+
+  async function shareDuel(ui, copy) {
+    const p = ui._path;
+    if (p?.view !== 'result' || p.kind !== 'duel') return;
+    const w = getWording(ui);
+    const url = duelURL(p);
+    const status = document.getElementById('wt-duel-status');
+    const field = document.getElementById('wt-duel-link');
+    if (!status || !field) return;
+    try {
+      if (!copy && navigator.share) {
+        await navigator.share({ text: fill(w.duelMessage, { score: p.correct }), url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        status.textContent = w.duelCopied;
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = w.duelManual;
+    }
+  }
+
+  function renderCollection(ui, h) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const list = badges(ui);
+    const earned = list.filter(b => b.earned).length;
+    const rows = list.map(b => `
+      <li class="wt-medal${b.earned ? ' is-earned' : ''}">
+        <span class="wt-medal-icon" aria-hidden="true">${b.earned ? '★' : '☆'}</span>
+        <div><strong>${esc(w.themes[b.theme] || b.theme)}</strong>
+          <span>${b.earned ? esc(w.badgeEarned) : b.count + ' / 5'}</span>
+          <progress max="5" value="${b.count}" aria-label="${esc(w.themes[b.theme] || b.theme)}"></progress>
+        </div>
+      </li>`).join('');
+    return `<div class="wt-container" data-wt-state="path"><div class="wt-card wt-path">
+      <button type="button" class="wt-text-action" data-action="path-collection-back">${esc(ui._path.previous ? w.backResult : w.backHome)}</button>
+      <h1 class="wt-path__title">${esc(w.badges)} · ${earned}/${list.length}</h1>
+      <p class="wt-path__intro">${esc(w.badgesIntro)}</p>
+      <ul class="wt-medals">${rows}</ul>
+      <button class="wt-btn wt-btn--secondary" data-action="path-open">${esc(w.backToLevels)}</button>
+    </div></div>`;
+  }
+
+  function duelActions(p, w, esc) {
+    return `<button class="wt-btn wt-btn--primary" data-action="path-duel-share">${esc(w.duelShare)}</button>
+      <button class="wt-btn wt-btn--secondary" data-action="path-duel-copy">${esc(w.duelCopy)}</button>
+      <input id="wt-duel-link" hidden readonly aria-label="${esc(w.duelCopy)}" value="${esc(duelURL(p))}">
+      <span id="wt-duel-status" role="status"></span>
+      <button class="wt-text-action" data-action="path-duel-start">${esc(w.duelNew)}</button>
+      <button class="wt-text-action" data-action="go-home">${esc(w.backHome)}</button>`;
+  }
+
   function answer(ui, picked) {
     const p = ui._path;
     if (!p || p.view !== 'quiz' || p.feedback) return;
@@ -292,9 +383,14 @@
     if (!item) return;
 
     const isCorrect = picked === (item.correctAnswer === true);
+    const theme = Logic.getPrimaryTheme(item);
+    if (isCorrect && !ui.storage?.getItemStats?.(id)?.correctCount &&
+        badges(ui).some(b => b.theme === theme && b.count === 4)) {
+      p.newBadges = [...(p.newBadges || []), theme];
+    }
     p.answers.push({ id, picked, isCorrect });
 
-    if (p.kind === 'lesson' || p.kind === 'review') {
+    if (p.kind !== 'exam') {
       p.feedback = { id, picked, isCorrect };
       playSound(isCorrect ? 'correct' : 'wrong');
       try {
@@ -347,7 +443,7 @@
     p.feedback = null;
     p.index += 1;
     if (p.index >= p.ids.length) {
-      if (p.kind === 'review') {
+      if (p.kind === 'review' || p.kind === 'duel') {
         p.view = 'result';
         p.correct = p.answers.filter(a => a.isCorrect).length;
         p.total = p.ids.length;
@@ -374,6 +470,7 @@
       stars,
       needed: Logic.lessonPassMark(total, getCfg(ui)),
       celebrateUntil: stars === 3 ? now() + CELEBRATE_MS : 0,
+      newBadges: p.newBadges,
       answers: p.answers
     };
     if (stars >= 2) playSound('win');
@@ -408,6 +505,7 @@
       needed: score.needed,
       passed: score.passed,
       firstPass: score.passed && !wasPassed,
+      newBadges: p.newBadges,
       celebrateUntil: score.passed ? now() + CELEBRATE_MS : 0,
       answers: p.answers
     };
@@ -599,6 +697,21 @@
     const target = el && typeof el.getAttribute === 'function' ? el : null;
     if (target?.disabled || (target && action.startsWith('path-answer-') && ui._path?.unlockAt > Date.now())) return true;
     switch (action) {
+      case 'path-badges':
+        showPathView(ui, { view: 'badges', previous: ui.state === states().PATH && ui._path?.view === 'result' ? ui._path : null });
+        return true;
+      case 'path-collection-back':
+        if (ui._path?.previous) showPathView(ui, ui._path.previous);
+        else ui.setState(states().LANDING);
+        return true;
+      case 'path-duel-start':
+      case 'path-duel-accept':
+        startDuel(ui, action === 'path-duel-accept');
+        return true;
+      case 'path-duel-share':
+      case 'path-duel-copy':
+        shareDuel(ui, action === 'path-duel-copy');
+        return true;
       case 'path-open':
         open(ui, target ? target.getAttribute('data-path-level') : '');
         return true;
@@ -712,7 +825,10 @@
       }
     }
 
-    return { started, levels, next, premium: isPremium(ui, helpers) };
+    const collection = badges(ui);
+    return { started, levels, next, premium: isPremium(ui, helpers),
+      invitation: invitation(ui), badgeCount: collection.filter(b => b.earned).length,
+      badgeTotal: collection.length };
   }
 
   // ============================================
@@ -967,7 +1083,9 @@
         lesson: found ? lessonTitle(w, found.lesson) : ''
       });
     } else {
-      context = p.kind === 'review' ? w.reviewTitleShort : fill(w.examContextTemplate, { level: levelName(w, p.level) });
+      context = p.kind === 'duel'
+        ? (p.opponent == null ? w.duel : fill(w.duelTarget, { score: p.opponent }))
+        : p.kind === 'review' ? w.reviewTitleShort : fill(w.examContextTemplate, { level: levelName(w, p.level) });
     }
 
     const counter = fill(w.counterTemplate, { n: p.index + 1, total: p.ids.length });
@@ -1025,7 +1143,7 @@
       <div class="wt-container" data-wt-state="playing" data-wt-path-kind="${esc(p.kind)}">
         <div class="wt-card wt-path-quiz">
           <div class="wt-path-quiz__top">
-            <button type="button" class="wt-text-action" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>
+            <button type="button" class="wt-text-action" data-action="${p.kind === 'duel' ? 'go-home' : 'path-home'}">${esc(p.kind === 'duel' ? w.backHome : String(w.backToLevels || ''))}</button>
             <span class="wt-path-quiz__counter">${esc(counter)}</span>
           </div>
           <p class="wt-path-quiz__context">${esc(context)}</p>
@@ -1104,7 +1222,12 @@
 
     let starsLine = '';
 
-    if (p.kind === 'review') {
+    if (p.kind === 'duel') {
+      const other = p.opponent;
+      title = other == null ? w.duel : p.correct > other ? w.duelWon : p.correct === other ? w.duelTie : w.duelLost;
+      line = other == null ? fill(w.duelScore, { score: p.correct }) : fill(w.duelScores, { mine: p.correct, other });
+      actions = duelActions(p, w, esc);
+    } else if (p.kind === 'review') {
       title = w.reviewTitleShort;
       line = p.correct + '/' + p.total;
       actions = `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-home">${esc(w.backToLevels)}</button>`;
@@ -1173,7 +1296,8 @@
     }
 
     let stateClass = '';
-    if (p.kind === 'review') stateClass = p.correct === p.total ? ' is-passed' : ' is-redo';
+    if (p.kind === 'duel') stateClass = p.correct > (p.opponent ?? 4) ? ' is-passed' : '';
+    else if (p.kind === 'review') stateClass = p.correct === p.total ? ' is-passed' : ' is-redo';
     else if (p.kind === 'exam') stateClass = p.passed ? ' is-passed' : ' is-failed';
     else stateClass = (Number(p.stars) || 0) >= 2 ? ' is-passed' : ' is-redo';
     const confetti = Number(p.celebrateUntil) > now()
@@ -1182,12 +1306,16 @@
 
     return `
       <div class="wt-container" data-wt-state="path">
-        <div class="wt-card wt-path-result${stateClass}">
+        <div class="wt-card wt-path-result${stateClass}${p.kind === 'duel' ? ' wt-duel-result' : ''}">
           ${confetti}
           <h1 class="wt-path__title">${esc(title)}</h1>
+          ${p.kind === 'duel' ? `<div class="wt-duel-grid" aria-hidden="true">${p.answers.map(a => a.isCorrect ? '<span>✓</span>' : '<span class="miss">✕</span>').join('')}</div>` : ''}
           ${starsLine}
           <p class="wt-path-result__line">${esc(line)}</p>
+          ${p.kind === 'duel' ? `<p class="wt-duel-note">${esc(w.duelIntro)}</p>` : ''}
           <div class="wt-path-result__actions">${actions}</div>
+          ${(p.newBadges || []).map(key => `<p class="wt-earned" role="status">★ ${esc(w.badgeNew)} · ${esc(w.themes[key] || key)}</p>`).join('')}
+          <button class="wt-text-action" data-action="path-badges">${esc(w.badgesView || '')}</button>
           ${breakdown(ui, h, p.answers)}
           ${p.correct < p.total ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-review">${esc(w.reviewCta || '')} · ${p.total - p.correct}</button>` : ''}
           ${renderMistakes(ui, h, p.answers, p.kind === 'lesson')}
@@ -1250,6 +1378,7 @@
     }
     if (!ui._path || typeof ui._path !== 'object') ui._path = { view: 'home' };
     const view = ui._path.view;
+    if (view === 'badges') return renderCollection(ui, h);
     if (view === 'quiz') return renderQuiz(ui, h);
     if (view === 'result') return renderResult(ui, h);
     if (view === 'certificate') return renderCertificate(ui, h);

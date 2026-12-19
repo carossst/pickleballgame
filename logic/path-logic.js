@@ -336,6 +336,34 @@
     return ids.slice(0, Math.min(o.examSize, ids.length));
   }
 
+  // Friend links are informal score comparisons, never ranked results.
+  function parseDuel(items, token) {
+    if (
+      typeof token !== 'string' ||
+      !/^1(?:-[1-9]\d{0,7}){5}-[0-5]$/.test(token)
+    )
+      return null;
+    const parts = token.split('-').map(Number);
+    const ids = parts.slice(1, 6);
+    const free = new Set(getLevelItems(items, 'beginner').map(itemId));
+    return new Set(ids).size === 5 && ids.every((id) => free.has(id))
+      ? { ids, score: parts[6] }
+      : null;
+  }
+
+  function topicBadges(items, stats) {
+    const groups = new Map(THEME_ORDER.map((theme) => [theme, new Set()]));
+    for (const item of items) {
+      const id = itemId(item);
+      if (stats?.[id]?.correctCount > 0)
+        groups.get(getPrimaryTheme(item))?.add(id);
+    }
+    return THEME_ORDER.map((theme) => {
+      const count = Math.min(5, groups.get(theme).size);
+      return { theme, count, earned: count === 5 };
+    });
+  }
+
   function passMark(total, opts) {
     const o = readOptions(opts);
     const t = Math.max(0, toInt(total, 0));
@@ -457,6 +485,8 @@
     getPrimaryTheme,
     getLessons,
     buildExamIds,
+    parseDuel,
+    topicBadges,
     passMark,
     scoreExam,
     isLevelPassed,

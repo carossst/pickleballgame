@@ -271,3 +271,38 @@ test('the path counts as started after any lesson, exam or lesson in progress', 
     })
   ).toBe(true);
 });
+
+test('friend links require five unique free questions and a valid score', () => {
+  const { parseDuel } = require('../logic/path-logic.js');
+  const ids = getLevelItems(items, 'beginner')
+    .slice(0, 5)
+    .map((i) => i.id);
+  const paid = getLevelItems(items, 'advanced')[0].id;
+  const token = '1-' + ids.join('-');
+  expect(parseDuel(items, token + '-0')).toEqual({ ids, score: 0 });
+  expect(parseDuel(items, token + '-5')).toEqual({ ids, score: 5 });
+  for (const invalid of [
+    token + '-6',
+    token + '-1x',
+    token + '-0-0',
+    '1-1-1-1-1-1-2',
+    [1, paid, ...ids.slice(1), 2].join('-'),
+    [1, 9999999, ...ids.slice(1), 2].join('-')
+  ]) {
+    expect(parseDuel(items, invalid)).toBeNull();
+  }
+});
+
+test('topic badges count distinct historical successes, including retries', () => {
+  const { topicBadges, getPrimaryTheme } = require('../logic/path-logic.js');
+  const theme = 'Serving Rules';
+  const pool = items.filter((i) => getPrimaryTheme(i) === theme);
+  const stats = {};
+  const badge = () => topicBadges(items, stats).find((b) => b.theme === theme);
+  for (const i of pool.slice(0, 4)) stats[i.id] = { correctCount: 9 };
+  stats[pool[4].id] = { correctCount: 0, wrongCount: 3 };
+  expect(badge()).toEqual({ theme, count: 4, earned: false });
+  stats[pool[4].id].correctCount++;
+  expect(badge()).toEqual({ theme, count: 5, earned: true });
+  expect(topicBadges(items, stats).filter((b) => b.earned)).toHaveLength(1);
+});

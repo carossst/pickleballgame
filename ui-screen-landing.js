@@ -834,6 +834,20 @@
         links.push(`<button type="button" class="wt-text-action" data-action="start-practice">${escapeHtml(practiceLabel)}</button>`);
       }
 
+      const pathCopy = w.path || {};
+      const invite = contentReady && pathHome.invitation;
+      const friendOffer = invite ? (invite.invalid
+        ? `<p role="status">${escapeHtml(pathCopy.duelInvalid)}</p>`
+        : `<section class="wt-invite">
+            <strong>${escapeHtml(pathCopy.duel)} · ${escapeHtml(fillTemplate(pathCopy.duelTarget, { score: invite.score }))}</strong>
+            <p>${escapeHtml(pathCopy.duelHint)}</p>
+            <button class="wt-btn wt-btn--primary" data-action="path-duel-accept">${escapeHtml(pathCopy.duelAccept)}</button>
+          </section>`) : "";
+      const social = contentReady && pathHome.badgeTotal ? `
+        <div class="wt-social">
+          <button class="wt-social-btn" data-action="path-duel-start">${escapeHtml(pathCopy.duel)}<small>${escapeHtml(pathCopy.duelStart)}</small></button>
+          <button class="wt-social-btn" data-action="path-badges">${escapeHtml(pathCopy.badges)}<small>★ ${pathHome.badgeCount} / ${pathHome.badgeTotal}</small></button>
+        </div>` : "";
       const showOffer = !pathHome.premium && mainAction !== "open-paywall" && String(landing.offerLine || "").trim();
       // Price next to the offer: the one the paywall charges right now (early window or standard).
       let intro = "";
@@ -870,6 +884,7 @@
       return `
   <div class="wt-card wt-card--landing wt-card--levels-home">
 ${landingHeaderRowHtml}
+    ${friendOffer}
     <h1 class="wt-home-title">${escapeHtml(String(landing.homeTitle || ""))}</h1>
     <p class="wt-sub wt-home-lead">${escapeHtml(String(landing.homeLead || ""))}</p>
 
@@ -877,6 +892,7 @@ ${landingHeaderRowHtml}
       <button class="wt-btn wt-btn--primary" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
     ${quick}
+    ${social}
     ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
 
     ${dailyCardHtml}
