@@ -1106,7 +1106,7 @@ Try this one:
       // Daily challenge result: no question or answer in it, so it can go in a club group.
       dailyTemplate: `Pickleball Rules Quiz daily challenge, {date}
 {result}
-{grid}
+Correct answers: {correct}/{total}
 
 Same questions for you:
 {url}`,
@@ -1114,13 +1114,11 @@ Same questions for you:
       dailyPointOne: '{score} point',
       dailyPointMany: '{score} points',
       dailyMissed: '{points}, target {target}. Can you beat it?',
-      dailyRightMark: '🟩',
-      dailyWrongMark: '🟥',
 
       teaserTrap: "Looks obvious... until it isn't.",
       teaserTrue: 'Sometimes the obvious answer is right.',
-      funFactTemplatesTrap: [`"{question}" True or false? 🤔`],
-      funFactTemplatesTrue: [`"{question}" True or false? 🤔`]
+      funFactTemplatesTrap: [`"{question}" True or false?`],
+      funFactTemplatesTrue: [`"{question}" True or false?`]
     },
 
     rulesLinks: {
@@ -1256,6 +1254,22 @@ Thanks!`
       pushSettings: 'Challenge notifications',
       pushBefore: 'On iPhone, start your challenge from the Home Screen app to receive alerts.',
       pushUpdate: 'Apply the game update, then try again.',
+      guideTitle: "Get your friend’s score when they play",
+      guideIntro: "To receive scores even when the game is closed, add it to your Home Screen before starting a challenge.",
+      guideOpen: "See the illustrated guide",
+      guideSteps: [
+        ["Open the game in Safari", "Already in Safari? Go to the next step."],
+        ["Tap Share", "Depending on your Safari layout, open the three-dot menu first."],
+        ["Select Add to Home Screen", "Scroll down if needed. Turn on Open as Web App if shown, then tap Add."],
+        ["Open the game from its icon", "Enable and test notifications under My challenges. Start challenges from this icon to keep your history together."]
+      ],
+      guideNote: "Requires iOS or iPadOS 16.4 or later. Free, no account, no ads.",
+      guideSkip: "Continue without notifications",
+      guidePlay: "Start challenge",
+      guideAndroidBlocked: "Notifications are blocked. Allow them in your site settings and Android’s Chrome settings. Installing the game is optional.",
+      guideAndroid: "On Android, allow notifications in Chrome to get scores even when the game is closed. Installing the game is optional.",
+      guideReminder: "Enable challenge alerts, tap Test notifications, then lock your screen.",
+      guideSetup: "Set up notifications",
       pushTest: "Test notifications",
       pushTestCancel: "Cancel test",
       pushTestReady: "Close the game or lock your screen within 2 minutes. A test notification should arrive about 30 seconds later.",
@@ -1384,8 +1398,8 @@ Thanks!`
       lessonContextTemplate: '{level} · {lesson}',
       examContextTemplate: '{level} · Level exam',
       counterTemplate: 'Question {n} of {total}',
-      trueLabel: '✔ True',
-      falseLabel: '✖ False',
+      trueLabel: 'True',
+      falseLabel: 'False',
       correctTitle: 'Correct',
       wrongTitle: 'Not quite',
       answerTemplate: 'The answer is {answer}.',

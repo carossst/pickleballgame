@@ -56,7 +56,55 @@ window.WT_ChallengeAlerts = function ({
   });
   window.addEventListener('pagehide', onLeave);
 
-  function panel(invite = false) {
+  const android = /Android/i.test(navigator.userAgent);
+  let prompted = false;
+  function guide(w) {
+    const art = [
+      '<circle cx="24" cy="24" r="18"/><path d="M24 9v3m0 24v3M9 24h3m24 0h3"/><path fill="currentColor" d="m34 14-7 13-6-6z"/><path d="m14 34 7-13 6 6z"/>',
+      '<path d="M16 19H9v22h30V19h-7M24 30V5m-8 8 8-8 8 8"/>',
+      '<rect x="7" y="7" width="34" height="34" rx="6"/><path d="M24 15v18M15 24h18"/>',
+      '<rect x="10" y="3" width="28" height="42" rx="6"/><path d="M21 8h6M20 40h8"/><rect x="16" y="15" width="16" height="16" rx="4"/><path d="m20 23 3 3 5-6"/>'
+    ];
+    return `<details class="wt-guide">
+      <summary>${esc(w.guideOpen)}</summary>
+      <ol>${w.guideSteps.map(([label, body], i) => `<li>
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${art[i]}</svg>
+        <div><strong>${i + 1}. ${esc(label)}</strong><p>${esc(body)}</p></div>
+      </li>`).join('')}</ol>
+      <small>${esc(w.guideNote)}</small>
+    </details>`;
+  }
+  function reminder() {
+    if (!ios || install || !supported || enabled() || get('guideLater') || Notification.permission === 'denied') return '';
+    const w = words();
+    return `<aside class="wt-push wt-reminder"><p>${esc(w.guideReminder)}</p>
+      <button class="wt-btn wt-btn--secondary" data-action="path-guide-setup">${esc(w.guideSetup)}</button>
+      <button class="wt-text-action" data-action="path-guide-later">${esc(w.pushLater)}</button></aside>`;
+  }
+  function beforeDuel(button) {
+    if (!button || prompted || enabled() || (!install && (!android || !supported))) return false;
+    prompted = true;
+    const w = words();
+    const settings = document.querySelector('.wt-alert-settings');
+    if (settings) {
+      settings.open = true;
+      settings.insertAdjacentHTML('beforeend', `<button class="wt-btn wt-btn--secondary" data-action="path-guide-play">${esc(install ? w.guideSkip : w.guidePlay)}</button>`);
+      settings.querySelector('summary').focus();
+      settings.scrollIntoView({block:'start'});
+      return true;
+    }
+    const anchor = button.closest('.wt-social') || button;
+    anchor.insertAdjacentHTML('afterend', `<section class="wt-push wt-before-duel" tabindex="-1">
+      <strong>${esc(w.guideTitle)}</strong>
+      ${install ? `<p>${esc(w.guideIntro)}</p>${guide(w)}` : panel(false, true)}
+      <button class="wt-btn wt-btn--secondary" data-action="path-guide-play">${esc(install ? w.guideSkip : w.guidePlay)}</button>
+    </section>`);
+    anchor.nextElementSibling.focus({preventScroll:true});
+    anchor.nextElementSibling.scrollIntoView({block:'start'});
+    return true;
+  }
+
+  function panel(invite = false, preview = false) {
     const w = words();
     const active = enabled();
     const denied = supported && Notification.permission === 'denied';
@@ -64,22 +112,23 @@ window.WT_ChallengeAlerts = function ({
       `<button type="button" class="${style}" data-action="path-push-${action}" ${busy ? 'disabled' : ''}>${esc(label)}</button>`;
     if (invite && !install && !supported) return '';
     const note = install
-      ? w.pushInstall
+      ? w.guideIntro
       : !supported
         ? w.pushMissing
         : denied
-          ? w.pushBlocked
+          ? (android ? w.guideAndroidBlocked : w.pushBlocked)
           : active
             ? w.pushOn
-            : w.pushExplain;
+            : android ? w.guideAndroid : w.pushExplain;
     const control =
       active || get('pushOn')
         ? button('off', w.pushDisable, 'wt-text-action')
         : !install && supported && !denied
           ? button('on', w.pushEnable, 'wt-btn wt-btn--primary')
           : '';
-    return `<section class="wt-push" data-push-panel="${invite ? 'invite' : 'settings'}">
-      <strong>${esc(w.pushTitle)}</strong><p>${esc(note)}</p>
+    return `<section class="wt-push" data-push-panel="${invite ? 'invite' : preview ? 'preview' : 'settings'}">
+      ${preview ? '' : `<strong>${esc(w.pushTitle)}</strong>`}<p>${esc(note)}</p>
+      ${install ? guide(w) : ''}
       ${active && !invite ? button('test', armedUntil ? w.pushTestCancel : w.pushTest, 'wt-btn wt-btn--primary') : ''}
       ${control}
       ${invite && !active ? button('later', w.pushLater, 'wt-text-action') : ''}
@@ -88,7 +137,7 @@ window.WT_ChallengeAlerts = function ({
   }
   function redraw() {
     for (const el of document.querySelectorAll('[data-push-panel]')) {
-      el.outerHTML = panel(el.dataset.pushPanel === 'invite');
+      el.outerHTML = panel(el.dataset.pushPanel === 'invite', el.dataset.pushPanel === 'preview');
     }
   }
   function offer() {
@@ -139,6 +188,11 @@ window.WT_ChallengeAlerts = function ({
     info = remote ? words().pushOff : words().pushPending;
   }
   async function action(name) {
+    if (name === 'guide-later') {
+      put('guideLater', true);
+      document.querySelector('.wt-reminder')?.remove();
+      return;
+    }
     if (busy) return;
     const w = words();
     if (name === 'test') {
@@ -261,5 +315,5 @@ window.WT_ChallengeAlerts = function ({
   window.addEventListener('online', reconcile);
   window.addEventListener('focus', reconcile);
   window.addEventListener('load', reconcile);
-  return { panel, offer, action, install };
+  return { panel, offer, action, install, reminder, beforeDuel, guide: () => guide(words()) };
 };

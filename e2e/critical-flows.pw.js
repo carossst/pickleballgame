@@ -1311,6 +1311,42 @@ test('alerts ask only on a tap, allow disabling and link to the relevant result'
   await expect(page).not.toHaveURL(/duelResult/);
 });
 
+test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
+  await page.setViewportSize({width:320,height:690});
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'userAgent',{value:location.search.includes('android')?'Android':'iPhone'});
+    Object.defineProperty(navigator,'standalone',{value:location.search.includes('installed')});
+    window.PushManager=class {};
+    window.Notification={permission:'default'};
+  });
+  await page.goto('/fr.html');
+  await duelAction(page,'duel-start').click();
+  await page.locator('.wt-guide summary').click();
+  await expect(page.locator('.wt-guide li svg')).toHaveCount(4);
+  await expect(page.locator('.wt-guide')).toContainText('Partager');
+  await expect(duelAction(page,'push-on')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await duelAction(page,'guide-play').click();
+  await expect(duelAction(page,'answer-true')).toBeVisible();
+  await page.goto('/fr.html?installed');
+  await expect(page.locator('.wt-guide')).toHaveCount(0);
+  await duelAction(page,'guide-setup').click();
+  await expect(duelAction(page,'push-on')).toBeVisible();
+  await page.goto('/index.html?android');
+  await duelAction(page,'duel-start').click();
+  await expect(page.locator('.wt-before-duel')).toContainText('Installing the game is optional');
+  await expect(duelAction(page,'push-on')).toBeEnabled();
+  await expect(page.locator('.wt-guide')).toHaveCount(0);
+  await duelAction(page,'guide-play').click();
+  await expect(duelAction(page,'answer-false')).toBeVisible();
+  await page.goto('/fr.html?android');
+  await page.evaluate(()=>{window.Notification.permission='denied'});
+  await duelAction(page,'duel-start').click();
+  await expect(page.locator('.wt-before-duel')).toContainText('sans installer');
+  await expect(duelAction(page,'push-on')).toHaveCount(0);
+  await expect(duelAction(page,'guide-play')).toBeEnabled();
+});
+
 test('iPhone outside standalone gets installation instructions and no permission prompt',async({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'});

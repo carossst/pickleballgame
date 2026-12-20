@@ -464,7 +464,7 @@
         .register(swUrl, { scope: './' })
         .then((registration) => {
           window.__WT_SW_REGISTRATION__ = registration;
-          Logger.log('✅ Service Worker registered:', registration.scope);
+          Logger.log('Service Worker registered:', registration.scope);
 
           // Update already waiting from a previous page session: surface it immediately.
           if (
@@ -974,7 +974,7 @@
       }
 
       Logger.log(
-        `✅ ${config.identity.appName} v${config.version} started successfully`
+        `${config.identity.appName} v${config.version} started successfully`
       );
     } catch (error) {
       Logger.error('Startup error:', error);

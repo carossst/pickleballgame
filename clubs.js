@@ -32,7 +32,7 @@
       posterOpen: 'Ouvrir le poster',
       messageTitle: 'Message prêt à coller (WhatsApp, newsletter)',
       message: (url) =>
-        `🏓 Défi des règles du pickle : saurez-vous répondre juste à 5 questions pièges ? Testez vos connaissances, 2 parties gratuites, sans inscription : ${url}`,
+        `Défi des règles du pickle : saurez-vous répondre juste à 5 questions pièges ? Testez vos connaissances, 2 parties gratuites, sans inscription : ${url}`,
       qrTitle: 'Votre QR code',
       qrDownload: 'Télécharger le QR code (SVG)',
       trackTitle: 'Comment suivre les résultats',
@@ -59,7 +59,7 @@
       posterOpen: 'Open the poster',
       messageTitle: 'Ready-to-paste message (WhatsApp, newsletter)',
       message: (url) =>
-        `🏓 Pickleball challenge: can you get 5 tricky calls right? Test your rules knowledge, 2 free games, no signup: ${url}`,
+        `Pickleball challenge: can you get 5 tricky calls right? Test your rules knowledge, 2 free games, no signup: ${url}`,
       qrTitle: 'Your QR code',
       qrDownload: 'Download the QR code (SVG)',
       trackTitle: 'How to follow the results',

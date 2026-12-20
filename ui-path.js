@@ -366,7 +366,7 @@
     const earned = list.filter(b => b.earned).length;
     const rows = list.map(b => `
       <li class="wt-medal${b.earned ? ' is-earned' : ''}">
-        <span class="wt-medal-icon" aria-hidden="true">${b.earned ? '★' : '☆'}</span>
+        <span class="wt-medal-icon" aria-hidden="true">${starIcon(b.earned)}</span>
         <div><strong>${esc(w.themes[b.theme] || b.theme)}</strong>
           <span>${b.earned ? esc(w.badgeEarned) : b.count + ' / 5'}</span>
           <progress max="5" value="${b.count}" aria-label="${esc(w.themes[b.theme] || b.theme)}"></progress>
@@ -742,7 +742,25 @@
         if (ui._path?.previous) showPathView(ui, ui._path.previous);
         else ui.setState(states().LANDING);
         return true;
+      case 'path-guide-later':
+        window.WT_Friends.alerts.action('guide-later');
+        return true;
+      case 'path-guide-setup':
+        showPathView(ui, {view:'history'});
+        window.WT_Friends.sync(true);
+        requestAnimationFrame(() => {
+          const settings = document.querySelector('.wt-alert-settings');
+          if (!settings) return;
+          settings.open = true;
+          settings.querySelector('button')?.focus();
+          settings.scrollIntoView({block:'nearest'});
+        });
+        return true;
       case 'path-duel-start':
+        if (window.WT_Friends?.alerts?.beforeDuel?.(target)) return true;
+        startDuel(ui, false);
+        return true;
+      case 'path-guide-play':
       case 'path-duel-accept':
         startDuel(ui, action === 'path-duel-accept');
         return true;
@@ -873,9 +891,13 @@
   // Rendering
   // ============================================
 
+  function starIcon(earned) {
+    return `<svg class="wt-icon" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-linejoin="round" fill="${earned ? 'currentColor' : 'none'}"><path d="m10 1.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.9-5.2 2.9 1-5.9-4.3-4.2 5.9-.8z"/></svg>`;
+  }
+
   function starsHtml(w, esc, stars) {
     const n = Math.max(0, Math.min(3, Number(stars) || 0));
-    const visible = '★'.repeat(n) + '☆'.repeat(3 - n);
+    const visible = starIcon(true).repeat(n) + starIcon(false).repeat(3 - n);
     return `<span class="wt-path-stars" aria-hidden="true">${visible}</span><span class="sr-only">${esc(fill(w.starsLabelTemplate, { stars: n }))}</span>`;
   }
 
@@ -1246,7 +1268,7 @@
     const rows = [...topics.values()].sort((a,b) => a.correct/a.total - b.correct/b.total);
     if (!rows.length) return '';
     return `<section class="wt-breakdown"><h2>${h.escapeHtml(w.breakdown || '')}</h2>${rows.map(t =>
-      `<div><span>${h.escapeHtml(t.label)}</span><strong>${t.correct === t.total ? h.escapeHtml(w.perfectTopic || '') + ' ✓ ' : ''}${t.correct}/${t.total}</strong>
+      `<div><span>${h.escapeHtml(t.label)}</span><strong>${t.correct === t.total ? h.escapeHtml(w.perfectTopic || '') + ' · ' : ''}${t.correct}/${t.total}</strong>
        <progress aria-label="${h.escapeHtml(t.label)}" value="${t.correct}" max="${t.total}"></progress></div>`
     ).join('')}</section>`;
   }
@@ -1348,12 +1370,12 @@
         <div class="wt-card wt-path-result${stateClass}${p.kind === 'duel' ? ' wt-duel-result' : ''}">
           ${confetti}
           <h1 class="wt-path__title">${esc(title)}</h1>
-          ${p.kind === 'duel' ? `<div class="wt-duel-grid" aria-hidden="true">${p.answers.map(a => a.isCorrect ? '<span>✓</span>' : '<span class="miss">✕</span>').join('')}</div>` : ''}
+          ${p.kind === 'duel' ? `<div class="wt-duel-grid" aria-hidden="true">${p.answers.map(a => `<span class="${a.isCorrect ? '' : 'miss'}">${window.WT_ICONS.renderIcon(a.isCorrect ? 'check' : 'x')}</span>`).join('')}</div>` : ''}
           ${starsLine}
           <p class="wt-path-result__line">${esc(line)}</p>
           ${p.kind === 'duel' ? `<p class="wt-duel-note">${esc(w.duelIntro)}</p>` : ''}
           <div class="wt-path-result__actions">${actions}</div>
-          ${(p.newBadges || []).map(key => `<p class="wt-earned" role="status">★ ${esc(w.badgeNew)} · ${esc(w.themes[key] || key)}</p>`).join('')}
+          ${(p.newBadges || []).map(key => `<p class="wt-earned" role="status">${esc(w.badgeNew)} · ${esc(w.themes[key] || key)}</p>`).join('')}
           <button class="wt-text-action" data-action="path-badges">${esc(w.badgesView || '')}</button>
           ${breakdown(ui, h, p.answers)}
           ${p.correct < p.total ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-review">${esc(w.reviewCta || '')} · ${p.total - p.correct}</button>` : ''}

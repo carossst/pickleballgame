@@ -1134,7 +1134,7 @@ Essayez celle-ci :
       // Daily challenge result: no question or answer in it, so it can go in a club group.
       dailyTemplate: `Défi du jour Quiz Pickleball, {date}
 {result}
-{grid}
+Bonnes réponses : {correct}/{total}
 
 Mêmes questions pour toi :
 {url}`,
@@ -1142,13 +1142,11 @@ Mêmes questions pour toi :
       dailyPointOne: '{score} point',
       dailyPointMany: '{score} points',
       dailyMissed: '{points}, objectif {target}. Tu fais mieux ?',
-      dailyRightMark: '🟩',
-      dailyWrongMark: '🟥',
 
       teaserTrap: "Ça paraît évident... jusqu'à ce que non.",
       teaserTrue: 'Parfois la réponse évidente est la bonne.',
-      funFactTemplatesTrap: [`"{question}" Vrai ou faux ? 🤔`],
-      funFactTemplatesTrue: [`"{question}" Vrai ou faux ? 🤔`]
+      funFactTemplatesTrap: [`"{question}" Vrai ou faux ?`],
+      funFactTemplatesTrue: [`"{question}" Vrai ou faux ?`]
     },
 
     rulesLinks: {
@@ -1285,6 +1283,22 @@ Merci !`
       pushSettings: 'Notifications de défis',
       pushBefore: 'Sur iPhone, ouvrez le jeu depuis son icône d’écran d’accueil avant de lancer un défi pour recevoir les alertes.',
       pushUpdate: 'Appliquez la mise à jour du jeu, puis réessayez.',
+      guideTitle: "Un ami a joué ? Recevez son score.",
+      guideIntro: "Pour recevoir les résultats même quand le jeu est fermé, ajoutez le jeu à l’écran d’accueil avant de lancer votre défi.",
+      guideOpen: "Voir le guide illustré",
+      guideSteps: [
+        ["Ouvrez le jeu dans Safari", "Si vous êtes déjà dans Safari, passez à l’étape suivante."],
+        ["Touchez Partager", "Selon la disposition de Safari, ouvrez d’abord le menu à trois points."],
+        ["Choisissez « Sur l’écran d’accueil »", "Faites défiler les actions si nécessaire. Activez « Ouvrir comme app web » si proposé, puis touchez Ajouter."],
+        ["Ouvrez l’icône du jeu", "Dans Mes défis, activez et testez les notifications. Lancez vos défis depuis cette icône pour retrouver leur historique."]
+      ],
+      guideNote: "iOS ou iPadOS 16.4 minimum. Gratuit, sans compte et sans publicité.",
+      guideSkip: "Continuer sans notifications",
+      guidePlay: "Commencer le défi",
+      guideAndroidBlocked: "Notifications bloquées. Autorisez-les dans les réglages du site et de Chrome sur Android. Vous pouvez jouer sans installer le jeu.",
+      guideAndroid: "Sur Android, autorisez les notifications dans Chrome pour recevoir les scores même quand le jeu est fermé. L’installation du jeu est facultative.",
+      guideReminder: "Activez les alertes de défis, touchez « Tester les notifications », puis verrouillez l’écran.",
+      guideSetup: "Configurer les notifications",
       pushTest: "Tester les notifications",
       pushTestCancel: "Annuler le test",
       pushTestReady: "Fermez le jeu ou verrouillez l’écran dans les 2 minutes. Une notification de test arrivera environ 30 secondes après.",
@@ -1413,8 +1427,8 @@ Merci !`
       lessonContextTemplate: '{level} · {lesson}',
       examContextTemplate: '{level} · Examen du niveau',
       counterTemplate: 'Question {n} sur {total}',
-      trueLabel: '✔ Vrai',
-      falseLabel: '✖ Faux',
+      trueLabel: 'Vrai',
+      falseLabel: 'Faux',
       correctTitle: 'Bonne réponse',
       wrongTitle: 'Pas tout à fait',
       answerTemplate: 'La bonne réponse est {answer}.',

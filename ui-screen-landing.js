@@ -742,7 +742,6 @@
         let mark = String(lv.index + 1);
         if (lv.passed) {
           cls = " is-passed";
-          mark = "✓";
           status = lv.examCorrect != null
             ? fillTemplate(String(landing.roadPassedTemplate || ""), { correct: lv.examCorrect, total: lv.examTotal })
             : String(landing.roadPassed || "");
@@ -773,7 +772,7 @@
         return `
           <li class="wt-road__item${cls}">
             <button type="button" class="wt-road__step" data-action="path-open" data-path-level="${escapeHtml(lv.key)}">
-              <span class="wt-road__mark" aria-hidden="true">${escapeHtml(mark)}</span>
+              <span class="wt-road__mark" aria-hidden="true">${lv.passed ? window.WT_ICONS.renderIcon("check") : escapeHtml(mark)}</span>
               <span class="wt-road__name">${escapeHtml(lv.name)}</span>
               <span class="wt-road__status">${escapeHtml(status)}</span>
             </button>
@@ -846,7 +845,7 @@
       const social = contentReady && pathHome.badgeTotal ? `
         <div class="wt-social">
           <button class="wt-social-btn" data-action="path-duel-start">${escapeHtml(pathCopy.duel)}<small>${escapeHtml(pathCopy.duelStart)}</small></button>
-          <button class="wt-social-btn" data-action="path-badges">${escapeHtml(pathCopy.badges)}<small>★ ${pathHome.badgeCount} / ${pathHome.badgeTotal}</small></button>
+          <button class="wt-social-btn" data-action="path-badges">${escapeHtml(pathCopy.badges)}<small>${pathHome.badgeCount} / ${pathHome.badgeTotal}</small></button>
         </div>` : "";
       const showOffer = !pathHome.premium && mainAction !== "open-paywall" && String(landing.offerLine || "").trim();
       // Price next to the offer: the one the paywall charges right now (early window or standard).
@@ -893,6 +892,7 @@ ${landingHeaderRowHtml}
     </div>
     ${quick}
     ${social}
+    ${contentReady && !invite ? window.WT_Friends?.alerts?.reminder?.() || "" : ""}
     ${contentReady && window.WT_Friends ? `<button type="button" class="wt-history-btn${window.WT_Friends.unseen() ? ' has-news' : ''}" data-action="path-history" aria-live="polite">${escapeHtml(window.WT_Friends.homeText())}</button>` : ''}
     ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
 

@@ -7245,6 +7245,16 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
   font-weight: 700;
   color: rgb(var(--court-blue));
 }
+.wt-guide { margin: 12px 0; }
+.wt-guide summary { padding: 12px 0; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.wt-guide ol { list-style: none; padding: 0; margin: 0 0 12px; }
+.wt-guide li { display:grid; grid-template-columns: 48px minmax(0,1fr); gap:12px; padding:14px 0; border-top:1px solid rgb(var(--border)); }
+.wt-guide svg { color:#154e86; background:#e3f2ff; border-radius:12px; padding:5px; box-sizing:border-box; }
+.wt-guide li p { margin:4px 0 0; }
+.wt-guide small { display:block; line-height:1.5; }
+.wt-before-duel { scroll-margin-top:16px; }
+.wt-before-duel .wt-push { padding:0; border:none; }
+.wt-path-stars .wt-icon, .wt-medal-icon .wt-icon { vertical-align:middle; }
 .wt-alert-settings .wt-push { margin-top: 0; }
 #wt-push-invite:empty { display:none; }
 .wt-push {

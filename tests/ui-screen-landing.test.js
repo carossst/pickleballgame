@@ -407,6 +407,7 @@ function loadLandingWithPath(model) {
     WT_LeaderboardLogic: LeaderboardLogic,
     WT_UI_Path: { homeModel: () => model }
   });
+  loadBrowserScript('icons.js', { window: windowLike });
   const documentLike = createDocumentLike();
   loadBrowserScript('ui-leaderboard.js', {
     window: windowLike,

@@ -2326,11 +2326,11 @@ ${questionArtHtml}
           ? `
         <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
           <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
             ${escapeHtml(trueLabel)}
           </button>
           <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
             ${escapeHtml(falseLabel)}
           </button>
         </div>
@@ -2339,11 +2339,11 @@ ${questionArtHtml}
         <div class="wt-answer-zone">
           <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
             <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
               ${escapeHtml(trueLabel)}
             </button>
             <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
               ${escapeHtml(falseLabel)}
             </button>
           </div>

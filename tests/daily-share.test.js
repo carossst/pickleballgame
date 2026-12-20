@@ -44,6 +44,22 @@ test('daily result shows score, target and squares, never a question', () => {
   expect(text).toContain('https://example.test/?challenge=1.2');
 });
 
+test('numeric daily summary replaces emoji squares', () => {
+  const { buildDailyResultText } = load();
+  const text = buildDailyResultText(
+    { ...shareFr, dailyTemplate: '{correct}/{total}' },
+    {
+      challengeKind: 'DAILY',
+      dailyTargetScore: 7,
+      dailyTicketDayKey: '2026-12-15',
+      outcomes: [true, false, true]
+    },
+    'https://example.test',
+    clampInt
+  );
+  expect(text).toBe('2/3');
+});
+
 test('a missed daily challenge invites the friend to beat the score', () => {
   const { buildDailyResultText } = load();
   const text = buildDailyResultText(

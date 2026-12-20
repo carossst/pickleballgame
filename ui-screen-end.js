@@ -84,7 +84,7 @@
       : endTier === "keep" ? "tierKeep" : "";
     const tierLabel = tierKey ? String(end[tierKey] || "").trim() : "";
     const pipsHtml = (isRun && outcomes.length > 0)
-      ? `<div class="wt-end-pips" role="img" aria-label="${escapeHtml(correctAnswersLine)}">${outcomes.map((ok, i) => `<span class="wt-end-pip ${ok ? "wt-end-pip--ok" : "wt-end-pip--ko"}" style="--i:${i}">${ok ? "✓" : "✕"}</span>`).join("")}</div>`
+      ? `<div class="wt-end-pips" role="img" aria-label="${escapeHtml(correctAnswersLine)}">${outcomes.map((ok, i) => `<span class="wt-end-pip ${ok ? "wt-end-pip--ok" : "wt-end-pip--ko"}" style="--i:${i}">${window.WT_ICONS.renderIcon(ok ? "check" : "x")}</span>`).join("")}</div>`
       : "";
     const confettiHtml = (endTier === "perfect" || endTier === "good" || endTier === "record")
       ? `<div class="wt-end-confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>`

@@ -214,6 +214,8 @@
     return template
       .replaceAll("{date}", formatDayKey(run.dailyTicketDayKey))
       .replaceAll("{result}", result)
+      .replaceAll("{correct}", String(outcomes.filter(ok => ok === true).length))
+      .replaceAll("{total}", String(outcomes.length))
       .replaceAll("{grid}", grid)
       .replaceAll("{url}", url)
       .replace(/\n{3,}/g, "\n\n")
