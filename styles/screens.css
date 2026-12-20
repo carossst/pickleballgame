@@ -4210,10 +4210,44 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 .wt-guide { margin: 12px 0; }
 .wt-guide summary { padding: 12px 0; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .wt-guide ol { list-style: none; padding: 0; margin: 0 0 12px; }
-.wt-guide li { display:grid; grid-template-columns: 48px minmax(0,1fr); gap:12px; padding:14px 0; border-top:1px solid rgb(var(--border)); }
-.wt-guide svg { color:#154e86; background:#e3f2ff; border-radius:12px; padding:5px; box-sizing:border-box; }
-.wt-guide li p { margin:4px 0 0; }
-.wt-guide small { display:block; line-height:1.5; }
+.wt-guide li { padding:16px 0; border-top:1px solid rgb(var(--border)); }
+.wt-guide li p { margin:6px 0 0; font-size:.95rem; line-height:1.45; }
+.wt-guide small { display:block; line-height:1.5; margin-bottom:8px; }
+.wt-guide .wt-guide-help summary { font-size:.9rem; padding:10px 0 2px; }
+.wt-safari {
+  color-scheme:light;
+  color:#15171d;
+  background:#e6e8ee;
+  border:1px solid #d4d8e2;
+  border-radius:18px;
+  padding:10px;
+  margin:10px auto;
+  max-width:340px;
+  font:500 14px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  text-align:left;
+  pointer-events:none;
+  user-select:none;
+}
+.wt-safari-sheet { background:white; border-radius:12px; box-shadow:0 2px 5px #14234412; }
+.wt-safari-row, .wt-safari-app, .wt-safari-bar { display:flex; align-items:center; gap:8px; }
+.wt-safari-row { padding:10px; justify-content:space-between; }
+.wt-safari-row svg { flex:none; }
+.wt-safari-focus { background:#edf6ff; box-shadow:inset 0 0 0 2px #0764cf; border-radius:12px; color:#004a99; font-weight:650; }
+.wt-safari-bar { margin-top:10px; font-size:12px; }
+.wt-safari .wt-safari-bar span { white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:12px; background:white; border-radius:30px; padding:9px 3px; text-align:center; flex:1; }
+.wt-safari-bar b { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-size:14px; flex:none; }
+.wt-safari-handle { margin:0 auto 10px; width:35px; height:4px; background:#9599a1; border-radius:5px; }
+.wt-safari-actions { color:#0056b8; padding:0 0 9px 6px; }
+.wt-safari-actions b { background:#0563cb; color:white; padding:6px 12px; border-radius:20px; }
+.wt-safari-app { padding:9px; border-bottom:1px solid #e1e4e8; }
+.wt-safari img { display:block; border-radius:22%; box-shadow:0 1px 4px #10193322; }
+.wt-safari-app img { width:30px; height:30px; }
+.wt-safari-switch { background:#26b354; padding:2px; border-radius:18px; flex:none; width:37px; box-sizing:border-box; }
+.wt-safari-switch::after { content:""; display:block; background:white; border-radius:50%; margin-left:auto; width:18px; height:18px; box-shadow:0 1px 3px #0003; }
+.wt-guide li:last-child .wt-safari { background:linear-gradient(130deg,#142c57,#216284); color:white; }
+.wt-safari .wt-safari-launch span { margin:0; font-size:13px; }
+.wt-safari .wt-safari-actions span { margin:0; font-size:14px; }
+.wt-safari-launch { display:grid; justify-items:center; gap:5px; font-size:13px; padding:3px; }
 .wt-before-duel { scroll-margin-top:16px; }
 .wt-before-duel .wt-push { padding:0; border:none; }
 .wt-path-stars .wt-icon, .wt-medal-icon .wt-icon { vertical-align:middle; }

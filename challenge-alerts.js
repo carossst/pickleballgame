@@ -59,17 +59,38 @@ window.WT_ChallengeAlerts = function ({
   const android = /Android/i.test(navigator.userAgent);
   let prompted = false;
   function guide(w) {
+    // Inert examples only. Instructions also appear in accessible text.
+    const icon = path => `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+    const share = icon('<path d="M8 9H4v13h16V9h-4M12 15V2m-4 4 4-4 4 4"/>');
+    const add = icon('<rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M12 7v10M7 12h10"/>');
+    const copy = icon('<rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H3V2h12v3"/>');
+    const app = '<img src="./icons/apple-touch-icon.png" alt="" width="44" height="44">';
+    const m = w.guideMenu;
     const art = [
-      '<circle cx="24" cy="24" r="18"/><path d="M24 9v3m0 24v3M9 24h3m24 0h3"/><path fill="currentColor" d="m34 14-7 13-6-6z"/><path d="m14 34 7-13 6 6z"/>',
-      '<path d="M16 19H9v22h30V19h-7M24 30V5m-8 8 8-8 8 8"/>',
-      '<rect x="7" y="7" width="34" height="34" rx="6"/><path d="M24 15v18M15 24h18"/>',
-      '<rect x="10" y="3" width="28" height="42" rx="6"/><path d="M21 8h6M20 40h8"/><rect x="16" y="15" width="16" height="16" rx="4"/><path d="m20 23 3 3 5-6"/>'
+      `<div class="wt-safari-sheet">
+        <div class="wt-safari-row wt-safari-focus">${esc(m.share)}${share}</div>
+       </div>
+       <div class="wt-safari-bar"><span>pickleballrulesquiz.com</span><b class="wt-safari-focus">•••</b></div>`,
+      `<div class="wt-safari-handle"></div>
+       <div class="wt-safari-sheet">
+        <div class="wt-safari-row">${esc(m.copy)}${copy}</div>
+        <div class="wt-safari-row wt-safari-focus">${esc(m.home)}${add}</div>
+       </div>`,
+      `<div class="wt-safari-row wt-safari-actions"><span>${esc(m.cancel)}</span><b>${esc(m.add)}</b></div>
+       <div class="wt-safari-sheet">
+        <div class="wt-safari-app">${app}${esc(m.name)}</div>
+        <div class="wt-safari-row">${esc(m.web)}<i class="wt-safari-switch"></i></div>
+       </div>`,
+      `<div class="wt-safari-launch">${app}<span>${esc(m.name)}</span></div>`
     ];
     return `<details class="wt-guide">
       <summary>${esc(w.guideOpen)}</summary>
+      <small>${esc(m.hint)}</small>
       <ol>${w.guideSteps.map(([label, body], i) => `<li>
-        <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${art[i]}</svg>
-        <div><strong>${i + 1}. ${esc(label)}</strong><p>${esc(body)}</p></div>
+        <strong>${i + 1}. ${esc(label)}</strong>
+        <div class="wt-safari" aria-hidden="true">${art[i]}</div>
+        <p>${esc(body)}</p>
+        ${i === 1 ? `<details class="wt-guide-help"><summary>${esc(m.missing)}</summary><p>${esc(m.edit)}</p></details>` : ''}
       </li>`).join('')}</ol>
       <small>${esc(w.guideNote)}</small>
     </details>`;

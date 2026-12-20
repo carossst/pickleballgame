@@ -1257,11 +1257,18 @@ Thanks!`
       guideTitle: "Get your friend’s score when they play",
       guideIntro: "To receive scores even when the game is closed, add it to your Home Screen before starting a challenge.",
       guideOpen: "See the illustrated guide",
+      guideMenu: {
+        hint: "Look for the options highlighted in blue in Safari. Menus may vary by iOS version.",
+        share: "Share", copy: "Copy", home: "Add to Home Screen",
+        cancel: "Cancel", add: "Add", web: "Open as Web App", name: "Pickleball Quiz",
+        missing: "Can’t find this option?",
+        edit: "Scroll to the bottom, tap Edit Actions, then tap the plus sign next to Add to Home Screen."
+      },
       guideSteps: [
-        ["Open the game in Safari", "Already in Safari? Go to the next step."],
-        ["Tap Share", "Depending on your Safari layout, open the three-dot menu first."],
-        ["Select Add to Home Screen", "Scroll down if needed. Turn on Open as Web App if shown, then tap Add."],
-        ["Open the game from its icon", "Enable and test notifications under My challenges. Start challenges from this icon to keep your history together."]
+        ["Tap Share in Safari", "Open the game in Safari. Tap the three dots, then Share. If the square with an arrow is already visible, tap it directly."],
+        ["Tap Add to Home Screen", "Scroll down the list of actions in the share sheet to find this row."],
+        ["Confirm with Add", "Turn on Open as Web App if shown, then tap Add at the top right."],
+        ["Open the game from its icon", "Enable and test notifications in My challenges. Start challenges from this icon to keep your history together."]
       ],
       guideNote: "Requires iOS or iPadOS 16.4 or later. Free, no account, no ads.",
       guideSkip: "Continue without notifications",

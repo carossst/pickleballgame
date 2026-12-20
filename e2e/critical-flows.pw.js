@@ -1321,8 +1321,15 @@ test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
   });
   await page.goto('/fr.html');
   await duelAction(page,'duel-start').click();
-  await page.locator('.wt-guide summary').click();
-  await expect(page.locator('.wt-guide li svg')).toHaveCount(4);
+  await page.locator('.wt-guide > summary').click();
+  const guide = page.locator('.wt-guide');
+  await expect(guide.locator('.wt-safari')).toHaveCount(4);
+  await expect(guide.locator('.wt-safari-focus').last()).toContainText('Sur l’écran d’accueil');
+  await expect(guide.locator('.wt-safari-switch')).toBeVisible();
+  await expect(guide.locator('.wt-safari-launch img')).toBeVisible();
+  await expect(guide.locator('.wt-safari button, .wt-safari a')).toHaveCount(0);
+  await guide.locator('.wt-guide-help summary').click();
+  await expect(guide.locator('.wt-guide-help p')).toContainText('Modifier les actions');
   await expect(page.locator('.wt-guide')).toContainText('Partager');
   await expect(duelAction(page,'push-on')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

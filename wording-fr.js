@@ -1286,11 +1286,18 @@ Merci !`
       guideTitle: "Un ami a joué ? Recevez son score.",
       guideIntro: "Pour recevoir les résultats même quand le jeu est fermé, ajoutez le jeu à l’écran d’accueil avant de lancer votre défi.",
       guideOpen: "Voir le guide illustré",
+      guideMenu: {
+        hint: "Les zones en bleu montrent où toucher dans Safari. Les menus varient selon iOS.",
+        share: "Partager", copy: "Copier", home: "Sur l’écran d’accueil",
+        cancel: "Annuler", add: "Ajouter", web: "Ouvrir comme app web", name: "Quiz Pickleball",
+        missing: "Cette option manque ?",
+        edit: "En bas de la liste, touchez « Modifier les actions », puis le signe plus à côté de « Sur l’écran d’accueil »."
+      },
       guideSteps: [
-        ["Ouvrez le jeu dans Safari", "Si vous êtes déjà dans Safari, passez à l’étape suivante."],
-        ["Touchez Partager", "Selon la disposition de Safari, ouvrez d’abord le menu à trois points."],
-        ["Choisissez « Sur l’écran d’accueil »", "Faites défiler les actions si nécessaire. Activez « Ouvrir comme app web » si proposé, puis touchez Ajouter."],
-        ["Ouvrez l’icône du jeu", "Dans Mes défis, activez et testez les notifications. Lancez vos défis depuis cette icône pour retrouver leur historique."]
+        ["Ouvrez le jeu dans Safari", "Touchez les trois points, puis « Partager ». Si vous voyez déjà le carré avec la flèche, touchez-le directement."],
+        ["Ajoutez le jeu à l’accueil", "Faites défiler le menu de partage et touchez « Sur l’écran d’accueil »."],
+        ["Confirmez avec « Ajouter »", "Activez « Ouvrir comme app web » si ce réglage apparaît, puis touchez « Ajouter » en haut à droite."],
+        ["Ouvrez le jeu depuis son icône", "Dans « Mes défis », activez et testez les notifications. Lancez vos défis depuis cette icône pour conserver le même historique."]
       ],
       guideNote: "iOS ou iPadOS 16.4 minimum. Gratuit, sans compte et sans publicité.",
       guideSkip: "Continuer sans notifications",
