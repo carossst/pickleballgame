@@ -60,6 +60,15 @@ Do not use it for:
 2. The `PUSH_TESTS` binding in [wrangler.jsonc](duels/wrangler.jsonc) selects a `PushTest` Durable Object per device. A successful request schedules an alarm 30 seconds later. A missing subscription returns 409. A pending alarm returns 429. The alarm checks the original subscription renewal timestamp and drops stale jobs. There is no new score. Network loss or an abrupt process kill can prevent scheduling.
 3. On iPhone use the installed icon for opt-in and challenge creation. In Chrome on Android installation is optional. Test on an isolated profile. Verify test delivery with the game closed, tap through, then use a second profile for a real reply and a repeated submission. Check the scores, absence of a duplicate and opt-out. Remove only the test subscription and test data. Record device, browser, version and actual delay without identifiers.
 
+### Cloudflare Free budget
+
+Carole requires zero monthly Cloudflare charges for the entire game. This is a design constraint, not a statement about the current bill. See [AGENTS.md](AGENTS.md) for the approval rule. Stripe transaction fees and domain renewal are separate.
+
+1. Check the current [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 limits](https://developers.cloudflare.com/d1/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) and [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/). Verify that each proposed binding, storage backend and trigger is available on Free.
+2. Compare actual plan and usage with account-wide limits, including other projects. Estimate peak requests, CPU per invocation, rows scanned and written, storage growth, alarms and retries. Count the leaderboard, challenge history refreshes, notifications and any future payment service together. Creating another Worker does not create a new account allowance.
+3. Keep static assets on GitHub Pages. Bound polling and retries, index frequent queries and avoid payment API calls on each question or game. Recheck usage after release. If headroom is unknown, document the uncertainty.
+4. Test quota exhaustion outside production. Keep existing progress and verified rights available. If payment confirmation is unavailable, show a pending state and reconcile the purchase later without asking the player to pay again. Never switch to paid resources automatically.
+
 ### Publication boundaries
 
 - GitHub Pages serves the static site. A Pages build does not update either Cloudflare Worker. A frontend-only change needs no Worker deployment. Documentation alone needs no asset rebuild or cache change.

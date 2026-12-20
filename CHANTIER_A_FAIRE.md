@@ -7,6 +7,10 @@
 - La documentation et les garde-fous sont versionnés avec le jeu. La règle de reprise depuis un autre dossier reste dans la configuration globale de Codex sur le Mac de Carole.
 - Une [PR Stripe nº 31](https://github.com/carossst/pickleballgame/pull/31) était encore ouverte lors du contrôle. Ce chantier de serveur est reporté. Vérifier son état avant toute reprise pour éviter un développement en double.
 
+## Contrainte pour les prochains chantiers
+
+**Cloudflare doit rester gratuit, y compris pour la [PR Stripe nº 31](https://github.com/carossst/pickleballgame/pull/31).** Avant de reprendre sa mise en œuvre, contrôler le forfait, les quotas partagés et la consommation réelle selon [la procédure technique](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget). La synchronisation de cette branche avec `main` ne valide ni sa fusion ni sa mise en production. Tout coût Cloudflare nécessite un accord spécifique préalable de Carole.
+
 ## Prochaines vérifications
 
 1. **Téléphones réels.** La réception après fermeture a été vérifiée dans Chrome sur ordinateur. Les mises en page iPhone et Android ont été simulées. Sur iPhone installé et Chrome Android, tester le verrouillage dans les deux minutes, l’alerte environ 30 secondes plus tard, l’ouverture, puis une vraie réponse d’ami depuis un autre profil. Contrôler la désactivation et le maintien des résultats. Voir [le protocole](IMPLEMENTATION_MEMORY.md#notification-test-and-troubleshooting).

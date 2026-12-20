@@ -18,6 +18,13 @@ Ce dossier est la racine du quiz bilingue de Carole. Répondre en français. Cet
 - Textes français et anglais cohérents, sans émojis, y compris les partages. Utiliser les icônes vectorielles et des libellés accessibles. Vérifier la lisibilité sur petit écran.
 - Les 200 questions restent fondées sur les références exactes du règlement officiel. Extension reportée à la révision 2027. SEO anglais sur le .com, français sur Bonjour Pickleball. Garder `fr.html` jouable en `noindex,follow`.
 
+## Budget Cloudflare permanent de Carole
+
+- Maintenir toute l’infrastructure Cloudflare du jeu sur l’offre gratuite, avec un budget de **0 € par mois**. Cette règle couvre le classement, les défis, les notifications, les bases, les tâches planifiées et tout futur service de paiement ou de restauration.
+- Avant de proposer ou de déployer une évolution Cloudflare, vérifier sa disponibilité sur Free, les quotas en vigueur et la consommation cumulée du compte. Estimer aussi les pointes, les tentatives répétées et la croissance du stockage. Si une donnée manque, signaler cette limite sans garantir la capacité.
+- Ne jamais activer une offre, une option, une facturation à l’usage ou un dépassement payant sans autorisation explicite et préalable de Carole pour cette dépense. Une autorisation de déploiement seule ne vaut jamais accord de dépense.
+- En cas de risque, optimiser ou proposer une solution gratuite. Si aucune solution gratuite ne convient, suspendre uniquement la partie concernée et prévenir Carole avant tout engagement. Prévoir la reprise après épuisement des quotas et préserver les achats légitimes. Voir [le contrôle du budget](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget).
+
 ## Modifier et vérifier
 
 - Modifier les sources, jamais les sorties `ui.js`, `app.bundle.js`, `style.css` à la main. Voir [les fichiers générés](README.md#production-assets). Pour une livraison de l’application, ajuster `WT_CONFIG.version` puis lancer `npm run build:assets`. Aucun changement de version pour de la documentation seule.

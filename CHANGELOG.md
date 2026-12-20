@@ -4,6 +4,8 @@ Historique reconstitué à partir de la version 4.3.87. Les dates correspondent 
 
 ## Documentation du projet · 20 décembre 2026
 
+- Budget permanent de 0 € par mois pour Cloudflare. Ajout de la [règle de décision](AGENTS.md) et des [contrôles de capacité et de reprise](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget), y compris pour le futur paiement Stripe. Aucun changement de forfait, de service ou de version du jeu.
+
 - Règle permanente dans [AGENTS.md](AGENTS.md) pour synchroniser le KM avec le jeu lors de chaque déploiement autorisé, conserver les changements en local sans autorisation de déployer et laisser les fichiers intacts lors d’une simple analyse.
 
 - Documentation de reprise et consignes Codex mises en place. Aucune modification de l’application, du stockage ou des services. Version inchangée. Le dépôt inclut désormais les garde-fous UX et les consignes propres au jeu. Les préférences globales de Codex restent sur le Mac.
