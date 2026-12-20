@@ -1,0 +1,37 @@
+# Journal du jeu
+
+Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
+
+## Documentation du projet · 20 décembre 2026
+
+- Documentation de reprise et consignes Codex mises en place. Aucune modification de l’application, du stockage ou des services. Version inchangée. Le dépôt inclut désormais les garde-fous UX et les consignes propres au jeu. Les préférences globales de Codex restent sur le Mac.
+
+- Contrôle des liens locaux et de neuf références Git. Les 265 tests unitaires, le format et la syntaxe passent. La suite navigateur de la livraison précédente n’a pas été relancée pour les seuls fichiers Markdown.
+
+## 4.3.94 · 20 décembre 2026 · publiée
+
+- `b1a6830` — Menus Safari illustrés, aide « Modifier les actions », confirmation avec l’icône du jeu. Français et anglais.
+- [Publication Pages](https://github.com/carossst/pickleballgame/actions/runs/50637061979) et [tests](https://github.com/carossst/pickleballgame/actions/runs/50637063996) réussis. Référence de cette livraison de l’application, 265 tests unitaires et 55 tests navigateur. WebKit simulé sur le site publié. Essais sur téléphones physiques encore à faire.
+
+## 4.3.93 · 20 décembre 2026 · publiée
+
+- `99a4120` — Guide iPhone, rappel après installation, choix adapté à Android. Suppression des émojis, icônes vectorielles et partage quotidien chiffré. Vérification des trois configurations mobiles simulées.
+
+## 4.3.92 · 20 décembre 2026 · publiée
+
+- `ce42e83` — Test de notification sans défi dans Mes défis. Alarme Cloudflare après passage en arrière-plan. Déploiement distinct de `prq-duels`, version observée à cette livraison `fbf54a5f-8196-4dd0-b151-e540369d4ff3`.
+- Chrome sur ordinateur, onglet fermé, réception mesurée en 31,2 secondes. Aucun résultat ajouté.
+
+## 4.3.91 · 19 décembre 2026 · publiée
+
+- `ee41fa3` — Web Push facultatif, résultat bilingue et ouverture du défi concerné.
+- `88bea91` — Correctif serveur de redirection Cloudflare sans changement de version du client. Premier résultat reçu sur Chrome après fermeture de l’onglet. Données de test retirées.
+
+## Versions précédentes
+
+| Date | Version | Commit | Changement principal |
+| --- | --- | --- | --- |
+| 19 décembre 2026 | 4.3.90 | `a4c88bf` | Historique anonyme, réponses des amis et revanches |
+| 19 décembre 2026 | 4.3.89 | `f30049d` | Défis sur les mêmes questions et dix badges de maîtrise |
+| 19 décembre 2026 | 4.3.88 | `8933e50` | Protection des examens, reprise des leçons, jeu mobile et affichage des deux prix |
+| 17 décembre 2026 | 4.3.87 | `1013276` | Certificat des trois niveaux et présentation de l’offre |

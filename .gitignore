@@ -3,7 +3,6 @@ node_modules/
 .wrangler/
 coverage/
 leaderboard-worker/wrangler.jsonc
-REGRESSION_GUARDRAILS.md
 
 test-results/
 playwright-report/

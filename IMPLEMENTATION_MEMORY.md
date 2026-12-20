@@ -18,6 +18,9 @@ Do not use it for:
 
 ## Document Map
 
+- [AGENTS.md](AGENTS.md) contains the portable working rules. The repository also includes [the UX and regression guardrails](REGRESSION_GUARDRAILS.md).
+- [CHANGELOG.md](CHANGELOG.md) tracks releases and distinguishes local changes from deployed versions.
+
 - `README.md`
   - project overview
   - main product decisions
@@ -34,15 +37,45 @@ Do not use it for:
 - `CHANTIER_A_FAIRE.md`
   - project handoff: owner decisions, working rules, state, open work (in French)
 
+## Runtime contracts reviewed on 20 December 2026
+
+### Learning, pricing and progress
+
+- The three-level path in `ui-path.js` drives the landing screen. Preserve separate lesson checkpoints, exam results, practice attempts and the completion certificate. Badge credit is local and counts five distinct correctly answered IDs per theme, across ten themes.
+- Check `storage.js` migrations against existing devices. Keep the first paywall timestamp and premium state when updating a cached app. `getEarlyPriceState` uses the 15-minute window in `config.js` and the two prices 499 and 699 in USD cents. Compare the displayed offer and the selected checkout when the timer expires. Use a test checkout stub. Do not initiate a real purchase.
+- Stripe Payment Links and the static return page are the existing flow. A browser return alone does not verify a payment. Track the separate backend proposal in [the handoff](CHANTIER_A_FAIRE.md).
+
+### Anonymous matches and alerts
+
+| Component | Contract |
+| --- | --- |
+| [ui-path.js](ui-path.js) and [friends.js](friends.js) | The public link carries `duel` and optionally `match`. Keep the local device key under `prq.friends.v1.` private. Pending creates and finishes retry online. Clearing storage loses access. |
+| [duels/worker.js](duels/worker.js) and [schema](duels/schema.sql) | POST routes `/create`, `/finish`, `/history` validate a five-question Beginner round against the bundled bank. A unique challenge/player pair records the first reply. History expires after 90 days. |
+| [challenge-alerts.js](challenge-alerts.js) and [duels/push.js](duels/push.js) | Explicit opt-in via `/push/on`, removal via `/push/off`. Only a newly inserted reply starts background delivery. Disabling or losing push must not hide a result. The Worker uses manual redirects without following them. Remove expired endpoints on 404/410. |
+| [sw.js](sw.js) | Validate incoming payloads. A score opens `duelResult` on the local language page. A test opens the game without a fake match. Do not accept arbitrary destination URLs. |
+
+### Notification test and troubleshooting
+
+1. In My challenges, enable notifications and arm the test. It can be cancelled before leaving and expires after two minutes. The first hidden visibility change or page hide disarms it and sends a keepalive POST to `/push/test`. Only this route also accepts plain text to avoid a preflight on exit.
+2. The `PUSH_TESTS` binding in [wrangler.jsonc](duels/wrangler.jsonc) selects a `PushTest` Durable Object per device. A successful request schedules an alarm 30 seconds later. A missing subscription returns 409. A pending alarm returns 429. The alarm checks the original subscription renewal timestamp and drops stale jobs. There is no new score. Network loss or an abrupt process kill can prevent scheduling.
+3. On iPhone use the installed icon for opt-in and challenge creation. In Chrome on Android installation is optional. Test on an isolated profile. Verify test delivery with the game closed, tap through, then use a second profile for a real reply and a repeated submission. Check the scores, absence of a duplicate and opt-out. Remove only the test subscription and test data. Record device, browser, version and actual delay without identifiers.
+
+### Publication boundaries
+
+- GitHub Pages serves the static site. A Pages build does not update either Cloudflare Worker. A frontend-only change needs no Worker deployment. Documentation alone needs no asset rebuild or cache change.
+- For changes to questions or accepted answers, check the generated leaderboard key and the bank imported by `prq-duels`. Coordinate both Workers with the client before publishing. Preserve existing IDs and in-flight links where possible.
+- For an authorized duels deployment inspect existing bindings, D1 schema and migrations, then run `wrangler deploy --dry-run -c duels/wrangler.jsonc` before `wrangler deploy -c duels/wrangler.jsonc --keep-vars`. Keep the VAPID key pair stable. Never put a private key in Git. Test the deployed service with a temporary subscription because mocked fetch alone did not catch the 4.3.91 redirect incompatibility.
+- Check [the CI workflow](.github/workflows/test.yml) and [browser flows](e2e/critical-flows.pw.js). For a release compare the live version and assets, then exercise both a fresh profile and a service worker update without clearing data.
+
 ## Project Shape
 
-- Frontend is plain HTML/CSS/JS with no build step.
+- The frontend uses static HTML, CSS and JavaScript with generated production assets.
 - Main entrypoints:
   - `index.html`
   - `fr.html`
-- App runtime is split across many browser scripts loaded in HTML order.
+- Production loads `app.bundle.js`. The script order is defined in `scripts/generate-app-bundle.mjs`.
 - The codebase still relies on global `WT_*` objects and manual script ordering.
-- `ui.js` remains the main orchestration layer and is intentionally not fully refactored yet.
+- Edit `ui/` sources and run `npm run build:assets` to regenerate `ui.js`, `app.bundle.js` and `style.css`.
 
 ## Core Runtime Modules
 
@@ -101,7 +134,7 @@ Do not use it for:
 
 ### Free / Paid Economy
 
-- `RUN` is the hero mode.
+- The learning path leads the home screen. `RUN` is the quick game.
 - Free users get a fixed number of lifetime free runs on-device.
 - Rapid Fire uses tickets for both free and premium users.
 - Share bonus, Daily rewards, and paywall messaging all depend on storage state.
@@ -157,7 +190,9 @@ Do not use it for:
   - indexable
   - included in sitemap
 
-### Current SEO Rollout Memory
+### SEO rollout history
+
+The list below is the June snapshot. For current counts use `seo-pages.json`, `sitemap.xml` and the opening section of `SEO-PLAYBOOK.md`.
 
 - As of `2026-06-30`, the first two live waves are:
   - `Kitchen`
@@ -165,7 +200,7 @@ Do not use it for:
 - The distinction still matters for future waves:
   - deployed files in `ready` are online but not meant for indexing
   - publication happens only at the status flip + `npm run publish:seo`
-- Current live clusters:
+- Initial live clusters in June 2026:
   - `quiz/kitchen-rules/`
   - `rules/can-you-stand-in-the-kitchen/`
   - `rules/what-is-a-kitchen-violation/`
@@ -265,7 +300,7 @@ Contract worth remembering: anything added to the DOM after a render is lost at 
 
 ## Landing stays light (owner decision, 18 November 2026)
 
-- One primary action per state (play, or the share offer once free games are used), then at most one or two discreet secondary blocks.
+- One primary action follows the learning path. Keep quick play and social features secondary. The installed iOS notification reminder can be dismissed.
 - Removed on purpose: "Install the app" button and its helper line on the landing, the standalone level badge when a daily or best card is shown, the repeated waitlist texts (now one text link to the newsletter), the "No game credit needed" line, the duplicated "Best score" title.
 - Before adding a block to the landing, decide which one leaves. Code: `ui-screen-landing.js` (`render`, `renderLandingStatsCard`, `postCompletionHtml`).
 - Open question: the daily challenge card now appears right after the first completed run (Codex, 17 November). The owner wants a light landing; restoring the return-day condition is pending her decision. See `CHANTIER_A_FAIRE.md`.

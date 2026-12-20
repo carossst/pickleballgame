@@ -1,0 +1,32 @@
+# Consignes du jeu Pickleball Rules Quiz
+
+Ce dossier est la racine du quiz bilingue de Carole. Répondre en français. Cette procédure s’applique aussi lorsqu’une conversation a commencé dans un autre dossier.
+
+## Reprendre sans historique
+
+1. Lire le début du [README](README.md), la synthèse de [reprise](CHANTIER_A_FAIRE.md) et les dernières entrées du [journal](CHANGELOG.md). Pour une simple question, consulter ensuite uniquement les références utiles.
+2. Vérifier le dossier, la branche et les changements avec `git status -sb`, `git log -5 --oneline` et la version de `config.js`. Avant de modifier le dépôt, vérifier aussi les contributions distantes si accessibles avec `git fetch origin`, `git log origin/main -15 --oneline` et `gh pr list`. Préserver le travail local, y compris les fichiers ignorés. Ne pas assimiler une branche, une PR ou un commit à un déploiement.
+3. Consulter [la mémoire technique](IMPLEMENTATION_MEMORY.md) pour les modules, données, services, tarifs et caches. Pour une décision produit ou visuelle, lire aussi [les garde-fous UX](REGRESSION_GUARDRAILS.md). Le dépôt contient les consignes du jeu. Les préférences globales de Carole restent sur sa machine. Pour l’indexation ou les pages de règles, lire le [guide SEO](SEO-PLAYBOOK.md).
+4. Vérifier les affirmations dans les sources actuelles et le dernier déploiement connu. Les anciens audits décrivent leur époque. Une piste dans le chantier n’autorise ni sa réalisation ni une publication.
+
+## Décisions de Carole à préserver
+
+- Accueil léger, une action principale autour des trois niveaux. Garder le jeu rapide, les leçons offertes, la reprise par leçon et le certificat. Un entraînement ne remplace pas un résultat d’examen.
+- Deux parties RUN gratuites sur cet appareil. Paiement unique de 4,99 USD pendant 15 minutes à partir du premier affichage de l’offre, puis 6,99 USD. Préserver le minuteur, les deux parcours de paiement, les droits premium et leur restauration. Ne jamais effacer la progression, les achats ou les abonnements pour une mise à jour.
+- Quatre réponses justes consécutives arment le doublement dès la cinquième en RUN. Maintenir l’accord avec le classement. Préserver les jetons Rapid Fire et les paramètres de chute 10 / 20 / 0,4 / 0,86, sans ralentissement.
+- Conserver les défis sans compte, les cinq mêmes questions dans le même ordre, le premier score par ami et par défi, les dix badges et le suivi. Aucune demande de permission automatique. Guide Safari facultatif, installation facultative sur Android, test indépendant du score. Toujours permettre de jouer sans alertes.
+- Textes français et anglais cohérents, sans émojis, y compris les partages. Utiliser les icônes vectorielles et des libellés accessibles. Vérifier la lisibilité sur petit écran.
+- Les 200 questions restent fondées sur les références exactes du règlement officiel. Extension reportée à la révision 2027. SEO anglais sur le .com, français sur Bonjour Pickleball. Garder `fr.html` jouable en `noindex,follow`.
+
+## Modifier et vérifier
+
+- Modifier les sources, jamais les sorties `ui.js`, `app.bundle.js`, `style.css` à la main. Voir [les fichiers générés](README.md#production-assets). Pour une livraison de l’application, ajuster `WT_CONFIG.version` puis lancer `npm run build:assets`. Aucun changement de version pour de la documentation seule.
+- Vérifier [les sources communes](shared-files.json) avant toute modification. Ne pas écrire dans Word Traps sans mandat. Si la banque de questions change, vérifier le client et les deux Workers. Ne jamais copier de secrets, abonnements Web Push ou données de joueurs dans la documentation ou les tests.
+- Pour le code, lancer `npm test`, `npm run format:check`, `npm run test:syntax` et les contrôles navigateur pertinents. Avant publication du jeu, exécuter la suite Playwright complète et vérifier la CI du bon commit. Pour une intervention documentaire, contrôler liens, chemins, cohérence des versions et diff. Indiquer les vérifications impossibles.
+- Ne fusionner une PR que sur demande de Carole avec CI verte. Pas de déploiement sans autorisation pour l’intervention concernée. Pousser sur `main` lance GitHub Pages. Les Workers Cloudflare sont distincts. Contrôler le site et les parcours concernés après publication. Ne pas mentionner le modèle dans les commits ou les PR.
+
+## Transmettre le travail
+
+- Relire les fichiers concernés avant écriture pour conserver les contributions des autres conversations. Si quelque chose change, actualiser dans le même tour les références touchées et [le journal](CHANGELOG.md). Conserver une entrée locale tant que la publication n’est pas vérifiée. Dater, préciser le périmètre, les tests, les limites et les points ouverts.
+- Mettre l’état courant dans le README, les règles techniques dans la mémoire, les décisions UX dans les garde-fous du dépôt et leur résumé portable ici, la suite dans le chantier, le SEO dans son guide. Ne pas recopier un historique complet dans chaque document. Aucune écriture pour une simple consultation sans nouveauté.
+- Terminer par l’état local et le déploiement réel, puis la liste exhaustive des fichiers de cette intervention par catégorie, avec statut, utilité et liens absolus vers les fichiers existants.

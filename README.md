@@ -1,5 +1,19 @@
 # Pickleball Rules Quiz
 
+## Project handoff
+
+**4.3.94** was verified on [the public site](https://www.pickleballrulesquiz.com/fr.html) on 20 December 2026. Check [config.js](config.js) and the live build for later changes. The game has 200 bilingual questions, three learning levels, practice and exams, a certificate, ten topic badges and anonymous friend challenges.
+
+| Need | Start here |
+| --- | --- |
+| Working rules and protected decisions | [AGENTS.md](AGENTS.md) |
+| Current state, open work and pending decisions | [CHANTIER_A_FAIRE.md](CHANTIER_A_FAIRE.md) |
+| Releases and verification | [CHANGELOG.md](CHANGELOG.md) |
+| Architecture, cache, payments and notification checks | [IMPLEMENTATION_MEMORY.md](IMPLEMENTATION_MEMORY.md) |
+| English search pages and French indexing policy | [SEO-PLAYBOOK.md](SEO-PLAYBOOK.md) |
+
+On iPhone, the optional illustrated Safari guide explains how to add the game to the Home Screen and find a missing action. The installed app offers a setup reminder. Chrome on Android can enable alerts without installation. My challenges includes a standalone test. Leave the game or lock the screen within two minutes to schedule a notification about 30 seconds later. Playing without alerts remains possible.
+
 ## Copyright and permitted use
 
 Copyright © 2026 Carole Stromboni / Bonjour Pickleball. The source code,
@@ -14,7 +28,7 @@ of authorship and publication history.
 
 `Pickleball Rules Quiz` is a fast true-or-false pickleball rules game covering serving, faults, scoring, line calls, and rule changes.
 
-Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules quiz works without a build step, stores progress locally, supports offline play after first load, and includes full access unlocks, `Mistakes Mode`, and `Rapid Fire Mode`.
+Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules quiz uses generated production assets, stores progress locally, supports offline play after first load, and includes full access unlocks, `Mistakes Mode`, and `Rapid Fire Mode`.
 
 ## Product Summary
 
@@ -49,7 +63,7 @@ These are current product decisions, not implementation accidents.
 - Daily is a layer on top of normal `RUN`, not a separate mode.
 - Leaderboard is landing-only, shown at the bottom of landing, never during `PLAYING`.
 
-For copy/UX decisions that already shipped and should not be silently reintroduced, see [REGRESSION_GUARDRAILS.md](./REGRESSION_GUARDRAILS.md).
+For UX decisions, see [the portable rules](AGENTS.md) and [the UX and regression guardrails](REGRESSION_GUARDRAILS.md).
 For non-obvious technical contracts and implementation memory, see [IMPLEMENTATION_MEMORY.md](./IMPLEMENTATION_MEMORY.md).
 
 ## Daily Contract
@@ -353,8 +367,8 @@ There is no required account system in the core game flow.
 
 ## Notes
 
-- this repo has no build step
-- this repo now has a minimal `Vitest` suite for storage and leaderboard logic
+- the static site runs from the checked-in assets. Regenerate them after changing sources.
+- Vitest covers game logic, storage, UI, scoring and challenge services. Playwright exercises browser and accessibility flows.
 - run it with:
 
 ```bash
@@ -380,9 +394,9 @@ node --check storage.js
 - `wt-btn--ghost` is reserved for secondary, non-destructive actions such as `Later` or `Not now`
 - destructive or high-stakes exits should stay on `wt-btn--secondary` or stronger variants
 
-## Pickleball-Only Rollout Notes
+## Historical rollout notes
 
-These UI/copy changes are live on Pickleball and should be treated as the reference set before aligning Coffee and Word Traps.
+These notes describe earlier releases. For the current landing and learning path use the locked decisions above and the latest browser tests.
 
 - Levels modal:
   - `Current` and `Next` can use aspirational `sheetBody` copy
