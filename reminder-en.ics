@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pickleball Rules Quiz//Daily reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:daily-question-en@pickleballrulesquiz.com
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T090000
+DURATION:PT5M
+RRULE:FREQ=DAILY
+SUMMARY:Question of the day - Pickleball Rules Quiz
+DESCRIPTION:One rules question in 30 seconds\, free. Change the time in you
+ r calendar if you like. https://www.pickleballrulesquiz.com/
+URL:https://www.pickleballrulesquiz.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Question of the day - Pickleball Rules Quiz
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

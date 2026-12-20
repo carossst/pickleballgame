@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 const { readFile } = require('node:fs/promises');
 
 const pages = [
-  { path: '/', landing: 'Start', lang: 'en' },
-  { path: '/fr.html', landing: 'Commencer', lang: 'fr' }
+  { path: '/', landing: 'Start the Beginner level', lang: 'en' },
+  { path: '/fr.html', landing: 'Commencer le niveau Débutant', lang: 'fr' }
 ];
 
 for (const spec of pages) {
@@ -49,14 +49,17 @@ for (const spec of pages) {
 
 test('language switch navigates to the French entry page', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#app')).toContainText('Start', { timeout: 15000 });
+  await expect(page.locator('#app')).toContainText('Start the Beginner level', {
+    timeout: 15000
+  });
   const switcher = page.locator('[data-wt-locale-swap-to="fr"]');
   await expect(switcher).toBeVisible();
   await switcher.click();
   await expect(page).toHaveURL(/\/fr\.html(?:[?#].*)?$/);
-  await expect(page.locator('#app')).toContainText('Commencer', {
-    timeout: 15000
-  });
+  await expect(page.locator('#app')).toContainText(
+    'Commencer le niveau Débutant',
+    { timeout: 15000 }
+  );
 });
 
 test('critical PWA assets are published', async ({ request }) => {
@@ -79,7 +82,10 @@ test('mobile landing stays within the viewport and keeps the primary CTA usable'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  const start = page.getByRole('button', { name: 'Start', exact: true });
+  const start = page.getByRole('button', {
+    name: 'Start the Beginner level',
+    exact: true
+  });
   await expect(start).toBeVisible({ timeout: 15000 });
   const box = await start.boundingBox();
   expect(box).toBeTruthy();
@@ -124,7 +130,7 @@ test('French poster is localized and links back to the French quiz', async ({
   expect(response && response.ok()).toBeTruthy();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('#poster')).toContainText(
-    'Défi des règles du pickleball'
+    'Défi des règles du pickle'
   );
   await expect(page.locator('[data-poster="print"]')).toHaveText(
     "Imprimer l'affiche"
@@ -134,7 +140,7 @@ test('French poster is localized and links back to the French quiz', async ({
     '../fr.html'
   );
   await expect(page.locator('[data-poster="url"]')).toHaveText(
-    'www.pickleballrulesquiz.com/fr.html'
+    'pickleballrulesquiz.com/fr.html'
   );
   await expect(page.locator('#poster-qr svg')).toBeVisible();
 });
@@ -281,9 +287,10 @@ test('an installed quiz can open the French Instagram kit offline', async ({
   // Local builds normally disable registration to avoid caching development assets.
   await page.route('**/app.bundle.js', async (route) => {
     const response = await route.fetch();
+    // The served bundle is minified, so match the check with or without spaces.
     const body = (await response.text()).replace(
-      /const isLocalhost = [^;]+;/,
-      'const isLocalhost = false;'
+      /isLocalhost\s*=\s*hostname\s*===\s*"localhost"\s*\|\|\s*hostname\s*===\s*"127\.0\.0\.1"/,
+      'isLocalhost = false'
     );
     await route.fulfill({ response, body });
   });
@@ -351,7 +358,10 @@ test('French PWA shows a waiting update and activates it on request', async ({
     )
     .toContain(`v=${version}`);
   await expect(
-    page.getByRole('button', { name: 'Commencer', exact: true })
+    page.getByRole('button', {
+      name: 'Commencer le niveau Débutant',
+      exact: true
+    })
   ).toBeVisible();
 });
 
@@ -371,23 +381,36 @@ test('poster for a club shows its name and tags the QR code', async ({
   await expect(page.locator('#poster-qr svg')).toBeVisible();
 });
 
-test('clubs page builds tagged links from a club name', async ({ page }) => {
-  await page.goto('/clubs/?lang=en', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#clubs-results')).toBeHidden();
-  await page.locator('#club-name').fill('Évry Pickle');
-  await expect(page.locator('#clubs-results')).toBeVisible();
-  await expect(page.locator('#clubs-results')).toContainText(
-    'club-evry-pickle'
-  );
-  await expect(page.locator('#clubs-qr')).toHaveAttribute(
-    'data-url',
-    'https://www.pickleballrulesquiz.com/?wt-source=club-evry-pickle'
-  );
-  await page.locator('#club-kind').selectOption('coach');
-  await expect(page.locator('#clubs-results')).toContainText(
-    'coach-evry-pickle'
-  );
-});
+for (const { lang, help } of [
+  { lang: 'fr', help: 'quiz général en cinq questions' },
+  { lang: 'en', help: 'five-question general quiz' }
+]) {
+  test(`clubs : partie générale et attribution en ${lang}`, async ({ page }) => {
+    await page.goto(`/clubs/?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+    const results = page.locator('#clubs-results');
+    await expect(results).toBeHidden();
+    await page.locator('#club-name').fill('Évry Pickle');
+    for (const kind of ['club', 'coach']) {
+      await page.locator('#club-kind').selectOption(kind);
+      const tag = kind + '-evry-pickle';
+      const url = 'https://www.pickleballrulesquiz.com/' +
+        (lang === 'fr' ? 'fr.html' : '') + '?wt-source=' + tag;
+      await expect(results).toBeVisible();
+      await expect(results).toContainText(tag);
+      await expect(results).toContainText(help);
+      await expect(results).not.toContainText(/par thème|by topic/i);
+      const links = results.locator('input');
+      await expect(links).toHaveCount(2);
+      await expect(links.first()).toHaveValue(url);
+      const poster = new URL(await links.last().inputValue());
+      expect(poster.pathname).toBe('/poster/');
+      expect(poster.searchParams.get(kind)).toBe('Évry Pickle');
+      expect(await results.locator('textarea').inputValue()).toContain(url);
+      await expect(results.locator('#clubs-qr')).toHaveAttribute('data-url', url);
+      await expect(results.locator('#clubs-qr svg')).toBeVisible();
+    }
+  });
+}
 
 test('newsletter confirmation page: French by default, English on request, tagged play link', async ({
   page

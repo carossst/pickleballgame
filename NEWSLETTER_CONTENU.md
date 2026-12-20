@@ -17,7 +17,7 @@ Le formulaire annonce de nouvelles questions pièges sur les règles et des nouv
 
 Une question = un post (Instagram, Facebook, WhatsApp de club). Le jeu propose déjà `share.html` pour fabriquer l'image.
 
-## Les 11 questions (règlement officiel USA Pickleball 2026)
+## Les 14 questions (règlement officiel USA Pickleball 2026)
 
 Source : `drafts/kitchen-questions-draft.json`. Chaque réponse cite la règle du règlement 2026.
 
@@ -130,3 +130,33 @@ Source : `drafts/kitchen-questions-draft.json`. Chaque réponse cite la règle d
 **EN:** If a volleying player's paddle touches the non-volley zone (NVZ) during the volley, it is not a fault because only the player's body counts.
 
 *Anything in contact with the volleying player counts: contact with the NVZ while volleying is a fault. The paddle is part of that contact. 2026 USA Pickleball Official Rulebook, Rule 11.A.1.*
+
+### 12. FAUX — difficulté Hard
+
+**FR :** Si tu smashes de volée un coup gagnant et que ton élan te fait toucher la ligne de la zone de non-volée (ZNV/kitchen) après que la balle est morte, tu gagnes quand même l'échange.
+
+*C'est une faute : la ligne fait partie de la ZNV. La volée dure jusqu'à ce que ton élan s'arrête, même si la balle est déjà morte. Règlement officiel USA Pickleball 2026, règles 11.A.2 et 9.B.1.*
+
+**EN:** If you hit a winning smash out of the air and your momentum makes you touch the non-volley zone (NVZ/kitchen) line after the ball is dead, you still win the rally.
+
+*It's a fault: the line is part of the NVZ. The volley lasts until your momentum stops, even if the ball is already dead. 2026 USA Pickleball Official Rulebook, Rules 11.A.2 and 9.B.1.*
+
+### 13. VRAI — difficulté Hard
+
+**FR :** Un joueur dans la zone de non-volée (ZNV/kitchen) qui saute en arrière et smashe la balle en l'air, avant que ses deux pieds retouchent le sol hors de la ZNV, commet une faute.
+
+*Après avoir touché la ZNV, les deux pieds doivent retoucher le sol hors de la zone avant de volleyer. Sauter en arrière ne suffit pas si tu frappes la balle encore en l'air. Règlement officiel USA Pickleball 2026, règle 11.A.3.*
+
+**EN:** A player standing in the non-volley zone (NVZ/kitchen) who jumps backward and smashes the ball in the air, before both feet land outside the NVZ, commits a fault.
+
+*After touching the NVZ, both feet must land outside the zone before you volley. Jumping backward is not enough if you hit the ball while still in the air. 2026 USA Pickleball Official Rulebook, Rule 11.A.3.*
+
+### 14. FAUX — difficulté Intermediate
+
+**FR :** En double, le partenaire du serveur doit se tenir derrière la ligne de fond pendant le service.
+
+*Seul le serveur doit avoir les pieds derrière la ligne de fond. Son partenaire peut se placer où il veut de son côté du filet, même à la ligne de la cuisine ; le règlement fixe seulement sa moitié de terrain (droite ou gauche) selon le score. Règlement officiel USA Pickleball 2026, règle 5.B.3.*
+
+**EN:** In doubles, the server's partner must stand behind the baseline during the serve.
+
+*Only the server must have their feet behind the baseline. Their partner may stand anywhere on their side of the net, even at the kitchen line; the rulebook only sets their half of the court (right or left) by the score. 2026 USA Pickleball Official Rulebook, Rule 5.B.3.*

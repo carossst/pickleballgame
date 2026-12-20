@@ -38,7 +38,8 @@
       LANDING: "LANDING",
       PLAYING: "PLAYING",
       END: "END",
-      PAYWALL: "PAYWALL"
+      PAYWALL: "PAYWALL",
+      PATH: "PATH"
     }),
     GAME_MODES: Object.freeze({
       RUN: "RUN",
@@ -51,7 +52,9 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.62",
+    version: "4.3.94",
+    pushPublicKey: "BKCBulv1hZ31Jl-9z2XfQ7j-zhghLur3bhi7UDsvdHjG83O9PcPPGOIWt7tcoptDLUYXzN6W7Cm0Gox98Z4iVaI",
+    duelApi: isLocalhost ? "/__duels" : "https://prq-duels.carolestromboni.workers.dev",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -128,15 +131,15 @@
         2: 10
       },
       // No mistake limit in these runs (they still end at their question cap), so a
-      // new player sees every explanation of the first game.
-      noEliminationRuns: [1],
+      // new player sees every explanation of both free games before the paywall.
+      noEliminationRuns: [1, 2],
       // Curated opening for the free runs. Design goal: run 1 = a welcoming
       // hook (mostly easy/medium, real misconceptions), run 2 = a notch harder
       // with the highest-value "aha" questions and 2-3 hard ones near the end.
       // Ordered so true/false never repeats more than twice in a row.
       cardIdsByRun: {
         1: [23, 62, 156, 105, 26, 143, 50, 113, 144, 48],
-        2: [44, 155, 66, 124, 98, 109, 150, 22, 131, 3, 21, 16]
+        2: [44, 155, 66, 124, 98, 109, 150, 22, 3, 131, 21, 16]
       }
     },
 
@@ -205,6 +208,21 @@
         enabled: true,
         queryParam: "levelPreview"
       }
+    },
+
+    // Learning path: 3 levels (beginner = Easy, intermediate = Intermediate,
+    // advanced = Hard). Lessons of 5 to 10 questions per theme, no timer, no
+    // lives. Level exam: examSize random questions, pass at passRatio.
+    // freeLevels: levels open without full access (owner decision).
+    learningPath: {
+      enabled: true,
+      lessonMin: 5,
+      lessonMax: 10,
+      examSize: 20,
+      passRatio: 0.8,
+      lessonPassRatio: 0.7,
+      freeLevels: ["beginner"],
+      freeLessonsPerLevel: 1
     },
 
     // Personal best (premium history)

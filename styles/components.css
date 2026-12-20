@@ -477,6 +477,18 @@ button.wt-level-chip {
   position: relative;
 }
 
+.wt-btn-icon__label {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1;
+  color: rgb(var(--text-muted));
+  pointer-events: none;
+}
+
 .wt-btn-icon__counter {
   position: absolute;
   right: -4px;
@@ -1023,42 +1035,82 @@ button.wt-level-chip {
 .wt-feedback-title {
   font-weight: 700;
   color: rgb(var(--text-strong));
-  margin-bottom: var(--space-4);
+  margin-bottom: 0;
 }
 
-.wt-feedback__subline {
-  margin-top: var(--space-6);
+/* ============================================
+   EXPLANATION (feedback pedagogical block)
+   Light on purpose: one key sentence, a discreet rule reference and
+   "Learn more" for the detail, drawing and full citation.
+   ============================================ */
+.wt-explanation {
+  margin: var(--gap-1) 0 0;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: rgb(var(--text));
 }
 
+.wt-explanation__key {
+  margin: 0;
+  font-weight: 500;
+  color: rgb(var(--text-strong));
+}
+
+.wt-explanation__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: rgb(var(--text-muted));
+}
+
+.wt-explanation__ref {
+  font-style: italic;
+}
+
+.wt-explanation__toggle.wt-text-action {
+  min-height: 36px;
+  padding: 0;
+  font-size: var(--fs-xs);
+}
+
+.wt-explanation__more {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(var(--border));
+  font-size: var(--fs-sm);
+  color: rgb(var(--text-muted));
+}
+
+.wt-explanation__more[hidden] {
+  display: none;
+}
+
+.wt-explanation__more::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.wt-explanation__detail,
+.wt-explanation__cite,
+.wt-explanation__link {
+  margin: 0 0 var(--space-4);
+}
+
+.wt-explanation__cite {
+  font-size: var(--fs-xs);
+}
+
+/* Learning path (ui-path.js) keeps its full explanation with a label. */
 .wt-feedback__learn-line {
   margin-top: var(--space-4);
   font-size: var(--fs-sm);
   font-weight: 500;
   color: rgb(var(--text));
-}
-
-
-/* ============================================
-   EXPLANATION (feedback pedagogical block)
-   ============================================ */
-.wt-explanation {
-  margin: var(--gap-1) 0 0;
-  padding: var(--gap-1) var(--gap-2);
-  border-radius: var(--r-md);
-  border-left: 3px solid rgb(var(--primary) / var(--wt-a-35));
-  background: rgb(var(--primary) / var(--wt-a-08));
-  font-size: var(--fs-xl);
-  line-height: var(--lh-relaxed);
-  color: rgb(var(--text));
-}
-
-.wt-explanation strong,
-.wt-explanation b {
-  font-weight: 500;
-}
-
-.wt-explanation__cite {
-  font-style: italic;
 }
 
 .wt-explanation__label {
@@ -1071,11 +1123,9 @@ button.wt-level-chip {
   color: rgb(var(--primary-dark));
 }
 
-@media (min-height: 741px) {
-  .wt-explanation {
-    padding: var(--gap-2) var(--space-14);
-    font-size: var(--fs-xl);
-  }
+.wt-explanation strong,
+.wt-explanation b {
+  font-weight: 500;
 }
 
 /* ============================================
@@ -1351,12 +1401,14 @@ button.wt-level-chip {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 
-  padding: var(--space-10) var(--gap-2);
+  padding: var(--space-8) var(--gap-2);
+  font-size: var(--fs-sm);
   font-weight: 700;
   box-shadow: var(--shadow-2);
 
   transition: opacity var(--fast);
   opacity: 0;
+  visibility: hidden;
 
   /* CRITIQUE: ne doit jamais bloquer le chest (ou autre UI) */
   pointer-events: none;
@@ -1386,6 +1438,7 @@ button.wt-level-chip {
 
 .wt-toast--visible {
   opacity: 1;
+  visibility: visible;
 
   /* reste non-bloquant meme visible */
   pointer-events: none;
@@ -1452,8 +1505,10 @@ button.wt-level-chip {
 }
 
 .wt-chance-overlay--info {
-  --wt-overlay-accent: var(--court-ball);
-  --wt-overlay-backdrop: rgb(var(--court-blue) / var(--wt-a-14));
+  /* Keep the informational overlay in the product's blue system. The ball
+     yellow belongs to gameplay feedback, not to the modal frame. */
+  --wt-overlay-accent: var(--primary);
+  --wt-overlay-backdrop: rgb(var(--shadow-color) / var(--wt-a-12));
 }
 
 .wt-chance-overlay--success {
@@ -1510,17 +1565,17 @@ button.wt-level-chip {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-2);
-  width: min(34rem, calc(100vw - 32px));
-  padding: var(--space-14) var(--space-18) var(--space-16);
+  gap: var(--gap-1);
+  width: min(28rem, calc(100vw - 32px));
+  padding: var(--space-10) var(--space-14) var(--space-12);
 
   /* Keep short micro-hints visually compact instead of stretching like a modal card. */
-  max-width: min(34rem, calc(100vw - 32px));
+  max-width: min(28rem, calc(100vw - 32px));
 
   background: linear-gradient(180deg, rgb(11 78 124) 0%, rgb(8 45 72) 100%);
   border-radius: var(--r-card);
-  border: 2px solid rgb(var(--wt-overlay-accent));
-  border-top-width: 5px;
+  border: 1px solid rgb(var(--wt-overlay-accent) / var(--wt-a-65));
+  border-top-width: 3px;
 
   box-shadow:
     0 18px 42px rgb(var(--shadow-color) / var(--wt-a-35)),
@@ -1551,8 +1606,7 @@ button.wt-level-chip {
   .wt-chance-overlay__content {
     width: calc(100vw - 32px);
     max-width: calc(100vw - 32px);
-    padding-right: var(--space-12);
-    padding-left: var(--space-12);
+    padding: var(--space-8) var(--space-10) var(--space-10);
   }
 
   .wt-chance-overlay__text {
@@ -1678,7 +1732,7 @@ body.wt-state--playing .wt-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-1);
+  gap: var(--space-2);
 }
 
 /* Row base */
@@ -1727,9 +1781,20 @@ body.wt-state--playing .wt-footer {
   line-height: 1.2;
 }
 
+.wt-footer em {
+  font-size: var(--fs-xs);
+}
+
 .wt-footer-creator {
   font-size: var(--fs-sm);
   color: rgb(var(--text-strong));
+}
+
+.wt-footer-row--copy-notice small {
+  display: inline-block;
+  max-width: 42rem;
+  font-size: var(--fs-2xs);
+  line-height: 1.45;
 }
 
 body.wt-state--end .wt-footer {
@@ -1850,6 +1915,23 @@ body.wt-state--end .wt-seo-links {
   margin: 0 auto;
 }
 
+/* Home: short crawlable text about the quiz, under the topic links */
+.wt-seo-about {
+  max-width: 640px;
+  margin: var(--space-18) auto 0;
+  padding: 0 var(--space-12);
+  text-align: left;
+}
+
+.wt-seo-about h3 {
+  margin: var(--space-12) 0 var(--space-4);
+  font-size: 1rem;
+}
+
+.wt-seo-about ul {
+  padding-left: var(--space-18);
+}
+
 /* The topic links are for the landing page: hide them on the paywall */
 body:has(.wt-card--paywall) .wt-seo-links {
   display: none;
@@ -1899,8 +1981,3 @@ body:has(.wt-card--paywall) .wt-seo-links {
   margin: 0 0 8px 12px;
 }
 
-.wt-explanation__more {
-  display: block;
-  margin-top: var(--space-4);
-  font-size: var(--fs-sm, 14px);
-}

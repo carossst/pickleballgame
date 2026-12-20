@@ -252,6 +252,35 @@ function UI({ storage, game, config, wording }) {
           self.reviewLastFeedback();
           break;
 
+        case 'toggle-explanation-more': {
+          // Toggled in place (no re-render, so no replayed animation); the
+          // runtime flag keeps the state if anything renders again.
+          const open = !(self._runtime?.explanationMoreOpen === true);
+          if (self._runtime) self._runtime.explanationMoreOpen = open;
+          try {
+            const box = document.getElementById('wt-explanation-more');
+            if (box) box.hidden = !open;
+            const btn = event?.target?.closest
+              ? event.target.closest('[data-action="toggle-explanation-more"]')
+              : null;
+            if (btn) {
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+              const pw = Object.assign(
+                {},
+                self.wording?.practice?.playing || {},
+                self.wording?.playing || {}
+              );
+              const label = String(
+                (open ? pw.explanationLessLabel : pw.explanationMoreLabel) || ''
+              ).trim();
+              if (label) btn.textContent = label;
+            }
+          } catch (_) {
+            self.render();
+          }
+          break;
+        }
+
         case 'pause-feedback':
           if (self._runtime?.feedbackAutoAdvanceTimerId) {
             clearRuntimeTimer(self, 'feedbackAutoAdvanceTimerId');
@@ -653,6 +682,12 @@ function UI({ storage, game, config, wording }) {
           self.applyUpdateToast();
           break;
 
+        case 'dismiss-update':
+          if (typeof window.__WT_DISMISS_UPDATE__ === 'function') {
+            window.__WT_DISMISS_UPDATE__();
+          }
+          break;
+
         case 'remind-house-ad':
           self.remindHouseAdLater();
           break;
@@ -700,6 +735,15 @@ function UI({ storage, game, config, wording }) {
               break;
             }
 
+            if (fromState === STATES.PATH) {
+              if (self._nav) {
+                self._nav.landingVariant = null;
+                self._nav.paywallFromState = null;
+              }
+              self.setState(STATES.PATH);
+              break;
+            }
+
             if (self._nav) {
               self._nav.landingVariant =
                 fromState === STATES.LANDING ? 'POST_PAYWALL' : null;
@@ -722,6 +766,20 @@ function UI({ storage, game, config, wording }) {
           break;
         }
         default:
+          if (
+            action.indexOf('path-') === 0 &&
+            window.WT_UI_Path &&
+            typeof window.WT_UI_Path.handleAction === 'function'
+          ) {
+            self.closeModal();
+            const source =
+              event && event.target && event.target.closest
+                ? event.target.closest('[data-action]')
+                : null;
+            window.WT_UI_Path.handleAction(self, action, source, {
+              isPremiumNow
+            });
+          }
           break;
       }
     }
@@ -943,7 +1001,20 @@ function UI({ storage, game, config, wording }) {
       // Browser Back => prefer returning to Home (LANDING) for in-app history entries.
       // Robustness: some mobile/PWA contexts emit popstate with a null/partial state,
       // so we also fall back to the internal hash we control (#app).
+      window.addEventListener('beforeunload', (e) => {
+        if (!window.WT_UI_Path?.examInProgress?.(self)) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
       window.addEventListener('popstate', (e) => {
+        if (window.WT_UI_Path?.examInProgress?.(self)) {
+          if (!window.WT_UI_Path.canLeave(self)) {
+            history.pushState({ wt: true, screen: STATES.PATH }, '', location.pathname + location.search + '#app');
+            return;
+          }
+          self.setState(STATES.LANDING);
+          return;
+        }
         const ignoreUntil = Number(self._nav?.ignorePopstateUntil || 0);
         if (ignoreUntil > 0 && Date.now() <= ignoreUntil) {
           return;
@@ -2052,6 +2123,11 @@ function UI({ storage, game, config, wording }) {
       if (this._runtime) this._runtime._lastFocusBeforeModal = null;
 
       if (modalKey === 'daily-question') {
+        // The home card now shows "done today" and the new series length.
+        if (this._runtime?.dailyHabitChanged && this.state === STATES.LANDING) {
+          this._runtime.dailyHabitChanged = false;
+          try { this.render(); } catch (_) { /* silent */ }
+        }
         this.appEl?.querySelector('[data-action="open-daily-question"]')?.focus();
       } else if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
         prev.focus();
@@ -2095,6 +2171,9 @@ function UI({ storage, game, config, wording }) {
       saved = { day, id: item.id, choice };
       this._runtime.dailyQuestionAnswer = saved;
       try { window.localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+      // Daily habit: one missed day per week keeps the series (daily-habit.js).
+      try { window.WT_DailyHabit?.record(`${this.config.storage.storageKey}:daily-habit`, day); } catch (_) {}
+      this._runtime.dailyHabitChanged = true;
       window.WT_Analytics?.trackFunnel('daily_question_complete', window.WT_Analytics.inferUiContext(this));
     } else if (typeof choice !== 'boolean') {
       window.WT_Analytics?.trackFunnel('daily_question_open', window.WT_Analytics.inferUiContext(this));
@@ -2111,7 +2190,7 @@ function UI({ storage, game, config, wording }) {
           <p class="wt-muted">${escapeHtml(w.dailyQuestionDone)}</p>
         </div>`
       : `<div class="wt-actions">
-          <button type="button" class="wt-btn wt-btn--primary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-false">${escapeHtml(ui.falseLabel)}</button>
         </div>`;
     const trap = this._runtime._modalTrapHandler;

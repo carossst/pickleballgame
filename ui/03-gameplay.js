@@ -422,12 +422,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       this.storage && typeof this.storage.getRunsBalance === 'function'
         ? clampInt(this.storage.getRunsBalance(), 0, 999)
         : 0;
-    const nowDate = new Date();
-    const localDayKey = [
-      nowDate.getFullYear(),
-      String(nowDate.getMonth() + 1).padStart(2, '0'),
-      String(nowDate.getDate()).padStart(2, '0')
-    ].join('-');
+    // Same UTC day as the daily challenge that grants the ticket.
+    const localDayKey = getCommonDayKey(new Date());
     const earnedToday =
       getDailyTicketEarnedDayKey(this.storage) === localDayKey;
 
@@ -1066,6 +1062,8 @@ UI.prototype.startRun = function (mistakesOnly) {
           : null,
       feedbackLine: String(res.feedbackLine || '').trim()
     };
+    // Each new answer starts with "Learn more" closed.
+    this._runtime.explanationMoreOpen = false;
 
     try {
       if (window.WT_SFX) window.WT_SFX.play(res.isCorrect === true ? 'correct' : 'wrong');
@@ -1095,14 +1093,31 @@ UI.prototype.startRun = function (mistakesOnly) {
 
         const verdictText =
           res.isCorrect === true
-            ? String(pw.feedbackTitleOk || '').trim()
-            : String(pw.feedbackTitleBad || '').trim();
+            ? String(pw.liveCorrect || pw.feedbackTitleOk || '').trim()
+            : String(pw.liveWrong || pw.feedbackTitleBad || '').trim();
 
-        const questionText = String(frozen?.question || '').trim();
-        const explanation = String(res.feedbackLine || '').trim();
+        const uiW = (this.wording && this.wording.ui) || {};
+        const answerLabel =
+          res.correctAnswer === true
+            ? String(uiW.trueLabel || '').trim()
+            : res.correctAnswer === false
+              ? String(uiW.falseLabel || '').trim()
+              : '';
+        const answerTpl = String(pw.liveAnswerTemplate || '').trim();
+        const answerText =
+          answerTpl && answerLabel
+            ? fillTemplate(answerTpl, { answer: answerLabel })
+            : '';
 
-        const parts = [verdictText, questionText, explanation].filter(Boolean);
-        const msg = parts.join('. ').replace(/\s+/g, ' ').trim();
+        // Same as the screen: the key sentence only (the detail and the
+        // citation sit behind "Learn more").
+        const explanation = splitExplanationParts(res.feedbackLine).key;
+
+        // Each part ends with exactly one full stop (no "question.." reading).
+        const parts = [verdictText, answerText, explanation]
+          .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
+          .filter(Boolean);
+        const msg = parts.length ? `${parts.join('. ')}.` : '';
 
         if (msg) {
           liveEl.textContent = '';
@@ -1436,6 +1451,10 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // Learning: in a normal game the last mistake keeps its explanation on
+      // screen until the player taps Next, like every other mistake
+      // (it used to vanish after 1.6 s, before it could be read).
+      if (allowManualFatalContinue) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         clearRuntimeTimer(this, 'gameOverAfterFeedbackTimerId');
@@ -1488,6 +1507,12 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFeedbackAutoAdvance = () => {
       if (isGameOverNow) return;
       if (!this._runtime || this._runtime.feedbackPending !== true) return;
+      // Learning: after a wrong answer, the explanation stays on screen
+      // until the player taps Continue (no timer).
+      if (res.isCorrect !== true) {
+        this._runtime.feedbackAutoAdvancePaused = true;
+        return;
+      }
       if (this._runtime.feedbackAutoAdvanceTimerId) {
         clearRuntimeTimer(this, 'feedbackAutoAdvanceTimerId');
       }
@@ -2007,6 +2032,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       outcomes: Array.isArray(this._runtime.runOutcomes)
         ? this._runtime.runOutcomes.slice()
         : [],
+      // DAILY or FRIEND when the run used a fixed deck; read by the share text.
+      challengeKind: mode === MODES.RUN ? String(this._runtime?.challengeKind || '') : '',
       poolCompleteCelebration: !!this._runtime?.poolCompleteCelebrationPending,
       levelProgress
     };

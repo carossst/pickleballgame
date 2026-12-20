@@ -22,9 +22,10 @@
 
     const html = `
       <p class="wt-text-preline">${escapeHtml(body)}</p>
+      ${isIOS ? window.WT_Friends?.alerts?.guide?.() || "" : ""}
       <div class="wt-actions wt-modal-actions">
-        <button class="wt-btn wt-btn--primary" data-action="${primaryAction}">${escapeHtml(ctaPrimary)}</button>
-        <button class="wt-btn wt-btn--ghost" data-action="close-modal">${escapeHtml(ctaSecondary)}</button>
+        <button class="wt-btn wt-btn--primary" data-action="${primaryAction}">${escapeHtml(isIOS ? ui.wording?.system?.close || ctaSecondary : ctaPrimary)}</button>
+        ${isIOS ? "" : `<button class="wt-btn wt-btn--ghost" data-action="close-modal">${escapeHtml(ctaSecondary)}</button>`}
       </div>
     `;
 

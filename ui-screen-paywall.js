@@ -47,6 +47,21 @@
     `;
   }
 
+  function renderPaywallDiscoveryCard(title, items, escapeHtml) {
+    const safeTitle = String(title || '').trim();
+    const safeItems = Array.isArray(items)
+      ? items.map((item) => String(item || '').trim()).filter(Boolean)
+      : [];
+    if (!safeTitle && !safeItems.length) return '';
+
+    return `
+      <div class="wt-box">
+        ${safeTitle ? `<div class="wt-meta">${escapeHtml(safeTitle)}</div>` : ''}
+        ${safeItems.length ? `<ul class="wt-list wt-paywall-discovery-list">${safeItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
+      </div>
+    `;
+  }
+
   function render(ui, helpers) {
     const {
       escapeHtml,
@@ -221,8 +236,14 @@
         })
         : "";
     const mistakeHeadlineTpl = String(pay.mistakeHeadlineTemplate || "").trim();
+    // Opened from the 3-level path: speak about the levels, not the last quick game.
+    const fromPath = String(ui._nav?.paywallFromState || "") === "PATH";
+    const pathHeadline = String(pay.pathHeadline || "").trim();
+    const pathLine = String(pay.pathLine || "").trim();
     const headline =
-      (mistakeCount > 0 && mistakeHeadlineTpl)
+      (fromPath && pathHeadline)
+        ? pathHeadline
+        : (mistakeCount > 0 && mistakeHeadlineTpl)
         ? fillTemplate(mistakeHeadlineTpl, {
           mistakes: String(mistakeCount),
           pluralS: mistakeCount === 1 ? "" : "s"
@@ -236,6 +257,7 @@
         : "");
 
     const progressLine2 = (() => {
+      if (fromPath && pathLine) return "";
       const t = String(progressLine2Raw || "").trim();
       if (!t) return "";
       // Defensive de-dup:
@@ -288,6 +310,7 @@
     };
 
     const socialProofTitle = String(pay.socialProofTitle || "").trim();
+    const socialProofItems = Array.isArray(pay.socialProofItems) ? pay.socialProofItems : [];
     const socialProofQuotes = Array.isArray(pay.socialProofQuotes) ? pay.socialProofQuotes : [];
     const notReadyCta = String(pay.notReadyCta || waitlistCta || "").trim();
     const notReadyLine = String(pay.notReadyLine || "").trim();
@@ -382,7 +405,9 @@
         escapeHtml
       )
       : "";
-    const socialProofHtml = renderPaywallQuoteCard(socialProofTitle, socialProofQuotes, escapeHtml);
+    const socialProofHtml = socialProofItems.length
+      ? renderPaywallDiscoveryCard(socialProofTitle, socialProofItems, escapeHtml)
+      : renderPaywallQuoteCard(socialProofTitle, socialProofQuotes, escapeHtml);
     const paywallSummaryHtml = compactBullets.length
       ? `
       <div class="wt-paywall-summary" aria-label="${escapeHtml(compactTitle || valueTitle || "")}">
@@ -419,7 +444,7 @@
       <div class="wt-paywall-hero${isLastFree ? " wt-paywall-hero--lastfree" : ""}">
         ${renderBrandingRow(cfg, true)}
         <h1 class="wt-h1">${escapeHtml(headline)}</h1>
-        ${progressLine1 ? `<p class="wt-muted wt-copy-lead">${escapeHtml(progressLine1)}</p>` : ``}
+        ${(fromPath && pathLine) ? `<p class="wt-muted wt-copy-lead">${escapeHtml(pathLine)}</p>` : progressLine1 ? `<p class="wt-muted wt-copy-lead">${escapeHtml(progressLine1)}</p>` : ``}
         ${progressLine2 ? `<p class="wt-muted wt-copy-follow">${escapeHtml(progressLine2)}</p>` : ``}
       </div>
 

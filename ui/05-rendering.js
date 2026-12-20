@@ -122,6 +122,10 @@ UI.prototype.render = function () {
         this.appEl.innerHTML = this._renderPaywall();
         break;
 
+      case STATES.PATH:
+        this.appEl.innerHTML = this._renderPath();
+        break;
+
       default:
         this.appEl.innerHTML = this._renderLanding();
         break;
@@ -129,7 +133,11 @@ UI.prototype.render = function () {
 
     // Screen-scoped body class (CSS can react without DOM branching)
     try {
-      const playing = this.state === STATES.PLAYING;
+      // A path lesson or exam is a focused quiz too: same layout, no locale
+      // toggle or footer while answering.
+      const pathQuiz =
+        this.state === STATES.PATH && this._path?.view === 'quiz';
+      const playing = this.state === STATES.PLAYING || pathQuiz;
       const ended = this.state === STATES.END;
       document.body.classList.toggle('wt-state--playing', playing);
       document.body.classList.toggle('wt-state--end', ended);
@@ -144,6 +152,7 @@ UI.prototype.render = function () {
     }
 
     try {
+      window.WT_Friends?.watch();
       syncDailyCountdownTicker(this);
     } catch (_) {
       /* silent */
@@ -330,6 +339,18 @@ UI.prototype.render = function () {
     if (!value) return '';
     return `<p class="${cls}">${escapeHtml(value)}</p>`;
   }
+
+  UI.prototype._renderPath = function () {
+    if (!window.WT_UI_Path || typeof window.WT_UI_Path.render !== 'function') {
+      throw new Error('WT_UI_Path.render missing');
+    }
+    return window.WT_UI_Path.render(this, {
+      escapeHtml,
+      formatExplanationForDisplay,
+      extractTagsFromItem,
+      isPremiumNow
+    });
+  };
 
   UI.prototype._renderLanding = function () {
     if (
@@ -745,9 +766,9 @@ UI.prototype.render = function () {
       items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}</div>`);
     }
 
-    // The end screen is the natural review moment: keep the missed questions
-    // and their explanations visible instead of making users discover them.
-    const openAttr = ' open';
+    // Collapsed by default: the end screen stays light, one tap opens the
+    // missed questions and their explanations.
+    const openAttr = '';
     return `
   <details class="wt-accordion"${openAttr}>
     <summary class="wt-accordion-toggle">${renderIcon('chevron-right')}<span>${escapeHtml(label)}</span></summary>
@@ -802,7 +823,7 @@ UI.prototype.render = function () {
         return `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -1022,7 +1043,7 @@ UI.prototype.render = function () {
       ? `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -1727,12 +1748,23 @@ UI.prototype.render = function () {
       ? this._runtime.runItemIds.length
       : 0;
 
+    // Question counter: "Question 3 of 10" when the run has a known length
+    // (free runs, daily challenge, Mistakes Mode), "Question 12" otherwise.
+    // Not shown in Rapid Fire, which has its own pace.
     const qHeadingTpl = String(w.questionHeadingTemplate || '').trim();
+    const qHeadingOfTpl = String(w.questionHeadingOfTemplate || '').trim();
     const qNum =
       this._runtime?.feedbackPending === true ? servedSoFar : servedSoFar + 1;
+    const knownTotal =
+      (gameState?.fixedDeck === true || modeNow === 'PRACTICE') &&
+      Number.isFinite(deckSizeRaw) &&
+      deckSizeRaw > 0
+        ? Math.floor(deckSizeRaw)
+        : 0;
+    const qTpl = knownTotal > 0 && qHeadingOfTpl ? qHeadingOfTpl : qHeadingTpl;
     const headingHtml =
-      qHeadingTpl && Number.isFinite(qNum) && qNum > 0
-        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qHeadingTpl, { n: qNum }))}</p>`
+      modeNow !== 'BONUS' && qTpl && Number.isFinite(qNum) && qNum > 0
+        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qTpl, { n: Math.min(qNum, knownTotal || qNum), total: knownTotal }))}</p>`
         : '';
 
     const showSeenOnlyRule =
@@ -1786,10 +1818,22 @@ UI.prototype.render = function () {
       momentumLevel
     );
 
+    // Plain words under the bar, so the ×2 goal is clear on a phone too
+    // (the rule used to live only in a hover tooltip).
+    const momentumActive =
+      !!momentumState && momentumState.streak >= momentumState.segments;
+    const momentumHintText = momentumState
+      ? momentumActive
+        ? String(wAll.system?.doublePoints || '').trim()
+        : fillTemplate(String(wAll.system?.momentumHint || '').trim(), {
+            n: momentumState.segments
+          })
+      : '';
+
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
-          <div class="wt-momentum" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
+          <div class="wt-momentum" role="progressbar" aria-valuemin="0" aria-valuemax="${momentumState.segments}" aria-valuenow="${momentumState.filled}" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
             ${Array(momentumState.segments)
               .fill(null)
               .map(
@@ -1807,6 +1851,11 @@ UI.prototype.render = function () {
               : `<span class="wt-momentum__goal" aria-hidden="true">×2</span>`
           }
         </div>
+        ${
+          momentumHintText
+            ? `<p class="wt-momentum__hint${momentumActive ? ' wt-momentum__hint--on' : ''}">${escapeHtml(momentumHintText)}</p>`
+            : ''
+        }
       `
       : '';
 
@@ -2020,6 +2069,26 @@ UI.prototype.render = function () {
       ? ` aria-describedby="${questionPromptId}"`
       : '';
 
+    // Neutral theme picture above the statement (no hint at the answer).
+    // Not during feedback, which has its own explanatory drawing, nor in
+    // Rapid Fire, where the statement falls down a lane.
+    let questionArtHtml = '';
+    try {
+      questionArtHtml =
+        window.WT_Court &&
+        typeof window.WT_Court.questionArt === 'function' &&
+        modeNow !== 'BONUS' &&
+        this._runtime?.feedbackPending !== true
+          ? window.WT_Court.questionArt(
+              extractTagsFromItem(item),
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
+            )
+          : '';
+    } catch (_) {
+      questionArtHtml = '';
+    }
+
     const questionHtml = `
 
 
@@ -2033,9 +2102,10 @@ ${
     : ``
 }
 ${questionAudioHtml}
+${questionArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row">
-    <span id="${questionTextId}" class="wt-term-word">${escapeHtml(questionText)}</span>
+    <span id="${questionTextId}" role="heading" aria-level="1" class="wt-term-word">${escapeHtml(questionText)}</span>
   </div>
 </div>
 `;
@@ -2070,43 +2140,41 @@ ${questionAudioHtml}
           ? String(ui.trueLabel || '').trim()
           : String(ui.falseLabel || '').trim();
 
+      // One short title carries the verdict and the right answer.
+      const titleTpl = isCorrect
+        ? String(w.feedbackTitleOkTemplate || '').trim()
+        : String(w.feedbackTitleBadTemplate || '').trim();
       const titleLine =
-        verdictText && correctLabel
-          ? `${verdictText} - ${correctLabel}`
-          : verdictText || correctLabel || '';
-
-      const learnLine = isCorrect
-        ? String(w.feedbackMicroOk || '').trim()
-        : String(w.feedbackMicroBad || '').trim();
-
-      // Optional clarity line: "You chose: <label>" (no fallback)
-      const pickedLabel =
-        ans.pickedAnswer === true
-          ? String(ui.trueLabel || '').trim()
-          : String(ui.falseLabel || '').trim();
-
-      const youChosePrefix = String(wAll.system?.youChosePrefix || '').trim();
-      const youChoseLine =
-        youChosePrefix && pickedLabel ? `${youChosePrefix} ${pickedLabel}` : '';
+        titleTpl && correctLabel
+          ? fillTemplate(titleTpl, { answer: correctLabel })
+          : verdictText && correctLabel
+            ? `${verdictText} - ${correctLabel}`
+            : verdictText || correctLabel || '';
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
+      // A normal game (RUN) waits for Next after its last mistake, so the
+      // explanation can be read; other modes still end on their own.
       const autoGameOverAfterFeedback =
-        this._runtime?.autoGameOverAfterFeedback === true;
+        this._runtime?.autoGameOverAfterFeedback === true && modeNow !== 'RUN';
       const feedbackActionAttr = autoGameOverAfterFeedback
         ? ` data-action="continue"`
         : '';
 
       // Stable explanation for the frozen item during feedback (KISS)
       const stableExplanation = String(ans.feedbackLine || '').trim();
+      const parts = splitExplanationParts(stableExplanation);
 
-      const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
-        courtDiagramHtml = window.WT_Court
+        // An item can opt out with "diagram": false (e.g. serve-motion rules,
+        // where the serve-direction drawing would be misleading), or name its own
+        // drawing, e.g. "diagram": "ball" for a ball question.
+        courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
-              String(document.documentElement.lang || '').slice(0, 2)
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
             )
           : '';
       } catch (_) {
@@ -2125,14 +2193,43 @@ ${questionAudioHtml}
             )
           : '';
         explanationMoreHtml = moreLink
-          ? `<span class="wt-explanation__more">${moreLink}</span>`
+          ? `<p class="wt-explanation__link">${moreLink}</p>`
           : '';
       } catch (_) {
         explanationMoreHtml = '';
       }
 
-      const explanationHtml = stableExplanation
-        ? `<p class="wt-explanation">${courtDiagramHtml}${explanationLabel ? `<span class="wt-explanation__label">${escapeHtml(explanationLabel)}</span>` : ``}${formatExplanationForDisplay(stableExplanation, cfg, questionText)}${explanationMoreHtml}</p>`
+      // Visible: the key sentence and a discreet rule reference.
+      // Behind "Learn more": the detail, the drawing, the full citation and
+      // the rules guide link (kept in the DOM, hidden until opened).
+      const ruleRef = shortRuleRef(parts.citation, w.explanationRef);
+      const moreOpen = this._runtime?.explanationMoreOpen === true;
+      const moreLabel = String(
+        (moreOpen ? w.explanationLessLabel : w.explanationMoreLabel) || ''
+      ).trim();
+      const detailsHtml = parts.details
+        .map((line) => `<p class="wt-explanation__detail">${escapeHtml(softenExplanationLine(line))}</p>`)
+        .join('');
+      const citationHtml = parts.citation
+        ? `<p class="wt-explanation__cite"><em>${escapeHtml(parts.citation)}</em></p>`
+        : '';
+      const hasMore = !!(detailsHtml || courtDiagramHtml || citationHtml || explanationMoreHtml);
+      const moreId = 'wt-explanation-more';
+      const metaHtml = (ruleRef || (hasMore && moreLabel))
+        ? `<div class="wt-explanation__meta">${
+            ruleRef ? `<span class="wt-explanation__ref">${escapeHtml(ruleRef)}</span>` : ``
+          }${
+            hasMore && moreLabel
+              ? `<button type="button" class="wt-text-action wt-explanation__toggle" data-action="toggle-explanation-more" aria-expanded="${moreOpen ? 'true' : 'false'}" aria-controls="${moreId}">${escapeHtml(moreLabel)}</button>`
+              : ``
+          }</div>`
+        : '';
+      const moreBoxHtml = hasMore
+        ? `<div id="${moreId}" class="wt-explanation__more"${moreOpen ? '' : ' hidden'}>${courtDiagramHtml}${detailsHtml}${citationHtml}${explanationMoreHtml}</div>`
+        : '';
+
+      const explanationHtml = parts.key
+        ? `<div class="wt-explanation"><p class="wt-explanation__key">${escapeHtml(softenExplanationLine(parts.key))}</p>${metaHtml}${moreBoxHtml}</div>`
         : '';
 
       return renderShell(`
@@ -2140,44 +2237,22 @@ ${questionAudioHtml}
     ${questionHtml}
 
     <div class="wt-feedback ${feedbackClass}">
-	      <strong class="wt-feedback-title">
-	                    ${escapeHtml(titleLine)}
-	      </strong>
-	      ${
-          learnLine
-            ? `
-	        <div class="wt-feedback__learn-line">
-	          ${escapeHtml(learnLine)}
-	        </div>
-	      `
-            : ``
-        }
-	      ${
-        youChoseLine
-          ? `
-        <div class="wt-muted wt-feedback__subline">
-          ${escapeHtml(youChoseLine)}
-        </div>
-      `
-          : ``
-      }
+      <strong class="wt-feedback-title">${escapeHtml(titleLine)}</strong>
     </div>
 
-            ${explanationHtml}
+    ${explanationHtml}
 
-
-            ${
-              !autoGameOverAfterFeedback
-                ? `
+    ${
+      !autoGameOverAfterFeedback
+        ? `
       <div class="wt-actions wt-modal-actions wt-modal-actions--lg">
         <button class="wt-btn wt-btn--primary" data-action="continue">
           ${escapeHtml(continueCta)}
         </button>
       </div>
     `
-                : ``
-            }
-
+        : ``
+    }
 
     ${
       !autoGameOverAfterFeedback && shouldTapToContinue() && tapToContinue
@@ -2251,11 +2326,11 @@ ${questionAudioHtml}
           ? `
         <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
           <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
             ${escapeHtml(trueLabel)}
           </button>
           <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
             ${escapeHtml(falseLabel)}
           </button>
         </div>
@@ -2264,11 +2339,11 @@ ${questionAudioHtml}
         <div class="wt-answer-zone">
           <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
             <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
               ${escapeHtml(trueLabel)}
             </button>
             <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
               ${escapeHtml(falseLabel)}
             </button>
           </div>

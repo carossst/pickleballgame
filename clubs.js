@@ -26,17 +26,15 @@
       langs: { fr: 'Français', en: 'Anglais' },
       empty: 'Entrez un nom pour voir vos liens.',
       shareTitle: 'Votre lien à partager',
-      shareHelp: 'À mettre dans un message, une newsletter, un site ou un groupe.',
+      shareHelp: 'Partagez ce lien pour essayer le quiz général en cinq questions.',
       posterTitle: 'Votre poster à imprimer',
       posterHelp: 'Affiche A4 avec le nom de votre club et votre QR code.',
       posterOpen: 'Ouvrir le poster',
       messageTitle: 'Message prêt à coller (WhatsApp, newsletter)',
       message: (url) =>
-        `🏓 Défi des règles du pickle : saurez-vous répondre juste à 5 questions pièges ? Testez vos connaissances, 2 parties gratuites, sans inscription : ${url}`,
+        `Défi des règles du pickle : saurez-vous répondre juste à 5 questions pièges ? Testez vos connaissances, 2 parties gratuites, sans inscription : ${url}`,
       qrTitle: 'Votre QR code',
       qrDownload: 'Télécharger le QR code (SVG)',
-      themesTitle: 'Liens par thème, pour illustrer une séance',
-      themesHelp: 'Chaque lien ouvre directement un quiz sur ce thème.',
       trackTitle: 'Comment suivre les résultats',
       track: (tag) =>
         `Votre étiquette est ${tag}. Dans GoatCounter, filtrez les chemins sur src-${tag} : vous voyez les arrivées (landing-view), les parties lancées (run-start) et terminées (run-complete). Ce sont des parties, pas des personnes, et seules les arrivées par votre lien ou votre QR code sont comptées.`,
@@ -55,17 +53,15 @@
       langs: { fr: 'French', en: 'English' },
       empty: 'Enter a name to see your links.',
       shareTitle: 'Your link to share',
-      shareHelp: 'For a message, a newsletter, a website or a group.',
+      shareHelp: 'Share this link to try the five-question general quiz.',
       posterTitle: 'Your poster to print',
       posterHelp: 'A4 poster with your club name and your QR code.',
       posterOpen: 'Open the poster',
       messageTitle: 'Ready-to-paste message (WhatsApp, newsletter)',
       message: (url) =>
-        `🏓 Pickleball challenge: can you get 5 tricky calls right? Test your rules knowledge, 2 free games, no signup: ${url}`,
+        `Pickleball challenge: can you get 5 tricky calls right? Test your rules knowledge, 2 free games, no signup: ${url}`,
       qrTitle: 'Your QR code',
       qrDownload: 'Download the QR code (SVG)',
-      themesTitle: 'Links by topic, to illustrate a session',
-      themesHelp: 'Each link opens a quiz on that topic directly.',
       trackTitle: 'How to follow the results',
       track: (tag) =>
         `Your tag is ${tag}. In GoatCounter, filter paths on src-${tag}: you see visits (landing-view), games started (run-start) and finished (run-complete). These are games, not people, and only visits through your link or QR code are counted.`,
@@ -232,13 +228,6 @@
       qr.appendChild(download);
       results.appendChild(qr);
     }
-
-    const themes = block(t.themesTitle, t.themesHelp);
-    link.THEMES.forEach((theme) => {
-      themes.appendChild(el('p', 'clubs-theme-label', theme.label));
-      themes.appendChild(copyLine(link.siteUrl({ lang, tag, theme: theme.slug })));
-    });
-    results.appendChild(themes);
 
     const track = block(t.trackTitle);
     const trackText = el('p', 'wt-muted');

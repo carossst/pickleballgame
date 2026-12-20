@@ -285,7 +285,7 @@ test('landing after first completed run shows daily and leaderboard blocks witho
   expect(html).not.toContain('PERSONAL BEST');
 });
 
-test('landing daily card is clickable when the challenge can be played', () => {
+test('landing daily card has a single button when the challenge can be played', () => {
   const modules = loadLandingModules();
   const html = modules.renderLanding(
     createUi(1, { bestScoreFP: 0, seenCount: 8 }),
@@ -293,8 +293,10 @@ test('landing daily card is clickable when the challenge can be played', () => {
   );
 
   expect(html).toContain('DAILY CHALLENGE');
-  expect(html).toContain('data-action="start-daily-challenge"');
-  expect(html).toContain('wt-landing-stat--clickable');
+  // One button only: the card itself is not a second interactive element.
+  expect(html.split('data-action="start-daily-challenge"')).toHaveLength(2);
+  expect(html).not.toContain('role="button"');
+  expect(html).not.toContain('New challenge in');
 });
 
 test('landing hides phase progress card when no seen questions exist yet', () => {
@@ -398,4 +400,172 @@ test('landing daily card does not show daily score progress before completion', 
   expect(html).toContain('Earn 1 Rapid Fire ticket.');
   expect(html).not.toContain('Today:');
   expect(html).not.toContain('1/3');
+});
+
+function loadLandingWithPath(model) {
+  const windowLike = createWindowLike({
+    WT_LeaderboardLogic: LeaderboardLogic,
+    WT_UI_Path: { homeModel: () => model }
+  });
+  loadBrowserScript('icons.js', { window: windowLike });
+  const documentLike = createDocumentLike();
+  loadBrowserScript('ui-leaderboard.js', {
+    window: windowLike,
+    document: documentLike
+  });
+  const context = loadBrowserScript('ui-screen-landing.js', {
+    window: windowLike,
+    document: documentLike
+  });
+  return {
+    renderLanding: context.window.WT_UI_Landing.render,
+    renderLeaderboardLandingCard:
+      context.window.WT_UI_Leaderboard.renderLandingCard
+  };
+}
+
+function levelsHomeUi(runCompletes, options = {}) {
+  const ui = createUi(runCompletes, options);
+  ui.config.learningPath = { enabled: true };
+  ui._runtime.contentTotal = 200;
+  Object.assign(ui.wording.landing, {
+    homeTitle: 'Pickleball rules in 3 levels',
+    homeLead: 'Short lessons.',
+    homeStartTemplate: 'Start the {level} level',
+    homeContinueTemplate: 'Continue the {level} level',
+    homeExamTemplate: 'Take the {level} exam',
+    homePaidTemplate: 'Unlock the {level} level',
+    homeDoneCta: 'Play a quick game',
+    quickGameCta: 'Quick game',
+    roadPassedTemplate: 'Passed · {correct}/{total}',
+    roadLessonsTemplate: '{done}/{total} lessons',
+    roadFree: 'Free',
+    roadFullAccess: 'Full access',
+    roadLockedTemplate: 'After the {level} exam',
+    roadFirstLessonFree: 'First lesson free',
+    offerLine: 'Beginner is free.',
+    offerCta: 'See full access'
+  });
+  return ui;
+}
+
+const LEVELS_FRESH = [
+  {
+    key: 'beginner',
+    index: 0,
+    name: 'Beginner',
+    passed: false,
+    access: 'ok',
+    free: true,
+    done: 0,
+    total: 10,
+    examCorrect: null,
+    examTotal: 20,
+    current: true
+  },
+  {
+    key: 'intermediate',
+    index: 1,
+    name: 'Intermediate',
+    passed: false,
+    access: 'locked',
+    free: false,
+    done: 0,
+    total: 9,
+    examCorrect: null,
+    examTotal: 20,
+    current: false
+  },
+  {
+    key: 'advanced',
+    index: 2,
+    name: 'Advanced',
+    passed: false,
+    access: 'locked',
+    free: false,
+    done: 0,
+    total: 8,
+    examCorrect: null,
+    examTotal: 20,
+    current: false
+  }
+];
+
+test('levels home leads a new player into the first level, with one main button', () => {
+  const modules = loadLandingWithPath({
+    started: false,
+    premium: false,
+    levels: LEVELS_FRESH,
+    next: {
+      kind: 'lesson',
+      level: 'beginner',
+      levelName: 'Beginner',
+      title: 'The score'
+    }
+  });
+  const html = modules.renderLanding(
+    levelsHomeUi(0),
+    buildHelpers(modules.renderLeaderboardLandingCard)
+  );
+
+  expect(html).toContain('Pickleball rules in 3 levels');
+  expect(html.match(/wt-btn--primary/g)).toHaveLength(1);
+  expect(html).toContain('data-action="path-continue"');
+  expect(html).toContain('Start the Beginner level');
+  expect(html.match(/class="wt-road__item/g)).toHaveLength(3);
+  expect(html).toContain('Free · 0/10 lessons');
+  expect(html).toContain('Full access');
+  expect(html).toContain('data-action="start-run"');
+  expect(html).toContain('Beginner is free.');
+});
+
+test('levels home sends a free player with no games left to full access, not to a quick game', () => {
+  const levels = LEVELS_FRESH.map((l) => ({ ...l }));
+  levels[0] = { ...levels[0], passed: true, examCorrect: 17, current: false };
+  levels[1] = { ...levels[1], access: 'full-access', done: 1, current: true };
+  const modules = loadLandingWithPath({
+    started: true,
+    premium: false,
+    levels,
+    next: { kind: 'paid', level: 'intermediate', levelName: 'Intermediate' }
+  });
+  const html = modules.renderLanding(
+    levelsHomeUi(2, { runsBalance: 0 }),
+    buildHelpers(modules.renderLeaderboardLandingCard)
+  );
+
+  expect(html).toContain('Unlock the Intermediate level');
+  expect(html).toContain('Passed · 17/20');
+  expect(html).not.toContain('data-action="start-run"');
+  expect(html).not.toContain('claim-share-bonus');
+});
+
+test('levels home shows the free first lesson on paid levels and the price next to full access', () => {
+  const modules = loadLandingWithPath({
+    started: false,
+    premium: false,
+    levels: LEVELS_FRESH,
+    next: {
+      kind: 'lesson',
+      level: 'beginner',
+      levelName: 'Beginner',
+      title: 'The score'
+    }
+  });
+  const ui = levelsHomeUi(0);
+  ui.config.learningPath = { enabled: true, freeLessonsPerLevel: 1 };
+  ui.config.standardPriceCents = 699;
+  ui.config.earlyPriceCents = 499;
+  Object.assign(ui.wording.landing, {
+    roadFirstLessonFreeLocked: 'First lesson free',
+    offerCtaPriceTemplate: 'See full access · ${amount}'
+  });
+  const html = modules.renderLanding(
+    ui,
+    buildHelpers(modules.renderLeaderboardLandingCard)
+  );
+
+  expect(html.match(/First lesson free/g)).toHaveLength(2);
+  expect(html).not.toContain('>Full access<');
+  expect(html).toContain('See full access · $6.99');
 });

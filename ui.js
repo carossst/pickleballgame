@@ -596,7 +596,17 @@ void (function () {
     const n = Number(cents);
     if (!Number.isFinite(n)) return '';
     const dollars = (n / 100).toFixed(2);
-    if (currency === 'USD') return `$${dollars}`;
+    // French writes prices as "6,99 $", like the buttons do.
+    let fr = false;
+    try {
+      fr =
+        !!window.WT_I18N &&
+        typeof window.WT_I18N.getLocale === 'function' &&
+        String(window.WT_I18N.getLocale() || '').toLowerCase() === 'fr';
+    } catch (_) {
+      fr = false;
+    }
+    if (currency === 'USD') return fr ? `${dollars.replace('.', ',')}\u00a0$ US` : `$${dollars}`;
     return `${dollars} ${currency}`;
   }
 
@@ -947,10 +957,16 @@ void (function () {
     const dayStartMs = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
     const dayEndMs = dayStartMs + 24 * 60 * 60 * 1000;
     const fallbackScore = 3;
-    const candidateTargetScore =
+    // The daily goal never sits below the "building" tier (6 points): a goal of 3
+    // was reached by answering at random in half of all games (94% of game 2).
+    const minTargetScore =
+      clampInt(cfg?.routing?.runScoreThresholds?.building, 1, 99999) || fallbackScore;
+    const candidateTargetScore = Math.max(
+      minTargetScore,
       tier.nextTarget != null
         ? clampInt(tier.nextTarget, 1, 99999)
-        : Math.max(fallbackScore, safeBest + 1);
+        : Math.max(fallbackScore, safeBest + 1)
+    );
     let targetScore = candidateTargetScore;
     try {
       if (storage && typeof storage.ensureDailyChallengeTarget === 'function') {
@@ -1198,28 +1214,67 @@ void (function () {
     return singleTag ? [singleTag] : [];
   }
 
+  function softenExplanationLine(line) {
+    const src = String(line || '').trim();
+    if (!src) return '';
+
+    // Keep citations and rule references exact.
+    if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
+
+    return src
+      .replace(/^This is /, "That's ")
+      .replace(/^This was /, 'That was ')
+      .replace(/^This includes /, 'That includes ')
+      .replace(/^This applies /, 'That applies ')
+      .replace(/^There is no /, "There's no ")
+      .replace(/\bdo not\b/g, "don't")
+      .replace(/\bdoes not\b/g, "doesn't")
+      .replace(/\bis not\b/g, "isn't")
+      .replace(/\bare not\b/g, "aren't");
+  }
+
+  const EXPLANATION_CITATION_RE =
+    /(Rulebook|Equipment Standards Manual|Rules?\s+\d|page\s+\d|Section\s+\d|Règlement|Manuel des standards|règles?\s+\d)/i;
+
+  // Content explanations are written as "key sentence\ndetail\ncitation".
+  // The feedback screen shows only the key sentence; the rest sits behind
+  // "Learn more" so players are not slowed down between questions.
+  function splitExplanationParts(raw) {
+    const lines = String(raw || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!lines.length) return { key: '', details: [], citation: '' };
+    let citation = '';
+    if (lines.length > 1 && EXPLANATION_CITATION_RE.test(lines[lines.length - 1])) {
+      citation = lines.pop();
+    }
+    const key = lines.shift();
+    return { key, details: lines, citation };
+  }
+
+  // "Règlement officiel USA Pickleball 2026, règle 7.C.3." -> "Règle 7.C.3".
+  // The change document and the equipment manual get a short source label.
+  function shortRuleRef(citation, refW) {
+    const c = String(citation || '').trim().replace(/[.\s]+$/, '');
+    const comma = c.indexOf(',');
+    if (comma < 0) return '';
+    let tail = c.slice(comma + 1).trim();
+    if (!tail) return '';
+    const w = refW && typeof refW === 'object' ? refW : {};
+    if (/Change Document|modifications du règlement/i.test(c) && w.changes) {
+      return `${String(w.changes).trim()}, ${tail}`;
+    }
+    if (/Equipment Standards Manual|standards d'équipement/i.test(c) && w.equipment) {
+      return `${String(w.equipment).trim()}, ${tail}`;
+    }
+    tail = tail.charAt(0).toUpperCase() + tail.slice(1);
+    return tail;
+  }
+
   function formatExplanationForDisplay(raw, cfg, questionText) {
     const s = String(raw || '').trim();
     if (!s) return '';
-
-    function softenExplanationLine(line) {
-      const src = String(line || '').trim();
-      if (!src) return '';
-
-      // Keep citations and rule references exact.
-      if (/(Rulebook|Rule\s+\d|page\s+\d|Section\s+\d)/i.test(src)) return src;
-
-      return src
-        .replace(/^This is /, "That's ")
-        .replace(/^This was /, 'That was ')
-        .replace(/^This includes /, 'That includes ')
-        .replace(/^This applies /, 'That applies ')
-        .replace(/^There is no /, "There's no ")
-        .replace(/\bdo not\b/g, "don't")
-        .replace(/\bdoes not\b/g, "doesn't")
-        .replace(/\bis not\b/g, "isn't")
-        .replace(/\bare not\b/g, "aren't");
-    }
 
     const softened = s
       .split('\n')
@@ -1293,7 +1348,9 @@ void (function () {
 
   function renderBrandingRow(config, showText, forceNoLink) {
     const logoUrl = String(config?.identity?.uiLogoUrl || '').trim();
-    const appName = String(config?.identity?.appName || '').trim();
+    // The French page shows its French name; other pages keep the config name.
+    const localName = String(window.WT_WORDING?.brand?.appName || '').trim();
+    const appName = localName || String(config?.identity?.appName || '').trim();
 
     if (!logoUrl) return '';
 
@@ -2808,6 +2865,35 @@ function UI({ storage, game, config, wording }) {
           self.reviewLastFeedback();
           break;
 
+        case 'toggle-explanation-more': {
+          // Toggled in place (no re-render, so no replayed animation); the
+          // runtime flag keeps the state if anything renders again.
+          const open = !(self._runtime?.explanationMoreOpen === true);
+          if (self._runtime) self._runtime.explanationMoreOpen = open;
+          try {
+            const box = document.getElementById('wt-explanation-more');
+            if (box) box.hidden = !open;
+            const btn = event?.target?.closest
+              ? event.target.closest('[data-action="toggle-explanation-more"]')
+              : null;
+            if (btn) {
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+              const pw = Object.assign(
+                {},
+                self.wording?.practice?.playing || {},
+                self.wording?.playing || {}
+              );
+              const label = String(
+                (open ? pw.explanationLessLabel : pw.explanationMoreLabel) || ''
+              ).trim();
+              if (label) btn.textContent = label;
+            }
+          } catch (_) {
+            self.render();
+          }
+          break;
+        }
+
         case 'pause-feedback':
           if (self._runtime?.feedbackAutoAdvanceTimerId) {
             clearRuntimeTimer(self, 'feedbackAutoAdvanceTimerId');
@@ -3209,6 +3295,12 @@ function UI({ storage, game, config, wording }) {
           self.applyUpdateToast();
           break;
 
+        case 'dismiss-update':
+          if (typeof window.__WT_DISMISS_UPDATE__ === 'function') {
+            window.__WT_DISMISS_UPDATE__();
+          }
+          break;
+
         case 'remind-house-ad':
           self.remindHouseAdLater();
           break;
@@ -3256,6 +3348,15 @@ function UI({ storage, game, config, wording }) {
               break;
             }
 
+            if (fromState === STATES.PATH) {
+              if (self._nav) {
+                self._nav.landingVariant = null;
+                self._nav.paywallFromState = null;
+              }
+              self.setState(STATES.PATH);
+              break;
+            }
+
             if (self._nav) {
               self._nav.landingVariant =
                 fromState === STATES.LANDING ? 'POST_PAYWALL' : null;
@@ -3278,6 +3379,20 @@ function UI({ storage, game, config, wording }) {
           break;
         }
         default:
+          if (
+            action.indexOf('path-') === 0 &&
+            window.WT_UI_Path &&
+            typeof window.WT_UI_Path.handleAction === 'function'
+          ) {
+            self.closeModal();
+            const source =
+              event && event.target && event.target.closest
+                ? event.target.closest('[data-action]')
+                : null;
+            window.WT_UI_Path.handleAction(self, action, source, {
+              isPremiumNow
+            });
+          }
           break;
       }
     }
@@ -3499,7 +3614,20 @@ function UI({ storage, game, config, wording }) {
       // Browser Back => prefer returning to Home (LANDING) for in-app history entries.
       // Robustness: some mobile/PWA contexts emit popstate with a null/partial state,
       // so we also fall back to the internal hash we control (#app).
+      window.addEventListener('beforeunload', (e) => {
+        if (!window.WT_UI_Path?.examInProgress?.(self)) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
       window.addEventListener('popstate', (e) => {
+        if (window.WT_UI_Path?.examInProgress?.(self)) {
+          if (!window.WT_UI_Path.canLeave(self)) {
+            history.pushState({ wt: true, screen: STATES.PATH }, '', location.pathname + location.search + '#app');
+            return;
+          }
+          self.setState(STATES.LANDING);
+          return;
+        }
         const ignoreUntil = Number(self._nav?.ignorePopstateUntil || 0);
         if (ignoreUntil > 0 && Date.now() <= ignoreUntil) {
           return;
@@ -4608,6 +4736,11 @@ function UI({ storage, game, config, wording }) {
       if (this._runtime) this._runtime._lastFocusBeforeModal = null;
 
       if (modalKey === 'daily-question') {
+        // The home card now shows "done today" and the new series length.
+        if (this._runtime?.dailyHabitChanged && this.state === STATES.LANDING) {
+          this._runtime.dailyHabitChanged = false;
+          try { this.render(); } catch (_) { /* silent */ }
+        }
         this.appEl?.querySelector('[data-action="open-daily-question"]')?.focus();
       } else if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
         prev.focus();
@@ -4651,6 +4784,9 @@ function UI({ storage, game, config, wording }) {
       saved = { day, id: item.id, choice };
       this._runtime.dailyQuestionAnswer = saved;
       try { window.localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+      // Daily habit: one missed day per week keeps the series (daily-habit.js).
+      try { window.WT_DailyHabit?.record(`${this.config.storage.storageKey}:daily-habit`, day); } catch (_) {}
+      this._runtime.dailyHabitChanged = true;
       window.WT_Analytics?.trackFunnel('daily_question_complete', window.WT_Analytics.inferUiContext(this));
     } else if (typeof choice !== 'boolean') {
       window.WT_Analytics?.trackFunnel('daily_question_open', window.WT_Analytics.inferUiContext(this));
@@ -4667,7 +4803,7 @@ function UI({ storage, game, config, wording }) {
           <p class="wt-muted">${escapeHtml(w.dailyQuestionDone)}</p>
         </div>`
       : `<div class="wt-actions">
-          <button type="button" class="wt-btn wt-btn--primary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
+          <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-true">${escapeHtml(ui.trueLabel)}</button>
           <button type="button" class="wt-btn wt-btn--secondary" data-action="daily-question-false">${escapeHtml(ui.falseLabel)}</button>
         </div>`;
     const trap = this._runtime._modalTrapHandler;
@@ -6103,12 +6239,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       this.storage && typeof this.storage.getRunsBalance === 'function'
         ? clampInt(this.storage.getRunsBalance(), 0, 999)
         : 0;
-    const nowDate = new Date();
-    const localDayKey = [
-      nowDate.getFullYear(),
-      String(nowDate.getMonth() + 1).padStart(2, '0'),
-      String(nowDate.getDate()).padStart(2, '0')
-    ].join('-');
+    // Same UTC day as the daily challenge that grants the ticket.
+    const localDayKey = getCommonDayKey(new Date());
     const earnedToday =
       getDailyTicketEarnedDayKey(this.storage) === localDayKey;
 
@@ -6747,6 +6879,8 @@ UI.prototype.startRun = function (mistakesOnly) {
           : null,
       feedbackLine: String(res.feedbackLine || '').trim()
     };
+    // Each new answer starts with "Learn more" closed.
+    this._runtime.explanationMoreOpen = false;
 
     try {
       if (window.WT_SFX) window.WT_SFX.play(res.isCorrect === true ? 'correct' : 'wrong');
@@ -6776,14 +6910,31 @@ UI.prototype.startRun = function (mistakesOnly) {
 
         const verdictText =
           res.isCorrect === true
-            ? String(pw.feedbackTitleOk || '').trim()
-            : String(pw.feedbackTitleBad || '').trim();
+            ? String(pw.liveCorrect || pw.feedbackTitleOk || '').trim()
+            : String(pw.liveWrong || pw.feedbackTitleBad || '').trim();
 
-        const questionText = String(frozen?.question || '').trim();
-        const explanation = String(res.feedbackLine || '').trim();
+        const uiW = (this.wording && this.wording.ui) || {};
+        const answerLabel =
+          res.correctAnswer === true
+            ? String(uiW.trueLabel || '').trim()
+            : res.correctAnswer === false
+              ? String(uiW.falseLabel || '').trim()
+              : '';
+        const answerTpl = String(pw.liveAnswerTemplate || '').trim();
+        const answerText =
+          answerTpl && answerLabel
+            ? fillTemplate(answerTpl, { answer: answerLabel })
+            : '';
 
-        const parts = [verdictText, questionText, explanation].filter(Boolean);
-        const msg = parts.join('. ').replace(/\s+/g, ' ').trim();
+        // Same as the screen: the key sentence only (the detail and the
+        // citation sit behind "Learn more").
+        const explanation = splitExplanationParts(res.feedbackLine).key;
+
+        // Each part ends with exactly one full stop (no "question.." reading).
+        const parts = [verdictText, answerText, explanation]
+          .map((part) => part.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, ''))
+          .filter(Boolean);
+        const msg = parts.length ? `${parts.join('. ')}.` : '';
 
         if (msg) {
           liveEl.textContent = '';
@@ -7117,6 +7268,10 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // Learning: in a normal game the last mistake keeps its explanation on
+      // screen until the player taps Next, like every other mistake
+      // (it used to vanish after 1.6 s, before it could be read).
+      if (allowManualFatalContinue) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         clearRuntimeTimer(this, 'gameOverAfterFeedbackTimerId');
@@ -7169,6 +7324,12 @@ UI.prototype.startRun = function (mistakesOnly) {
     const scheduleFeedbackAutoAdvance = () => {
       if (isGameOverNow) return;
       if (!this._runtime || this._runtime.feedbackPending !== true) return;
+      // Learning: after a wrong answer, the explanation stays on screen
+      // until the player taps Continue (no timer).
+      if (res.isCorrect !== true) {
+        this._runtime.feedbackAutoAdvancePaused = true;
+        return;
+      }
       if (this._runtime.feedbackAutoAdvanceTimerId) {
         clearRuntimeTimer(this, 'feedbackAutoAdvanceTimerId');
       }
@@ -7688,6 +7849,8 @@ UI.prototype.startRun = function (mistakesOnly) {
       outcomes: Array.isArray(this._runtime.runOutcomes)
         ? this._runtime.runOutcomes.slice()
         : [],
+      // DAILY or FRIEND when the run used a fixed deck; read by the share text.
+      challengeKind: mode === MODES.RUN ? String(this._runtime?.challengeKind || '') : '',
       poolCompleteCelebration: !!this._runtime?.poolCompleteCelebrationPending,
       levelProgress
     };
@@ -9275,6 +9438,10 @@ UI.prototype.render = function () {
         this.appEl.innerHTML = this._renderPaywall();
         break;
 
+      case STATES.PATH:
+        this.appEl.innerHTML = this._renderPath();
+        break;
+
       default:
         this.appEl.innerHTML = this._renderLanding();
         break;
@@ -9282,7 +9449,11 @@ UI.prototype.render = function () {
 
     // Screen-scoped body class (CSS can react without DOM branching)
     try {
-      const playing = this.state === STATES.PLAYING;
+      // A path lesson or exam is a focused quiz too: same layout, no locale
+      // toggle or footer while answering.
+      const pathQuiz =
+        this.state === STATES.PATH && this._path?.view === 'quiz';
+      const playing = this.state === STATES.PLAYING || pathQuiz;
       const ended = this.state === STATES.END;
       document.body.classList.toggle('wt-state--playing', playing);
       document.body.classList.toggle('wt-state--end', ended);
@@ -9297,6 +9468,7 @@ UI.prototype.render = function () {
     }
 
     try {
+      window.WT_Friends?.watch();
       syncDailyCountdownTicker(this);
     } catch (_) {
       /* silent */
@@ -9483,6 +9655,18 @@ UI.prototype.render = function () {
     if (!value) return '';
     return `<p class="${cls}">${escapeHtml(value)}</p>`;
   }
+
+  UI.prototype._renderPath = function () {
+    if (!window.WT_UI_Path || typeof window.WT_UI_Path.render !== 'function') {
+      throw new Error('WT_UI_Path.render missing');
+    }
+    return window.WT_UI_Path.render(this, {
+      escapeHtml,
+      formatExplanationForDisplay,
+      extractTagsFromItem,
+      isPremiumNow
+    });
+  };
 
   UI.prototype._renderLanding = function () {
     if (
@@ -9898,9 +10082,9 @@ UI.prototype.render = function () {
       items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}</div>`);
     }
 
-    // The end screen is the natural review moment: keep the missed questions
-    // and their explanations visible instead of making users discover them.
-    const openAttr = ' open';
+    // Collapsed by default: the end screen stays light, one tap opens the
+    // missed questions and their explanations.
+    const openAttr = '';
     return `
   <details class="wt-accordion"${openAttr}>
     <summary class="wt-accordion-toggle">${renderIcon('chevron-right')}<span>${escapeHtml(label)}</span></summary>
@@ -9955,7 +10139,7 @@ UI.prototype.render = function () {
         return `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -10175,7 +10359,7 @@ UI.prototype.render = function () {
       ? `
     <div class="wt-end-table">
       ${microLines
-        .slice(0, 3)
+        .slice(0, 1)
         .map((line) => `<div class="wt-end-table__row">${line}</div>`)
         .join('')}
     </div>
@@ -10880,12 +11064,23 @@ UI.prototype.render = function () {
       ? this._runtime.runItemIds.length
       : 0;
 
+    // Question counter: "Question 3 of 10" when the run has a known length
+    // (free runs, daily challenge, Mistakes Mode), "Question 12" otherwise.
+    // Not shown in Rapid Fire, which has its own pace.
     const qHeadingTpl = String(w.questionHeadingTemplate || '').trim();
+    const qHeadingOfTpl = String(w.questionHeadingOfTemplate || '').trim();
     const qNum =
       this._runtime?.feedbackPending === true ? servedSoFar : servedSoFar + 1;
+    const knownTotal =
+      (gameState?.fixedDeck === true || modeNow === 'PRACTICE') &&
+      Number.isFinite(deckSizeRaw) &&
+      deckSizeRaw > 0
+        ? Math.floor(deckSizeRaw)
+        : 0;
+    const qTpl = knownTotal > 0 && qHeadingOfTpl ? qHeadingOfTpl : qHeadingTpl;
     const headingHtml =
-      qHeadingTpl && Number.isFinite(qNum) && qNum > 0
-        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qHeadingTpl, { n: qNum }))}</p>`
+      modeNow !== 'BONUS' && qTpl && Number.isFinite(qNum) && qNum > 0
+        ? `<p class="wt-muted wt-question-heading">${escapeHtml(fillTemplate(qTpl, { n: Math.min(qNum, knownTotal || qNum), total: knownTotal }))}</p>`
         : '';
 
     const showSeenOnlyRule =
@@ -10939,10 +11134,22 @@ UI.prototype.render = function () {
       momentumLevel
     );
 
+    // Plain words under the bar, so the ×2 goal is clear on a phone too
+    // (the rule used to live only in a hover tooltip).
+    const momentumActive =
+      !!momentumState && momentumState.streak >= momentumState.segments;
+    const momentumHintText = momentumState
+      ? momentumActive
+        ? String(wAll.system?.doublePoints || '').trim()
+        : fillTemplate(String(wAll.system?.momentumHint || '').trim(), {
+            n: momentumState.segments
+          })
+      : '';
+
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
-          <div class="wt-momentum" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
+          <div class="wt-momentum" role="progressbar" aria-valuemin="0" aria-valuemax="${momentumState.segments}" aria-valuenow="${momentumState.filled}" title="${escapeHtml(String(wAll.system?.comboRule || ''))}" aria-label="${escapeHtml(fillTemplate(String(wAll?.system?.momentumAria || 'Momentum {filled}/{segments}'), { filled: momentumState.filled, segments: momentumState.segments }))}">
             ${Array(momentumState.segments)
               .fill(null)
               .map(
@@ -10960,6 +11167,11 @@ UI.prototype.render = function () {
               : `<span class="wt-momentum__goal" aria-hidden="true">×2</span>`
           }
         </div>
+        ${
+          momentumHintText
+            ? `<p class="wt-momentum__hint${momentumActive ? ' wt-momentum__hint--on' : ''}">${escapeHtml(momentumHintText)}</p>`
+            : ''
+        }
       `
       : '';
 
@@ -11173,6 +11385,26 @@ UI.prototype.render = function () {
       ? ` aria-describedby="${questionPromptId}"`
       : '';
 
+    // Neutral theme picture above the statement (no hint at the answer).
+    // Not during feedback, which has its own explanatory drawing, nor in
+    // Rapid Fire, where the statement falls down a lane.
+    let questionArtHtml = '';
+    try {
+      questionArtHtml =
+        window.WT_Court &&
+        typeof window.WT_Court.questionArt === 'function' &&
+        modeNow !== 'BONUS' &&
+        this._runtime?.feedbackPending !== true
+          ? window.WT_Court.questionArt(
+              extractTagsFromItem(item),
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
+            )
+          : '';
+    } catch (_) {
+      questionArtHtml = '';
+    }
+
     const questionHtml = `
 
 
@@ -11186,9 +11418,10 @@ ${
     : ``
 }
 ${questionAudioHtml}
+${questionArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row">
-    <span id="${questionTextId}" class="wt-term-word">${escapeHtml(questionText)}</span>
+    <span id="${questionTextId}" role="heading" aria-level="1" class="wt-term-word">${escapeHtml(questionText)}</span>
   </div>
 </div>
 `;
@@ -11223,43 +11456,41 @@ ${questionAudioHtml}
           ? String(ui.trueLabel || '').trim()
           : String(ui.falseLabel || '').trim();
 
+      // One short title carries the verdict and the right answer.
+      const titleTpl = isCorrect
+        ? String(w.feedbackTitleOkTemplate || '').trim()
+        : String(w.feedbackTitleBadTemplate || '').trim();
       const titleLine =
-        verdictText && correctLabel
-          ? `${verdictText} - ${correctLabel}`
-          : verdictText || correctLabel || '';
-
-      const learnLine = isCorrect
-        ? String(w.feedbackMicroOk || '').trim()
-        : String(w.feedbackMicroBad || '').trim();
-
-      // Optional clarity line: "You chose: <label>" (no fallback)
-      const pickedLabel =
-        ans.pickedAnswer === true
-          ? String(ui.trueLabel || '').trim()
-          : String(ui.falseLabel || '').trim();
-
-      const youChosePrefix = String(wAll.system?.youChosePrefix || '').trim();
-      const youChoseLine =
-        youChosePrefix && pickedLabel ? `${youChosePrefix} ${pickedLabel}` : '';
+        titleTpl && correctLabel
+          ? fillTemplate(titleTpl, { answer: correctLabel })
+          : verdictText && correctLabel
+            ? `${verdictText} - ${correctLabel}`
+            : verdictText || correctLabel || '';
 
       const continueCta = String(wAll.system?.continue || '').trim();
       const tapToContinue = String(wAll.system?.tapToContinue || '').trim();
+      // A normal game (RUN) waits for Next after its last mistake, so the
+      // explanation can be read; other modes still end on their own.
       const autoGameOverAfterFeedback =
-        this._runtime?.autoGameOverAfterFeedback === true;
+        this._runtime?.autoGameOverAfterFeedback === true && modeNow !== 'RUN';
       const feedbackActionAttr = autoGameOverAfterFeedback
         ? ` data-action="continue"`
         : '';
 
       // Stable explanation for the frozen item during feedback (KISS)
       const stableExplanation = String(ans.feedbackLine || '').trim();
+      const parts = splitExplanationParts(stableExplanation);
 
-      const explanationLabel = String(w.explanationLabel || '').trim();
       let courtDiagramHtml = '';
       try {
-        courtDiagramHtml = window.WT_Court
+        // An item can opt out with "diagram": false (e.g. serve-motion rules,
+        // where the serve-direction drawing would be misleading), or name its own
+        // drawing, e.g. "diagram": "ball" for a ball question.
+        courtDiagramHtml = window.WT_Court && item?.diagram !== false
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
-              String(document.documentElement.lang || '').slice(0, 2)
+              String(document.documentElement.lang || '').slice(0, 2),
+              item?.diagram
             )
           : '';
       } catch (_) {
@@ -11278,14 +11509,43 @@ ${questionAudioHtml}
             )
           : '';
         explanationMoreHtml = moreLink
-          ? `<span class="wt-explanation__more">${moreLink}</span>`
+          ? `<p class="wt-explanation__link">${moreLink}</p>`
           : '';
       } catch (_) {
         explanationMoreHtml = '';
       }
 
-      const explanationHtml = stableExplanation
-        ? `<p class="wt-explanation">${courtDiagramHtml}${explanationLabel ? `<span class="wt-explanation__label">${escapeHtml(explanationLabel)}</span>` : ``}${formatExplanationForDisplay(stableExplanation, cfg, questionText)}${explanationMoreHtml}</p>`
+      // Visible: the key sentence and a discreet rule reference.
+      // Behind "Learn more": the detail, the drawing, the full citation and
+      // the rules guide link (kept in the DOM, hidden until opened).
+      const ruleRef = shortRuleRef(parts.citation, w.explanationRef);
+      const moreOpen = this._runtime?.explanationMoreOpen === true;
+      const moreLabel = String(
+        (moreOpen ? w.explanationLessLabel : w.explanationMoreLabel) || ''
+      ).trim();
+      const detailsHtml = parts.details
+        .map((line) => `<p class="wt-explanation__detail">${escapeHtml(softenExplanationLine(line))}</p>`)
+        .join('');
+      const citationHtml = parts.citation
+        ? `<p class="wt-explanation__cite"><em>${escapeHtml(parts.citation)}</em></p>`
+        : '';
+      const hasMore = !!(detailsHtml || courtDiagramHtml || citationHtml || explanationMoreHtml);
+      const moreId = 'wt-explanation-more';
+      const metaHtml = (ruleRef || (hasMore && moreLabel))
+        ? `<div class="wt-explanation__meta">${
+            ruleRef ? `<span class="wt-explanation__ref">${escapeHtml(ruleRef)}</span>` : ``
+          }${
+            hasMore && moreLabel
+              ? `<button type="button" class="wt-text-action wt-explanation__toggle" data-action="toggle-explanation-more" aria-expanded="${moreOpen ? 'true' : 'false'}" aria-controls="${moreId}">${escapeHtml(moreLabel)}</button>`
+              : ``
+          }</div>`
+        : '';
+      const moreBoxHtml = hasMore
+        ? `<div id="${moreId}" class="wt-explanation__more"${moreOpen ? '' : ' hidden'}>${courtDiagramHtml}${detailsHtml}${citationHtml}${explanationMoreHtml}</div>`
+        : '';
+
+      const explanationHtml = parts.key
+        ? `<div class="wt-explanation"><p class="wt-explanation__key">${escapeHtml(softenExplanationLine(parts.key))}</p>${metaHtml}${moreBoxHtml}</div>`
         : '';
 
       return renderShell(`
@@ -11293,44 +11553,22 @@ ${questionAudioHtml}
     ${questionHtml}
 
     <div class="wt-feedback ${feedbackClass}">
-	      <strong class="wt-feedback-title">
-	                    ${escapeHtml(titleLine)}
-	      </strong>
-	      ${
-          learnLine
-            ? `
-	        <div class="wt-feedback__learn-line">
-	          ${escapeHtml(learnLine)}
-	        </div>
-	      `
-            : ``
-        }
-	      ${
-        youChoseLine
-          ? `
-        <div class="wt-muted wt-feedback__subline">
-          ${escapeHtml(youChoseLine)}
-        </div>
-      `
-          : ``
-      }
+      <strong class="wt-feedback-title">${escapeHtml(titleLine)}</strong>
     </div>
 
-            ${explanationHtml}
+    ${explanationHtml}
 
-
-            ${
-              !autoGameOverAfterFeedback
-                ? `
+    ${
+      !autoGameOverAfterFeedback
+        ? `
       <div class="wt-actions wt-modal-actions wt-modal-actions--lg">
         <button class="wt-btn wt-btn--primary" data-action="continue">
           ${escapeHtml(continueCta)}
         </button>
       </div>
     `
-                : ``
-            }
-
+        : ``
+    }
 
     ${
       !autoGameOverAfterFeedback && shouldTapToContinue() && tapToContinue
@@ -11404,11 +11642,11 @@ ${questionAudioHtml}
           ? `
         <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
           <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
             ${escapeHtml(trueLabel)}
           </button>
           <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-            <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+            <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
             ${escapeHtml(falseLabel)}
           </button>
         </div>
@@ -11417,11 +11655,11 @@ ${questionAudioHtml}
         <div class="wt-answer-zone">
           <div class="wt-choices" role="group" aria-labelledby="${questionTextId}"${choiceGroupDescribedBy}>
             <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml(trueLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2714</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("check")}</span>
               ${escapeHtml(trueLabel)}
             </button>
             <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml(falseLabel)}">
-              <span class="wt-choice-icon" aria-hidden="true">\u2716</span>
+              <span class="wt-choice-icon" aria-hidden="true">${window.WT_ICONS.renderIcon("x")}</span>
               ${escapeHtml(falseLabel)}
             </button>
           </div>

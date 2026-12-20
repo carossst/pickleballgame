@@ -239,12 +239,14 @@ function isNetworkFirstAppShellRequest(req, url) {
     path === "/icons.js" ||
     path === "/logic/rapidfire-logic.js" ||
     path === "/logic/leaderboard-logic.js" ||
+    path === "/logic/path-logic.js" ||
     path === "/success.js" ||
     path === "/storage.js" ||
     path === "/game.js" ||
     path === "/ui-screen-paywall.js" ||
     path === "/ui-screen-end.js" ||
     path === "/ui-screen-landing.js" ||
+    path === "/ui-path.js" ||
     path === "/ui-share.js" ||
     path === "/ui-install.js" ||
     path === "/ui-support.js" ||
@@ -404,4 +406,46 @@ self.addEventListener("message", (event) => {
   if (!data || data.type !== "SKIP_WAITING") return;
 
   self.skipWaiting();
+});
+
+// Only show the first recorded result of a friend match. No remote URLs or
+// arbitrary marketing messages are accepted in notification payloads.
+self.addEventListener('push', event => {
+  let p;
+  try { p = event.data.json(); } catch { return; }
+  if (p?.kind === 'test' && ['fr', 'en'].includes(p.lang)) {
+    const fr = p.lang === 'fr';
+    event.waitUntil(self.registration.showNotification(fr ? 'Test de notification' : 'Notification test', {
+      body: fr ? 'Les notifications de défis fonctionnent sur cet appareil !' : 'Challenge notifications work on this device!',
+      icon: './icons/android-chrome-192x192.png', tag: 'prq-push-test',
+      lang: p.lang, data: { test: true, lang: p.lang }
+    }));
+    return;
+  }
+  if (p?.kind !== 'duel' || !/^[a-f0-9-]{36}$/.test(p.id) ||
+      !Number.isSafeInteger(p.seq) || p.seq < 1 ||
+      ![p.mine,p.other].every(n=>Number.isInteger(n) && n>=0 && n<=5)) return;
+  const fr=p.lang==='fr';
+  const name=String(p.name||'').slice(0,24) || (fr?'Un ami':'A friend');
+  const title=fr ? 'Défi Pickleball' : 'Pickleball challenge';
+  const result=fr ? ['Victoire !','Égalité !','Une revanche ?'] : ['You won!','A tie!','Rematch?'];
+  const body=(fr ? 'Vous' : 'You')+' '+p.mine+'/5 · '+name+' '+p.other+'/5 · '+result[Math.sign(p.other-p.mine)+1];
+  event.waitUntil(self.registration.showNotification(title,{
+    body, icon:'./icons/android-chrome-192x192.png', tag:'prq-duel-'+p.seq,
+    renotify:false, lang:fr?'fr':'en', data:{match:p.id,lang:fr?'fr':'en'}
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  const data=event.notification.data;
+  event.notification.close();
+  if (data?.test) {
+    const url = new URL(data.lang === 'fr' ? './fr.html' : './index.html', self.registration.scope);
+    event.waitUntil(self.clients.openWindow(url.href));
+    return;
+  }
+  if (!/^[a-f0-9-]{36}$/.test(data?.match)) return;
+  const target=new URL(data.lang==='fr'?'./fr.html':'./index.html',self.registration.scope);
+  target.searchParams.set('duelResult',data.match);
+  event.waitUntil(self.clients.openWindow(target.href));
 });

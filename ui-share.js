@@ -129,6 +129,15 @@
       funFact = "";
     }
 
+    // Daily challenge: a short result with no answer in it, like a daily word game.
+    // Everyone gets the same questions that day, and the link replays them.
+    const dailyText = buildDailyResultText(share, lastRun, url, clampInt);
+    if (dailyText) {
+      ui._runtime = ui._runtime || {};
+      ui._runtime.lastShareText = dailyText;
+      return dailyText;
+    }
+
     const template = String(share.template || "").trim();
     if (!template) return "";
 
@@ -146,6 +155,71 @@
     ui._runtime.lastShareText = text;
 
     return text;
+  }
+
+  function currentLocale() {
+    return window.WT_I18N && typeof window.WT_I18N.getLocale === "function"
+      ? String(window.WT_I18N.getLocale() || "").trim() || "en"
+      : "en";
+  }
+
+  // "1 point" in both languages, "0 point" in French, "0 points" in English.
+  function formatPoints(share, score) {
+    const one = String(share.dailyPointOne || "").trim();
+    const many = String(share.dailyPointMany || "").trim();
+    if (!one || !many) return String(score);
+    let isOne = score === 1;
+    try {
+      isOne = new Intl.PluralRules(currentLocale()).select(score) === "one";
+    } catch (_) {}
+    return (isOne ? one : many).replaceAll("{score}", String(score));
+  }
+
+  function formatDayKey(dayKey) {
+    const key = String(dayKey || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return "";
+    try {
+      const locale = currentLocale();
+      // The day key is a UTC date, shared by every player: format it in UTC too.
+      return new Date(`${key}T12:00:00Z`).toLocaleDateString(locale, {
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+      });
+    } catch (_) {
+      return key;
+    }
+  }
+
+  function buildDailyResultText(share, lastRun, url, clampInt) {
+    const run = lastRun || {};
+    if (String(run.challengeKind || "") !== "DAILY") return "";
+    const template = String(share.dailyTemplate || "").trim();
+    const target = clampInt(run.dailyTargetScore, 0, 99999);
+    if (!template || target <= 0) return "";
+
+    const score = clampInt(run.scoreFP, 0, 99999);
+    const cleared = run.dailyChallengeCompleted === true;
+    const resultTpl = String(cleared ? share.dailyCleared : share.dailyMissed || "").trim();
+    const result = resultTpl
+      .replaceAll("{points}", formatPoints(share, score))
+      .replaceAll("{score}", String(score))
+      .replaceAll("{target}", String(target));
+
+    const outcomes = Array.isArray(run.outcomes) ? run.outcomes.slice(0, 30) : [];
+    const right = String(share.dailyRightMark || "").trim();
+    const wrong = String(share.dailyWrongMark || "").trim();
+    const grid = (right && wrong) ? outcomes.map((ok) => (ok === true ? right : wrong)).join("") : "";
+
+    return template
+      .replaceAll("{date}", formatDayKey(run.dailyTicketDayKey))
+      .replaceAll("{result}", result)
+      .replaceAll("{correct}", String(outcomes.filter(ok => ok === true).length))
+      .replaceAll("{total}", String(outcomes.length))
+      .replaceAll("{grid}", grid)
+      .replaceAll("{url}", url)
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
   }
 
   async function copy(ui, helpers) {
@@ -226,6 +300,7 @@
 
   window.WT_UI_Share = {
     getShareText,
+    buildDailyResultText,
     copy,
     sendEmail,
     shareNative

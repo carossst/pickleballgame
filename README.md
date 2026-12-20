@@ -1,8 +1,36 @@
 # Pickleball Rules Quiz
 
+## Project handoff
+
+**Cloudflare budget — €0/month.** Keep all game services on the Free plan. Deployment approval alone never authorizes a paid feature. See [the standing rule](AGENTS.md) and [the capacity checklist](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget).
+
+**4.3.94** was verified on [the public site](https://www.pickleballrulesquiz.com/fr.html) on 20 December 2026. Check [config.js](config.js) and the live build for later changes. The game has 200 bilingual questions, three learning levels, practice and exams, a certificate, ten topic badges and anonymous friend challenges.
+
+| Need | Start here |
+| --- | --- |
+| Working rules and protected decisions | [AGENTS.md](AGENTS.md) |
+| Current state, open work and pending decisions | [CHANTIER_A_FAIRE.md](CHANTIER_A_FAIRE.md) |
+| Releases and verification | [CHANGELOG.md](CHANGELOG.md) |
+| Architecture, cache, payments and notification checks | [IMPLEMENTATION_MEMORY.md](IMPLEMENTATION_MEMORY.md) |
+| English search pages and French indexing policy | [SEO-PLAYBOOK.md](SEO-PLAYBOOK.md) |
+
+On iPhone, the optional illustrated Safari guide explains how to add the game to the Home Screen and find a missing action. The installed app offers a setup reminder. Chrome on Android can enable alerts without installation. My challenges includes a standalone test. Leave the game or lock the screen within two minutes to schedule a notification about 30 seconds later. Playing without alerts remains possible.
+
+## Copyright and permitted use
+
+Copyright © 2026 Carole Stromboni / Bonjour Pickleball. The source code,
+design, game mechanics, question bank, wording, and related assets are
+proprietary. They may not be copied, redistributed, modified, republished,
+or deployed elsewhere without prior written permission. See
+[`licence.txt`](./licence.txt) for the full terms.
+
+Any unauthorized redistribution may be reported to the relevant hosting or
+platform provider. Keep dated commits, releases, and screenshots as evidence
+of authorship and publication history.
+
 `Pickleball Rules Quiz` is a fast true-or-false pickleball rules game covering serving, faults, scoring, line calls, and rule changes.
 
-Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules quiz works without a build step, stores progress locally, supports offline play after first load, and includes full access unlocks, `Mistakes Mode`, and `Rapid Fire Mode`.
+Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules quiz uses generated production assets, stores progress locally, supports offline play after first load, and includes full access unlocks, `Mistakes Mode`, and `Rapid Fire Mode`.
 
 ## Product Summary
 
@@ -18,7 +46,15 @@ Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules q
 
 These are current product decisions, not implementation accidents.
 
-- `RUN` is the hero mode.
+- The home screen leads with the three-level learning path. Quick game (`RUN`) is a secondary action.
+- Friend challenges use five distinct Beginner questions. Share after playing to send the same ordered IDs and a self-reported score in a versioned `duel` parameter. The link works in either language. New links also have a public match UUID. Old links still work without tracking. No ranked result, ticket or paid question is involved.
+- The independent prq-duels Worker and D1 database use duels/wrangler.jsonc and duels/schema.sql. A browser-only random key gives access to sent and received games. The server scores five picks and stores only the first result per browser and link. Results expire after 90 days. History shows up to 500 rows. Rematches are new links to share. Online refresh and retry run on the home and history screens. Clearing site storage loses access. Local builds use /__duels so automated tests cannot write to production.
+- Topic badges count distinct question IDs answered correctly at least once in the local stats. Five in one topic earn its badge. Replays never multiply credit. Clearing local progress also clears badges.
+- Challenge alerts are opt-in. The first share offers a choice. My challenges → Challenge notifications also lets players enable or disable alerts. On iOS the game must run from the Home Screen and the installed app can have different storage from Safari. Enable alerts and create challenges in the same installation.
+- Apply duels/schema.sql before publishing prq-duels. The Worker needs the private P-256 JWK in the Cloudflare secret PUSH_VAPID_JWK. Only the matching public key belongs in config.js. A new key requires resubscription. Each first reply triggers one encrypted Web Push attempt in the background. Results remain available if delivery fails. Subscription records expire after 90 days without renewal and invalid endpoints are removed on 404/410.
+- Each lesson has its own local checkpoint. Continue opens the most recent unfinished lesson.
+- Topic results and mistake retries are for practice. Retrying mistakes does not replace an exam result.
+- The first offer view starts a single 15-minute window at USD 4.99, followed by USD 6.99.
 - Free users get exactly `2` lifetime `RUN`s on-device.
 - Free users start with `1` Rapid Fire ticket.
 - Premium sells the full game:
@@ -29,7 +65,7 @@ These are current product decisions, not implementation accidents.
 - Daily is a layer on top of normal `RUN`, not a separate mode.
 - Leaderboard is landing-only, shown at the bottom of landing, never during `PLAYING`.
 
-For copy/UX decisions that already shipped and should not be silently reintroduced, see [REGRESSION_GUARDRAILS.md](./REGRESSION_GUARDRAILS.md).
+For UX decisions, see [the portable rules](AGENTS.md) and [the UX and regression guardrails](REGRESSION_GUARDRAILS.md).
 For non-obvious technical contracts and implementation memory, see [IMPLEMENTATION_MEMORY.md](./IMPLEMENTATION_MEMORY.md).
 
 ## Daily Contract
@@ -130,7 +166,7 @@ These rules are now part of the working contract for Pickleball.
 The source files remain modular for maintenance, while production entry pages use generated assets:
 
 - Edit the numbered UI sources in `ui/`. They share a single scope and are assembled into `ui.js` by `npm run generate:ui`.
-- `npm run generate:bundle` assembles `ui.js` and then builds `app.bundle.js` from the ordered browser scripts.
+- `npm run generate:bundle` assembles `ui.js` and then builds a minified `app.bundle.js` from the ordered browser scripts (needs `npm ci` once, for `esbuild`).
 - `style.css` is generated from the modular files under `styles/` with `npm run generate:css`
 - `npm run build:assets` regenerates all three files.
 - CI fails if any generated asset is stale.
@@ -333,8 +369,8 @@ There is no required account system in the core game flow.
 
 ## Notes
 
-- this repo has no build step
-- this repo now has a minimal `Vitest` suite for storage and leaderboard logic
+- the static site runs from the checked-in assets. Regenerate them after changing sources.
+- Vitest covers game logic, storage, UI, scoring and challenge services. Playwright exercises browser and accessibility flows.
 - run it with:
 
 ```bash
@@ -360,9 +396,9 @@ node --check storage.js
 - `wt-btn--ghost` is reserved for secondary, non-destructive actions such as `Later` or `Not now`
 - destructive or high-stakes exits should stay on `wt-btn--secondary` or stronger variants
 
-## Pickleball-Only Rollout Notes
+## Historical rollout notes
 
-These UI/copy changes are live on Pickleball and should be treated as the reference set before aligning Coffee and Word Traps.
+These notes describe earlier releases. For the current landing and learning path use the locked decisions above and the latest browser tests.
 
 - Levels modal:
   - `Current` and `Next` can use aspirational `sheetBody` copy

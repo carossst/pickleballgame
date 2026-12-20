@@ -2,6 +2,8 @@
 
 > A true/false quiz app covering the official 2026 USA Pickleball rulebook: 200 questions across kitchen (non-volley zone), serving, scoring, line calls, faults, equipment and the 2026 rule changes. Built for club players, league players and anyone who argues about the kitchen line. Available in English and French.
 
+Last updated: 2026-12-14
+
 Pickleball Rules Quiz is an independent product by Bonjour Pickleball. Every question is sourced from the official 2026 USA Pickleball rulebook, with the relevant rule reference shown in the explanation. The quiz format is rapid-fire true/false with instant verdicts and explanations.
 
 ## Quiz
@@ -22,8 +24,27 @@ Pickleball Rules Quiz is an independent product by Bonjour Pickleball. Every que
 
 ## Common questions
 
-- [Can you stand in the kitchen?](https://www.pickleballrulesquiz.com/rules/can-you-stand-in-the-kitchen/): yes — you just can't volley while touching it
-- [Is the drop serve legal?](https://www.pickleballrulesquiz.com/rules/is-the-drop-serve-legal/): yes, it's a permanent legal serve option
+- [Can you stand in the kitchen in pickleball?](https://www.pickleballrulesquiz.com/rules/can-you-stand-in-the-kitchen/): Yes — you can stand in the non-volley zone at any time.
+- [What is a kitchen violation in pickleball?](https://www.pickleballrulesquiz.com/rules/what-is-a-kitchen-violation/): A kitchen violation is volleying while you, or anything in contact with you, touches the non-volley zone.
+- [Can your paddle touch the kitchen in pickleball?](https://www.pickleballrulesquiz.com/rules/can-your-paddle-touch-the-kitchen/): Yes — except during the act of volleying.
+- [Can you jump and land in the kitchen in pickleball?](https://www.pickleballrulesquiz.com/rules/can-you-jump-and-land-in-the-kitchen/): Not if you volleyed.
+- [Can your partner be in the kitchen while you volley?](https://www.pickleballrulesquiz.com/rules/can-your-partner-be-in-the-kitchen/): Yes — as long as you are not in contact with each other during the act of volleying.
+- [What is a foot fault on the pickleball serve?](https://www.pickleballrulesquiz.com/rules/what-is-a-foot-fault-on-the-serve/): At the moment you hit the serve: touching the baseline or the court, having both feet off the ground, or standing outside the imaginary extensions of the serving area.
+- [Can the serve land on the kitchen line in pickleball?](https://www.pickleballrulesquiz.com/rules/can-the-serve-land-on-the-kitchen-line/): No — the kitchen line is part of the non-volley zone, and a serve landing in the non-volley zone is a fault.
+- [How do you keep score in pickleball doubles?](https://www.pickleballrulesquiz.com/rules/how-do-you-keep-score-in-pickleball-doubles/): The score is three numbers: your team's score, their score, then the server number (one or two).
+- [Do you have to win by 2 in pickleball?](https://www.pickleballrulesquiz.com/rules/do-you-have-to-win-by-2-in-pickleball/): Yes — every format requires winning by at least 2 points.
+- [What is a side out in pickleball?](https://www.pickleballrulesquiz.com/rules/what-is-a-side-out-in-pickleball/): A side out is when the serve passes to the other team.
+- [What happens if you serve from the wrong position in pickleball?](https://www.pickleballrulesquiz.com/rules/what-happens-if-you-serve-from-the-wrong-position/): If the error is caught during the rally, the rally is replayed.
+- [How long do you have to serve in pickleball?](https://www.pickleballrulesquiz.com/rules/how-long-do-you-have-to-serve-in-pickleball/): 10 seconds, counted from the end of the score call.
+- [What is the double bounce rule in pickleball?](https://www.pickleballrulesquiz.com/rules/what-is-the-double-bounce-rule/): The serve and the return of serve must each bounce before being hit.
+- [Can the ball hit your body in pickleball?](https://www.pickleballrulesquiz.com/rules/can-the-ball-hit-your-body-in-pickleball/): No — if a live ball touches you or anything you wear or carry, it is a fault against you.
+- [Can you hit the ball twice in pickleball?](https://www.pickleballrulesquiz.com/rules/can-you-hit-the-ball-twice-in-pickleball/): Yes — accidentally.
+- [Is the ball in if it lands on the line in pickleball?](https://www.pickleballrulesquiz.com/rules/is-the-ball-in-if-it-lands-on-the-line/): Yes — during a rally, every court line is in.
+- [Who makes line calls in pickleball?](https://www.pickleballrulesquiz.com/rules/who-makes-line-calls-in-pickleball/): Players call the lines on their own end of the court — promptly, by voice or hand signal, and only when they clearly see space between ball and line.
+- [What happens if partners disagree on a line call in pickleball?](https://www.pickleballrulesquiz.com/rules/what-happens-if-partners-disagree-on-a-line-call/): The ball is in.
+- [Is the drop serve legal in pickleball?](https://www.pickleballrulesquiz.com/rules/is-the-drop-serve-legal/): Yes — the drop serve is a permanent, fully legal serve option.
+- [Can you serve overhand in pickleball?](https://www.pickleballrulesquiz.com/rules/can-you-serve-overhand/): Not with a volley serve.
+- [Is there a let serve in pickleball?](https://www.pickleballrulesquiz.com/rules/is-there-a-let-serve/): No.
 
 ## Optional
 

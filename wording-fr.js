@@ -10,6 +10,7 @@
   window.WT_WORDING_ALL = window.WT_WORDING_ALL || {};
   window.WT_WORDING_ALL.fr = {
     brand: {
+      appName: 'Défi des règles du pickleball',
       creatorLine: 'Un jeu indépendant créé par Carole',
       creatorLineHtml:
         'Un jeu indépendant créé par <a href="./press.html">Carole</a><br><a href="https://bonjourpickleball.fr/" target="_blank" rel="noopener">Bonjour Pickleball</a>'
@@ -81,6 +82,7 @@
       ],
       updateAvailable: 'Nouvelle version disponible.',
       updateNow: "Recharger l'application",
+      updateLater: 'Plus tard',
 
       offlinePayment: 'Le paiement nécessite une connexion Internet.',
       copied: 'Copié',
@@ -99,8 +101,6 @@
       readLonger: 'Lire encore',
       reviewLastFeedback: 'Revoir la dernière réponse',
       tapToContinue: '',
-
-      youChosePrefix: 'Vous avez choisi :',
 
       playAria: 'Lancer une nouvelle partie',
       shareAria: 'Partager le jeu',
@@ -136,12 +136,14 @@
         'Impossible de charger les données du jeu. Vérifiez votre connexion puis actualisez la page.',
       momentumAria: 'Progression vers les points doubles {filled}/{segments}',
       doublePoints: 'Points doubles actifs jusqu’à la prochaine erreur',
+      momentumHint: '{n} bonnes réponses de suite = points doubles',
       comboSummary: '{correct} bonnes réponses · {bonus} points bonus',
       comboRule: '4 bonnes réponses de suite activent les points doubles jusqu’à la prochaine erreur.'
     },
 
     footer: {
       rulebookNote: 'Règlement officiel USA Pickleball',
+      copyNotice: 'Contenu original, merci de ne pas le copier.',
       contact: 'Contact',
       privacy: 'Confidentialité',
       terms: 'Conditions',
@@ -210,10 +212,46 @@
     },
 
     landing: {
+      homeTitle: 'Maîtrisez les règles en 3 niveaux',
+      homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2026.',
+      homeStartTemplate: 'Commencer le niveau {level}',
+      homeContinueTemplate: 'Continuer le niveau {level}',
+      homeNextLessonTemplate: 'Leçon suivante : {lesson}',
+      homeExamTemplate: 'Passer l’examen {level}',
+      homePaidTemplate: 'Débloquer le niveau {level}',
+      homeDoneCta: 'Jouer une partie rapide',
+      quickGameCta: 'Partie rapide',
+      roadAria: 'Vos 3 niveaux',
+      roadPassedTemplate: 'Réussi · {correct}/{total}',
+      roadPassed: 'Réussi',
+      roadLessonsTemplate: '{done}/{total} leçons',
+      roadFree: 'Gratuit',
+      roadFullAccess: 'Accès complet',
+      roadLockedTemplate: 'Après l’examen {level}',
+      roadFirstLessonFree: '1re leçon offerte',
+      roadFirstLessonFreeLocked: '1re leçon offerte',
+      firstOffer: 'Dès l’ouverture de l’offre, {early} $ US pendant {minutes} min, puis {standard} $ US.',
+      progressLabel: 'Leçons réussies',
+      offerLine: 'Tous les cours, les examens et le certificat final.',
+      offerCta: 'Voir l’accès complet',
+      offerCtaPriceTemplate: 'Débloquer les 3 niveaux · {amountComma} $ US',
+      pathCta: 'Apprendre les règles en 3 niveaux',
+      pathContinueCta: 'Continuer le parcours',
       dailyQuestionCta: 'Question du jour gratuite',
       dailyQuestionReady: 'Une question et son explication. Sans utiliser de partie.',
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
       dailyQuestionCorrect: 'Bonne réponse !',
+      dailyCardTitle: 'Question du jour',
+      dailyCardBody: 'Une question par jour, la même pour tous. Gratuite.',
+      dailyCardStreakTemplate: "Série de {n} jour{s}. Répondez aujourd'hui pour la garder.",
+      dailyCardDoneTemplate: "Fait aujourd'hui. Série de {n} jour{s}. Nouvelle question demain.",
+      dailyCardStreakBadge: '{n} j',
+      dailyCardStreakAria: 'Série de {n} jour{s}',
+      dailyCardCta: 'Répondre',
+      dailyCardReviewCta: 'Revoir la réponse',
+      dailyCardForgiveNote: 'Un jour manqué par semaine ne casse pas la série.',
+      dailyReminderCta: 'Rappel chaque jour dans mon agenda',
+      dailyReminderFile: 'reminder-fr.ics',
       dailyQuestionIncorrect: 'À retenir pour la prochaine fois.',
       title: 'Défi des règles du pickleball',
       tagline: '**Saurez-vous répondre juste à 5 questions pièges sur les règles du pickle ?**',
@@ -552,6 +590,7 @@
       chestAria: 'Mode Rapide',
       ticketBadgeAriaTemplate: 'Jetons Mode Rapide : {tickets}/{cap}',
       chestHint: '',
+      chestLabel: 'Mode Rapide',
       starterTicketToast:
         "1 jeton Mode Rapide ajouté. Vous pouvez l'utiliser maintenant.",
       noSeenWordsToast:
@@ -732,12 +771,18 @@
         questionLabel: 'Question',
         assertion: 'Vrai ou faux\u202f?',
         answersAria: 'Choix de réponse',
-        questionHeadingTemplate: '',
+        questionHeadingTemplate: 'Question {n}',
+        questionHeadingOfTemplate: 'Question {n} sur {total}',
+        liveCorrect: 'Bonne réponse',
+        liveWrong: 'Mauvaise réponse',
+        liveAnswerTemplate: 'La réponse est {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
-        feedbackMicroOk: 'Règle retenue.',
-        feedbackMicroBad: 'Piège repéré pour la prochaine fois.',
-        explanationLabel: 'Règle',
+        feedbackTitleOkTemplate: 'Bonne réponse : {answer}',
+        feedbackTitleBadTemplate: 'Raté : la réponse est {answer}',
+        explanationMoreLabel: 'En savoir plus',
+        explanationLessLabel: 'Masquer',
+        explanationRef: { changes: 'Changements 2026', equipment: 'Équipement' },
         newBestScore: 'Nouveau meilleur score.',
         feedbackRelationSameTemplate: '{question}',
         feedbackRelationDifferentTemplate: '{question}'
@@ -855,8 +900,9 @@
       tierKeep: 'On continue !',
       tierRecord: 'Nouveau record !',
       tierPracticeAll: 'Toutes corrigées !',
-      bonusChip: '+{bonus} point{pluralS} bonus grâce à votre série',
+      bonusChip: '+{bonus} bonus de série',
       shareChallenge: 'Défier un ami',
+      shareDailyResult: 'Partager mon résultat du jour',
       nextGameTicketLine: 'Marquez {target} points pour gagner un jeton Mode Rapide.',
 
       practiceCta: 'Revoir mes erreurs',
@@ -876,12 +922,16 @@
 
       practiceCtaCountPremium: 'Revoir mes erreurs',
       shareTitle: 'Partager le jeu',
-      shareCardCta: 'Partager ma carte de score'
+      shareCardCta: 'Partager ma carte de score',
+      shareCardShort: 'Carte de score'
     },
 
     paywall: {
       headline: 'Continuez à jouer. Jouez en confiance.',
       headlineLastFree: 'Vos parties gratuites sont terminées. Continuez avec le jeu complet.',
+      pathHeadline: 'Allez au bout des 3 niveaux.',
+      pathLine:
+        'La première leçon de chaque niveau est offerte. L’accès complet ouvre toutes les leçons, les examens et le certificat.',
       mistakeHeadlineTemplate:
         'Revoyez les {mistakes} question{pluralS} ratée{pluralS}.',
 
@@ -897,8 +947,8 @@
       trustTitle: '',
       compactTitle: 'Ce qui se débloque',
       compactBullets: [
-        '**Travaillez les erreurs que vous venez de faire**',
-        '**Débloquez les 200 questions sur les règles**',
+        '**Les 3 niveaux en entier, examens et certificat compris**',
+        '**Les 200 questions et le Mode Erreurs**',
         '**Parties illimitées**'
       ],
 
@@ -918,18 +968,11 @@
       reassuranceTitle: '',
       reassuranceItems: [],
 
-      socialProofTitle: 'Leurs retours après quelques parties',
-      socialProofQuotes: [
-        {
-          quote:
-            "★★★★★\nJe pensais tout connaître. J'ai découvert trois règles que je comprenais mal au club. Les explications aident vraiment.",
-          author: 'Christine, joueuse en club'
-        },
-        {
-          quote:
-            "★★★★★\nEn deux parties, j'ai réalisé que je faisais des erreurs depuis des mois.",
-          author: 'Jean, retraité'
-        }
+      socialProofTitle: 'Ce que vous allez découvrir',
+      socialProofItems: [
+        'Repérez les pièges à partir de vraies situations de jeu.',
+        'Obtenez une explication claire après chaque réponse.',
+        'Revoyez les erreurs les plus utiles pour votre jeu.'
       ],
 
       savingsLineTemplate: 'Économisez {saveAmount} avec le prix de lancement.',
@@ -939,14 +982,14 @@
       notReadyLine: "Pas prêt aujourd'hui ?",
       notReadyCta: 'Recevoir les nouveautés',
 
-      ctaEarly: "Débloquer l'accès complet pour 4,99 $",
-      ctaStandard: "Débloquer l'accès complet pour 6,99 $",
+      ctaEarly: "Débloquer l'accès complet pour 4,99 $ US",
+      ctaStandard: "Débloquer l'accès complet pour 6,99 $ US",
       cta: "Obtenir l'accès complet",
 
       alreadyHaveCode:
         'Vous avez déjà un code de déverrouillage ? Utilisez-le ici.',
       deviceNote:
-        'Déverrouillage instantané. Pas de compte requis. Gardez votre code comme sauvegarde.',
+        'Sans compte. Gardez votre code pour réactiver le jeu sur un autre appareil.',
 
       earlyBadgeLabel: 'Prix de lancement',
       earlyLabel: 'Prix de lancement',
@@ -1088,20 +1131,33 @@ Essayez celle-ci :
       scoreChallengeWithBest: 'J’ai fait {score}. Tu fais mieux ?',
       scoreChallengeWithoutBest: 'Tu veux essayer ?',
 
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Défi du jour Quiz Pickleball, {date}
+{result}
+Bonnes réponses : {correct}/{total}
+
+Mêmes questions pour toi :
+{url}`,
+      dailyCleared: 'Défi réussi : {points} (objectif {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, objectif {target}. Tu fais mieux ?',
+
       teaserTrap: "Ça paraît évident... jusqu'à ce que non.",
       teaserTrue: 'Parfois la réponse évidente est la bonne.',
-      funFactTemplatesTrap: [`"{question}" Vrai ou faux ? 🤔`],
-      funFactTemplatesTrue: [`"{question}" Vrai ou faux ? 🤔`]
+      funFactTemplatesTrap: [`"{question}" Vrai ou faux ?`],
+      funFactTemplatesTrue: [`"{question}" Vrai ou faux ?`]
     },
 
     rulesLinks: {
-      endLabel: 'Comprendre les règles en détail sur Bonjour Pickleball',
+      endLabel: 'Guide des règles',
       explainLabel: 'Comprendre la règle en détail',
       footerLabel: 'Guide des règles'
     },
 
     newsletter: {
       link: 'Recevoir de nouvelles questions pièges par e-mail',
+      endLink: 'Questions pièges par e-mail',
       landingLine: 'De temps en temps, une nouvelle question piège. Gratuit, désinscription en un clic.',
       landingCta: 'Recevoir les nouvelles questions',
       title: 'De nouvelles questions pièges par e-mail',
@@ -1215,6 +1271,220 @@ Idée :
 
 
 Merci !`
+    },
+
+    // Parcours d'apprentissage (3 niveaux). Leçons, examens et test de placement.
+    path: {
+      title: 'Apprendre les règles en 3 niveaux',
+      intro:
+        'Des leçons courtes, avec la règle expliquée après chaque réponse. Réussissez l’examen d’un niveau pour ouvrir le suivant.',
+      duel: 'Défi entre amis',
+      backResult: 'Retour au résultat',
+      pushSettings: 'Notifications de défis',
+      pushBefore: 'Sur iPhone, ouvrez le jeu depuis son icône d’écran d’accueil avant de lancer un défi pour recevoir les alertes.',
+      pushUpdate: 'Appliquez la mise à jour du jeu, puis réessayez.',
+      guideTitle: "Un ami a joué ? Recevez son score.",
+      guideIntro: "Pour recevoir les résultats même quand le jeu est fermé, ajoutez le jeu à l’écran d’accueil avant de lancer votre défi.",
+      guideOpen: "Voir le guide illustré",
+      guideMenu: {
+        hint: "Les zones en bleu montrent où toucher dans Safari. Les menus varient selon iOS.",
+        share: "Partager", copy: "Copier", home: "Sur l’écran d’accueil",
+        cancel: "Annuler", add: "Ajouter", web: "Ouvrir comme app web", name: "Quiz Pickleball",
+        missing: "Cette option manque ?",
+        edit: "En bas de la liste, touchez « Modifier les actions », puis le signe plus à côté de « Sur l’écran d’accueil »."
+      },
+      guideSteps: [
+        ["Ouvrez le jeu dans Safari", "Touchez les trois points, puis « Partager ». Si vous voyez déjà le carré avec la flèche, touchez-le directement."],
+        ["Ajoutez le jeu à l’accueil", "Faites défiler le menu de partage et touchez « Sur l’écran d’accueil »."],
+        ["Confirmez avec « Ajouter »", "Activez « Ouvrir comme app web » si ce réglage apparaît, puis touchez « Ajouter » en haut à droite."],
+        ["Ouvrez le jeu depuis son icône", "Dans « Mes défis », activez et testez les notifications. Lancez vos défis depuis cette icône pour conserver le même historique."]
+      ],
+      guideNote: "iOS ou iPadOS 16.4 minimum. Gratuit, sans compte et sans publicité.",
+      guideSkip: "Continuer sans notifications",
+      guidePlay: "Commencer le défi",
+      guideAndroidBlocked: "Notifications bloquées. Autorisez-les dans les réglages du site et de Chrome sur Android. Vous pouvez jouer sans installer le jeu.",
+      guideAndroid: "Sur Android, autorisez les notifications dans Chrome pour recevoir les scores même quand le jeu est fermé. L’installation du jeu est facultative.",
+      guideReminder: "Activez les alertes de défis, touchez « Tester les notifications », puis verrouillez l’écran.",
+      guideSetup: "Configurer les notifications",
+      pushTest: "Tester les notifications",
+      pushTestCancel: "Annuler le test",
+      pushTestReady: "Fermez le jeu ou verrouillez l’écran dans les 2 minutes. Une notification de test arrivera environ 30 secondes après.",
+      pushTestExpired: "Le test a expiré. Relancez-le quand vous êtes prêt.",
+      pushTestSent: "Test programmé pour 30 secondes après avoir quitté le jeu.",
+      pushTestPending: "Un test est déjà en cours.",
+      pushTitle: "Résultats de mes défis",
+      pushExplain: "Recevez le pseudo et le score de chaque ami sur ce téléphone, même quand le jeu est fermé. Une alerte par ami et par défi, sans publicité.",
+      pushInstall: "Sur iPhone ou iPad, ouvrez le jeu dans Safari. Touchez Partager, puis Sur l’écran d’accueil et Ajouter. Ouvrez ensuite le jeu depuis son icône et activez les notifications dans Mes défis. Lancez vos défis depuis cette icône, car Safari peut avoir un historique séparé. iOS ou iPadOS 16.4 minimum.",
+      pushMissing: "Ce navigateur ne permet pas les notifications. Vos résultats restent disponibles ici.",
+      pushBlocked: "Notifications bloquées. Pour les autoriser, ouvrez les réglages de notification du site ou de l’application.",
+      pushOn: "Alertes activées sur cet appareil pour les défis que vous partagez ici.",
+      pushEnable: "Activer les notifications",
+      pushDisable: "Désactiver les notifications",
+      pushLater: "Plus tard",
+      pushBusy: "Un instant…",
+      pushNotGranted: "Notifications non activées.",
+      pushSuccess: "Vous recevrez les prochains résultats.",
+      pushOff: "Notifications désactivées.",
+      pushPending: "Alertes coupées ici. Désinscription en attente de connexion.",
+      pushError: "Impossible de terminer. Vérifiez votre connexion et réessayez.",
+      friendHistory: "Mes défis",
+      friendAlias: "Pseudo facultatif",
+      friendNotice: "À la fin, votre pseudo et votre premier score seront visibles par la personne qui vous a invité.",
+      friendSharing: "Si vous partagez ce défi, vos amis verront votre pseudo et votre score.",
+      friendUpdates: "Mes défis · Nouveaux résultats ({n})",
+      friendSent: "Premier score transmis à votre ami · {score}/5",
+      friendReady: "Suivi activé dans Mes défis.",
+      friendSelf: "Vous avez ouvert votre propre lien. Aucun résultat ajouté.",
+      friendPending: "Synchronisation en attente. Réessayez en ligne.",
+      friendUnavailable: "Suivi indisponible pour ce défi.",
+      friendHelp: "Historique de ce navigateur sur 90 jours. Partagez le même lien avec plusieurs amis. Pour une revanche, jouez une nouvelle série et envoyez le nouveau lien.",
+      friendWaiting: "En attente d’une réponse",
+      friendRefresh: "Actualiser",
+      friendRematch: "Prendre ma revanche",
+      friendWin: "Victoires",
+      friendLoss: "Défaites",
+      friendTie: "Égalités",
+      friendVictory: "Victoire",
+      friendDraw: "Égalité",
+      friendDefeat: "Défaite",
+      friendOutgoing: "Défi envoyé",
+      friendIncoming: "Défi reçu",
+      friendAnon: "Joueur anonyme",
+      friendEmpty: "Aucun défi suivi. Jouez puis partagez votre premier lien.",
+      friendSync: "Synchronisation…",
+      friendUpdated: "Résultats actualisés",
+      duelIntro: 'Partagez votre score. Vos amis joueront les 5 mêmes questions dans le même ordre.',
+      duelTarget: 'Score à battre · {score}/5',
+      duelAccept: 'Relever le défi',
+      duelInvalid: 'Ce défi n’est plus disponible. Vous pouvez en créer un autre.',
+      duelShare: 'Partager mon défi',
+      duelCopy: 'Copier le lien',
+      duelCopied: 'Lien copié !',
+      duelManual: 'Copiez ce lien pour inviter vos amis.',
+      duelMessage: 'J’ai fait {score}/5 au quiz de pickleball. À vous de jouer sur les mêmes questions !',
+      duelNew: 'Nouveau défi',
+      duelWon: 'Vous avez gagné !',
+      duelTie: 'Égalité !',
+      duelLost: 'Votre ami a gagné',
+      duelScores: 'Vous {mine}/5 · Votre ami {other}/5',
+      badges: 'Mes badges',
+      badgesIntro: 'Réussissez 5 questions différentes par thème pour gagner un badge. Vos réponses passées sur cet appareil comptent aussi.',
+      badgeEarned: 'Badge obtenu',
+      badgeNew: 'Nouveau badge',
+      badgesView: 'Voir mes badges',
+      duelStart: '5 questions à partager',
+      duelScore: 'Votre score · {score}/5',
+      duelHint: '5 questions du niveau Débutant, dans le même ordre. C’est gratuit.',
+      placementCta: 'Passer directement l’examen Débutant',
+      breakdown: 'Bilan par thème',
+      reviewCta: 'Rejouer mes erreurs',
+      reviewTitleShort: 'Révision',
+      perfectTopic: 'Sans faute',
+      placement:
+        'Vous connaissez déjà les bases ? Réussissez l’examen pour accéder au niveau Intermédiaire.',
+      backHome: 'Accueil',
+      backToLevels: 'Retour aux niveaux',
+      passedBadge: 'Réussi',
+      lessonsLabel: 'Leçons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: '{correct}/{total}',
+      lessonRedoTemplate: 'À refaire · {correct}/{total}',
+      lessonPaidLabel: 'Accès complet',
+      progressTemplate: 'Leçons réussies : {done} sur {total}',
+      nextBadge: 'À suivre',
+      resumeTemplate: 'Reprendre · {n}/{total}',
+      starsLabelTemplate: 'Étoiles : {stars} sur 3',
+      examTitle: 'Examen du niveau',
+      examLineTemplate:
+        '{size} questions, réussi avec {needed} bonnes réponses. Sans chrono, sans vies.',
+      examBestTemplate: 'Meilleur score : {correct}/{total}',
+      examCta: 'Passer l’examen',
+      lockedTemplate: 'Réussissez l’examen {level} pour ouvrir ce niveau.',
+      fullAccessLine:
+        'La première leçon est offerte. Les autres leçons et l’examen du niveau sont inclus dans l’accès complet.',
+      fullAccessCta: 'Voir l’accès complet',
+      levels: {
+        beginner: {
+          name: 'Débutant',
+          line: 'Le score, le service, les fautes et les annonces de ligne.'
+        },
+        intermediate: {
+          name: 'Intermédiaire',
+          line: 'Le score et le service en détail, puis le terrain, l’échange, le filet et la conduite.'
+        },
+        advanced: {
+          name: 'Avancé',
+          line: 'Les détails de tournoi et les changements de règles de 2026.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Le score et la préparation',
+        'Serving Rules': 'Les règles du service',
+        'Faults & Dead Ball': 'Les fautes et balles mortes',
+        'Line Calls': 'Les annonces de ligne',
+        'Court & Equipment': 'Le terrain et l’équipement',
+        'Rally Situations': 'Les situations d’échange',
+        'The Net': 'Le jeu au filet',
+        'Non-Volley Zone': 'La zone de non-volée',
+        'Player Conduct & Apparel': 'La conduite des joueurs',
+        '2026 Changes': 'Les changements de 2026',
+        Mixed: 'Révision variée'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Examen du niveau',
+      counterTemplate: 'Question {n} sur {total}',
+      trueLabel: 'Vrai',
+      falseLabel: 'Faux',
+      correctTitle: 'Bonne réponse',
+      wrongTitle: 'Pas tout à fait',
+      answerTemplate: 'La bonne réponse est {answer}.',
+      ruleLabel: 'Règle',
+      next: 'Suivant',
+      seeResult: 'Voir mon résultat',
+      leaveConfirm: "Quitter l'examen maintenant ? Il ne comptera pas.",
+      lessonPerfectTitle: 'Leçon parfaite',
+      lessonPassTitle: 'Leçon réussie',
+      lessonRedoTitle: 'Presque',
+      lessonDoneLineTemplate: 'Vous avez {correct} bonnes réponses sur {total}.',
+      lessonRedoLineTemplate:
+        'Vous avez {correct} bonnes réponses sur {total}. Refaites-la et visez {needed} pour la réussir.',
+      nextLessonCta: 'Leçon suivante',
+      retryLessonCta: 'Refaire cette leçon',
+      examPassTitleTemplate: 'Niveau {level} réussi',
+      examPassLineTemplate: '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert.',
+      examPassTryLineTemplate:
+        '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert, et sa première leçon est offerte.',
+      startLevelCtaTemplate: 'Commencer le niveau {level}',
+      examPassLastLineTemplate:
+        '{correct}/{total} bonnes réponses. Vous avez terminé les trois niveaux.',
+      examFailTitle: 'Pas encore',
+      examFailLineTemplate:
+        '{correct}/{total} bonnes réponses. Il en faut {needed} pour réussir.',
+      retakeExamCta: 'Repasser l’examen',
+      reviewTitle: 'Vos erreurs',
+      reviewToggleTemplate: 'Voir mes {count} erreurs',
+      reviewToggleOne: 'Voir mon erreur',
+      reviewNone: 'Aucune erreur. Bravo.',
+      yourAnswerTemplate: 'Votre réponse : {answer}',
+      certificateCta: 'Voir mon certificat',
+      certificateReadyLine: 'Les 3 niveaux sont réussis. Votre certificat est prêt.',
+      certificateNameLabel: 'Votre nom sur le certificat',
+      certificateNamePlaceholder: 'Prénom Nom',
+      certificateNameNote: 'Il reste sur cet appareil.',
+      certificateKicker: 'Certificat',
+      certificateHeading: 'Règles du pickleball',
+      certificateLevelsLine: 'a réussi les 3 niveaux : Débutant, Intermédiaire et Avancé.',
+      certificateScoreTemplate: 'Examen Avancé : {correct}/{total}',
+      certificateDateTemplate: 'Le {date}',
+      certificateBy: 'Défi des règles du pickleball',
+      certificateDisclaimer: 'Certificat de jeu, sans valeur officielle.',
+      certificateShareCta: 'Partager',
+      certificatePrintCta: 'Imprimer ou PDF',
+      certificateShareTemplate:
+        'J’ai réussi les 3 niveaux du Défi des règles du pickleball ({correct}/{total} à l’examen Avancé). À vous : {url}',
+      certificateCopied: 'Texte copié, prêt à coller.',
+      certificateShareFailed: 'Le partage ne marche pas sur cet appareil.'
     },
 
     notFound: {

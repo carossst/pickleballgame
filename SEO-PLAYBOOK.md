@@ -1,7 +1,13 @@
 # SEO Playbook — pickleballrulesquiz.com
 
-Référence unique de la stratégie SEO. Dernière mise à jour : 2026-06-14.
-À garder dans le repo ET dans la connaissance du projet Claude.
+Référence de la stratégie SEO. État du dépôt vérifié le 20 décembre 2026. Les bilans de juin ci-dessous sont historiques.
+
+## Reprise et contrôle de publication
+
+- [Consignes du projet](AGENTS.md) et [travail restant](CHANTIER_A_FAIRE.md). La version 4.3.94 conserve le périmètre anglais du .com et le jeu français en `noindex,follow`.
+- [Source des pages](seo-pages.json) contrôlée le 20 décembre 2026. Huit thèmes et 21 questions portent le statut `live`. Le [sitemap](sitemap.xml) contient 33 URL, dont la racine, la presse, la confidentialité et les conditions. Ces comptes décrivent les fichiers, sans préjuger de l’indexation effective.
+- Après une modification SEO, exécuter `npm run publish:seo` et relire le diff de `quiz/`, `rules/` et `sitemap.xml`. Vérifier les liens, les canoniques, les pages approuvées et l’absence de `fr.html` du sitemap. Distinguer génération locale, publication autorisée puis indexation. Une retouche de documentation seule ne demande aucune régénération.
+- Conserver le guide dans le dépôt. Si une copie externe est utilisée, vérifier sa date avant de s’y fier.
 
 ---
 
@@ -289,7 +295,7 @@ d'indexation de la page thème dans GSC.
   IA/zéro-clic ; suivre aussi les requêtes de marque et les referrals IA
   dans GoatCounter.
 
-## 6. État au 2026-06-30
+## 6. Archive du 30 juin 2026
 
 - Infra livrée et corrigée après audit externe (breadcrumb conditionnel,
   gate 450 mots, robots.txt nettoyé).

@@ -37,6 +37,10 @@
             <em class="wt-muted" data-wt-wording="footer.rulebookNote"></em>
           </div>
 
+          <div class="wt-footer-row wt-footer-row--copy-notice">
+            <small class="wt-muted" data-wt-wording="footer.copyNotice"></small>
+          </div>
+
           <!-- Ligne 2 : Liens utilitaires -->
           <div class="wt-footer-row wt-footer-row--links">
             <a id="wt-contact-link" class="wt-footer-link" href="#" data-wt-wording="footer.contact"></a>

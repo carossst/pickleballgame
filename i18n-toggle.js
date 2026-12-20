@@ -107,7 +107,10 @@
 
   function getNavigationHref(loc) {
     if (!isLocalizedEntryPath(window.location.pathname)) return "";
-    return getEntryHrefForLocale(loc);
+    const entry = getEntryHrefForLocale(loc);
+    const duel = /[?&]duel=(1(?:-[1-9]\d{0,7}){5}-[0-5])(?:&|$)/.exec(window.location.search || "");
+    const match = /[?&]match=([a-f0-9-]{36})(?:&|$)/.exec(window.location.search || "");
+    return duel ? entry + "?duel=" + duel[1] + (match ? "&match=" + match[1] : "") : entry;
   }
 
   function persistLocaleChoice(loc) {

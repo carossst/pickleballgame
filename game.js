@@ -646,6 +646,10 @@
           ? this.run.ids.length
           : 0,
 
+        // True when the run ends with its deck (free runs, daily challenge):
+        // the UI can then show "Question n of total".
+        fixedDeck: this.run.fixedDeck === true,
+
         poolReshuffled
       };
 

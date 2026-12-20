@@ -321,6 +321,14 @@
       if (window.__WT_SW_PENDING_UPDATE_TOAST__ === true) showUpdateToast();
     };
 
+    window.__WT_DISMISS_UPDATE__ = function () {
+      const waitingKey = getWaitingWorkerKey(window.__WT_SW_WAITING__ || null);
+      if (waitingKey) markUpdateToastSeen(waitingKey);
+      window.__WT_SW_UPDATE_READY__ = true;
+      window.__WT_SW_PENDING_UPDATE_TOAST__ = false;
+      hideUpdateToast();
+    };
+
     function setWaitingWorker(worker) {
       if (!worker) return;
       window.__WT_SW_WAITING__ = worker;
@@ -456,7 +464,7 @@
         .register(swUrl, { scope: './' })
         .then((registration) => {
           window.__WT_SW_REGISTRATION__ = registration;
-          Logger.log('✅ Service Worker registered:', registration.scope);
+          Logger.log('Service Worker registered:', registration.scope);
 
           // Update already waiting from a previous page session: surface it immediately.
           if (
@@ -898,6 +906,9 @@
             ui.setContentLoading(false);
           ui.render();
 
+          if (window.location.search.includes('duelResult=')) {
+            window.WT_UI_Path?.openNotification?.(ui);
+          }
           window.__WT_APP_BOOTED__ = true;
           Logger.log(`Content loaded: ${items.length} items`);
         })
@@ -963,7 +974,7 @@
       }
 
       Logger.log(
-        `✅ ${config.identity.appName} v${config.version} started successfully`
+        `${config.identity.appName} v${config.version} started successfully`
       );
     } catch (error) {
       Logger.error('Startup error:', error);

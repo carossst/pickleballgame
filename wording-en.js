@@ -7,6 +7,7 @@
   window.WT_WORDING_ALL = window.WT_WORDING_ALL || {};
   window.WT_WORDING_ALL.en = {
     brand: {
+      appName: 'Pickleball Rules Quiz',
       creatorLine: 'An indie game by Carole',
       creatorLineHtml:
         'An indie game by <a href="./press.html">Carole</a><br><a href="https://www.bonjourpickleball.fr/pickleball-france-trip/" target="_blank" rel="noopener">Bonjour Pickleball</a>'
@@ -38,9 +39,9 @@
     // Page-level meta (title + description) for static pages.
     // Hydrated via <title data-wt-wording="..."> and <meta data-wt-meta-description="...">.
     meta: {
-      indexTitle: 'Pickleball Rules Quiz: Test Your Pickleball Knowledge',
+      indexTitle: 'Pickleball Rules Quiz (2026): Free True or False Rules Test',
       indexDescription:
-        'Can you get five tricky pickleball calls right? Test real game situations, learn the rule, and play with confidence.',
+        'Pickleball rules quiz: 200 true-or-false questions from the 2026 USA Pickleball rulebook. Kitchen, serving, scoring, line calls. Free to try, no signup.',
       successTitle: 'Full Access Ready - Pickleball Rules Quiz',
       successDescription:
         'Payment successful. Your Pickleball Rules Quiz device unlock code is ready.',
@@ -82,6 +83,7 @@
       ],
       updateAvailable: 'New version available.',
       updateNow: 'Refresh app',
+      updateLater: 'Later',
 
       offlinePayment: 'Payment requires an internet connection.',
       copied: 'Copied',
@@ -100,8 +102,6 @@
       readLonger: 'Keep reading',
       reviewLastFeedback: 'Review last answer',
       tapToContinue: '',
-
-      youChosePrefix: 'You chose:',
 
       playAria: 'Play a new game',
       shareAria: 'Share the game',
@@ -134,12 +134,14 @@
         'Unable to load game data. Please check your connection and refresh.',
       momentumAria: 'Double points progress {filled}/{segments}',
       doublePoints: 'Double points active until your next mistake',
+      momentumHint: '{n} right in a row = double points',
       comboSummary: '{correct} correct answers · {bonus} bonus points',
       comboRule: '4 correct answers in a row unlock double points until your next mistake.'
     },
 
     footer: {
       rulebookNote: 'USA Pickleball rulebook',
+      copyNotice: 'Original content, please don’t copy it.',
       contact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms',
@@ -208,10 +210,46 @@
     },
 
     landing: {
+      homeTitle: 'Master the rules in 3 levels',
+      homeLead: '5 to 10 questions per lesson. Each answer explained with the 2026 rules.',
+      homeStartTemplate: 'Start the {level} level',
+      homeContinueTemplate: 'Continue the {level} level',
+      homeNextLessonTemplate: 'Next lesson: {lesson}',
+      homeExamTemplate: 'Take the {level} exam',
+      homePaidTemplate: 'Unlock the {level} level',
+      homeDoneCta: 'Play a quick game',
+      quickGameCta: 'Quick game',
+      roadAria: 'Your 3 levels',
+      roadPassedTemplate: 'Passed · {correct}/{total}',
+      roadPassed: 'Passed',
+      roadLessonsTemplate: '{done}/{total} lessons',
+      roadFree: 'Free',
+      roadFullAccess: 'Full access',
+      roadLockedTemplate: 'After the {level} exam',
+      roadFirstLessonFree: 'First lesson free',
+      roadFirstLessonFreeLocked: 'First lesson free',
+      firstOffer: 'When you open the offer, ${early} for {minutes} min, then ${standard}.',
+      progressLabel: 'Lessons passed',
+      offerLine: 'All lessons, exams and your final certificate.',
+      offerCta: 'See full access',
+      offerCtaPriceTemplate: 'Unlock all 3 levels · ${amount}',
+      pathCta: 'Learn the rules in 3 levels',
+      pathContinueCta: 'Continue the path',
       dailyQuestionCta: 'Free question of the day',
       dailyQuestionReady: 'One question and its explanation. No game credit needed.',
       dailyQuestionDone: 'Come back tomorrow for a new question.',
       dailyQuestionCorrect: 'Correct!',
+      dailyCardTitle: 'Question of the day',
+      dailyCardBody: 'One question a day, the same for everyone. Free.',
+      dailyCardStreakTemplate: '{n}-day streak. Answer today to keep it.',
+      dailyCardDoneTemplate: 'Done for today. {n}-day streak. New question tomorrow.',
+      dailyCardStreakBadge: '{n} d',
+      dailyCardStreakAria: '{n}-day streak',
+      dailyCardCta: 'Answer',
+      dailyCardReviewCta: 'See the answer again',
+      dailyCardForgiveNote: 'Missing one day a week keeps your streak.',
+      dailyReminderCta: 'Daily reminder in my calendar',
+      dailyReminderFile: 'reminder-en.ics',
       dailyQuestionIncorrect: 'One to remember next time.',
       title: 'Pickleball Rules Quiz',
       tagline: '**Can you get 5 tricky pickleball calls right?**',
@@ -546,6 +584,7 @@
       chestAria: 'Rapid Fire Mode',
       ticketBadgeAriaTemplate: 'Rapid Fire tickets: {tickets}/{cap}',
       chestHint: '',
+      chestLabel: 'Rapid Fire',
       starterTicketToast: '1 Rapid Fire ticket added. You can use it now.',
       noSeenWordsToast:
         'Rapid Fire is empty for now. Play a few games first and build your pool.',
@@ -718,12 +757,18 @@
         questionLabel: 'Question',
         assertion: 'Is this statement true or false?',
         answersAria: 'Answer choices',
-        questionHeadingTemplate: '',
+        questionHeadingTemplate: 'Question {n}',
+        questionHeadingOfTemplate: 'Question {n} of {total}',
+        liveCorrect: 'Correct',
+        liveWrong: 'Wrong',
+        liveAnswerTemplate: 'The answer is {answer}',
         feedbackTitleOk: '',
         feedbackTitleBad: '',
-        feedbackMicroOk: 'Rule learned.',
-        feedbackMicroBad: 'Trap spotted for next time.',
-        explanationLabel: 'Rule',
+        feedbackTitleOkTemplate: 'Correct: {answer}',
+        feedbackTitleBadTemplate: 'Missed: the answer is {answer}',
+        explanationMoreLabel: 'Learn more',
+        explanationLessLabel: 'Hide',
+        explanationRef: { changes: '2026 changes', equipment: 'Equipment' },
         newBestScore: 'New best score.',
         feedbackRelationSameTemplate: '{question}',
         feedbackRelationDifferentTemplate: '{question}'
@@ -753,8 +798,9 @@
       tierKeep: 'Keep playing!',
       tierRecord: 'New record!',
       tierPracticeAll: 'All fixed!',
-      bonusChip: '+{bonus} bonus point{pluralS} from your streak',
+      bonusChip: '+{bonus} streak bonus',
       shareChallenge: 'Challenge a friend',
+      shareDailyResult: 'Share my daily result',
       nextGameTicketLine: 'Score {target} points to earn one Rapid Fire ticket.',
       title: '',
 
@@ -861,12 +907,16 @@
 
       practiceCtaCountPremium: 'Practice my mistakes',
       shareTitle: 'Challenge a friend',
-      shareCardCta: 'Share my score card'
+      shareCardCta: 'Share my score card',
+      shareCardShort: 'Score card'
     },
 
     paywall: {
       headline: 'Keep playing. Know the rules with confidence.',
       headlineLastFree: 'Your free games are used. Keep playing with full access.',
+      pathHeadline: 'Finish all 3 levels.',
+      pathLine:
+        'The first lesson of each level is free. Full access opens every lesson, the exams and the certificate.',
       mistakeHeadlineTemplate: 'Fix the {mistakes} rule trap{pluralS} you just missed.',
 
       progressLine1:
@@ -881,8 +931,8 @@
       trustTitle: '',
       compactTitle: 'What unlocks',
       compactBullets: [
-        '**Practice the mistakes you just made**',
-        '**Unlock all 200 rule traps**',
+        '**All 3 levels, with exams and certificate**',
+        '**All 200 rule traps and Mistakes Mode**',
         '**Unlimited games**'
       ],
 
@@ -902,18 +952,11 @@
       reassuranceTitle: '',
       reassuranceItems: [],
 
-      socialProofTitle: 'What players say',
-      socialProofQuotes: [
-        {
-          quote:
-            "★★★★★\nI was sure I'd ace it. Caught three rules I've been getting wrong at the club. The explanations actually help.",
-          author: 'Maya, tournament player'
-        },
-        {
-          quote:
-            "★★★★★\nTwo games in and I realized I'd been calling some things wrong for months.",
-          author: 'Jon, doubles regular'
-        }
+      socialProofTitle: 'What players discover',
+      socialProofItems: [
+        'Spot tricky rule calls from real game situations.',
+        'Get a clear explanation after every answer.',
+        'Review the mistakes that matter most to your game.'
       ],
 
       savingsLineTemplate: 'Save {saveAmount} with the early price.',
@@ -929,7 +972,7 @@
 
       alreadyHaveCode: 'Already have a device unlock code? Use it here.',
       deviceNote:
-        'Instant unlock. No account needed. Keep your code as a backup.',
+        'No account needed. Save your code to activate the game on another device.',
 
       earlyBadgeLabel: 'Early bird',
       earlyLabel: 'Early price',
@@ -1060,20 +1103,33 @@ Try this one:
       scoreChallengeWithBest: 'I scored {score}. Can you beat me?',
       scoreChallengeWithoutBest: "What's your best score so far?",
 
+      // Daily challenge result: no question or answer in it, so it can go in a club group.
+      dailyTemplate: `Pickleball Rules Quiz daily challenge, {date}
+{result}
+Correct answers: {correct}/{total}
+
+Same questions for you:
+{url}`,
+      dailyCleared: 'Challenge cleared: {points} (target {target}).',
+      dailyPointOne: '{score} point',
+      dailyPointMany: '{score} points',
+      dailyMissed: '{points}, target {target}. Can you beat it?',
+
       teaserTrap: "Looks obvious... until it isn't.",
       teaserTrue: 'Sometimes the obvious answer is right.',
-      funFactTemplatesTrap: [`"{question}" True or false? 🤔`],
-      funFactTemplatesTrue: [`"{question}" True or false? 🤔`]
+      funFactTemplatesTrap: [`"{question}" True or false?`],
+      funFactTemplatesTrue: [`"{question}" True or false?`]
     },
 
     rulesLinks: {
-      endLabel: 'Understand the rules in detail on Bonjour Pickleball',
+      endLabel: 'Rules guide',
       explainLabel: 'Understand the rule in detail',
       footerLabel: 'Rules guide'
     },
 
     newsletter: {
       link: 'Get new tricky questions by email',
+      endLink: 'Tricky questions by email',
       landingLine: 'Now and then, a new tricky question. Free, unsubscribe in one click.',
       landingCta: 'Get new questions by email',
       title: 'New tricky questions by email',
@@ -1186,6 +1242,219 @@ Idea:
 
 
 Thanks!`
+    },
+
+    // Learning path (3 levels). Lessons, level exams and placement test.
+    path: {
+      title: 'Learn the rules in 3 levels',
+      intro:
+        'Short lessons with the rule explained after every answer. Pass a level exam to open the next level.',
+      duel: 'Friend challenge',
+      backResult: 'Back to results',
+      pushSettings: 'Challenge notifications',
+      pushBefore: 'On iPhone, start your challenge from the Home Screen app to receive alerts.',
+      pushUpdate: 'Apply the game update, then try again.',
+      guideTitle: "Get your friend’s score when they play",
+      guideIntro: "To receive scores even when the game is closed, add it to your Home Screen before starting a challenge.",
+      guideOpen: "See the illustrated guide",
+      guideMenu: {
+        hint: "Look for the options highlighted in blue in Safari. Menus may vary by iOS version.",
+        share: "Share", copy: "Copy", home: "Add to Home Screen",
+        cancel: "Cancel", add: "Add", web: "Open as Web App", name: "Pickleball Quiz",
+        missing: "Can’t find this option?",
+        edit: "Scroll to the bottom, tap Edit Actions, then tap the plus sign next to Add to Home Screen."
+      },
+      guideSteps: [
+        ["Tap Share in Safari", "Open the game in Safari. Tap the three dots, then Share. If the square with an arrow is already visible, tap it directly."],
+        ["Tap Add to Home Screen", "Scroll down the list of actions in the share sheet to find this row."],
+        ["Confirm with Add", "Turn on Open as Web App if shown, then tap Add at the top right."],
+        ["Open the game from its icon", "Enable and test notifications in My challenges. Start challenges from this icon to keep your history together."]
+      ],
+      guideNote: "Requires iOS or iPadOS 16.4 or later. Free, no account, no ads.",
+      guideSkip: "Continue without notifications",
+      guidePlay: "Start challenge",
+      guideAndroidBlocked: "Notifications are blocked. Allow them in your site settings and Android’s Chrome settings. Installing the game is optional.",
+      guideAndroid: "On Android, allow notifications in Chrome to get scores even when the game is closed. Installing the game is optional.",
+      guideReminder: "Enable challenge alerts, tap Test notifications, then lock your screen.",
+      guideSetup: "Set up notifications",
+      pushTest: "Test notifications",
+      pushTestCancel: "Cancel test",
+      pushTestReady: "Close the game or lock your screen within 2 minutes. A test notification should arrive about 30 seconds later.",
+      pushTestExpired: "Test expired. Try again when you’re ready.",
+      pushTestSent: "Test scheduled for 30 seconds after leaving the game.",
+      pushTestPending: "A test is already in progress.",
+      pushTitle: "Challenge results",
+      pushExplain: "See each friend’s nickname and score even when the game is closed. One alert per friend per challenge. No ads.",
+      pushInstall: "On iPhone or iPad, open the game in Safari. Tap Share, Add to Home Screen, then Add. Open the new icon and enable notifications in My challenges. Start challenges from this icon as Safari may have separate history. Requires iOS or iPadOS 16.4 or later.",
+      pushMissing: "Notifications are unavailable in this browser. You can still view results here.",
+      pushBlocked: "Notifications are blocked. Allow them in your site or app notification settings.",
+      pushOn: "Alerts are on for challenges you share from this device.",
+      pushEnable: "Enable notifications",
+      pushDisable: "Turn off notifications",
+      pushLater: "Later",
+      pushBusy: "One moment…",
+      pushNotGranted: "Notifications were not enabled.",
+      pushSuccess: "You’ll receive future results.",
+      pushOff: "Notifications turned off.",
+      pushPending: "Alerts stopped here. Unsubscription will sync when online.",
+      pushError: "Could not complete the change. Check your connection and try again.",
+      friendHistory: "My challenges",
+      friendAlias: "Optional nickname",
+      friendNotice: "Your challenger will see your nickname and first score when you finish.",
+      friendSharing: "If you share, friends will see your nickname and score.",
+      friendUpdates: "My challenges · New results ({n})",
+      friendSent: "First score sent to your friend · {score}/5",
+      friendReady: "Tracking started in My challenges.",
+      friendSelf: "This is your own link. No result added.",
+      friendPending: "Sync pending. Retry when online.",
+      friendUnavailable: "Tracking unavailable for this challenge.",
+      friendHelp: "90 days of history in this browser. Share one link with several friends. For a rematch, play a fresh round and send the new link.",
+      friendWaiting: "Waiting for a result",
+      friendRefresh: "Refresh",
+      friendRematch: "Play a rematch",
+      friendWin: "Wins",
+      friendLoss: "Losses",
+      friendTie: "Ties",
+      friendVictory: "Win",
+      friendDraw: "Tie",
+      friendDefeat: "Loss",
+      friendOutgoing: "Sent",
+      friendIncoming: "Received",
+      friendAnon: "Anonymous player",
+      friendEmpty: "No tracked challenges yet. Play and share your first link.",
+      friendSync: "Syncing…",
+      friendUpdated: "Results refreshed",
+      duelIntro: 'Share your score. Your friends will play the same 5 questions in the same order.',
+      duelTarget: 'Score to beat · {score}/5',
+      duelAccept: 'Accept challenge',
+      duelInvalid: 'This challenge is unavailable. You can start another one.',
+      duelShare: 'Share my challenge',
+      duelCopy: 'Copy link',
+      duelCopied: 'Link copied!',
+      duelManual: 'Copy this link to invite your friends.',
+      duelMessage: 'I scored {score}/5 on the pickleball quiz. Try the same questions!',
+      duelNew: 'New challenge',
+      duelWon: 'You won!',
+      duelTie: 'It’s a tie!',
+      duelLost: 'Your friend won',
+      duelScores: 'You {mine}/5 · Friend {other}/5',
+      badges: 'My badges',
+      badgesIntro: 'Get 5 different questions right in a topic to earn a badge. Past answers on this device count too.',
+      badgeEarned: 'Badge earned',
+      badgeNew: 'New badge',
+      badgesView: 'View my badges',
+      duelStart: '5 questions to share',
+      duelScore: 'Your score · {score}/5',
+      duelHint: '5 Beginner questions in the same order. Free to play.',
+      placementCta: 'Take the Beginner exam now',
+      breakdown: 'Results by topic',
+      reviewCta: 'Retry my mistakes',
+      reviewTitleShort: 'Review',
+      perfectTopic: 'Perfect',
+      placement:
+        'Already know the basics? Pass the exam to unlock Intermediate.',
+      backHome: 'Home',
+      backToLevels: 'Back to the levels',
+      passedBadge: 'Passed',
+      lessonsLabel: 'Lessons',
+      lessonSizeTemplate: '{count} questions',
+      lessonDoneTemplate: '{correct}/{total}',
+      lessonRedoTemplate: 'To redo · {correct}/{total}',
+      lessonPaidLabel: 'Full access',
+      progressTemplate: 'Lessons done: {done} of {total}',
+      nextBadge: 'Next',
+      resumeTemplate: 'Resume · {n}/{total}',
+      starsLabelTemplate: 'Stars: {stars} of 3',
+      examTitle: 'Level exam',
+      examLineTemplate:
+        '{size} questions, pass with {needed} right. No timer, no lives.',
+      examBestTemplate: 'Best score: {correct}/{total}',
+      examCta: 'Take the exam',
+      lockedTemplate: 'Pass the {level} exam to open this level.',
+      fullAccessLine:
+        'The first lesson is free. The other lessons and the level exam come with full access.',
+      fullAccessCta: 'See full access',
+      levels: {
+        beginner: {
+          name: 'Beginner',
+          line: 'Score, serve, faults and line calls.'
+        },
+        intermediate: {
+          name: 'Intermediate',
+          line: 'Score and serve in depth, then court, rallies, the net and conduct.'
+        },
+        advanced: {
+          name: 'Advanced',
+          line: 'Tournament details and the 2026 rule changes.'
+        }
+      },
+      themes: {
+        'Score & Readiness': 'Score and readiness',
+        'Serving Rules': 'Serving rules',
+        'Faults & Dead Ball': 'Faults and dead balls',
+        'Line Calls': 'Line calls',
+        'Court & Equipment': 'Court and equipment',
+        'Rally Situations': 'Rally situations',
+        'The Net': 'The net',
+        'Non-Volley Zone': 'The kitchen',
+        'Player Conduct & Apparel': 'Player conduct',
+        '2026 Changes': '2026 rule changes',
+        Mixed: 'Mixed review'
+      },
+      partTemplate: '{theme} ({part}/{parts})',
+      lessonContextTemplate: '{level} · {lesson}',
+      examContextTemplate: '{level} · Level exam',
+      counterTemplate: 'Question {n} of {total}',
+      trueLabel: 'True',
+      falseLabel: 'False',
+      correctTitle: 'Correct',
+      wrongTitle: 'Not quite',
+      answerTemplate: 'The answer is {answer}.',
+      ruleLabel: 'Rule',
+      next: 'Next',
+      seeResult: 'See my result',
+      leaveConfirm: 'Leave the exam now? It will not count.',
+      lessonPerfectTitle: 'Perfect lesson',
+      lessonPassTitle: 'Lesson passed',
+      lessonRedoTitle: 'Almost there',
+      lessonDoneLineTemplate: 'You got {correct} out of {total} right.',
+      lessonRedoLineTemplate:
+        'You got {correct} out of {total} right. Redo it and get {needed} to pass.',
+      nextLessonCta: 'Next lesson',
+      retryLessonCta: 'Redo this lesson',
+      examPassTitleTemplate: 'You passed the {level} level',
+      examPassLineTemplate: '{correct}/{total} right. {next} is now open.',
+      examPassTryLineTemplate:
+        '{correct}/{total} right. {next} is now open, and its first lesson is free.',
+      startLevelCtaTemplate: 'Start {level}',
+      examPassLastLineTemplate:
+        '{correct}/{total} right. You have finished all three levels.',
+      examFailTitle: 'Not yet',
+      examFailLineTemplate: '{correct}/{total} right. You need {needed} to pass.',
+      retakeExamCta: 'Retake the exam',
+      reviewTitle: 'Your mistakes',
+      reviewToggleTemplate: 'See my {count} mistakes',
+      reviewToggleOne: 'See my mistake',
+      reviewNone: 'No mistakes. Well played.',
+      yourAnswerTemplate: 'Your answer: {answer}',
+      certificateCta: 'See my certificate',
+      certificateReadyLine: 'All 3 levels passed. Your certificate is ready.',
+      certificateNameLabel: 'Your name on the certificate',
+      certificateNamePlaceholder: 'First Last',
+      certificateNameNote: 'It stays on this device.',
+      certificateKicker: 'Certificate',
+      certificateHeading: 'Pickleball rules',
+      certificateLevelsLine: 'passed all 3 levels: Beginner, Intermediate and Advanced.',
+      certificateScoreTemplate: 'Advanced exam: {correct}/{total}',
+      certificateDateTemplate: '{date}',
+      certificateBy: 'Pickleball Rules Quiz',
+      certificateDisclaimer: 'A game certificate, not an official certification.',
+      certificateShareCta: 'Share',
+      certificatePrintCta: 'Print or PDF',
+      certificateShareTemplate:
+        'I passed all 3 levels of the Pickleball Rules Quiz ({correct}/{total} on the Advanced exam). Your turn: {url}',
+      certificateCopied: 'Text copied, ready to paste.',
+      certificateShareFailed: 'Sharing does not work on this device.'
     },
 
     notFound: {
