@@ -25,8 +25,16 @@ Ce dossier est la racine du quiz bilingue de Carole. Répondre en français. Cet
 - Pour le code, lancer `npm test`, `npm run format:check`, `npm run test:syntax` et les contrôles navigateur pertinents. Avant publication du jeu, exécuter la suite Playwright complète et vérifier la CI du bon commit. Pour une intervention documentaire, contrôler liens, chemins, cohérence des versions et diff. Indiquer les vérifications impossibles.
 - Ne fusionner une PR que sur demande de Carole avec CI verte. Pas de déploiement sans autorisation pour l’intervention concernée. Pousser sur `main` lance GitHub Pages. Les Workers Cloudflare sont distincts. Contrôler le site et les parcours concernés après publication. Ne pas mentionner le modèle dans les commits ou les PR.
 
+## Synchroniser le jeu et sa documentation (KM)
+
+Appliquer cette règle à chaque intervention, sans attendre un rappel de Carole.
+
+- **Déploiement autorisé.** Mettre à jour le KM concerné et le [journal](CHANGELOG.md) dans le même tour. Après les vérifications, inclure le code et sa documentation dans le même commit et les pousser ensemble sur GitHub, sans demander d’autorisation supplémentaire pour le KM. Vérifier la publication et signaler tout échec ou décalage.
+- **Modification sans autorisation de déployer.** Mettre à jour le KM et le journal localement avec le code. Garder le tout en attente, sans commit, push ni déploiement, sauf demande explicite de Carole. Lors d’une demande de publication ultérieure, inclure la documentation correspondante. Si la demande vise uniquement la documentation, exclure tout changement du jeu en attente.
+- **Simple avis, analyse ou consultation.** Répondre sans modifier de fichier, sans commit, sans push et sans déploiement.
+
 ## Transmettre le travail
 
-- Relire les fichiers concernés avant écriture pour conserver les contributions des autres conversations. Si quelque chose change, actualiser dans le même tour les références touchées et [le journal](CHANGELOG.md). Conserver une entrée locale tant que la publication n’est pas vérifiée. Dater, préciser le périmètre, les tests, les limites et les points ouverts.
-- Mettre l’état courant dans le README, les règles techniques dans la mémoire, les décisions UX dans les garde-fous du dépôt et leur résumé portable ici, la suite dans le chantier, le SEO dans son guide. Ne pas recopier un historique complet dans chaque document. Aucune écriture pour une simple consultation sans nouveauté.
+- Relire les fichiers concernés avant écriture pour conserver les contributions des autres conversations. Pour chaque modification, actualiser dans le même tour les références touchées et [le journal](CHANGELOG.md). Ne qualifier une livraison de publiée qu’après vérification. Dater, préciser le périmètre, les tests, les limites et les points ouverts.
+- Mettre l’état courant dans le README, les règles techniques dans la mémoire, les décisions UX dans les garde-fous du dépôt et leur résumé portable ici, la suite dans le chantier, le SEO dans son guide. Ne pas recopier un historique complet dans chaque document.
 - Terminer par l’état local et le déploiement réel, puis la liste exhaustive des fichiers de cette intervention par catégorie, avec statut, utilité et liens absolus vers les fichiers existants.

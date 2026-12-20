@@ -4,6 +4,8 @@ Historique reconstitué à partir de la version 4.3.87. Les dates correspondent 
 
 ## Documentation du projet · 20 décembre 2026
 
+- Règle permanente dans [AGENTS.md](AGENTS.md) pour synchroniser le KM avec le jeu lors de chaque déploiement autorisé, conserver les changements en local sans autorisation de déployer et laisser les fichiers intacts lors d’une simple analyse.
+
 - Documentation de reprise et consignes Codex mises en place. Aucune modification de l’application, du stockage ou des services. Version inchangée. Le dépôt inclut désormais les garde-fous UX et les consignes propres au jeu. Les préférences globales de Codex restent sur le Mac.
 
 - Contrôle des liens locaux et de neuf références Git. Les 265 tests unitaires, le format et la syntaxe passent. La suite navigateur de la livraison précédente n’a pas été relancée pour les seuls fichiers Markdown.
