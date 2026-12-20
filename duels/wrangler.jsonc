@@ -1,0 +1,12 @@
+{
+  "name": "prq-duels",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-13",
+  "workers_dev": true,
+  "triggers": { "crons": ["17 4 * * *"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "prq-duels",
+    "database_id": "36d30d83-a63b-432f-805f-7f55a87fde00"
+  }]
+}

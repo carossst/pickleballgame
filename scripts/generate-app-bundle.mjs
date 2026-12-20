@@ -21,6 +21,7 @@ const SOURCES = [
   "ui-screen-paywall.js",
   "ui-screen-end.js",
   "ui-screen-landing.js",
+  "friends.js",
   "ui-path.js",
   "ui-share.js",
   "ui-install.js",

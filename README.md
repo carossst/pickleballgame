@@ -31,7 +31,8 @@ Built with plain HTML, CSS, and JavaScript, this mobile-first pickleball rules q
 These are current product decisions, not implementation accidents.
 
 - The home screen leads with the three-level learning path. Quick game (`RUN`) is a secondary action.
-- Friend challenges use five distinct Beginner questions. Share after playing to send the same ordered IDs and a self-reported score in a versioned `duel` parameter. The link works in either language. No ranked result, ticket, paid question, or personal identifier is involved.
+- Friend challenges use five distinct Beginner questions. Share after playing to send the same ordered IDs and a self-reported score in a versioned `duel` parameter. The link works in either language. New links also have a public match UUID. Old links still work without tracking. No ranked result, ticket or paid question is involved.
+- The independent prq-duels Worker and D1 database use duels/wrangler.jsonc and duels/schema.sql. A browser-only random key gives access to sent and received games. The server scores five picks and stores only the first result per browser and link. Results expire after 90 days. History shows up to 500 rows. Rematches are new links to share. Online refresh and retry run on the home and history screens. Clearing site storage loses access. Local builds use /__duels so automated tests cannot write to production.
 - Topic badges count distinct question IDs answered correctly at least once in the local stats. Five in one topic earn its badge. Replays never multiply credit. Clearing local progress also clears badges.
 - Each lesson has its own local checkpoint. Continue opens the most recent unfinished lesson.
 - Topic results and mistake retries are for practice. Retrying mistakes does not replace an exam result.

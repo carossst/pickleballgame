@@ -9468,6 +9468,7 @@ UI.prototype.render = function () {
     }
 
     try {
+      window.WT_Friends?.watch();
       syncDailyCountdownTicker(this);
     } catch (_) {
       /* silent */

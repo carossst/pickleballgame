@@ -7196,3 +7196,44 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 .wt-duel-note { font-size: .95rem; line-height: 1.4; color: rgb(var(--text-muted)); }
 .wt-duel-result .wt-path-review { text-align: left; }
 .wt-medal-icon { font-size: 1.4rem; }
+
+/* Private friend history and optional nickname. */
+.wt-history-btn, .wt-alias input {
+  font: inherit;
+  width: 100%;
+  border: 1px solid rgb(var(--border));
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: rgb(var(--surface));
+  color: rgb(var(--text-strong));
+}
+.wt-history-btn { cursor:pointer; color:rgb(var(--court-blue)); font-weight:700; }
+.wt-history-btn.has-news { background:#11653c; color:white; }
+.wt-alias { margin: 10px 0; font-size: .94rem; }
+.wt-alias label { font-weight: 700; }
+.wt-alias input { margin: 4px 0; font-size: 16px; }
+.wt-alias small { display:block; color:rgb(var(--text-muted)); line-height:1.35; }
+.wt-path-quiz:has(.wt-alias) .wt-q-art__img { display:none; }
+.wt-totals, .wt-match li, .wt-match > div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.wt-totals { margin: 14px 0; padding: 12px 8px; background:rgb(var(--court-blue)); color:white; border-radius:14px; text-align:center; font-size:.84rem; }
+.wt-totals div { flex:1; }
+.wt-totals strong { display:block; font-size:1.45rem; }
+.wt-match { padding:14px; border:1px solid rgb(var(--border)); border-radius:16px; margin:12px 0; }
+.wt-match small { color:rgb(var(--text-muted)); }
+.wt-match h2 { font-size:1.12rem; margin:6px 0; }
+.wt-match ul { list-style:none; padding:0; margin:4px 0; }
+.wt-match li { padding:8px 0; font-size:.95rem; border-top:1px solid rgb(var(--border)); overflow-wrap:anywhere; }
+.wt-match b { border-radius:8px; font-size:.84rem; padding:3px 7px; }
+.wt-match .outcome-0 { color:#11502f; background:#def6e8; }
+.wt-match .outcome-1 { color:#1b4062; background:#e0efff; }
+.wt-match .outcome-2 { color:#853414; background:#ffeadc; }
+.wt-match button, .wt-refresh { min-height:44px; font-size:.94rem; }
+#wt-sync { font-size:.94rem; color:rgb(var(--text-muted)); }
+#wt-sync:empty { display:none; }

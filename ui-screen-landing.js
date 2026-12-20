@@ -893,6 +893,7 @@ ${landingHeaderRowHtml}
     </div>
     ${quick}
     ${social}
+    ${contentReady && window.WT_Friends ? `<button type="button" class="wt-history-btn${window.WT_Friends.unseen() ? ' has-news' : ''}" data-action="path-history" aria-live="polite">${escapeHtml(window.WT_Friends.homeText())}</button>` : ''}
     ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
 
     ${dailyCardHtml}

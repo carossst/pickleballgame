@@ -310,6 +310,7 @@
     if (ids.length !== 5) return;
     showPathView(ui, {
       view: 'quiz', kind: 'duel', lessonId: 'duel', ids,
+      match: accept ? window.WT_Friends?.fromURL() : '',
       opponent: invite?.score, index: 0, answers: [], feedback: null
     });
   }
@@ -317,6 +318,7 @@
   function duelURL(p) {
     const url = new URL(locale() === 'fr' ? './fr.html' : './index.html', window.location.href);
     url.searchParams.set('duel', [1, ...p.ids, p.correct].join('-'));
+    if (p.publicId) url.searchParams.set('match',p.publicId);
     return url.href;
   }
 
@@ -324,10 +326,20 @@
     const p = ui._path;
     if (p?.view !== 'result' || p.kind !== 'duel') return;
     const w = getWording(ui);
+    window.WT_Friends?.prepare(p);
     const url = duelURL(p);
     const status = document.getElementById('wt-duel-status');
     const field = document.getElementById('wt-duel-link');
     if (!status || !field) return;
+    field.value = url;
+    const follow = () => {
+      const sync = document.getElementById('wt-sync');
+      if (sync) {
+        sync.dataset.out = p.publicId || '';
+        sync.textContent = p.publicId ? w.friendSync : w.friendUnavailable;
+      }
+      window.WT_Friends?.enqueue(p,'create');
+    };
     try {
       if (!copy && navigator.share) {
         await navigator.share({ text: fill(w.duelMessage, { score: p.correct }), url });
@@ -335,8 +347,10 @@
         await navigator.clipboard.writeText(url);
         status.textContent = w.duelCopied;
       }
+      follow();
     } catch (err) {
       if (err?.name === 'AbortError') return;
+      follow();
       field.hidden = false;
       field.focus();
       field.select();
@@ -371,6 +385,8 @@
       <button class="wt-btn wt-btn--secondary" data-action="path-duel-copy">${esc(w.duelCopy)}</button>
       <input id="wt-duel-link" hidden readonly aria-label="${esc(w.duelCopy)}" value="${esc(duelURL(p))}">
       <span id="wt-duel-status" role="status"></span>
+      <span id="wt-sync" role="status" data-match="${esc(p.match || '')}" data-out="${esc(p.publicId || '')}">${esc(window.WT_Friends?.message(p.publicId || p.match) || '')}</span>
+      <button class="wt-text-action" data-action="path-history">${esc(w.friendHistory)}</button>
       <button class="wt-text-action" data-action="path-duel-start">${esc(w.duelNew)}</button>
       <button class="wt-text-action" data-action="go-home">${esc(w.backHome)}</button>`;
   }
@@ -382,6 +398,7 @@
     const item = getItemById(ui, id);
     if (!item) return;
 
+    if (p.kind === 'duel' && p.index === 0) window.WT_Friends?.capture(p);
     const isCorrect = picked === (item.correctAnswer === true);
     const theme = Logic.getPrimaryTheme(item);
     if (isCorrect && !ui.storage?.getItemStats?.(id)?.correctCount &&
@@ -389,6 +406,9 @@
       p.newBadges = [...(p.newBadges || []), theme];
     }
     p.answers.push({ id, picked, isCorrect });
+    if (p.kind === 'duel' && p.match && p.answers.length === p.ids.length) {
+      window.WT_Friends?.enqueue(p,'finish');
+    }
 
     if (p.kind !== 'exam') {
       p.feedback = { id, picked, isCorrect };
@@ -697,6 +717,16 @@
     const target = el && typeof el.getAttribute === 'function' ? el : null;
     if (target?.disabled || (target && action.startsWith('path-answer-') && ui._path?.unlockAt > Date.now())) return true;
     switch (action) {
+      case 'path-history':
+        showPathView(ui, { view:'history' });
+        window.WT_Friends.sync(true);
+        return true;
+      case 'path-refresh':
+        window.WT_Friends.sync(true);
+        return true;
+      case 'path-match-copy':
+        window.WT_Friends.copy(target.getAttribute('data-match'));
+        return true;
       case 'path-badges':
         showPathView(ui, { view: 'badges', previous: ui.state === states().PATH && ui._path?.view === 'result' ? ui._path : null });
         return true;
@@ -1148,6 +1178,7 @@
           </div>
           <p class="wt-path-quiz__context">${esc(context)}</p>
           <div class="wt-progress" role="img" aria-label="${esc(counter)}"><span class="wt-progress__fill" style="width:${pct}%"></span></div>
+          ${p.kind === 'duel' && !p.index && !p.feedback && window.WT_Friends ? window.WT_Friends.nickname(p,esc) : ''}
           ${questionHtml}
           ${lowerHtml}
         </div>
@@ -1378,6 +1409,7 @@
     }
     if (!ui._path || typeof ui._path !== 'object') ui._path = { view: 'home' };
     const view = ui._path.view;
+    if (view === 'history') return window.WT_Friends.render(h.escapeHtml);
     if (view === 'badges') return renderCollection(ui, h);
     if (view === 'quiz') return renderQuiz(ui, h);
     if (view === 'result') return renderResult(ui, h);

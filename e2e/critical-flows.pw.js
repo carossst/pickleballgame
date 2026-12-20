@@ -1101,6 +1101,85 @@ async function playFriendRound(page, lang, rightCount) {
   return ids;
 }
 
+
+test('anonymous history tracks two friends, first scores, offline retry, notification and rematch', async ({browser}) => {
+  test.setTimeout(65000);
+  const { DatabaseSync } = require('node:sqlite');
+  const worker = require('../duels/worker.js').default;
+  const db = new DatabaseSync(':memory:');
+  db.exec(require('node:fs').readFileSync(require.resolve('../duels/schema.sql'), 'utf8'));
+  const env = { LOCAL: 'yes', DB: { prepare(sql) {
+    const q = db.prepare(sql);
+    return { bind: (...v) => ({run:()=>q.run(...v),first:()=>q.get(...v),all:()=>({results:q.all(...v)})}) };
+  } } };
+  const users = [];
+  async function player() {
+    const p=await browser.newPage({serviceWorkers:'block',viewport:{width:360,height:740}});
+    users.push(p);
+    await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>window.duelClipboard=value}}));
+    await p.route('**/__duels/*',async route=>{
+      const req=route.request();
+      if (p.delayResult && req.url().endsWith('/finish')) return route.abort();
+      const res=await worker.fetch(new Request(req.url().replace('/__duels/','/'),{
+        method:'POST', headers:{origin:'http://127.0.0.1:4173','Content-Type':'application/json'},body:req.postData()
+      }),env);
+      await route.fulfill({status:res.status,contentType:'application/json',body:await res.text()});
+    });
+    return p;
+  }
+  try {
+    const host=await player();
+    await host.goto('/fr.html');
+    await duelAction(host,'duel-start').click();
+    await host.locator('#wt-duel-name').fill('Carole');
+    await playFriendRound(host,'fr',4);
+    await duelAction(host,'duel-copy').click();
+    await expect(host.locator('#wt-sync')).toContainText('Suivi activé');
+    const url=await host.evaluate(()=>window.duelClipboard);
+    expect(url).not.toContain('Carole');
+    await duelAction(host,'history').click();
+    await expect(host.locator('.wt-match')).toContainText('En attente');
+    await host.locator('[data-action="go-home"]').first().click();
+    const one=await player();
+    await one.goto(url);
+    await duelAction(one,'duel-accept').click();
+    await one.locator('#wt-duel-name').fill('Zoé');
+    one.delayResult=true;
+    await playFriendRound(one,'fr',2);
+    await expect(one.locator('#wt-sync')).toContainText('en attente');
+    one.delayResult=false;
+    await one.evaluate(()=>window.dispatchEvent(new Event('online')));
+    await expect(one.locator('#wt-sync')).toContainText('2/5');
+    await duelAction(one,'history').click();
+    await expect(one.locator('.wt-match')).toContainText('Carole');
+    const two=await player();
+    await two.goto(url);
+    await two.locator('[data-wt-locale-swap-to="en"]').click();
+    await duelAction(two,'duel-accept').click();
+    await playFriendRound(two,'en',5);
+    await expect(two.locator('#wt-sync')).toContainText('5/5');
+    await host.reload();
+    await expect(duelAction(host,'history')).toContainText('(2)');
+    await duelAction(host,'history').click();
+    await expect(host.locator('.wt-match li')).toHaveCount(2);
+    await expect(host.locator('.wt-match')).toContainText('Zoé · 2/5');
+    await expect(host.locator('.wt-match')).toContainText('Joueur anonyme · 5/5');
+    await expect(host.locator('.wt-totals strong')).toHaveText(['1','0','1']);
+    await expect(one.locator('.wt-match li')).toHaveCount(1);
+    await duelAction(host,'match-copy').click();
+    expect(await host.evaluate(()=>window.duelClipboard)).toBe(url);
+    await host.locator('.wt-match [data-action="path-duel-start"]').click();
+    await expect(host.locator('.wt-path-quiz__counter')).toHaveText('Question 1 sur 5');
+    await one.goto(url);
+    await duelAction(one,'duel-accept').click();
+    await playFriendRound(one,'fr',5);
+    await expect(one.locator('#wt-sync')).toContainText('2/5');
+    expect(db.prepare('SELECT count(*) AS n FROM replies').get().n).toBe(2);
+    await worker.scheduled({},{DB:env.DB});
+    expect(db.prepare('SELECT count(*) AS n FROM challenges').get().n).toBe(1);
+  } finally {await Promise.all(users.map(p=>p.close()));db.close();}
+});
+
 test('friends on separate devices play the same five questions across languages', async ({ page, browser }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/fr.html');
@@ -1112,7 +1191,8 @@ test('friends on separate devices play the same five questions across languages'
   await duelAction(page, 'duel-copy').click();
   await expect(page.locator('#wt-duel-status')).toHaveText('Lien copié !');
   const link = await page.evaluate(() => window.copiedDuel);
-  expect(new URL(link).search).toBe('?duel=1-' + first.join('-') + '-3');
+  expect(new URL(link).searchParams.get('duel')).toBe('1-' + first.join('-') + '-3');
+  expect(new URL(link).searchParams.get('match')).toMatch(/^[a-f0-9-]{36}$/);
   const other = await browser.newPage({ viewport: { width: 360, height: 640 } });
   try {
     await other.goto(link);
