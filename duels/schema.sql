@@ -18,3 +18,12 @@ CREATE TABLE IF NOT EXISTS replies (
   UNIQUE (challenge, player)
 );
 CREATE INDEX IF NOT EXISTS player_time ON replies(player, played);
+CREATE TABLE IF NOT EXISTS duel_push (
+  owner TEXT PRIMARY KEY,
+  endpoint TEXT UNIQUE NOT NULL,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  lang TEXT NOT NULL CHECK (lang IN ('fr','en')),
+  renewed INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS push_renewed ON duel_push(renewed);

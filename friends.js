@@ -40,7 +40,8 @@
     const w = words();
     return `<div class="wt-alias"><label for="wt-duel-name">${esc(w.friendAlias)}</label>
       <input id="wt-duel-name" maxlength="24" autocomplete="off" value="${esc(p.alias || '')}">
-      <small>${esc(p.match ? w.friendNotice : w.friendSharing)}</small></div>`;
+      <small>${esc(p.match ? w.friendNotice : w.friendSharing)}</small>
+      ${alerts.install && !p.match ? `<small>${esc(w.pushBefore)}</small>` : ''}</div>`;
   }
   function capture(p) {
     const field = document.getElementById('wt-duel-name');
@@ -112,6 +113,15 @@
       });
     return payload;
   }
+  const alerts = window.WT_ChallengeAlerts({
+    get,
+    put,
+    identify,
+    post,
+    words,
+    lang
+  });
+  let highlighted = '';
   let historyEscape;
   let running = false,
     again = false,
@@ -248,7 +258,9 @@
       .join('');
     const cards = Array.from(groups.values())
       .sort(
-        (a, b) => (b[0].played || b[0].created) - (a[0].played || a[0].created)
+        (a, b) =>
+          Number(b[0].id === highlighted) - Number(a[0].id === highlighted) ||
+          (b[0].played || b[0].created) - (a[0].played || a[0].created)
       )
       .map((group) => {
         const first = group[0];
@@ -266,7 +278,7 @@
             return `<li><span>${esc(name)} · ${r.other}/5</span><b class="outcome-${state}">${esc([w.friendVictory, w.friendDraw, w.friendDefeat][state])}</b></li>`;
           })
           .join('');
-        return `<article class="wt-match"><small>${esc(first.sent ? w.friendOutgoing : w.friendIncoming)} · ${esc(date)} · #${esc(first.id.slice(0, 5))}</small>
+        return `<article class="wt-match${first.id === highlighted ? ' wt-match-new' : ''}"><small>${esc(first.sent ? w.friendOutgoing : w.friendIncoming)} · ${esc(date)} · #${esc(first.id.slice(0, 5))}</small>
         <h2>${esc(w.duelScore.replace('{score}', first.mine))}</h2>
         <ul>${lines}</ul>
         <div>${first.sent ? `<button class="wt-text-action" data-action="path-match-copy" data-match="${esc(first.id)}">${esc(w.duelCopy)}</button>` : ''}
@@ -277,7 +289,8 @@
       ${pending().length || offline ? `<p role="status">${esc(w.friendPending)}</p>` : ''}
       ${cards || `<p>${esc(w.friendEmpty)}</p>`}`;
   }
-  function render(esc) {
+  function render(esc, match) {
+    highlighted = match || '';
     const w = words();
     historyEscape = esc;
     const content = table(esc);
@@ -288,7 +301,12 @@
       <p class="wt-sub">${esc(w.friendHelp)}</p>
       <button class="wt-btn wt-btn--primary" data-action="path-duel-start">${esc(w.duelNew)}</button>
       <button class="wt-text-action wt-refresh" data-action="path-refresh">${esc(w.friendRefresh)}</button>
-      <div id="wt-sync" role="status"></div><div id="wt-history">${content}</div>
+      <div id="wt-sync" role="status"></div>
+      <details class="wt-alert-settings"${!content || (!match && !rows().length) ? ' open' : ''}>
+        <summary>${esc(w.pushSettings)}</summary>
+        ${alerts.panel()}
+      </details>
+      <div id="wt-history">${content}</div>
     </section></div>`;
   }
   function watch() {
@@ -305,6 +323,7 @@
   document.addEventListener('visibilitychange', watch);
   window.setInterval(watch, 25000);
   window.WT_Friends = {
+    alerts,
     message,
     fromURL,
     nickname,

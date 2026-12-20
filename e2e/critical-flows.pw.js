@@ -1239,3 +1239,69 @@ test('five distinct successes earn a lasting topic badge without using a run', a
   await expect(page.locator('.wt-medal.is-earned')).toContainText('Les règles du service');
   await expect(page.locator('.wt-medal')).toHaveCount(10);
 });
+
+test('alerts ask only on a tap, allow disabling and link to the relevant result',async({page})=>{
+  await page.setViewportSize({width:375,height:720});
+  const events=[];
+  const id='d8098aa7-789e-4c0b-b2aa-221a08370b19';
+  await page.route('**/__duels/**',async route=>{
+    const op=route.request().url().split('/__duels/')[1];
+    events.push(op);
+    const rows=[{id,mine:4,other:3,opponent:'Test',seq:4,created:Date.now(),played:Date.now(),sent:1,questions:'1-2-3-4-5'}];
+    await route.fulfill({json:op==='history'?{rows}:{ok:true}});
+  });
+  await page.addInitScript(()=>{
+    window.permissionsAsked=0;
+    window.PushManager=class {};
+    window.Notification={permission:'default',requestPermission:async()=>{
+      window.permissionsAsked++;
+      window.Notification.permission='granted';
+      return 'granted';
+    }};
+    let sub=null;
+    Object.defineProperty(navigator.serviceWorker,'ready',{value:Promise.resolve({
+      pushManager:{getSubscription:async()=>sub,subscribe:async options=>{
+        window.options=options;
+        sub={toJSON:()=>({endpoint:'https://web.push.apple.com/test'}),unsubscribe:async()=>{sub=null;window.removed=true;return true;}};
+        return sub;
+      }}
+    })});
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}});
+  });
+  await page.goto('/fr.html');
+  await duelAction(page,'duel-start').click();
+  await playFriendRound(page,'fr',3);
+  await expect(duelAction(page,'push-on')).toHaveCount(0);
+  await duelAction(page,'duel-copy').click();
+  await expect(duelAction(page,'push-on')).toBeVisible();
+  expect(await page.evaluate(()=>window.permissionsAsked)).toBe(0);
+  await duelAction(page,'push-later').click();
+  await duelAction(page,'duel-copy').click();
+  await expect(duelAction(page,'push-on')).toHaveCount(0);
+  await duelAction(page,'history').click();
+  if (!await duelAction(page,'push-on').isVisible()) await page.locator('.wt-alert-settings summary').click();
+  await duelAction(page,'push-on').click();
+  await expect(duelAction(page,'push-off')).toBeEnabled();
+  expect(await page.evaluate(()=>window.permissionsAsked)).toBe(1);
+  expect(await page.evaluate(()=>window.options.userVisibleOnly)).toBe(true);
+  expect(events.filter(e=>e==='push/on')).toHaveLength(1);
+  await duelAction(page,'push-off').click();
+  await expect(duelAction(page,'push-on')).toBeEnabled();
+  expect(await page.evaluate(()=>window.removed)).toBe(true);
+  expect(events).toContain('push/off');
+  await page.goto('/fr.html?duelResult='+id);
+  await expect(page.locator('.wt-match-new')).toContainText('Test');
+  await expect(page.locator('#wt-history')).toBeVisible();
+  await expect(page).not.toHaveURL(/duelResult/);
+});
+
+test('iPhone outside standalone gets installation instructions and no permission prompt',async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'});
+    Object.defineProperty(navigator,'standalone',{value:false});
+  });
+  await page.goto('/fr.html');
+  await duelAction(page,'history').click();
+  await expect(page.locator('.wt-push')).toContainText('Safari');
+  await expect(duelAction(page,'push-on')).toHaveCount(0);
+});

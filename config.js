@@ -52,7 +52,8 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.90",
+    version: "4.3.91",
+    pushPublicKey: "BKCBulv1hZ31Jl-9z2XfQ7j-zhghLur3bhi7UDsvdHjG83O9PcPPGOIWt7tcoptDLUYXzN6W7Cm0Gox98Z4iVaI",
     duelApi: isLocalhost ? "/__duels" : "https://prq-duels.carolestromboni.workers.dev",
 
     // Storage schema version (localStorage).

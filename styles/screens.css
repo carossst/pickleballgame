@@ -4199,3 +4199,27 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 .wt-match button, .wt-refresh { min-height:44px; font-size:.94rem; }
 #wt-sync { font-size:.94rem; color:rgb(var(--text-muted)); }
 #wt-sync:empty { display:none; }
+
+/* Opt-in controls stay independent of the refreshable match history. */
+.wt-alert-settings > summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 700;
+  color: rgb(var(--court-blue));
+}
+.wt-alert-settings .wt-push { margin-top: 0; }
+#wt-push-invite:empty { display:none; }
+.wt-push {
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface-muted));
+  border-radius: 16px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wt-push p, .wt-push span { font-size: .95rem; line-height: 1.45; }
+.wt-push .wt-btn { width:100%; white-space:normal; min-height:44px; }
+.wt-push .wt-text-action { display:block; min-height:44px; margin:auto; }
+.wt-push span:not(:empty) { display:block; margin-top:8px; }
+.wt-match-new { border:2px solid rgb(var(--court-green)); }

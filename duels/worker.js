@@ -1,3 +1,4 @@
+import { subscriptionRoute, deliver } from './push.js';
 import bank from '../content.json';
 
 const key = new Map(
@@ -25,7 +26,7 @@ function limited(ip, now) {
   return ++slot.count > 90;
 }
 
-async function handle(req, env) {
+async function handle(req, env, ctx) {
   const origin = req.headers.get('Origin');
   if (
     !origins.includes(origin) &&
@@ -63,6 +64,10 @@ async function handle(req, env) {
   ).join('');
   const sql = (query, ...values) => env.DB.prepare(query).bind(...values);
   const route = new URL(req.url).pathname;
+  if (route === '/push/on' || route === '/push/off') {
+    if (!env.PUSH_VAPID_JWK && route === '/push/on') return send({}, 503);
+    return subscriptionRoute(route, body, me, sql, send, now);
+  }
   if (route === '/history') {
     const { results } = await sql(
       `
@@ -129,7 +134,7 @@ async function handle(req, env) {
   if (match.owner === me) return send({ error: 'self' }, 409);
   if (match.questions !== questions || match.score !== body.target)
     return send({}, 400);
-  await sql(
+  const inserted = await sql(
     'INSERT INTO replies(challenge,player,name,score,played) VALUES(?,?,?,?,?) ON CONFLICT(challenge,player) DO NOTHING',
     id,
     me,
@@ -138,22 +143,39 @@ async function handle(req, env) {
     now
   ).run();
   const saved = await sql(
-    'SELECT score FROM replies WHERE challenge=? AND player=?',
+    'SELECT seq,score FROM replies WHERE challenge=? AND player=?',
     id,
     me
   ).first();
+  if (
+    env.PUSH_VAPID_JWK &&
+    (inserted.meta?.changes ?? inserted.changes) === 1
+  ) {
+    const task = deliver(
+      env,
+      sql,
+      match,
+      { ...saved, id, name: name.trim() },
+      cutoff
+    ).catch(() => console.warn('duel_push_unavailable'));
+    if (ctx?.waitUntil) ctx.waitUntil(task);
+    else await task;
+  }
   return send({ ok: true, score: saved.score });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, ctx);
     } catch {
       return new Response(null, { status: 503 });
     }
   },
   async scheduled(event, env) {
+    await env.DB.prepare('DELETE FROM duel_push WHERE renewed <= ?')
+      .bind(Date.now() - ttl)
+      .run();
     await env.DB.prepare('DELETE FROM challenges WHERE created <= ?')
       .bind(Date.now() - ttl)
       .run();

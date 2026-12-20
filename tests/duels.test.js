@@ -111,3 +111,79 @@ test('expired games disappear and cleanup removes their replies', async () => {
   expect(db.prepare('SELECT count(*) AS n FROM replies').get().n).toBe(0);
   expect(db.prepare('SELECT count(*) AS n FROM challenges').get().n).toBe(0);
 });
+
+describe('friend notifications', () => {
+  function subscription() {
+    const {
+      createECDH,
+      randomBytes,
+      generateKeyPairSync
+    } = require('node:crypto');
+    env.PUSH_VAPID_JWK = JSON.stringify(
+      generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).privateKey.export(
+        { format: 'jwk' }
+      )
+    );
+    return {
+      lang: 'fr',
+      subscription: {
+        endpoint: 'https://web.push.apple.com/QAtest-only',
+        keys: {
+          p256dh: createECDH('prime256v1').generateKeys().toString('base64url'),
+          auth: randomBytes(16).toString('base64url')
+        }
+      }
+    };
+  }
+  afterEach(() => vi.unstubAllGlobals());
+  test('sends one encrypted push per friend and challenge, and honors deactivation', async () => {
+    const data = subscription();
+    const transport = vi.fn(async () => new Response('', { status: 201 }));
+    vi.stubGlobal('fetch', transport);
+    expect((await call('push/on', host, data)).status).toBe(200);
+    await call('create', host, round);
+    for (let i = 0; i < 2; i++)
+      await call('finish', guest, { ...round, target: 5 });
+    expect(transport).toHaveBeenCalledTimes(1);
+    const [endpoint, request] = transport.mock.calls[0];
+    expect(endpoint).toBe(data.subscription.endpoint);
+    const headers = new Headers(request.headers);
+    expect(headers.get('content-encoding')).toBe('aes128gcm');
+    expect(headers.get('authorization')).toMatch(/^vapid /i);
+    expect(headers.get('topic')).toBe('duel-1');
+    expect(new TextDecoder().decode(request.body)).not.toContain(round.name);
+    await call('finish', randomUUID(), { ...round, target: 5 });
+    expect(transport).toHaveBeenCalledTimes(2);
+    expect((await call('push/off', host)).ok).toBe(true);
+    await call('finish', randomUUID(), { ...round, target: 5 });
+    expect(transport).toHaveBeenCalledTimes(2);
+  });
+  test('expired endpoints are removed without losing a result', async () => {
+    const data = subscription();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 410 }))
+    );
+    await call('push/on', host, data);
+    await call('create', host, round);
+    expect((await call('finish', guest, { ...round, target: 5 })).ok).toBe(
+      true
+    );
+    expect(db.prepare('SELECT count(*) n FROM duel_push').get().n).toBe(0);
+    expect(db.prepare('SELECT count(*) n FROM replies').get().n).toBe(1);
+  });
+  test('only browser push services and supported languages are accepted', async () => {
+    const data = subscription();
+    expect((await call('push/on', host, { ...data, lang: 'bad' })).status).toBe(
+      400
+    );
+    for (const url of [
+      'https://example.org/abc',
+      'http://web.push.apple.com/p',
+      'https://fcm.googleapis.com.example.com/path'
+    ]) {
+      data.subscription.endpoint = url;
+      expect((await call('push/on', host, data)).status).toBe(400);
+    }
+  });
+});

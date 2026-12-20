@@ -906,6 +906,9 @@
             ui.setContentLoading(false);
           ui.render();
 
+          if (window.location.search.includes('duelResult=')) {
+            window.WT_UI_Path?.openNotification?.(ui);
+          }
           window.__WT_APP_BOOTED__ = true;
           Logger.log(`Content loaded: ${items.length} items`);
         })

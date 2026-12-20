@@ -339,6 +339,7 @@
         sync.textContent = p.publicId ? w.friendSync : w.friendUnavailable;
       }
       window.WT_Friends?.enqueue(p,'create');
+      if(p.publicId) window.WT_Friends?.alerts.offer();
     };
     try {
       if (!copy && navigator.share) {
@@ -386,6 +387,7 @@
       <input id="wt-duel-link" hidden readonly aria-label="${esc(w.duelCopy)}" value="${esc(duelURL(p))}">
       <span id="wt-duel-status" role="status"></span>
       <span id="wt-sync" role="status" data-match="${esc(p.match || '')}" data-out="${esc(p.publicId || '')}">${esc(window.WT_Friends?.message(p.publicId || p.match) || '')}</span>
+      <div id="wt-push-invite"></div>
       <button class="wt-text-action" data-action="path-history">${esc(w.friendHistory)}</button>
       <button class="wt-text-action" data-action="path-duel-start">${esc(w.duelNew)}</button>
       <button class="wt-text-action" data-action="go-home">${esc(w.backHome)}</button>`;
@@ -717,6 +719,11 @@
     const target = el && typeof el.getAttribute === 'function' ? el : null;
     if (target?.disabled || (target && action.startsWith('path-answer-') && ui._path?.unlockAt > Date.now())) return true;
     switch (action) {
+      case 'path-push-on':
+      case 'path-push-off':
+      case 'path-push-later':
+        window.WT_Friends.alerts.action(action.slice('path-push-'.length));
+        return true;
       case 'path-history':
         showPathView(ui, { view:'history' });
         window.WT_Friends.sync(true);
@@ -1409,7 +1416,7 @@
     }
     if (!ui._path || typeof ui._path !== 'object') ui._path = { view: 'home' };
     const view = ui._path.view;
-    if (view === 'history') return window.WT_Friends.render(h.escapeHtml);
+    if (view === 'history') return window.WT_Friends.render(h.escapeHtml,ui._path.match);
     if (view === 'badges') return renderCollection(ui, h);
     if (view === 'quiz') return renderQuiz(ui, h);
     if (view === 'result') return renderResult(ui, h);
@@ -1417,5 +1424,14 @@
     return renderHome(ui, h);
   }
 
-  window.WT_UI_Path = { open, render, handleAction, homeModel, canLeave, examInProgress };
+  function openNotification(ui) {
+    const url=new URL(window.location.href);
+    const match=url.searchParams.get('duelResult');
+    if(!/^[a-f0-9-]{36}$/.test(match) || ui.state!==states().LANDING) return;
+    url.searchParams.delete('duelResult');
+    history.replaceState(history.state,'',url.href);
+    showPathView(ui,{view:'history',match});
+    window.WT_Friends.sync(true);
+  }
+  window.WT_UI_Path = { openNotification, open, render, handleAction, homeModel, canLeave, examInProgress };
 })();

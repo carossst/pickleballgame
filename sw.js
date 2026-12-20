@@ -407,3 +407,31 @@ self.addEventListener("message", (event) => {
 
   self.skipWaiting();
 });
+
+// Only show the first recorded result of a friend match. No remote URLs or
+// arbitrary marketing messages are accepted in notification payloads.
+self.addEventListener('push', event => {
+  let p;
+  try { p = event.data.json(); } catch { return; }
+  if (p?.kind !== 'duel' || !/^[a-f0-9-]{36}$/.test(p.id) ||
+      !Number.isSafeInteger(p.seq) || p.seq < 1 ||
+      ![p.mine,p.other].every(n=>Number.isInteger(n) && n>=0 && n<=5)) return;
+  const fr=p.lang==='fr';
+  const name=String(p.name||'').slice(0,24) || (fr?'Un ami':'A friend');
+  const title=fr ? 'Défi Pickleball' : 'Pickleball challenge';
+  const result=fr ? ['Victoire !','Égalité !','Une revanche ?'] : ['You won!','A tie!','Rematch?'];
+  const body=(fr ? 'Vous' : 'You')+' '+p.mine+'/5 · '+name+' '+p.other+'/5 · '+result[Math.sign(p.other-p.mine)+1];
+  event.waitUntil(self.registration.showNotification(title,{
+    body, icon:'./icons/android-chrome-192x192.png', tag:'prq-duel-'+p.seq,
+    renotify:false, lang:fr?'fr':'en', data:{match:p.id,lang:fr?'fr':'en'}
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  const data=event.notification.data;
+  event.notification.close();
+  if (!/^[a-f0-9-]{36}$/.test(data?.match)) return;
+  const target=new URL(data.lang==='fr'?'./fr.html':'./index.html',self.registration.scope);
+  target.searchParams.set('duelResult',data.match);
+  event.waitUntil(self.clients.openWindow(target.href));
+});
