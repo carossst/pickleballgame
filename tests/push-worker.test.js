@@ -22,6 +22,25 @@ function harness() {
   });
   return { handlers, reg, openWindow };
 }
+test.each(['fr', 'en'])('standalone notification test in %s', (lang) => {
+  const { handlers, reg, openWindow } = harness();
+  handlers.push({
+    data: { json: () => ({ kind: 'test', lang }) },
+    waitUntil: () => {}
+  });
+  const [title, notice] = reg.showNotification.mock.calls[0];
+  expect(title).toBe(
+    lang === 'fr' ? 'Test de notification' : 'Notification test'
+  );
+  expect(notice.tag).toBe('prq-push-test');
+  handlers.notificationclick({
+    notification: { ...notice, close: vi.fn() },
+    waitUntil: () => {}
+  });
+  expect(openWindow).toHaveBeenCalledWith(
+    reg.scope + (lang === 'fr' ? 'fr.html' : 'index.html')
+  );
+});
 test.each(['fr', 'en'])(
   'closed-game worker shows a localized score and opens its match in %s',
   async (lang) => {

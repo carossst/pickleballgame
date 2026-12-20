@@ -28,6 +28,34 @@ window.WT_ChallengeAlerts = function ({
   const enabled = () =>
     !!get('pushOn') && supported && Notification.permission === 'granted';
 
+  let armedUntil = 0;
+  let expiry;
+  function disarm() {
+    armedUntil = 0;
+    clearTimeout(expiry);
+  }
+  function onLeave() {
+    if (!armedUntil) return;
+    const valid = Date.now() <= armedUntil && enabled();
+    disarm();
+    const w = words();
+    info = '';
+    if (valid) {
+      post('push/test').then(() => {
+        info = w.pushTestSent;
+      }).catch(e => {
+        info = e.code === 429 ? w.pushTestPending : w.pushError;
+      }).finally(() => {
+        if (enabled() && !armedUntil) redraw();
+      });
+    }
+    redraw();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) onLeave();
+  });
+  window.addEventListener('pagehide', onLeave);
+
   function panel(invite = false) {
     const w = words();
     const active = enabled();
@@ -46,12 +74,13 @@ window.WT_ChallengeAlerts = function ({
             : w.pushExplain;
     const control =
       active || get('pushOn')
-        ? button('off', w.pushDisable)
+        ? button('off', w.pushDisable, 'wt-text-action')
         : !install && supported && !denied
           ? button('on', w.pushEnable, 'wt-btn wt-btn--primary')
           : '';
     return `<section class="wt-push" data-push-panel="${invite ? 'invite' : 'settings'}">
       <strong>${esc(w.pushTitle)}</strong><p>${esc(note)}</p>
+      ${active && !invite ? button('test', armedUntil ? w.pushTestCancel : w.pushTest, 'wt-btn wt-btn--primary') : ''}
       ${control}
       ${invite && !active ? button('later', w.pushLater, 'wt-text-action') : ''}
       <span role="status">${esc(busy ? w.pushBusy : info)}</span>
@@ -112,6 +141,26 @@ window.WT_ChallengeAlerts = function ({
   async function action(name) {
     if (busy) return;
     const w = words();
+    if (name === 'test') {
+      if (!enabled()) return;
+      if (armedUntil) {
+        disarm();
+        info = '';
+      } else if (!navigator.onLine) {
+        info = w.pushError;
+      } else {
+        armedUntil = Date.now() + 120000;
+        info = w.pushTestReady;
+        expiry = setTimeout(() => {
+          disarm();
+          info = w.pushTestExpired;
+          redraw();
+        }, 120000);
+      }
+      redraw();
+      document.querySelector('[data-push-panel="settings"] [role="status"]')?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     if (name === 'later') {
       put('pushAsked', true);
       document.querySelector('[data-push-panel="invite"]')?.remove();
@@ -121,6 +170,7 @@ window.WT_ChallengeAlerts = function ({
     info = '';
     try {
       if (name === 'off') {
+        disarm();
         redraw();
         await disable();
         return;

@@ -719,6 +719,7 @@
     const target = el && typeof el.getAttribute === 'function' ? el : null;
     if (target?.disabled || (target && action.startsWith('path-answer-') && ui._path?.unlockAt > Date.now())) return true;
     switch (action) {
+      case 'path-push-test':
       case 'path-push-on':
       case 'path-push-off':
       case 'path-push-later':

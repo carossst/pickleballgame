@@ -63,9 +63,7 @@ export async function deliver(env, sql, match, reply, cutoff) {
     cutoff
   ).first();
   if (!row) return;
-  const { endpoint, p256dh, auth, lang } = row;
-  const subscription = { endpoint, keys: { p256dh, auth } };
-  if (!validSubscription(subscription)) return;
+  const { lang } = row;
   const payload = {
     kind: 'duel',
     lang,
@@ -75,6 +73,13 @@ export async function deliver(env, sql, match, reply, cutoff) {
     mine: match.score,
     other: reply.score
   };
+  return sendPush(env, sql, row, payload, { ttl: 86400, urgency: 'normal', topic: 'duel-' + reply.seq });
+}
+
+export async function sendPush(env, sql, row, payload, options) {
+  const { endpoint, p256dh, auth } = row;
+  const subscription = { endpoint, keys: { p256dh, auth } };
+  if (!validSubscription(subscription)) return;
   const { x, y, d } = JSON.parse(env.PUSH_VAPID_JWK);
   const decode = (part) => atob(part.replace(/-/g, '+').replace(/_/g, '/'));
   const publicKey = btoa(String.fromCharCode(4) + decode(x) + decode(y))
@@ -84,7 +89,7 @@ export async function deliver(env, sql, match, reply, cutoff) {
   const request = await buildPushPayload(
     {
       data: payload,
-      options: { ttl: 86400, urgency: 'normal', topic: 'duel-' + reply.seq }
+      options
     },
     subscription,
     {
@@ -102,7 +107,7 @@ export async function deliver(env, sql, match, reply, cutoff) {
   if (res.status === 404 || res.status === 410) {
     await sql(
       'DELETE FROM duel_push WHERE owner=? AND endpoint=?',
-      match.owner,
+      row.owner,
       endpoint
     ).run();
   } else if (!res.ok) console.warn('duel_push_rejected', res.status);

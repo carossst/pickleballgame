@@ -413,6 +413,15 @@ self.addEventListener("message", (event) => {
 self.addEventListener('push', event => {
   let p;
   try { p = event.data.json(); } catch { return; }
+  if (p?.kind === 'test' && ['fr', 'en'].includes(p.lang)) {
+    const fr = p.lang === 'fr';
+    event.waitUntil(self.registration.showNotification(fr ? 'Test de notification' : 'Notification test', {
+      body: fr ? 'Les notifications de défis fonctionnent sur cet appareil !' : 'Challenge notifications work on this device!',
+      icon: './icons/android-chrome-192x192.png', tag: 'prq-push-test',
+      lang: p.lang, data: { test: true, lang: p.lang }
+    }));
+    return;
+  }
   if (p?.kind !== 'duel' || !/^[a-f0-9-]{36}$/.test(p.id) ||
       !Number.isSafeInteger(p.seq) || p.seq < 1 ||
       ![p.mine,p.other].every(n=>Number.isInteger(n) && n>=0 && n<=5)) return;
@@ -430,6 +439,11 @@ self.addEventListener('push', event => {
 self.addEventListener('notificationclick', event => {
   const data=event.notification.data;
   event.notification.close();
+  if (data?.test) {
+    const url = new URL(data.lang === 'fr' ? './fr.html' : './index.html', self.registration.scope);
+    event.waitUntil(self.clients.openWindow(url.href));
+    return;
+  }
   if (!/^[a-f0-9-]{36}$/.test(data?.match)) return;
   const target=new URL(data.lang==='fr'?'./fr.html':'./index.html',self.registration.scope);
   target.searchParams.set('duelResult',data.match);

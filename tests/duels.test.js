@@ -159,6 +159,51 @@ describe('friend notifications', () => {
     await call('finish', randomUUID(), { ...round, target: 5 });
     expect(transport).toHaveBeenCalledTimes(2);
   });
+  test('one 30-second test per subscription, no score, opt-out cancels delivery', async () => {
+    const { PushTest } = await import('../duels/worker.js');
+    const data = subscription();
+    const jobs = new Map();
+    let due = null;
+    const timer = new PushTest(
+      {
+        storage: {
+          getAlarm: async () => due,
+          setAlarm: async (t) => {
+            due = t;
+          },
+          put: async (k, v) => jobs.set(k, v),
+          get: async (k) => jobs.get(k),
+          delete: async (k) => jobs.delete(k)
+        }
+      },
+      env
+    );
+    env.PUSH_TESTS = {
+      getByName: () => ({
+        fetch: (url, init) => timer.fetch(new Request(url, init))
+      })
+    };
+    const transport = vi.fn(async () => new Response(null, { status: 201 }));
+    vi.stubGlobal('fetch', transport);
+    await call('push/on', host, data);
+    expect((await call('push/test', guest)).status).toBe(409);
+    const start = Date.now();
+    expect((await call('push/test', host)).status).toBe(202);
+    expect(due).toBeGreaterThanOrEqual(start + 30000);
+    expect(due).toBeLessThanOrEqual(Date.now() + 30000);
+    expect((await call('push/test', host)).status).toBe(429);
+    expect(transport).not.toHaveBeenCalled();
+    due = null;
+    await timer.alarm();
+    await timer.alarm();
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(transport.mock.calls[0][1].headers.topic).toBe('notification-test');
+    await call('push/test', host);
+    await call('push/off', host);
+    await timer.alarm();
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(db.prepare('SELECT count(*) n FROM challenges').get().n).toBe(0);
+  });
   test('expired endpoints are removed without losing a result', async () => {
     const data = subscription();
     vi.stubGlobal(

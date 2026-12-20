@@ -1285,7 +1285,23 @@ test('alerts ask only on a tap, allow disabling and link to the relevant result'
   expect(await page.evaluate(()=>window.permissionsAsked)).toBe(1);
   expect(await page.evaluate(()=>window.options.userVisibleOnly)).toBe(true);
   expect(events.filter(e=>e==='push/on')).toHaveLength(1);
+  const testButton=duelAction(page,'push-test');
+  await testButton.click();
+  await expect(testButton).toHaveText('Annuler le test');
+  await testButton.click();
+  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+  expect(events).not.toContain('push/test');
+  await testButton.click();
+  await expect(page.locator('.wt-push [role=status]')).toContainText('30 secondes');
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{value:true,configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pagehide'));
+    delete document.hidden;
+  });
+  await expect.poll(()=>events.filter(op=>op==='push/test').length).toBe(1);
   await duelAction(page,'push-off').click();
+  await expect(testButton).toHaveCount(0);
   await expect(duelAction(page,'push-on')).toBeEnabled();
   expect(await page.evaluate(()=>window.removed)).toBe(true);
   expect(events).toContain('push/off');

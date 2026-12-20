@@ -101,7 +101,8 @@
       keepalive: true,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' },
+      // Avoid a CORS preflight while the page is closing.
+      headers: { 'Content-Type': route === 'push/test' ? 'text/plain' : 'application/json' },
       body: JSON.stringify({ ...data, secret: get('secret') }),
       signal: AbortSignal.timeout(9000)
     });

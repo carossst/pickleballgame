@@ -1,4 +1,4 @@
-import { subscriptionRoute, deliver } from './push.js';
+import { subscriptionRoute, deliver, sendPush } from './push.js';
 import bank from '../content.json';
 
 const key = new Map(
@@ -47,8 +47,10 @@ async function handle(req, env, ctx) {
   const now = Date.now();
   const cutoff = now - ttl;
   if (limited(req.headers.get('CF-Connecting-IP'), now)) return send({}, 429);
+  const route = new URL(req.url).pathname;
+  const simpleTest = route === '/push/test' && req.headers.get('Content-Type')?.startsWith('text/plain');
   if (
-    !req.headers.get('Content-Type')?.startsWith('application/json') ||
+    (!simpleTest && !req.headers.get('Content-Type')?.startsWith('application/json')) ||
     Number(req.headers.get('Content-Length')) > 2048
   )
     return send({}, 400);
@@ -63,7 +65,16 @@ async function handle(req, env, ctx) {
     b.toString(16).padStart(2, '0')
   ).join('');
   const sql = (query, ...values) => env.DB.prepare(query).bind(...values);
-  const route = new URL(req.url).pathname;
+  if (route === '/push/test') {
+    if (!env.PUSH_VAPID_JWK || !env.PUSH_TESTS) return send({}, 503);
+    const row = await sql('SELECT renewed FROM duel_push WHERE owner=? AND renewed>?', me, cutoff).first();
+    if (!row) return send({}, 409);
+    const timer = env.PUSH_TESTS.getByName(me);
+    const res = await timer.fetch('https://timer/schedule', {
+      method: 'POST', body: JSON.stringify({ owner: me, renewed: row.renewed })
+    });
+    return send({ ok: res.ok }, res.status);
+  }
   if (route === '/push/on' || route === '/push/off') {
     if (!env.PUSH_VAPID_JWK && route === '/push/on') return send({}, 503);
     return subscriptionRoute(route, body, me, sql, send, now);
@@ -162,6 +173,35 @@ async function handle(req, env, ctx) {
     else await task;
   }
   return send({ ok: true, score: saved.score });
+}
+
+// One alarm per anonymous device. Never store the subscription in the timer.
+export class PushTest {
+  constructor(ctx, env) {
+    this.storage = ctx.storage;
+    this.env = env;
+  }
+  async fetch(request) {
+    const job = await request.json();
+    if (await this.storage.getAlarm() !== null) return new Response(null, { status: 429 });
+    const due = Date.now() + 30000;
+    await Promise.all([
+      this.storage.put('job', { ...job, due }),
+      this.storage.setAlarm(due)
+    ]);
+    return new Response(null, { status: 202 });
+  }
+  async alarm() {
+    const job = await this.storage.get('job');
+    if (!job) return;
+    await this.storage.delete('job');
+    const sql = (query, ...args) => this.env.DB.prepare(query).bind(...args);
+    const row = await sql('SELECT * FROM duel_push WHERE owner=? AND renewed=?', job.owner, job.renewed).first();
+    if (row && Date.now() < job.due + 120000) {
+      await sendPush(this.env, sql, row, { kind: 'test', lang: row.lang },
+        { ttl: 120, urgency: 'high', topic: 'notification-test' });
+    }
+  }
 }
 
 export default {
