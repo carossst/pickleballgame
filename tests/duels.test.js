@@ -147,6 +147,7 @@ describe('friend notifications', () => {
     expect(transport).toHaveBeenCalledTimes(1);
     const [endpoint, request] = transport.mock.calls[0];
     expect(endpoint).toBe(data.subscription.endpoint);
+    expect(request.redirect).toBe('manual');
     const headers = new Headers(request.headers);
     expect(headers.get('content-encoding')).toBe('aes128gcm');
     expect(headers.get('authorization')).toMatch(/^vapid /i);

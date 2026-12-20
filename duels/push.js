@@ -95,7 +95,8 @@ export async function deliver(env, sql, match, reply, cutoff) {
   );
   const res = await fetch(endpoint, {
     ...request,
-    redirect: 'error',
+    // This Worker compatibility date supports manual redirects. Never follow them.
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000)
   });
   if (res.status === 404 || res.status === 410) {
