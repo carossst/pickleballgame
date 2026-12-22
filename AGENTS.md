@@ -85,3 +85,12 @@ Appliquer cette règle à chaque intervention, sans attendre un rappel de Carole
 - Relire les fichiers concernés avant écriture pour conserver les contributions des autres conversations. Pour chaque modification, actualiser dans le même tour les références touchées et [le journal](CHANGELOG.md). Ne qualifier une livraison de publiée qu’après vérification. Dater, préciser le périmètre, les tests, les limites et les points ouverts.
 - Mettre l’état courant dans le README, les règles techniques dans la mémoire, les décisions UX dans les garde-fous du dépôt et leur résumé portable ici, la suite dans le chantier, le SEO dans son guide. Ne pas recopier un historique complet dans chaque document.
 - Terminer par l’état local et le déploiement réel, puis la liste exhaustive des fichiers de cette intervention par catégorie, avec statut, utilité et liens absolus vers les fichiers existants.
+
+## Passation sans Claude (état au 22 décembre 2026)
+
+Version 4.3.95, `main` `7040815`, tests GitHub, contrôle du service worker et contrôle quotidien du jeu en ligne verts.
+
+- **Lancer** : `python3 -m http.server 8080`, puis http://localhost:8080.
+- **Ce qui tourne sans IA** : le site (GitHub Pages), le contrôle quotidien (`.github/workflows/check-live.yml`), les Workers Cloudflare, les tests à chaque pull request.
+- **Ouvert** : PR 31 (paiement Stripe côté serveur, brouillon, reportée), PR 51 (consignes Claude), révision des questions sur le règlement 2027 en vigueur le 1er janvier, essais sur de vrais téléphones. Détail dans `CHANTIER_A_FAIRE.md`.
+- **Avec un agent moins fort** : lui donner une seule petite tâche à la fois. Sources à modifier, jamais `ui.js`, `app.bundle.js` ni `style.css` ; lancer `npm run build:assets` puis `npm test`. Les questions viennent du règlement officiel, jamais de mémoire. La propriétaire fusionne.
