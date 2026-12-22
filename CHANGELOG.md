@@ -2,6 +2,18 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## Boucle d’amélioration · 22 décembre 2026
+
+- Ajout dans [AGENTS.md](AGENTS.md) de la boucle d’amélioration après toute modification visible, avec les grandes idées à proposer une par une. Documentation seule, en local, sans commit ni déploiement. Aucun test lancé.
+
+## 4.3.95 · 22 décembre 2026 · publication autorisée, vérification en cours
+
+- Boucle d’amélioration sur les versions 4.3.93 et 4.3.94. Les boutons de notification gardent le focus au clavier et leurs changements d’état sont annoncés au lecteur d’écran.
+- Français : libellé Safari « Sur l’écran d’accueil » identique dans la fenêtre d’installation et le guide, guillemets insécables. Mes défis n’affiche plus deux fois « Aucun défi suivi ». Liens de fin de partie alignés.
+- Décision de Carole : sur iPhone, « Continuer sans notifications » est retenu sur l’appareil. Le guide ne revient plus avant chaque défi et reste dans Mes défis. Android inchangé.
+- Contrôle quotidien gratuit du site, des défis et du classement par GitHub, en lecture seule. Actif seulement après publication sur `main`. Voir [la mémoire technique](IMPLEMENTATION_MEMORY.md#daily-live-check).
+- Un test navigateur ajouté, un test complété. 265 tests unitaires et 56 tests navigateur réussis en local. Lecteur d’écran et téléphones réels non testés.
+
 ## Documentation du projet · 20 décembre 2026
 
 - Budget permanent de 0 € par mois pour Cloudflare. Ajout de la [règle de décision](AGENTS.md) et des [contrôles de capacité et de reprise](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget), y compris pour le futur paiement Stripe. Aucun changement de forfait, de service ou de version du jeu.

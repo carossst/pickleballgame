@@ -456,7 +456,8 @@ a:hover {
   -webkit-tap-highlight-color: transparent;
 }
 
-.wt-btn:disabled {
+.wt-btn:disabled,
+.wt-btn[aria-disabled='true'] {
   opacity: var(--wt-a-82);
   cursor: not-allowed;
   box-shadow: none;

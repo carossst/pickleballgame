@@ -2,10 +2,14 @@
 
 ## État vérifié le 20 décembre 2026
 
-- [Jeu en français](https://www.pickleballrulesquiz.com/fr.html) et [version anglaise](https://www.pickleballrulesquiz.com/). Version publique et locale **4.3.94**, livraison `b1a6830` sur `main`. Recontrôler la branche et le site à la reprise.
+- [Jeu en français](https://www.pickleballrulesquiz.com/fr.html) et [version anglaise](https://www.pickleballrulesquiz.com/). Version publique **4.3.94**, livraison `b1a6830` sur `main`. Recontrôler la branche et le site à la reprise.
 - Lire [les consignes](AGENTS.md), [le README](README.md), [le journal des versions](CHANGELOG.md) et les rubriques utiles de [la mémoire technique](IMPLEMENTATION_MEMORY.md). Les évolutions récentes couvrent les examens, les prix, les dix badges, les défis sans compte, les notifications et le guide Safari.
 - La documentation et les garde-fous sont versionnés avec le jeu. La règle de reprise depuis un autre dossier reste dans la configuration globale de Codex sur le Mac de Carole.
 - Une [PR Stripe nº 31](https://github.com/carossst/pickleballgame/pull/31) était encore ouverte lors du contrôle. Ce chantier de serveur est reporté. Vérifier son état avant toute reprise pour éviter un développement en double.
+
+- Version locale **4.3.95** du 22 décembre 2026 en attente de publication. Voir [le journal](CHANGELOG.md). La version publique reste la 4.3.94.
+
+- Après publication, lancer une fois « Contrôle quotidien du jeu en ligne » dans l’onglet Actions de GitHub et vérifier que les e-mails d’échec sont activés. Voir [le fonctionnement](IMPLEMENTATION_MEMORY.md#daily-live-check).
 
 ## Contrainte pour les prochains chantiers
 

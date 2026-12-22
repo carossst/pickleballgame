@@ -161,7 +161,7 @@
   async function sync(force = false) {
     if (!get('secret')) {
       if (force && document.getElementById('wt-history'))
-        status(words().friendEmpty);
+        status(words().friendUpdated); // The table already says it is empty.
       return;
     }
     if (running) {

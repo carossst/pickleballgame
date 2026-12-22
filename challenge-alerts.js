@@ -103,7 +103,7 @@ window.WT_ChallengeAlerts = function ({
       <button class="wt-text-action" data-action="path-guide-later">${esc(w.pushLater)}</button></aside>`;
   }
   function beforeDuel(button) {
-    if (!button || prompted || enabled() || (!install && (!android || !supported))) return false;
+    if (!button || prompted || enabled() || (install && get('guideSkipped')) || (!install && (!android || !supported))) return false;
     prompted = true;
     const w = words();
     const settings = document.querySelector('.wt-alert-settings');
@@ -130,7 +130,7 @@ window.WT_ChallengeAlerts = function ({
     const active = enabled();
     const denied = supported && Notification.permission === 'denied';
     const button = (action, label, style = 'wt-btn wt-btn--secondary') =>
-      `<button type="button" class="${style}" data-action="path-push-${action}" ${busy ? 'disabled' : ''}>${esc(label)}</button>`;
+      `<button type="button" class="${style}" data-action="path-push-${action}" ${busy ? 'aria-disabled="true"' : ''}>${esc(label)}</button>`;
     if (invite && !install && !supported) return '';
     const note = install
       ? w.guideIntro
@@ -158,8 +158,30 @@ window.WT_ChallengeAlerts = function ({
   }
   function redraw() {
     for (const el of document.querySelectorAll('[data-push-panel]')) {
-      el.outerHTML = panel(el.dataset.pushPanel === 'invite', el.dataset.pushPanel === 'preview');
+      const active = document.activeElement;
+      const held = el.contains(active) ? active.dataset.action : '';
+      const next = document.createElement('template');
+      next.innerHTML = panel(el.dataset.pushPanel === 'invite', el.dataset.pushPanel === 'preview');
+      const status = el.querySelector('[role="status"]');
+      const fresh = next.content.querySelector('[role="status"]');
+      const message = fresh.textContent;
+      fresh.remove();
+      // Keep the live region itself: screen readers ignore a replaced one.
+      for (const child of [...el.children]) if (child !== status) child.remove();
+      status.before(...next.content.firstElementChild.children);
+      if (status.textContent !== message) status.textContent = message;
+      if (held) {
+        const target = el.querySelector(`[data-action="${held}"]`) || el.querySelector('.wt-btn') || el;
+        if (target === el) el.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
     }
+  }
+  function dismiss(selector, fallback) {
+    const el = document.querySelector(selector);
+    const focused = el?.contains(document.activeElement);
+    el?.remove();
+    if (focused) document.querySelector(fallback)?.focus({ preventScroll: true });
   }
   function offer() {
     const slot = document.getElementById('wt-push-invite');
@@ -209,9 +231,13 @@ window.WT_ChallengeAlerts = function ({
     info = remote ? words().pushOff : words().pushPending;
   }
   async function action(name) {
+    if (name === 'guide-skip') {
+      if (install) put('guideSkipped', true);
+      return;
+    }
     if (name === 'guide-later') {
       put('guideLater', true);
-      document.querySelector('.wt-reminder')?.remove();
+      dismiss('.wt-reminder', '[data-action="path-history"]');
       return;
     }
     if (busy) return;
@@ -238,7 +264,7 @@ window.WT_ChallengeAlerts = function ({
     }
     if (name === 'later') {
       put('pushAsked', true);
-      document.querySelector('[data-push-panel="invite"]')?.remove();
+      dismiss('[data-push-panel="invite"]', '[data-action="path-duel-share"]');
       return;
     }
     busy = true;

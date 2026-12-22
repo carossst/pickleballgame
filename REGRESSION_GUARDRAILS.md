@@ -13,7 +13,7 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
 - No emoji in either language, including shared results, club messages and fallback screens. Use accessible words, numeric summaries and SVG for visual feedback. Keep the game usable without installing or accepting notifications.
 - Preserve independent lesson checkpoints and certificates. Retry mistakes as practice without overwriting an exam. Ten badges each require five distinct correct question IDs in the theme.
 - A friend plays the same five questions in order. Keep the first response, prevent self-replies, and create a new link for a rematch. Never require an account. A notification failure must leave the result in My challenges.
-- In Safari show an optional guide before the first outgoing challenge. Keep the illustrated Share, Add to Home Screen, Open as Web App and Add steps, missing-action help and actual game icon. Menu examples are inert. Maintain the accessible text and the skip action at 320 px. On installed iOS show the dismissible setup reminder. On Android Chrome installation remains optional.
+- In Safari show an optional guide before the first outgoing challenge. Once skipped, remember it on the device and never show it again before a challenge (Carole, 22 December 2026). Keep it available in My challenges. Keep the illustrated Share, Add to Home Screen, Open as Web App and Add steps, missing-action help and actual game icon. Menu examples are inert. Maintain the accessible text and the skip action at 320 px. On installed iOS show the dismissible setup reminder. On Android Chrome installation remains optional.
 - Only request permission on a deliberate tap. Show the test after activation and allow cancellation before leaving. Test after hiding the game, not immediately on tap. Keep the test independent of match history. A blocked permission must not prevent play.
 - Two free RUNs, then preserve both one-time USD offers and the local 15-minute window from the first paywall view. Check expiry, restore, premium access, ticket use and saved progress across upgrades.
 
@@ -230,7 +230,8 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
 - When a modal is open:
   - main app content should be hidden from screen readers
   - footer should be hidden from screen readers
-- Answer choice icons (`✓` / `✖`) should stay `aria-hidden`.
+- Answer choice icons (SVG check and cross) should stay `aria-hidden`.
+- Notification controls keep keyboard focus after every action. Update the text of the existing `role="status"` element, never replace it: a replaced live region is not announced reliably. Use `aria-disabled` while busy, since `disabled` drops focus.
 
 ## URL / Navigation
 

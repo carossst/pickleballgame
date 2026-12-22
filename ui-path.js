@@ -761,6 +761,9 @@
         startDuel(ui, false);
         return true;
       case 'path-guide-play':
+        window.WT_Friends.alerts.action('guide-skip');
+        startDuel(ui, false);
+        return true;
       case 'path-duel-accept':
         startDuel(ui, action === 'path-duel-accept');
         return true;
