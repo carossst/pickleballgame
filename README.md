@@ -4,7 +4,7 @@
 
 **Cloudflare budget — €0/month.** Keep all game services on the Free plan. Deployment approval alone never authorizes a paid feature. See [the standing rule](AGENTS.md) and [the capacity checklist](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget).
 
-**4.3.94** was verified on [the public site](https://www.pickleballrulesquiz.com/fr.html) on 20 December 2026. Check [config.js](config.js) and the live build for later changes. The game has 200 bilingual questions, three learning levels, practice and exams, a certificate, ten topic badges and anonymous friend challenges.
+**4.3.95** was verified on [the public site](https://www.pickleballrulesquiz.com/fr.html) on 22 December 2026. Check [config.js](config.js) and the live build for later changes. The game has 200 bilingual questions, three learning levels, practice and exams, a certificate, ten topic badges and anonymous friend challenges.
 
 | Need | Start here |
 | --- | --- |

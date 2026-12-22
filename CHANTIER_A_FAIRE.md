@@ -1,15 +1,14 @@
 # Reprise du jeu Pickleball Rules Quiz
 
-## État vérifié le 20 décembre 2026
+## État vérifié le 22 décembre 2026
 
-- [Jeu en français](https://www.pickleballrulesquiz.com/fr.html) et [version anglaise](https://www.pickleballrulesquiz.com/). Version publique **4.3.94**, livraison `b1a6830` sur `main`. Recontrôler la branche et le site à la reprise.
+- [Jeu en français](https://www.pickleballrulesquiz.com/fr.html) et [version anglaise](https://www.pickleballrulesquiz.com/). Version publique et locale **4.3.95**, livraison `c3f24ce` sur `main`. Recontrôler la branche et le site à la reprise.
 - Lire [les consignes](AGENTS.md), [le README](README.md), [le journal des versions](CHANGELOG.md) et les rubriques utiles de [la mémoire technique](IMPLEMENTATION_MEMORY.md). Les évolutions récentes couvrent les examens, les prix, les dix badges, les défis sans compte, les notifications et le guide Safari.
 - La documentation et les garde-fous sont versionnés avec le jeu. La règle de reprise depuis un autre dossier reste dans la configuration globale de Codex sur le Mac de Carole.
 - Une [PR Stripe nº 31](https://github.com/carossst/pickleballgame/pull/31) était encore ouverte lors du contrôle. Ce chantier de serveur est reporté. Vérifier son état avant toute reprise pour éviter un développement en double.
 
-- Version locale **4.3.95** du 22 décembre 2026 en attente de publication. Voir [le journal](CHANGELOG.md). La version publique reste la 4.3.94.
 
-- Après publication, lancer une fois « Contrôle quotidien du jeu en ligne » dans l’onglet Actions de GitHub et vérifier que les e-mails d’échec sont activés. Voir [le fonctionnement](IMPLEMENTATION_MEMORY.md#daily-live-check).
+- Contrôle quotidien du jeu actif. Vérifier dans les réglages GitHub que les e-mails d’échec sont activés. Voir [le fonctionnement](IMPLEMENTATION_MEMORY.md#daily-live-check).
 
 ## Contrainte pour les prochains chantiers
 
@@ -20,7 +19,7 @@
 1. **Téléphones réels.** La réception après fermeture a été vérifiée dans Chrome sur ordinateur. Les mises en page iPhone et Android ont été simulées. Sur iPhone installé et Chrome Android, tester le verrouillage dans les deux minutes, l’alerte environ 30 secondes plus tard, l’ouverture, puis une vraie réponse d’ami depuis un autre profil. Contrôler la désactivation et le maintien des résultats. Voir [le protocole](IMPLEMENTATION_MEMORY.md#notification-test-and-troubleshooting).
 2. **Paiement.** Conserver les deux prix, le compte à rebours et les accès existants. Revoir la validation côté serveur avec Carole avant toute promotion payante. Aucune migration ni fusion autorisée par cette liste.
 3. **Mesure.** Relever des chiffres récents avant toute conclusion sur le trafic, les ventes ou la rétention. Les données de novembre sont historiques.
-4. **Règles 2027.** Attendre le texte officiel avant de revoir les 200 questions. Les deux Workers dépendent des réponses. Voir les détails en fin de fichier.
+4. **Règles 2027.** Texte officiel paru, en vigueur le 1er janvier 2027 : [règlement](https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf) et [liste des changements](https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf). Chantier demandé par Carole le 22 décembre 2026, non commencé. Revoir les 200 questions sur ce texte. Les deux Workers dépendent des réponses. Voir les détails en fin de fichier.
 
 ## Décisions de la propriétaire (ne pas rouvrir sans son accord)
 
