@@ -2,6 +2,10 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## Consignes Claude · 22 décembre 2026
+
+- Ajout de [.claude/CLAUDE.md](.claude/CLAUDE.md), qui charge [AGENTS.md](AGENTS.md), boucle d’amélioration comprise. Documentation seule : aucune modification du jeu, version inchangée, tests non relancés en local.
+
 ## Boucle d’amélioration · 22 décembre 2026
 
 - Ajout dans [AGENTS.md](AGENTS.md) de la boucle d’amélioration après toute modification visible, avec les grandes idées à proposer une par une. Documentation seule, en local, sans commit ni déploiement. Aucun test lancé.
