@@ -1177,7 +1177,7 @@ Mêmes questions pour toi :
       title: 'Installer Quiz Pickleball',
       body: "Ajoutez-la à votre écran d'accueil et ouvrez-la comme une application.\nPas d'App Store. Pas de compte. Un geste pour jouer.",
       bodyIOS:
-        "Sur iPhone, appuyez sur Partager, puis Ajouter à l'écran d'accueil.",
+        'Sur iPhone, appuyez sur Partager, puis Sur l’écran d’accueil.',
       ctaPrimary: "Installer l'application",
       ctaPrimaryIOS: 'Voir les étapes iPhone',
       ctaSecondary: 'Plus tard'
@@ -1291,7 +1291,7 @@ Merci !`
         share: "Partager", copy: "Copier", home: "Sur l’écran d’accueil",
         cancel: "Annuler", add: "Ajouter", web: "Ouvrir comme app web", name: "Quiz Pickleball",
         missing: "Cette option manque ?",
-        edit: "En bas de la liste, touchez « Modifier les actions », puis le signe plus à côté de « Sur l’écran d’accueil »."
+        edit: "En bas de la liste, touchez « Modifier les actions », puis le signe plus à côté de « Sur l’écran d’accueil »."
       },
       guideSteps: [
         ["Ouvrez le jeu dans Safari", "Touchez les trois points, puis « Partager ». Si vous voyez déjà le carré avec la flèche, touchez-le directement."],
@@ -1304,7 +1304,7 @@ Merci !`
       guidePlay: "Commencer le défi",
       guideAndroidBlocked: "Notifications bloquées. Autorisez-les dans les réglages du site et de Chrome sur Android. Vous pouvez jouer sans installer le jeu.",
       guideAndroid: "Sur Android, autorisez les notifications dans Chrome pour recevoir les scores même quand le jeu est fermé. L’installation du jeu est facultative.",
-      guideReminder: "Activez les alertes de défis, touchez « Tester les notifications », puis verrouillez l’écran.",
+      guideReminder: "Activez les alertes de défis, touchez « Tester les notifications », puis verrouillez l’écran.",
       guideSetup: "Configurer les notifications",
       pushTest: "Tester les notifications",
       pushTestCancel: "Annuler le test",

@@ -2,9 +2,21 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
-## Documentation du projet · 22 décembre 2026
+## Consignes Claude · 22 décembre 2026
 
-- Ajout de la boucle d’amélioration après toute modification visible dans [.claude/CLAUDE.md](.claude/CLAUDE.md), qui charge aussi [AGENTS.md](AGENTS.md). Documentation seule : aucune modification du jeu, version inchangée, tests non relancés.
+- Ajout de [.claude/CLAUDE.md](.claude/CLAUDE.md), qui charge [AGENTS.md](AGENTS.md), boucle d’amélioration comprise. Documentation seule : aucune modification du jeu, version inchangée, tests non relancés en local.
+
+## Boucle d’amélioration · 22 décembre 2026
+
+- Ajout dans [AGENTS.md](AGENTS.md) de la boucle d’amélioration après toute modification visible, avec les grandes idées à proposer une par une. Documentation seule, en local, sans commit ni déploiement. Aucun test lancé.
+
+## 4.3.95 · 22 décembre 2026 · publiée
+
+- Boucle d’amélioration sur les versions 4.3.93 et 4.3.94. Les boutons de notification gardent le focus au clavier et leurs changements d’état sont annoncés au lecteur d’écran.
+- Français : libellé Safari « Sur l’écran d’accueil » identique dans la fenêtre d’installation et le guide, guillemets insécables. Mes défis n’affiche plus deux fois « Aucun défi suivi ». Liens de fin de partie alignés.
+- Décision de Carole : sur iPhone, « Continuer sans notifications » est retenu sur l’appareil. Le guide ne revient plus avant chaque défi et reste dans Mes défis. Android inchangé.
+- Contrôle quotidien gratuit du site, des défis et du classement par GitHub, en lecture seule. [Premier passage](https://github.com/carossst/pickleballgame/actions/runs/51189180428) réussi. Voir [la mémoire technique](IMPLEMENTATION_MEMORY.md#daily-live-check).
+- Un test navigateur ajouté, un test complété. 265 tests unitaires et 56 tests navigateur réussis en local, puis [tests GitHub](https://github.com/carossst/pickleballgame/actions/runs/51188918597) réussis. Livraison `c3f24ce`. Guide iPhone vérifié sur le site publié avec Chromium et WebKit simulés. Lecteur d’écran et téléphones réels non testés.
 
 ## Documentation du projet · 20 décembre 2026
 

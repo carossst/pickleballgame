@@ -1311,6 +1311,51 @@ test('alerts ask only on a tap, allow disabling and link to the relevant result'
   await expect(page).not.toHaveURL(/duelResult/);
 });
 
+test('notification controls keep keyboard focus and announce each change',async({page})=>{
+  await page.route('**/__duels/**',route=>route.fulfill({json:{ok:true,rows:[]}}));
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'userAgent',{value:'iPhone'});
+    Object.defineProperty(navigator,'standalone',{value:true});
+    window.PushManager=class {};
+    window.Notification={permission:'default',requestPermission:async()=>window.Notification.permission='granted'};
+    let sub=null;
+    Object.defineProperty(navigator.serviceWorker,'ready',{value:Promise.resolve({
+      pushManager:{getSubscription:async()=>sub,subscribe:async()=>sub={toJSON:()=>({endpoint:'https://web.push.apple.com/test'}),unsubscribe:async()=>{sub=null;return true;}}}
+    })});
+  });
+  await page.goto('/fr.html');
+  await duelAction(page,'guide-setup').click();
+  await expect(duelAction(page,'push-on')).toBeFocused();
+  const status=page.locator('.wt-push [role=status]');
+  await status.evaluate(el=>{window.liveRegion=el;});
+  const press=async()=>{
+    await page.waitForTimeout(450); // Outlast the double-tap guard.
+    await page.keyboard.press('Enter');
+  };
+  await press();
+  await expect(status).toContainText('Vous recevrez');
+  await expect(duelAction(page,'push-test')).toBeFocused();
+  await press();
+  await expect(duelAction(page,'push-test')).toHaveText('Annuler le test');
+  await expect(duelAction(page,'push-test')).toBeFocused();
+  await duelAction(page,'push-off').focus();
+  await press();
+  await expect(status).toContainText('désactivées');
+  await expect(duelAction(page,'push-on')).toBeFocused();
+  // A replaced live region is not announced reliably: it must stay the same element.
+  expect(await status.evaluate(el=>el===window.liveRegion)).toBe(true);
+  await page.goto('/fr.html');
+  await duelAction(page,'guide-later').focus();
+  await press();
+  await expect(page.locator('.wt-reminder')).toHaveCount(0);
+  await expect(duelAction(page,'history')).toBeFocused();
+  await page.evaluate(()=>localStorage.clear());
+  await page.goto('/fr.html');
+  await duelAction(page,'history').click();
+  await expect(page.locator('#wt-sync')).not.toBeEmpty();
+  await expect(page.getByText('Aucun défi suivi')).toHaveCount(1);
+});
+
 test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
   await page.setViewportSize({width:320,height:690});
   await page.addInitScript(()=>{
@@ -1333,8 +1378,17 @@ test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
   await expect(page.locator('.wt-guide')).toContainText('Partager');
   await expect(duelAction(page,'push-on')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('/fr.html'); // Leaving without choosing keeps the guide.
+  await duelAction(page,'duel-start').click();
+  await expect(page.locator('.wt-guide')).toHaveCount(1);
   await duelAction(page,'guide-play').click();
   await expect(duelAction(page,'answer-true')).toBeVisible();
+  await page.goto('/fr.html'); // Skipped once: the next visit starts right away.
+  await duelAction(page,'duel-start').click();
+  await expect(duelAction(page,'answer-true')).toBeVisible();
+  await page.goto('/fr.html');
+  await duelAction(page,'history').click();
+  await expect(page.locator('.wt-alert-settings .wt-guide')).toHaveCount(1);
   await page.goto('/fr.html?installed');
   await expect(page.locator('.wt-guide')).toHaveCount(0);
   await duelAction(page,'guide-setup').click();

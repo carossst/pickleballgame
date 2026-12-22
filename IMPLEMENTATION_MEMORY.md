@@ -69,6 +69,14 @@ Carole requires zero monthly Cloudflare charges for the entire game. This is a d
 3. Keep static assets on GitHub Pages. Bound polling and retries, index frequent queries and avoid payment API calls on each question or game. Recheck usage after release. If headroom is unknown, document the uncertainty.
 4. Test quota exhaustion outside production. Keep existing progress and verified rights available. If payment confirmation is unavailable, show a pending state and reconcile the purchase later without asking the player to pay again. Never switch to paid resources automatically.
 
+### Daily live check
+
+[The workflow](.github/workflows/check-live.yml) runs [scripts/check-live.mjs](scripts/check-live.mjs) every day at 06:23 UTC and on demand from the Actions tab. It checks both home pages, the bundle, the 200 questions, the public version against `main`, challenge history and the leaderboard. A failed check is retried once after 20 seconds.
+
+- **Read-only.** Challenge history uses a random identifier, so nothing is written. Two Cloudflare requests per day, four at most with retries, against 100,000 per day on Workers Free (limit read on 22 December 2026). Account-wide usage was not measured. GitHub Actions standard runners are free for this public repository.
+- **Alert.** GitHub emails the person who last changed the schedule when a run fails, if Actions emails are enabled in their GitHub notification settings. GitHub suspends schedules after 60 days without repository activity: re-enable the workflow in the Actions tab.
+- **Not covered.** Payment, notification delivery and score submission. Run locally with `node scripts/check-live.mjs`.
+
 ### Publication boundaries
 
 - GitHub Pages serves the static site. A Pages build does not update either Cloudflare Worker. A frontend-only change needs no Worker deployment. Documentation alone needs no asset rebuild or cache change.
