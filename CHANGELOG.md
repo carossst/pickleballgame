@@ -2,6 +2,10 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## Documentation du projet · 22 décembre 2026
+
+- Ajout de la boucle d’amélioration après toute modification visible dans [.claude/CLAUDE.md](.claude/CLAUDE.md), qui charge aussi [AGENTS.md](AGENTS.md). Documentation seule : aucune modification du jeu, version inchangée, tests non relancés.
+
 ## Documentation du projet · 20 décembre 2026
 
 - Budget permanent de 0 € par mois pour Cloudflare. Ajout de la [règle de décision](AGENTS.md) et des [contrôles de capacité et de reprise](IMPLEMENTATION_MEMORY.md#cloudflare-free-budget), y compris pour le futur paiement Stripe. Aucun changement de forfait, de service ou de version du jeu.
