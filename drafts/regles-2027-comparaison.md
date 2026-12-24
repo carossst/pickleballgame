@@ -1,6 +1,6 @@
 # Règles 2027 : comparaison avec les 200 questions
 
-Étude du 22 décembre 2026. Étude faite avant les corrections : les textes ci-dessous sont les anciens. Corrections appliquées le même jour en local, [suivi avant et après](regles-2027-differences.md). Le règlement 2027 s’applique le 1er janvier 2027.
+Étude du 22 décembre 2026. Étude faite avant les corrections : les textes ci-dessous sont les anciens. Corrections appliquées le même jour, publiées le 23 décembre, [suivi avant et après](regles-2027-differences.md). Le règlement 2027 s’applique le 1er janvier 2027.
 
 Sources officielles USA Pickleball : [règlement 2027](https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf) (fichier du 17 décembre 2026) et [liste des changements](https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf) (édition finale, fichier du 22 décembre 2026). Les règles sont résumées ici, pas recopiées.
 

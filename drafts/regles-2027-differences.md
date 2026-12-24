@@ -1,6 +1,6 @@
 # Différences 2026 et 2027, question par question
 
-Mise à jour du 22 décembre 2026. Corrections faites en local, non publiées. Sources : [comparaison](regles-2027-comparaison.md).
+Mise à jour du 22 décembre 2026. Corrections publiées le 23 décembre 2026 (4.3.96). Sources : [comparaison](regles-2027-comparaison.md).
 
 Aucune réponse Vrai ou Faux ne change et les numéros sont gardés. Une version du jeu déjà ouverte et le classement restent donc d’accord.
 
@@ -33,7 +33,7 @@ Vérifiées le 22 décembre 2026 dans le manuel d’équipement, révision 3.0 d
 
 ## Nouvelles questions sur les différences
 
-Ajoutées au jeu en local le 22 décembre 2026, sous les numéros 201 à 218 dans le même ordre, thème « Changements 2027 ». La question 2, devenue une question sur le coaching 2027, rejoint ce thème. Textes : [questions-differences-2027.json](questions-differences-2027.json).
+Ajoutées au jeu le 22 décembre 2026, publiées le 23, sous les numéros 201 à 218 dans le même ordre, thème « Changements 2027 ». La question 2, devenue une question sur le coaching 2027, rejoint ce thème. Textes : [questions-differences-2027.json](questions-differences-2027.json).
 
 | Nº | Question | Réponse | Explication | Règle 2027 |
 | --- | --- | --- | --- | --- |

@@ -77,7 +77,7 @@ Carole requires zero monthly Cloudflare charges for the entire game. This is a d
 - Each 2027 question has two theme tags: `2027 Changes` first (lesson, badge, drawing), then its subject, such as `Line Calls`. The end-of-run category insight counts both.
 - `learningPath.newsTheme` in `config.js` drives the “New for 2027” card above the levels (`renderNews` in `ui-path.js`). Its first lesson is free for everyone, the others need full access. None needs a passed exam. An empty value hides the card. It reuses the level lessons, so progress and badge are shared.
 - `level4MinSeen` stays at 200 so nobody loses the rank. `poolSize` is 218.
-- `contentVersion` is unchanged on purpose. No existing answer changed, so a leaderboard Worker with 218 answers accepts both the old and the new client. **Deploy the leaderboard Worker first**, or scores containing questions 201 to 218 are rejected.
+- `contentVersion` is unchanged on purpose. No existing answer changed, so a leaderboard Worker with 218 answers accepts both the old and the new client. Leaderboard Worker deployed on 23 December 2026 (`af7508d9`). When questions are added, **deploy the leaderboard Worker first**, or scores containing the new ids are rejected.
 
 ### Daily live check
 

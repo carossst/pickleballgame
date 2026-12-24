@@ -2,7 +2,7 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
-## 4.3.96 · Règles 2027 · 22 et 23 décembre 2026 · locale, non publiée
+## 4.3.96 · Règles 2027 · publiée le 23 décembre 2026
 
 - 218 questions : les 200 alignées sur le règlement 2027 et 18 nouvelles sur les différences 2026 et 2027 (numéros 201 à 218). Aucune réponse existante ne change. [Suivi avant et après](drafts/regles-2027-differences.md).
 - Thème « Changements 2027 » avec trois leçons. Les 30 leçons déjà en ligne gardent leur identifiant. Un seul badge pour les changements de 2026 et 2027 : les badges gagnés restent gagnés. Seule une leçon « Changements 2026 (2/2) » laissée en cours reprend au début.
@@ -12,7 +12,9 @@ Historique reconstitué à partir de la version 4.3.87. Les dates correspondent 
 - Question 218, accord de Carole : appel à l’arbitre sur un « out » de l’équipe adverse (19.D.1, 19.F).
 - Deuxième tag de sujet pour les 19 questions « Changements 2027 », par exemple « Annonces de ligne ». Leçons, badges et dessins inchangés. Le bilan de fin de partie compte aussi le sujet.
 - Newsletter : 14 questions vérifiées dans le règlement 2027. La 6 passe de Faux à Vrai (annoncer la faute de son partenaire est obligatoire), la 7 suit la nouvelle limite, les 8, 10 et 14 sont précisées. Aucun envoi.
-- Clé du classement régénérée avec 218 réponses, Worker non déployé.
+- Jeu publié le 23 décembre 2026 à 16 h 08 (heure de Hawaï), livraison `474714f`, commit « 2027 ». [Tests GitHub](https://github.com/carossst/pickleballgame/actions/runs/51488755144) réussis, questions en ligne identiques au dépôt.
+- Worker `prq-leaderboard` déployé après le jeu, le même jour vers 19 h, version `af7508d9`, avec l’accord de Carole. Seul changement : les 18 réponses 201 à 218. Entre les deux, ce Worker ne connaissait que 200 réponses : d’après son code, une partie RUN contenant une question 201 à 218 était refusée. Code en ligne et lecture du classement contrôlés, aucun score d’essai envoyé.
+- Worker `prq-duels` non redéployé : les questions faciles, seules utilisées par les défis, et leurs réponses n’ont pas changé.
 - Tests : 269 unitaires et 56 parcours navigateur réussis. Encart joué en français et en anglais, clair et sombre, à 320, 390 et 1 280 px, avec et sans accès complet. Téléphones réels et vrai lecteur d’écran non testés.
 - Cette section, effacée par une autre conversation le 22 décembre, a été reconstituée le 23.
 

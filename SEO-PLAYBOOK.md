@@ -7,7 +7,7 @@ Référence de la stratégie SEO. État du dépôt vérifié le 20 décembre 202
 - [Consignes du projet](AGENTS.md) et [travail restant](CHANTIER_A_FAIRE.md). La version 4.3.94 conserve le périmètre anglais du .com et le jeu français en `noindex,follow`.
 - [Source des pages](seo-pages.json) contrôlée le 20 décembre 2026. Huit thèmes et 21 questions portent le statut `live`. Le [sitemap](sitemap.xml) contient 33 URL, dont la racine, la presse, la confidentialité et les conditions. Ces comptes décrivent les fichiers, sans préjuger de l’indexation effective.
 - Après une modification SEO, exécuter `npm run publish:seo` et relire le diff de `quiz/`, `rules/` et `sitemap.xml`. Vérifier les liens, les canoniques, les pages approuvées et l’absence de `fr.html` du sitemap. Distinguer génération locale, publication autorisée puis indexation. Une retouche de documentation seule ne demande aucune régénération.
-- Règlement 2027 : pages alignées en local le 22 décembre 2026, non publiées. L’adresse `/quiz/2026-rule-changes/` est conservée et décrit les changements de 2026 encore valables. Nouvelle page `/quiz/2027-rule-changes/`, soit 30 pages et 34 URL dans le sitemap local.
+- Règlement 2027 : pages alignées le 22 décembre 2026, publiées le 23. L’adresse `/quiz/2026-rule-changes/` est conservée et décrit les changements de 2026 encore valables. Nouvelle page `/quiz/2027-rule-changes/`, soit 30 pages et 34 URL dans le sitemap.
 - Conserver le guide dans le dépôt. Si une copie externe est utilisée, vérifier sa date avant de s’y fier.
 
 ---
@@ -30,7 +30,7 @@ Référence de la stratégie SEO. État du dépôt vérifié le 20 décembre 202
    séparée. Cible : "pickleball rules quiz" — segment vérifié underserved
    (SERP occupée par fermes à quiz, flashcards scolaires, articles trivia ;
    aucun produit dédié sérieux).
-2. **Pages thèmes** : `/quiz/<slug>/` — 9 thèmes en local, 8 en ligne, mappés sur les tags de
+2. **Pages thèmes** : `/quiz/<slug>/` — 9 thèmes en ligne, mappés sur les tags de
    content.json (Serving 34 cartes, Court & Equipment 34, Scoring 31,
    Line Calls 18, Faults 18, 2026 Changes 16, 2027 Changes 19, Rally+Net 26, NVZ 8).
 3. **Pages questions long-tail** : `/rules/<slug>/` — ~40-50 pages, une
