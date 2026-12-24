@@ -242,6 +242,14 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
   - `#app`
 - Do not reintroduce `#home` into branding links or landing history state.
 
+### Inclusive French · 24 December 2026
+
+- Owner decision. Address the player as `vous` whenever possible.
+- Otherwise use neutral words: `la personne au service`, `la personne qui reçoit`, `l'équipe au service`, `l'adversaire`, `votre partenaire`, `la direction du tournoi`, `tout le monde`.
+- Avoid generic masculine nouns: `un joueur`, `le serveur`, `le receveur`, `le directeur`.
+- No middle dot (`joueur·euse`): hard to read on small screens and with screen readers.
+- Never change the answer or the meaning of a rule to get a neutral wording.
+
 ## French Audio
 
 - Hide FR question-audio controls for now.

@@ -38,8 +38,8 @@
       serving: 'Schéma du terrain : le service va en diagonale vers le carré de service opposé',
       lines: 'Schéma du terrain : une balle qui touche une ligne est bonne',
       faults: "Schéma du terrain : l'échange s'arrête sur la faute",
-      scoring: 'Exemple de tableau de score : score du serveur, du relanceur, numéro du serveur',
-      'scoring-singles': 'Exemple de score en simple : score du serveur, du relanceur',
+      scoring: "Exemple de tableau de score : équipe au service, équipe au retour, puis qui sert dans l'équipe",
+      'scoring-singles': 'Exemple de score en simple : personne au service, puis personne au retour',
       ball: 'Dessin d\'une balle de pickleball avec ses trous',
       paddle: 'Dessin d\'une raquette de pickleball : surface de frappe, bord et manche',
       court: 'Schéma du terrain : 6,10 m de large, 13,40 m de long, cuisine 2,13 m',
@@ -141,7 +141,7 @@
   // Doubles: three numbers. Singles: two numbers (no server number).
   const SCORE_CAPTIONS = {
     en: { doubles: 'server · receiver · #', singles: 'server · receiver' },
-    fr: { doubles: 'serveur · relanceur · n°', singles: 'serveur · relanceur' }
+    fr: { doubles: 'service · retour · n°', singles: 'service · retour' }
   };
 
   function scoreboard(lang, singles) {

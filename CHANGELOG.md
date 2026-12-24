@@ -2,6 +2,15 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## 4.3.97 · Questions plus claires et français inclusif · publiée le 24 décembre 2026
+
+- Question 32 réécrite en français et en anglais après la relecture jouée de Carole : « lâcher de balle » n’était pas clair. Même changement dans l’explication de la 212. Réponses et règle 7.B.3.a inchangées, donc aucun Worker à redéployer.
+- 14 autres questions réécrites dans les deux langues, accord de Carole, après relecture des 218 : 42, 47, 108, 117, 118, 130, 137, 160, 188, 197, 207, 213, 214 et 215. Moins de jargon, une scène concrète. Huit explications simplifiées aussi. Réponses et règles inchangées. Les pages anglaises qui citent ces questions sont régénérées.
+- Français plus inclusif, choix de Carole : 118 fiches réécrites avec « vous » et des mots neutres (« la personne au service », « l’équipe qui reçoit »), sans point médian. Réponses, règles, thèmes et anglais inchangés. Même travail sur quelques textes d’écran, la légende du tableau de score et l’affiche. Règle notée dans [les garde-fous](REGRESSION_GUARDRAILS.md).
+- Relecture complète des textes réécrits : 9 retouches. La 124 précise « sans arbitre », en français et en anglais, car la 216 dit l’inverse en match arbitré.
+- [Textes avant et après](drafts/francais-inclusif-avant-apres.md), relus avant publication.
+- Tests : 269 unitaires et 56 parcours navigateur réussis, format et syntaxe corrects. Encart 2027 joué en français et en anglais, questions les plus longues lisibles à 320 px sans débordement. Téléphones réels et vrai lecteur d’écran non testés.
+
 ## 4.3.96 · Règles 2027 · publiée le 23 décembre 2026
 
 - 218 questions : les 200 alignées sur le règlement 2027 et 18 nouvelles sur les différences 2026 et 2027 (numéros 201 à 218). Aucune réponse existante ne change. [Suivi avant et après](drafts/regles-2027-differences.md).

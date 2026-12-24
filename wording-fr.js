@@ -33,7 +33,7 @@
         'Line Calls': 'les annonces de ligne',
         'Faults & Dead Ball': 'les fautes et balles mortes',
         'Non-Volley Zone': 'la zone de non-volée',
-        'Player Conduct & Apparel': 'la conduite des joueurs',
+        'Player Conduct & Apparel': 'la conduite et la tenue',
         'Rally Situations': "les situations d'échange",
         'Court & Equipment': "le terrain et l'équipement"
       }
@@ -243,7 +243,7 @@
       dailyQuestionDone: 'Revenez demain pour une nouvelle question.',
       dailyQuestionCorrect: 'Bonne réponse !',
       dailyCardTitle: 'Question du jour',
-      dailyCardBody: 'Une question par jour, la même pour tous. Gratuite.',
+      dailyCardBody: 'Une question par jour, la même pour tout le monde. Gratuite.',
       dailyCardStreakTemplate: "Série de {n} jour{s}. Répondez aujourd'hui pour la garder.",
       dailyCardDoneTemplate: "Fait aujourd'hui. Série de {n} jour{s}. Nouvelle question demain.",
       dailyCardStreakBadge: '{n} j',
@@ -982,7 +982,7 @@
       checkoutNote:
         'Paiement traité en toute sécurité par Stripe. En général, cela prend environ 30 secondes.',
       checkoutRedirecting: 'Redirection vers le paiement sécurisé...',
-      notReadyLine: "Pas prêt aujourd'hui ?",
+      notReadyLine: "Pas aujourd'hui ?",
       notReadyCta: 'Recevoir les nouveautés',
 
       ctaEarly: "Débloquer l'accès complet pour 4,99 $ US",
@@ -1312,7 +1312,7 @@ Merci !`
       pushTest: "Tester les notifications",
       pushTestCancel: "Annuler le test",
       pushTestReady: "Fermez le jeu ou verrouillez l’écran dans les 2 minutes. Une notification de test arrivera environ 30 secondes après.",
-      pushTestExpired: "Le test a expiré. Relancez-le quand vous êtes prêt.",
+      pushTestExpired: "Le test a expiré. Relancez-le quand vous voulez.",
       pushTestSent: "Test programmé pour 30 secondes après avoir quitté le jeu.",
       pushTestPending: "Un test est déjà en cours.",
       pushTitle: "Résultats de mes défis",
@@ -1435,7 +1435,7 @@ Merci !`
         'Rally Situations': 'Les situations d’échange',
         'The Net': 'Le jeu au filet',
         'Non-Volley Zone': 'La zone de non-volée',
-        'Player Conduct & Apparel': 'La conduite des joueurs',
+        'Player Conduct & Apparel': 'La conduite et la tenue',
         '2027 Changes': 'Les changements de 2027',
         '2026 Changes': 'Les changements de 2026',
         Mixed: 'Révision variée'

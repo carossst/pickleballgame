@@ -32,7 +32,7 @@
         description: 'Printable Pickleball Rules Challenge poster for clubs and courts.'
       },
       fr: {
-        eyebrow: 'Pour les clubs, terrains et joueurs',
+        eyebrow: 'Pour les clubs et les terrains',
         offeredBy: 'Offert par',
         overline: 'Vous pensez connaître les règles ?',
         title: 'Défi des règles du pickle',

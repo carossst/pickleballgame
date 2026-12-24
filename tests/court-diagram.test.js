@@ -45,7 +45,7 @@ test('a question can name its own drawing, and singles get a two-number score', 
   const singles = svgFor(['Score & Readiness', 'Singles'], 'fr');
   expect(singles).toContain('data-topic="scoring-singles"');
   expect(singles).toContain('>7-4<');
-  expect(singles).toContain('serveur · relanceur');
+  expect(singles).toContain('service · retour');
   expect(svgFor(['Score & Readiness', 'Singles', 'Doubles'], 'en')).toContain(
     '>7-4-2<'
   );

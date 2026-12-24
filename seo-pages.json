@@ -163,7 +163,7 @@
         "Score & Readiness"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "content": {
         "lead": "Nothing slows a rec game like the scoring debrief: three numbers, who serves, which side, was that call even right. The mechanics are strict — and entirely learnable. Test yourself on Sections 4, 5 and 6 of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
@@ -183,7 +183,7 @@
         ],
         "quizTeaser": [
           "In doubles, the score is called as two numbers.",
-          "In doubles, the starting server's position is on the right side when the team's score is zero or even.",
+          "In doubles, when your team's score is even, its starting server serves or receives from the right side.",
           "A server has 10 seconds after the score is called to serve.",
           "If the wrong score is called and the rally is completed, the result of the rally stands.",
           "Saying 'not ready' counts as a valid not-ready signal."
@@ -281,7 +281,7 @@
         "Faults & Dead Ball"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "content": {
         "lead": "A fault ends the rally — but knowing what counts as one, who may call it, and what merely earns a replay is where rec players get fuzzy. Test yourself on faults, dead balls and hinders from the 2027 USA Pickleball Official Rulebook.",
         "sections": [
@@ -301,7 +301,7 @@
         ],
         "quizTeaser": [
           "Play may continue after a fault.",
-          "A player may call a non-volley zone (NVZ) fault on their opponent.",
+          "In a game without a referee, a player may call a non-volley zone (NVZ) fault on their opponent.",
           "A fault must be called before the score call starts for the next serve.",
           "A ball rolling in from another court during a rally is a valid hinder.",
           "Players must call faults on themselves or their partner."
@@ -340,7 +340,7 @@
         "2027 Changes"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "content": {
         "lead": "The 2027 USA Pickleball rulebook applies from <strong>January 1, 2027</strong>. The court, the scoring and the basic kitchen rule stay the same. What changes is mostly timing: how late you can challenge a call, what happens when you serve late, and when a coach may speak. Here is what matters on court, with the rule numbers.",
         "sections": [
@@ -371,7 +371,7 @@
         ],
         "quizTeaser": [
           "In an officiated match, the first time a server takes more than 10 seconds, they lose the rally.",
-          "Stopping the rally after the return of serve to report the wrong server is a fault.",
+          "The serve has already been returned. Stopping the rally to say the wrong player served is a fault.",
           "During a rally, you may pick up your partner's dropped paddle and hand it back.",
           "In a tournament, a player must wait for a time-out to get advice from a coach.",
           "If your hat falls off while you volley and lands in the kitchen, it is a fault."
@@ -870,7 +870,7 @@
         "11.A.2"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "title": "Can Your Partner Be in the Kitchen While You Volley?",
       "metaDescription": "Yes, your partner can stand in the kitchen while you volley, as long as you don't touch each other during the volley. The partner rules of 11.A, explained.",
       "ogDescription": "Yes, if you're not touching each other during the volley. The partner side of kitchen rule 11.A.",
@@ -901,7 +901,7 @@
           }
         ],
         "quizTeaser": [
-          "Volleying while touching a partner who touches the non-volley zone (NVZ) is a fault.",
+          "You volley while touching your partner, who has a foot in the kitchen. It is a fault.",
           "A player may enter the NVZ/kitchen when they are not volleying.",
           "If a player's momentum carries them into the non-volley zone (NVZ/kitchen) after hitting the ball out of the air, it is a fault."
         ],
@@ -1204,7 +1204,7 @@
         "5.B.6"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "title": "What Is a Side Out in Pickleball? | Pickleball Rules Quiz",
       "metaDescription": "A side out is the serve changing teams. When it happens in doubles and singles, and what \"server two\" means, per the 2027 USA Pickleball rulebook.",
       "ogDescription": "The serve changing teams: when a side out happens in doubles and singles, per Section 5.B.",
@@ -1235,7 +1235,7 @@
         ],
         "quizTeaser": [
           "Except at the start of a game, both players on a doubles team serve before a side out is declared.",
-          "In doubles, the starting server's position is on the right side when the team's score is zero or even.",
+          "In doubles, when your team's score is even, its starting server serves or receives from the right side.",
           "In standard scoring, the receiving team can score by winning a rally."
         ],
         "faq": [
@@ -1272,7 +1272,7 @@
         "5.C.2"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "title": "Wrong Server or Wrong Position in Pickleball: What Happens?",
       "metaDescription": "Wrong server, receiver or side: replay if you stop play before the return of serve. After the return, stopping is a fault. Rule 5.C (2027), explained.",
       "ogDescription": "Caught before the return: replay. Rally completed: the result stands. Rule 5.C and the cost of a wrong or late claim.",
@@ -1301,7 +1301,7 @@
           }
         ],
         "quizTeaser": [
-          "Before the return of serve, a player may stop a rally to correctly point out a position error.",
+          "Before the return of serve, you may stop the rally if a player really is in the wrong position.",
           "If the wrong score is called and the rally is completed, the result of the rally stands.",
           "Stopping a rally before it ends is always a fault."
         ],
@@ -1670,7 +1670,7 @@
         "8.G"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "title": "Who Makes Line Calls in Pickleball? | Pickleball Rules Quiz",
       "metaDescription": "You call your own side, promptly, and only when you clearly saw the ball out. Who calls what under Section 8 of the 2027 USA Pickleball rulebook.",
       "ogDescription": "Your end, your call — under a strict code: prompt, certain, and all doubt to the opponent. Section 8 explained.",
@@ -1701,7 +1701,7 @@
         "quizTeaser": [
           "A player must clearly see a space between the line and the ball to call it out.",
           "An 'out' call must be made promptly by voice, hand signal, or both.",
-          "A player may call a non-volley zone (NVZ) fault on their opponent."
+          "In a game without a referee, a player may call a non-volley zone (NVZ) fault on their opponent."
         ],
         "faq": [
           {
@@ -1735,7 +1735,7 @@
         "8.E"
       ],
       "status": "live",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-24",
       "title": "Partners Disagree on a Line Call in Pickleball: Who Wins?",
       "metaDescription": "One partner says out, the other says in: the ball is in, automatically. Rule 8.I of the 2027 USA Pickleball rulebook, and why doubt favors the opponent.",
       "ogDescription": "Split call between partners = ball is in, by rule. 8.I and the logic of the benefit of the doubt.",
@@ -1767,7 +1767,7 @@
         "quizTeaser": [
           "If doubles partners disagree on a line call, the ball is considered out.",
           "A player may ask their opponent's opinion on a line call.",
-          "If a player does not return the ball, a prompt \"out\" call may still count even after the rally has already stopped."
+          "You don't return the ball and the rally stops. You may still call it out if you do so right away."
         ],
         "faq": [
           {
