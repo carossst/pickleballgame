@@ -24,6 +24,8 @@ test('worker answer key builds with known ids', () => {
   expect(key.get(1)).toBe(false);
   expect(key.get(3)).toBe(true);
   expect(key.get(200)).toBe(true);
+  expect(key.get(217)).toBe(true);
+  expect(key.get(218)).toBe(false);
 });
 
 test('worker answer validation rejects unknown ids fail-closed', () => {

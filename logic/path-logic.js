@@ -34,8 +34,21 @@
     'The Net',
     'Non-Volley Zone',
     'Player Conduct & Apparel',
+    '2027 Changes',
     '2026 Changes'
   ]);
+
+  // Rule changes have lessons per year but share one badge, stored under the
+  // first year's key so badges already earned are kept.
+  const CHANGES_BADGE = '2026 Changes';
+  const BADGE_THEMES = Object.freeze(
+    THEME_ORDER.filter((theme) => theme !== '2027 Changes')
+  );
+
+  function badgeTheme(item) {
+    const theme = getPrimaryTheme(item);
+    return theme === '2027 Changes' ? CHANGES_BADGE : theme;
+  }
 
   const MIXED_THEME = 'Mixed';
 
@@ -322,6 +335,14 @@
     return lessons;
   }
 
+  // Every lesson of one theme, from the easiest level to the hardest.
+  function getThemeLessons(items, theme, opts) {
+    if (!theme) return [];
+    return LEVEL_KEYS.flatMap((key) =>
+      getLessons(items, key, opts).filter((lesson) => lesson.theme === theme)
+    );
+  }
+
   // Exam: `examSize` distinct questions drawn at random from the level.
   function buildExamIds(items, levelKey, opts, randomFn) {
     const o = readOptions(opts);
@@ -352,13 +373,12 @@
   }
 
   function topicBadges(items, stats) {
-    const groups = new Map(THEME_ORDER.map((theme) => [theme, new Set()]));
+    const groups = new Map(BADGE_THEMES.map((theme) => [theme, new Set()]));
     for (const item of items) {
       const id = itemId(item);
-      if (stats?.[id]?.correctCount > 0)
-        groups.get(getPrimaryTheme(item))?.add(id);
+      if (stats?.[id]?.correctCount > 0) groups.get(badgeTheme(item))?.add(id);
     }
-    return THEME_ORDER.map((theme) => {
+    return BADGE_THEMES.map((theme) => {
       const count = Math.min(5, groups.get(theme).size);
       return { theme, count, earned: count === 5 };
     });
@@ -484,9 +504,11 @@
     getLevelItems,
     getPrimaryTheme,
     getLessons,
+    getThemeLessons,
     buildExamIds,
     parseDuel,
     topicBadges,
+    badgeTheme,
     passMark,
     scoreExam,
     isLevelPassed,

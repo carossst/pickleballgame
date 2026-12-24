@@ -11,6 +11,7 @@ test('topic follows the question tags, with the kitchen first', () => {
   expect(topicFor(['Hard', 'Serving Rules'])).toBe('serving');
   expect(topicFor(['Serving Rules', 'Non-Volley Zone'])).toBe('kitchen');
   expect(topicFor(['2026 Changes', 'Hard', 'Singles'])).toBe('changes');
+  expect(topicFor(['2027 Changes', 'Line Calls', 'Hard'])).toBe('changes2027');
   expect(topicFor(['The Net'])).toBe('rally');
   expect(topicFor(['Hard'])).toBe('');
   expect(topicFor(null)).toBe('');

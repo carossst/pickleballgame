@@ -306,3 +306,99 @@ test('topic badges count distinct historical successes, including retries', () =
   expect(badge()).toEqual({ theme, count: 5, earned: true });
   expect(topicBadges(items, stats).filter((b) => b.earned)).toHaveLength(1);
 });
+
+test('2026 and 2027 rule changes have separate lessons and share one badge', () => {
+  const {
+    topicBadges,
+    badgeTheme,
+    getLessons,
+    LEVEL_KEYS
+  } = require('../logic/path-logic.js');
+  const { items } = require('../content.json');
+  const of = (tag) => items.filter((i) => i.tags[0] === tag);
+  const badge = (list) =>
+    topicBadges(
+      items,
+      Object.fromEntries(list.map((i) => [i.id, { correctCount: 1 }]))
+    ).find((b) => b.theme === '2026 Changes');
+
+  // A badge earned on the 2026 questions alone is still earned.
+  expect(badge(of('2026 Changes').slice(0, 5)).earned).toBe(true);
+  expect(badge(of('2027 Changes').slice(0, 5)).earned).toBe(true);
+  expect(topicBadges(items, {})).toHaveLength(10);
+  expect(badgeTheme(of('2027 Changes')[0])).toBe('2026 Changes');
+
+  // Lesson ids saved on players' devices before 2027 must all still exist.
+  const ids = LEVEL_KEYS.flatMap((l) => getLessons(items, l).map((x) => x.id));
+  const before2027 = [
+    'beginner:score-and-readiness-1',
+    'beginner:score-and-readiness-2',
+    'beginner:serving-rules-1',
+    'beginner:serving-rules-2',
+    'beginner:faults-and-dead-ball-1',
+    'beginner:faults-and-dead-ball-2',
+    'beginner:line-calls',
+    'beginner:court-and-equipment',
+    'beginner:rally-situations',
+    'beginner:mixed',
+    'intermediate:score-and-readiness',
+    'intermediate:serving-rules-1',
+    'intermediate:serving-rules-2',
+    'intermediate:court-and-equipment-1',
+    'intermediate:court-and-equipment-2',
+    'intermediate:rally-situations-1',
+    'intermediate:rally-situations-2',
+    'intermediate:the-net',
+    'intermediate:player-conduct-and-apparel',
+    'intermediate:mixed-1',
+    'intermediate:mixed-2',
+    'advanced:score-and-readiness',
+    'advanced:serving-rules',
+    'advanced:court-and-equipment-1',
+    'advanced:court-and-equipment-2',
+    'advanced:non-volley-zone',
+    'advanced:player-conduct-and-apparel',
+    'advanced:2026-changes-1',
+    'advanced:2026-changes-2',
+    'advanced:mixed'
+  ];
+  before2027.forEach((id) => expect(ids).toContain(id));
+  expect(ids).toContain('advanced:2026-changes-2');
+  expect(ids).toContain('intermediate:2027-changes');
+});
+
+test('every place that states the number of questions matches the bank', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const { items, totalItems, breakdown } = require('../content.json');
+  expect(totalItems).toBe(items.length);
+  expect(breakdown.trueItems + breakdown.falseItems).toBe(items.length);
+  expect(read('config.js')).toContain(`poolSize: ${items.length},`);
+  for (const file of [
+    'index.html',
+    'fr.html',
+    'poster.js',
+    'llms.txt',
+    'wording-en.js',
+    'wording-fr.js',
+    'scripts/generate-seo-pages.mjs'
+  ]) {
+    const counts = [
+      ...read(file).matchAll(/\b(\d{3})[ -](?:true|questions\b(?! diff))/g)
+    ].map((m) => Number(m[1]));
+    expect(counts.length, file).toBeGreaterThan(0);
+    expect(new Set(counts), file).toEqual(new Set([items.length]));
+  }
+});
+
+test('every 2027 question has its subject as a second tag', () => {
+  const { THEME_ORDER } = require('../logic/path-logic.js');
+  const { items } = require('../content.json');
+  const list = items.filter((i) => i.tags.includes('2027 Changes'));
+  expect(list).toHaveLength(19);
+  list.forEach((i) => {
+    expect(i.tags[0]).toBe('2027 Changes');
+    expect(THEME_ORDER.slice(0, -2), String(i.id)).toContain(i.tags[1]);
+  });
+});

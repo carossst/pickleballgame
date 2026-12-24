@@ -33,6 +33,7 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
 - The three-level path leads the landing. Daily is a secondary card. Keep a single main action.
 - If landing has only one insight card (`Daily` or fallback score card), it should span the full available width of that section.
 - Leaderboard stays in its own lower section, not mixed into the same dashboard card cluster.
+- The “New for 2027” card belongs to the levels page, never to the landing (owner decision, 23 December 2026). Its button stays secondary.
 - In landing markup, leaderboard should render outside the dashboard grid/wrapper.
 - Do not show the `LIVE` badge on the landing leaderboard card.
 - Do not show the `VOTRE PROGRESSION / YOUR PROGRESS` intro block above the cards.
@@ -171,7 +172,7 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
   - `real pace`
   - `vrai rythme`
 - Keep strong selling points explicit:
-  - 200 questions
+  - 218 questions
   - unlimited RUNs
   - record your score
   - see the best scores on the leaderboard

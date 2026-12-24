@@ -52,7 +52,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "4.3.95",
+    version: "4.3.96",
     pushPublicKey: "BKCBulv1hZ31Jl-9z2XfQ7j-zhghLur3bhi7UDsvdHjG83O9PcPPGOIWt7tcoptDLUYXzN6W7Cm0Gox98Z4iVaI",
     duelApi: isLocalhost ? "/__duels" : "https://prq-duels.carolestromboni.workers.dev",
 
@@ -107,7 +107,7 @@
     // ============================================
     game: {
       maxChances: 3,
-      poolSize: 200,
+      poolSize: 218,
       antiRepetitionUntilExhaustion: true
     },
 
@@ -222,7 +222,10 @@
       passRatio: 0.8,
       lessonPassRatio: 0.7,
       freeLevels: ["beginner"],
-      freeLessonsPerLevel: 1
+      freeLessonsPerLevel: 1,
+      // "New for" card above the levels. Its first lesson is free and open to
+      // all, the others need full access, not a passed exam. '' hides the card.
+      newsTheme: "2027 Changes"
     },
 
     // Personal best (premium history)

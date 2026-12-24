@@ -367,14 +367,14 @@
     return { ids: moveBossLast(shuffleCopy(seenIds), byId), byId };
   }
 
-  // Rapid Fire boss: with enough questions, the last one is a hard or 2026 question.
+  // Rapid Fire boss: with enough questions, the last one is a rule-change or hard question.
   function moveBossLast(ids, byId) {
     if (ids.length < 5) return ids;
     const tagsOf = (id) => {
       const it = byId && byId[String(id)];
       return Array.isArray(it && it.tags) ? it.tags.map((t) => String(t)) : [];
     };
-    let pick = ids.findIndex((id) => tagsOf(id).includes('2026 Changes'));
+    let pick = ids.findIndex((id) => tagsOf(id).some((t) => t === '2027 Changes' || t === '2026 Changes'));
     if (pick < 0) pick = ids.findIndex((id) => tagsOf(id).includes('Hard'));
     if (pick < 0) return ids;
     const out = ids.slice();

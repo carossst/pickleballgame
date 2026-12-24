@@ -40,7 +40,7 @@ const checks = {
   },
   'Questions': async () => {
     const bank = await (await get(site + '/content.json')).json();
-    must(bank.items?.length === 200, `${bank.items?.length} questions au lieu de 200`);
+    must(bank.items?.length === 218, `${bank.items?.length} questions au lieu de 218`);
   },
   'Version publiée': async () => {
     const live = versionOf(await (await get(site + '/config.js')).text());

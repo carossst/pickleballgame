@@ -204,7 +204,7 @@ const renderPage = (q) => {
     `                    <p class="wt-sub wt-muted">No signup. Pay once only if you want full access.</p>\n`;
   const bottomCta =
     `                    <p>\n` +
-    `                        <a href="${esc(quizHref)}" class="wt-btn wt-btn--primary wt-btn--block">Play the 200-Question Pickleball Rules Quiz</a>\n` +
+    `                        <a href="${esc(quizHref)}" class="wt-btn wt-btn--primary wt-btn--block">Play the 218-Question Pickleball Rules Quiz</a>\n` +
     `                    </p>`;
 
   return `<!DOCTYPE html>
@@ -282,8 +282,8 @@ ${faqHtml}
                         ${teaser}
                     </p>
                     <p>
-                        Sure about all of them? The full quiz has 200 true/false questions on the official
-                        2026 rules — kitchen, serving, scoring, line calls and more — each with the exact
+                        Sure about all of them? The full quiz has 218 true/false questions on the official
+                        2027 rules — kitchen, serving, scoring, line calls and more — each with the exact
                         rule reference in the explanation.
                     </p>
 
@@ -382,7 +382,7 @@ const renderThemePage = (t) => {
     `                    <p class="wt-sub wt-muted">No signup. Pay once only if you want full access.</p>\n`;
   const bottomCta =
     `                    <p>\n` +
-    `                        <a href="${esc(quizHref)}" class="wt-btn wt-btn--primary wt-btn--block">Play the 200-Question Pickleball Rules Quiz</a>\n` +
+    `                        <a href="${esc(quizHref)}" class="wt-btn wt-btn--primary wt-btn--block">Play the 218-Question Pickleball Rules Quiz</a>\n` +
     `                    </p>`;
 
   return `<!DOCTYPE html>

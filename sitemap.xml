@@ -6,7 +6,7 @@
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -43,203 +43,210 @@
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/kitchen-rules/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/serving-rules/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/scoring-rules/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/line-call-rules/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/faults/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.pickleballrulesquiz.com/quiz/2027-rule-changes/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/2026-rule-changes/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/court-and-equipment/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/quiz/rally-rules/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-you-stand-in-the-kitchen/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-is-a-kitchen-violation/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-your-paddle-touch-the-kitchen/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-you-jump-and-land-in-the-kitchen/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-your-partner-be-in-the-kitchen/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-is-a-foot-fault-on-the-serve/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-the-serve-land-on-the-kitchen-line/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/how-do-you-keep-score-in-pickleball-doubles/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/do-you-have-to-win-by-2-in-pickleball/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-is-a-side-out-in-pickleball/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-happens-if-you-serve-from-the-wrong-position/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/how-long-do-you-have-to-serve-in-pickleball/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-is-the-double-bounce-rule/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-the-ball-hit-your-body-in-pickleball/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-you-hit-the-ball-twice-in-pickleball/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/is-the-ball-in-if-it-lands-on-the-line/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/who-makes-line-calls-in-pickleball/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/what-happens-if-partners-disagree-on-a-line-call/</loc>
-    <lastmod>2026-06-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/is-the-drop-serve-legal/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/can-you-serve-overhand/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.pickleballrulesquiz.com/rules/is-there-a-let-serve/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

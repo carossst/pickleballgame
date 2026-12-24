@@ -2,9 +2,25 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## 4.3.96 · Règles 2027 · 22 et 23 décembre 2026 · locale, non publiée
+
+- 218 questions : les 200 alignées sur le règlement 2027 et 18 nouvelles sur les différences 2026 et 2027 (numéros 201 à 218). Aucune réponse existante ne change. [Suivi avant et après](drafts/regles-2027-differences.md).
+- Thème « Changements 2027 » avec trois leçons. Les 30 leçons déjà en ligne gardent leur identifiant. Un seul badge pour les changements de 2026 et 2027 : les badges gagnés restent gagnés. Seule une leçon « Changements 2026 (2/2) » laissée en cours reprend au début.
+- Encart « Nouveautés 2027 » au-dessus des trois niveaux, demandé par Carole. La première leçon (7 questions) est gratuite et ouverte sans examen. Les 12 autres questions sont dans l’accès complet, sans examen non plus. Une ligne reste une fois les trois leçons réussies. Accueil inchangé.
+- 14 questions de matériel vérifiées dans le manuel d’équipement de janvier 2025, seule édition en ligne.
+- Accueil, pied de page, affiche, `llms.txt` et pages en anglais : 218 questions, règlement 2027. Nouvelle page `/quiz/2027-rule-changes/`. Bouton « Play » des pages corrigé sur mobile.
+- Question 218, accord de Carole : appel à l’arbitre sur un « out » de l’équipe adverse (19.D.1, 19.F).
+- Deuxième tag de sujet pour les 19 questions « Changements 2027 », par exemple « Annonces de ligne ». Leçons, badges et dessins inchangés. Le bilan de fin de partie compte aussi le sujet.
+- Newsletter : 14 questions vérifiées dans le règlement 2027. La 6 passe de Faux à Vrai (annoncer la faute de son partenaire est obligatoire), la 7 suit la nouvelle limite, les 8, 10 et 14 sont précisées. Aucun envoi.
+- Clé du classement régénérée avec 218 réponses, Worker non déployé.
+- Tests : 269 unitaires et 56 parcours navigateur réussis. Encart joué en français et en anglais, clair et sombre, à 320, 390 et 1 280 px, avec et sans accès complet. Téléphones réels et vrai lecteur d’écran non testés.
+- Cette section, effacée par une autre conversation le 22 décembre, a été reconstituée le 23.
+
 ## Boucle d’amélioration · 22 décembre 2026
 
 - Ajout dans [AGENTS.md](AGENTS.md) de la boucle d’amélioration après toute modification visible, avec les grandes idées à proposer une par une. Documentation seule, en local, sans commit ni déploiement. Aucun test lancé.
+
+- Retirée ensuite de AGENTS.md le même jour : la boucle est désormais dans la consigne globale de Carole, sur son Mac. Retrait local, sans commit ni déploiement.
 
 ## 4.3.95 · 22 décembre 2026 · publiée
 

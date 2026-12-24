@@ -21,8 +21,9 @@
       homeHref: './',
       gameContentAria: 'Pickleball Rules Quiz game content',
       contactUs: 'Contact us',
-      copyrightLine: '© 2026 Bonjour Pickleball',
+      copyrightLine: '© 2027 Bonjour Pickleball',
       tagLabels: {
+        '2027 Changes': '2027 rule changes',
         '2026 Changes': '2026 rule changes',
         'The Net': 'net play',
         'Score & Readiness': 'scoring and readiness',
@@ -39,9 +40,9 @@
     // Page-level meta (title + description) for static pages.
     // Hydrated via <title data-wt-wording="..."> and <meta data-wt-meta-description="...">.
     meta: {
-      indexTitle: 'Pickleball Rules Quiz (2026): Free True or False Rules Test',
+      indexTitle: 'Pickleball Rules Quiz (2027): Free True or False Rules Test',
       indexDescription:
-        'Pickleball rules quiz: 200 true-or-false questions from the 2026 USA Pickleball rulebook. Kitchen, serving, scoring, line calls. Free to try, no signup.',
+        'Pickleball rules quiz: 218 true-or-false questions from the 2027 USA Pickleball rulebook. Kitchen, serving, scoring, line calls. Free to try, no signup.',
       successTitle: 'Full Access Ready - Pickleball Rules Quiz',
       successDescription:
         'Payment successful. Your Pickleball Rules Quiz device unlock code is ready.',
@@ -140,7 +141,7 @@
     },
 
     footer: {
-      rulebookNote: 'USA Pickleball rulebook',
+      rulebookNote: 'Based on the 2027 USA Pickleball rulebook',
       copyNotice: 'Original content, please don’t copy it.',
       contact: 'Contact',
       privacy: 'Privacy',
@@ -211,7 +212,7 @@
 
     landing: {
       homeTitle: 'Master the rules in 3 levels',
-      homeLead: '5 to 10 questions per lesson. Each answer explained with the 2026 rules.',
+      homeLead: '5 to 10 questions per lesson. Each answer explained with the 2027 rules.',
       homeStartTemplate: 'Start the {level} level',
       homeContinueTemplate: 'Continue the {level} level',
       homeNextLessonTemplate: 'Next lesson: {lesson}',
@@ -256,7 +257,7 @@
       subtitle:
         'Test real game situations, learn the rule, and see where you stand.\nServing, faults, scoring, line calls, and rule changes.',
       microFun: '2 free games · No signup · 30 seconds to start',
-      proofLine: '200 questions · An explanation after each answer',
+      proofLine: '218 questions · An explanation after each answer',
       microTrust: 'Install it after your first game.',
       seoBridgeTitleQuestionTemplate: 'From the guide: {label}',
       seoBridgeTitleThemeTemplate: 'From the topic: {label}',
@@ -313,7 +314,7 @@
 
       postPaywallTitle: 'Your free preview is complete.',
       postPaywallBody:
-        'Unlock unlimited games, all 200 questions, explanations after every answer, and Mistakes Mode to keep improving.',
+        'Unlock unlimited games, all 218 questions, explanations after every answer, and Mistakes Mode to keep improving.',
       practiceCtaTemplate: 'Practice your {count} mistake{pluralS}',
       postPaywallCta: 'Unlock full access',
 
@@ -526,7 +527,7 @@
         },
         4: {
           label: 'CLUB-LEVEL',
-          unlock: 'See all 200 questions once.',
+          unlock: 'See 200 different questions.',
           sheetBody: 'You have seen the full question set once.'
         },
         5: {
@@ -846,6 +847,8 @@
       weakestTagLine: 'Category that gave you the most trouble: {tag}.',
 
       endTagHighlights: {
+        '2027 Changes':
+          'The 2027 rule changes were the toughest part of this game.',
         '2026 Changes':
           'The 2026 rule changes were the toughest part of this game.'
       },
@@ -932,7 +935,7 @@
       compactTitle: 'What unlocks',
       compactBullets: [
         '**All 3 levels, with exams and certificate**',
-        '**All 200 rule traps and Mistakes Mode**',
+        '**All 218 rule traps and Mistakes Mode**',
         '**Unlimited games**'
       ],
 
@@ -943,7 +946,7 @@
 
       bridgeTitle: 'Keep playing. Build confidence.',
       bridgeBody:
-        'Unlock unlimited games, all 200 questions, explanations after every answer, and Mistakes Mode to keep improving.',
+        'Unlock unlimited games, all 218 questions, explanations after every answer, and Mistakes Mode to keep improving.',
       bridgeBodyLastFreeMiss:
         "You've seen how the game works. Unlock full access to keep playing, review mistakes, and return for the daily challenge.",
 
@@ -1341,11 +1344,17 @@ Thanks!`
       badges: 'My badges',
       badgesIntro: 'Get 5 different questions right in a topic to earn a badge. Past answers on this device count too.',
       badgeEarned: 'Badge earned',
+      badgeThemes: { '2026 Changes': 'Rule changes' },
       badgeNew: 'New badge',
       badgesView: 'View my badges',
       duelStart: '5 questions to share',
       duelScore: 'Your score · {score}/5',
       duelHint: '5 Beginner questions in the same order. Free to play.',
+      newsTitle: 'New for 2027',
+      newsLine: '{count} questions on the rules that change.',
+      newsPaidLine: 'The other {count} questions are in full access.',
+      newsStart: 'See what is new',
+      newsContinue: 'Continue what is new',
       placementCta: 'Take the Beginner exam now',
       breakdown: 'Results by topic',
       reviewCta: 'Retry my mistakes',
@@ -1385,7 +1394,7 @@ Thanks!`
         },
         advanced: {
           name: 'Advanced',
-          line: 'Tournament details and the 2026 rule changes.'
+          line: 'Tournament details and the 2026 and 2027 rule changes.'
         }
       },
       themes: {
@@ -1398,6 +1407,7 @@ Thanks!`
         'The Net': 'The net',
         'Non-Volley Zone': 'The kitchen',
         'Player Conduct & Apparel': 'Player conduct',
+        '2027 Changes': '2027 rule changes',
         '2026 Changes': '2026 rule changes',
         Mixed: 'Mixed review'
       },

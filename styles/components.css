@@ -86,6 +86,13 @@
   width: 100%;
 }
 
+/* A link is inline by default: a long label would split the button in two. */
+a.wt-btn--block {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
 /* Box — bordered container (urgency, social, price, etc.) */
 .wt-box {
   margin-top: var(--gap-2);

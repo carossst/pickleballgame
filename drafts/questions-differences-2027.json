@@ -1,0 +1,361 @@
+{
+ "comment": "Draft only: NOT read by the game. 17 questions on what changed between the 2026 and 2027 rulebooks, taken from the official 2027 rulebook and its change document. Owner review needed before use. The tag '2026 Changes' is the internal key of the rule-changes theme (badge and lessons).",
+ "items": [
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Player Conduct & Apparel",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In a tournament, a player must wait for a time-out to get advice from a coach.",
+     "explanationShort": "A coach may also speak between rallies, until the next score call starts.\nBefore 2027, coaching was limited to time-outs and the break between games.\n2027 USA Pickleball Official Rulebook, Rule 20.G."
+    },
+    "fr": {
+     "question": "En tournoi, un joueur doit attendre un temps mort pour recevoir un conseil de son coach.",
+     "explanationShort": "Un coach peut aussi parler entre les échanges, jusqu'au début de l'annonce du score suivant.\nAvant 2027, le coaching était limité aux temps morts et à la pause entre les parties.\nRèglement officiel USA Pickleball 2027, règle 20.G."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Non-Volley Zone",
+    "Intermediate",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "From the kitchen, you may blow on the ball to push it out.",
+     "explanationShort": "Blowing toward the ball from the non-volley zone is a fault, even if the ball does not move.\nNew in 2027: waving a paddle or a hat at the ball from there is a fault too.\n2027 USA Pickleball Official Rulebook, Rule 10.C.6."
+    },
+    "fr": {
+     "question": "Depuis la zone de non-volée, vous pouvez souffler sur la balle pour la faire sortir.",
+     "explanationShort": "Souffler vers la balle depuis cette zone est une faute, même si la balle ne bouge pas.\nNouveau en 2027 : agiter une raquette ou une casquette vers la balle depuis cette zone est aussi une faute.\nRèglement officiel USA Pickleball 2027, règle 10.C.6."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Serving Rules",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In an officiated match, the first time a server takes more than 10 seconds, they lose the rally.",
+     "explanationShort": "The first time, the server gets a verbal warning and the score is called again.\nBefore 2027, it was a fault. Further offenses now bring a technical warning.\n2027 USA Pickleball Official Rulebook, Rule 22.B.10."
+    },
+    "fr": {
+     "question": "En match arbitré, un serveur qui dépasse 10 secondes perd l'échange dès la première fois.",
+     "explanationShort": "La première fois, il reçoit un avertissement verbal et le score est annoncé de nouveau.\nAvant 2027, c'était une faute. Les fois suivantes, c'est maintenant un avertissement technique.\nRèglement officiel USA Pickleball 2027, règle 22.B.10."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Serving Rules",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In an officiated match, dropping the ball before serving always restarts the 10-second count.",
+     "explanationShort": "The count goes on if the server can pick the ball up.\nNew in 2027: it restarts only if an obstacle or outside interference keeps the server from getting the ball back.\n2027 USA Pickleball Official Rulebook, Rule 22.B.10."
+    },
+    "fr": {
+     "question": "En match arbitré, faire tomber la balle avant de servir relance toujours les 10 secondes.",
+     "explanationShort": "Le compte continue si le serveur peut ramasser la balle.\nNouveau en 2027 : il ne repart que si un obstacle ou un élément extérieur empêche de récupérer la balle.\nRèglement officiel USA Pickleball 2027, règle 22.B.10."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Score & Readiness",
+    "Intermediate",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "If the server forgets to call the score and the rally is completed, the result stands.",
+     "explanationShort": "Once the rally is over, it counts.\nNew in 2027: the rulebook had no rule for a serve hit without a score call.\n2027 USA Pickleball Official Rulebook, Rule 6.G.3."
+    },
+    "fr": {
+     "question": "Si le serveur oublie d'annoncer le score et que l'échange va au bout, le résultat compte.",
+     "explanationShort": "Une fois l'échange terminé, il compte.\nNouveau en 2027 : le règlement ne prévoyait rien pour un service sans annonce du score.\nRèglement officiel USA Pickleball 2027, règle 6.G.3."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Score & Readiness",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "Stopping the rally after the return of serve because no score was called is a fault.",
+     "explanationShort": "You must stop before the return of serve. The rally is then replayed.\nNew in 2027: after the return, the player who stops the rally commits the fault.\n2027 USA Pickleball Official Rulebook, Rule 6.G.2."
+    },
+    "fr": {
+     "question": "Arrêter l'échange après le retour de service parce que le score n'a pas été annoncé est une faute.",
+     "explanationShort": "Il faut arrêter avant le retour de service. L'échange est alors rejoué.\nNouveau en 2027 : après le retour, c'est le joueur qui arrête l'échange qui commet la faute.\nRèglement officiel USA Pickleball 2027, règle 6.G.2."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Faults & Dead Ball",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "Stopping the rally after the return of serve to report the wrong server is a fault.",
+     "explanationShort": "You must stop the rally before the return of serve is hit.\nBefore 2027, a player could stop the rally at any time to report it.\n2027 USA Pickleball Official Rulebook, Rule 5.C.1.d."
+    },
+    "fr": {
+     "question": "Arrêter l'échange après le retour de service pour signaler un mauvais serveur est une faute.",
+     "explanationShort": "Il faut arrêter l'échange avant le retour de service.\nAvant 2027, un joueur pouvait arrêter l'échange à tout moment pour le signaler.\nRèglement officiel USA Pickleball 2027, règle 5.C.1.d."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Rally Situations",
+    "Intermediate",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "During a rally, you may pick up your partner's dropped paddle and hand it back.",
+     "explanationShort": "Just don't hit the ball while you are holding both paddles.\nBefore 2027, carrying two paddles during a rally was a fault.\n2027 USA Pickleball Official Rulebook, Rule 12.A."
+    },
+    "fr": {
+     "question": "Pendant l'échange, vous pouvez ramasser la raquette tombée de votre partenaire et la lui rendre.",
+     "explanationShort": "Il ne faut simplement pas frapper la balle avec les deux raquettes en main.\nAvant 2027, porter deux raquettes pendant un échange était une faute.\nRèglement officiel USA Pickleball 2027, règle 12.A."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Rally Situations",
+    "Intermediate",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "A player may swap paddles in the middle of a rally.",
+     "explanationShort": "Changing paddles during a rally is a fault.\nNew in 2027: the rule now says so explicitly.\n2027 USA Pickleball Official Rulebook, Rule 12.A.1."
+    },
+    "fr": {
+     "question": "Un joueur peut changer de raquette au milieu d'un échange.",
+     "explanationShort": "Changer de raquette pendant l'échange est une faute.\nNouveau en 2027 : la règle le dit désormais clairement.\nRèglement officiel USA Pickleball 2027, règle 12.A.1."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Serving Rules",
+    "Hard",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In a tournament without a referee, a team may change its starting server between games without telling anyone.",
+     "explanationShort": "The team must tell the opponent before the score call that starts the next game.\nBefore 2027, telling them was only recommended. Now, without notice, the change is not allowed.\n2027 USA Pickleball Official Rulebook, Rule 24.A."
+    },
+    "fr": {
+     "question": "En tournoi sans arbitre, une équipe peut changer de premier serveur entre deux parties sans prévenir personne.",
+     "explanationShort": "L'équipe doit prévenir l'adversaire avant l'annonce du score qui lance la partie suivante.\nAvant 2027, c'était seulement conseillé. Maintenant, sans prévenir, le changement n'est pas permis.\nRèglement officiel USA Pickleball 2027, règle 24.A."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Non-Volley Zone",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "If your hat falls off while you volley and lands in the kitchen, it is a fault.",
+     "explanationShort": "Anything that touched you during the volley must stay out of the non-volley zone.\nNew in 2027: it counts even if the hat no longer touches you when it lands.\n2027 USA Pickleball Official Rulebook, Rule 11.A.1."
+    },
+    "fr": {
+     "question": "Si votre casquette tombe pendant votre volée et atterrit dans la zone de non-volée, c'est une faute.",
+     "explanationShort": "Rien de ce qui vous touchait pendant la volée ne doit toucher la zone de non-volée.\nPrécisé en 2027 : cela compte même si la casquette ne vous touche plus quand elle atterrit.\nRèglement officiel USA Pickleball 2027, règle 11.A.1."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Serving Rules",
+    "Intermediate",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "If your own partner blocks your view of the serve, you may ask for a re-serve.",
+     "explanationShort": "There is a re-serve only if the server or the server's partner hides the ball release.\nBefore 2027, the rule did not say who was blocking the view.\n2027 USA Pickleball Official Rulebook, Rule 7.B.3.a."
+    },
+    "fr": {
+     "question": "Si votre propre partenaire vous cache le service, vous pouvez demander à le refaire.",
+     "explanationShort": "Le service n'est refait que si le serveur ou son partenaire cache le lâcher de balle.\nAvant 2027, la règle ne précisait pas qui cachait la vue.\nRèglement officiel USA Pickleball 2027, règle 7.B.3.a."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Faults & Dead Ball",
+    "Intermediate",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "A player may call a hinder after the rally is over to have it replayed.",
+     "explanationShort": "A hinder must be called before the ball is dead.\nNew in 2027: the rule now states this limit.\n2027 USA Pickleball Official Rulebook, Rule 9.C."
+    },
+    "fr": {
+     "question": "Un joueur peut annoncer une gêne une fois l'échange terminé pour le faire rejouer.",
+     "explanationShort": "Une gêne doit être annoncée avant que la balle soit morte.\nPrécisé en 2027 : la règle indique maintenant cette limite.\nRèglement officiel USA Pickleball 2027, règle 9.C."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "The Net",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "When a player legally crosses the plane of the net, getting in their way is a fault.",
+     "explanationShort": "Neither side may impede the other's ability to play the ball.\nNew in 2027: the fault goes against whoever gets in the way.\n2027 USA Pickleball Official Rulebook, Rule 13.H.2.a."
+    },
+    "fr": {
+     "question": "Quand un joueur franchit légalement le plan du filet, l'empêcher de jouer la balle est une faute.",
+     "explanationShort": "Aucun camp ne peut gêner l'autre quand il joue la balle.\nNouveau en 2027 : la faute revient à celui qui gêne.\nRèglement officiel USA Pickleball 2027, règle 13.H.2.a."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Faults & Dead Ball",
+    "Intermediate",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "If partners disagree about whether one of them hit the ball after a double bounce, their opponents get the benefit.",
+     "explanationShort": "Disagreement between partners on a fault always favors the opponents.\nBefore 2027, the rule did not say this for every type of fault.\n2027 USA Pickleball Official Rulebook, Rule 9.B.4."
+    },
+    "fr": {
+     "question": "Si deux partenaires ne sont pas d'accord sur leur propre double rebond, l'avantage va aux adversaires.",
+     "explanationShort": "Un désaccord entre partenaires sur une faute profite toujours aux adversaires.\nAvant 2027, la règle ne le disait pas pour tous les types de fautes.\nRèglement officiel USA Pickleball 2027, règle 9.B.4."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Non-Volley Zone",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In an officiated match, a player may call a kitchen fault on their opponent.",
+     "explanationShort": "In an officiated match, the referee calls the faults.\nNew in 2027: the rule now says so. Without a referee, players may still call it.\n2027 USA Pickleball Official Rulebook, Rule 17.D.8."
+    },
+    "fr": {
+     "question": "En match arbitré, un joueur peut annoncer une faute de zone de non-volée contre son adversaire.",
+     "explanationShort": "En match arbitré, ce sont les officiels qui signalent les fautes de l'adversaire.\nPrécisé en 2027 : la règle le dit maintenant. Sans arbitre, les joueurs peuvent toujours le faire.\nRèglement officiel USA Pickleball 2027, règle 17.D.8."
+    }
+   }
+  },
+  {
+   "correctAnswer": true,
+   "tags": [
+    "2027 Changes",
+    "Rally Situations",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In a tournament, if blood is found on the court during a rally, play must stop immediately.",
+     "explanationShort": "Play resumes only once the court is clean.\nBefore 2027, play stopped at the end of the rally. That still applies if a player bleeds without leaving blood anywhere.\n2027 USA Pickleball Official Rulebook, Rule 21.D.2."
+    },
+    "fr": {
+     "question": "En tournoi, si du sang est trouvé sur le terrain pendant un échange, le jeu s'arrête immédiatement.",
+     "explanationShort": "Le jeu ne reprend qu'une fois le terrain nettoyé.\nAvant 2027, on attendait la fin de l'échange. C'est encore le cas si un joueur saigne sans laisser de trace ailleurs.\nRèglement officiel USA Pickleball 2027, règle 21.D.2."
+    }
+   }
+  },
+  {
+   "correctAnswer": false,
+   "tags": [
+    "2027 Changes",
+    "Line Calls",
+    "Hard",
+    "Singles",
+    "Doubles"
+   ],
+   "i18n": {
+    "en": {
+     "question": "In an officiated match, if the opponents wrongly call your ball out, the referee corrects it without being asked.",
+     "explanationShort": "You must appeal to the referee.\nNew in 2027: you must appeal before the next score call starts. Before, the limit was when the next serve was hit.\n2027 USA Pickleball Official Rulebook, Rules 19.D.1, 19.F."
+    },
+    "fr": {
+     "question": "En match arbitré, si l'équipe adverse annonce à tort votre balle out, l'arbitre corrige de lui-même.",
+     "explanationShort": "Il faut faire appel à l'arbitre.\nNouveau en 2027 : l'appel doit être fait avant l'annonce du score suivant. Avant, la limite était la frappe du service suivant.\nRèglement officiel USA Pickleball 2027, règles 19.D.1, 19.F."
+    }
+   }
+  }
+ ]
+}

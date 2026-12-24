@@ -6697,7 +6697,7 @@ UI.prototype.startRun = function (mistakesOnly) {
       return;
     }
 
-    /// One-shot: first-time pool completion (200/200) celebration.
+    /// One-shot: first-time pool completion (all questions seen) celebration.
     // Source of truth: storage coverage + persisted "celebrated" flag (not transient engine signal).
     try {
       const runModeNow = String(this._runtime?.runMode || '').trim();

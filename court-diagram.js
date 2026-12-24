@@ -5,6 +5,8 @@
 
   // Tag on the question -> drawing. The first matching entry wins.
   const TOPIC_BY_TAG = [
+    // First: 2027 questions also carry their subject as a second tag.
+    ['2027 Changes', 'changes2027'],
     ['Non-Volley Zone', 'kitchen'],
     ['Serving Rules', 'serving'],
     ['Line Calls', 'lines'],
@@ -28,7 +30,8 @@
       paddle: 'Drawing of a pickleball paddle: hitting surface, edge and handle',
       court: 'Court diagram: 20 feet wide, 44 feet long, kitchen 7 feet',
       rally: 'Court diagram: a rally across the net',
-      changes: 'Court diagram: 2026 rule changes'
+      changes: 'Court diagram: 2026 rule changes',
+      changes2027: 'Court diagram: 2027 rule changes'
     },
     fr: {
       kitchen: 'Schéma du terrain : la zone de non-volée (cuisine) est en surbrillance',
@@ -41,7 +44,8 @@
       paddle: 'Dessin d\'une raquette de pickleball : surface de frappe, bord et manche',
       court: 'Schéma du terrain : 6,10 m de large, 13,40 m de long, cuisine 2,13 m',
       rally: 'Schéma du terrain : un échange par-dessus le filet',
-      changes: 'Schéma du terrain : changements de règles 2026'
+      changes: 'Schéma du terrain : changements de règles 2026',
+      changes2027: 'Schéma du terrain : changements de règles 2027'
     }
   };
 
@@ -67,6 +71,12 @@
 
   const ball = (x, y) =>
     `<circle cx="${x}" cy="${y}" r="7" fill="#d9f03c" stroke="#fff" stroke-width="1.5"/>`;
+
+  const drawYear = (year) =>
+    base({
+      under: `<rect x="10" y="80" width="100" height="70" fill="${HI}" opacity="0.35"/>`,
+      over: `<text x="60" y="124" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">${year}</text>`
+    });
 
   const DRAW = {
     kitchen: () =>
@@ -124,11 +134,8 @@
           `<path d="M38 205 L84 40 L44 190" stroke="${HI}" stroke-width="3" stroke-dasharray="6 4" fill="none"/>` +
           ball(44, 190)
       }),
-    changes: () =>
-      base({
-        under: `<rect x="10" y="80" width="100" height="70" fill="${HI}" opacity="0.35"/>`,
-        over: `<text x="60" y="124" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">2026</text>`
-      })
+    changes: () => drawYear('2026'),
+    changes2027: () => drawYear('2027')
   };
 
   // Doubles: three numbers. Singles: two numbers (no server number).
@@ -184,6 +191,8 @@
   // names the theme and shows where on the court it happens, with no arrow,
   // number or "in/out" mark, so it never hints at the answer.
   const ART_TOPIC_BY_TAG = [
+    // First: 2027 questions also carry their subject as a second tag.
+    ['2027 Changes', 'changes2027'],
     ['Non-Volley Zone', 'kitchen'],
     ['Serving Rules', 'serving'],
     ['Line Calls', 'lines'],
@@ -208,6 +217,7 @@
       court: 'Court and equipment',
       conduct: 'Player conduct',
       changes: '2026 changes',
+      changes2027: '2027 changes',
       ball: 'The ball',
       paddle: 'The paddle',
       rules: 'Rules'
@@ -223,6 +233,7 @@
       court: 'Terrain et matériel',
       conduct: 'Comportement',
       changes: 'Changements 2026',
+      changes2027: 'Changements 2027',
       ball: 'La balle',
       paddle: 'La raquette',
       rules: 'Règles'
@@ -250,6 +261,11 @@
     );
   }
 
+  const flatYear = (year) =>
+    flatCourt({
+      over: `<text x="115" y="72" fill="#fff" stroke="${COURT}" stroke-width="4" paint-order="stroke" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="30" text-anchor="middle">${year}</text>`
+    });
+
   const ART = {
     kitchen: () => flatCourt({ kitchen: true }),
     serving: () => flatCourt({ over: ball(14, 86) }),
@@ -260,10 +276,8 @@
     court: () => flatCourt(),
     conduct: () => flatCourt(),
     rules: () => flatCourt(),
-    changes: () =>
-      flatCourt({
-        over: `<text x="115" y="72" fill="#fff" stroke="${COURT}" stroke-width="4" paint-order="stroke" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="30" text-anchor="middle">2026</text>`
-      }),
+    changes: () => flatYear('2026'),
+    changes2027: () => flatYear('2027'),
     scoring: () =>
       `<rect x="0" y="0" width="230" height="120" rx="10" fill="#15803d"/>` +
       `<rect x="45" y="22" width="140" height="76" rx="10" fill="#0f172a"/>` +

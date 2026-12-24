@@ -1,0 +1,57 @@
+# Différences 2026 et 2027, question par question
+
+Mise à jour du 22 décembre 2026. Corrections faites en local, non publiées. Sources : [comparaison](regles-2027-comparaison.md).
+
+Aucune réponse Vrai ou Faux ne change et les numéros sont gardés. Une version du jeu déjà ouverte et le classement restent donc d’accord.
+
+## Les 16 questions corrigées
+
+« Texte clarifié » : la règle n’a pas changé en 2027, mais l’ancienne formulation était imprécise.
+
+| Nº | Nature | Avant (2026) | Maintenant (2027) | Réponse |
+| --- | --- | --- | --- | --- |
+| 2 | Règle modifiée | Les joueurs peuvent demander de l'aide aux spectateurs pour une annonce. | Pendant un échange, un coach peut donner un conseil à un joueur depuis le bord du terrain. | Faux |
+| 16 | Texte clarifié | Un usage dangereux de la raquette ou de la balle peut entraîner la perte du match, même si personne n'est touché. C'est une sanction de conduite, pas une faute d'échange. Mettre en danger une personne ou les biens de l'installation peut entraîner la perte du match. | Même question. C'est une sanction de conduite, pas une faute d'échange. Abîmer l'installation suffit pour perdre le match. Si personne n'est touché et que rien n'est abîmé, un geste dangereux est une faute technique. | Vrai |
+| 32 | Règle précisée | Si le receveur ne voit pas le lâcher de balle, il peut demander à rejouer l'échange. | Si le serveur cache le lâcher de balle, le receveur peut demander à refaire le service. | Vrai |
+| 37 | Règle modifiée | Dès que l'échange précédent est fini et que chacun est en place, le serveur peut servir. Le serveur doit attendre que le score complet soit annoncé avant de servir. Servir avant l'annonce du score est une faute. | Même question. Le serveur doit attendre que le score complet soit annoncé avant de servir. Servir pendant l'annonce du score est une faute. | Faux |
+| 39 | Règle modifiée | Le serveur a 10 secondes après l'annonce du score pour servir. Dépasser les 10 secondes est une faute. Le chrono démarre une fois l'annonce du score terminée. | Même question. Le chrono démarre une fois l'annonce du score terminée. Avant 2027, dépasser ce délai était une faute. Maintenant, en match arbitré, c'est un avertissement verbal la première fois, puis un avertissement technique. | Vrai |
+| 87 | Texte clarifié | La surface de frappe d'une raquette peut avoir de petites encoches pour améliorer la prise sur la balle. | La surface de frappe d'une raquette peut avoir des creux qui entament son revêtement. | Faux |
+| 110 | Règle modifiée | Un joueur peut changer d'avis sur une annonce de ligne après que le service suivant a été effectué. | Un joueur peut demander l'avis de l'adversaire sur une annonce de ligne après que le service suivant a été effectué. | Faux |
+| 112 | Règle supprimée, question remplacée | Un joueur peut accepter l'annonce de ligne d'un spectateur si le spectateur l'a proposée de lui-même. | Un joueur peut remplacer l'annonce « bonne » de son partenaire par « out ». | Faux |
+| 117 | Texte clarifié | Si un joueur demande l'avis de l'adversaire et que l'adversaire refuse de se prononcer, la balle est out. | Si personne n'annonce la balle et que l'adversaire consulté n'a pas d'avis clair, la balle est out. | Faux |
+| 123 | Règle modifiée | Les joueurs doivent annoncer leurs propres fautes ou celles de leur partenaire. Les fautes doivent être annoncées quand elles sont commises ou détectées. Attendre la fin de l'échange est trop tard. | Même question. La faute doit être annoncée dès qu'elle est commise ou détectée, et avant le début de l'annonce du score suivant. Avant 2027, c'était seulement attendu des joueurs. Maintenant, c'est obligatoire. | Vrai |
+| 126 | Règle modifiée | Une annonce de faute doit être faite avant que le service suivant ne soit effectué. | Une faute doit être annoncée avant le début de l'annonce du score suivant. | Vrai |
+| 130 | Texte clarifié | Un dysfonctionnement du filet pendant un échange fait rejouer l'échange. Un dysfonctionnement du système de filet pendant un échange oblige à rejouer l'échange. Ce n'est pas classé comme une gêne : la définition 2026 de la gêne ne couvre que les éléments extérieurs passagers, comme une balle parasite ou un insecte. | Même question. Un dysfonctionnement du système de filet pendant un échange oblige à rejouer l'échange. Ce n'est pas classé comme une gêne : la définition officielle de la gêne ne couvre que les éléments extérieurs passagers, comme une balle parasite ou un insecte. | Vrai |
+| 137 | Règle modifiée | Un joueur peut arrêter un échange pour signaler une erreur de position sans commettre de faute. | Avant le retour de service, un joueur peut arrêter l'échange pour signaler à juste titre une erreur de position. | Vrai |
+| 151 | Règle modifiée | Un joueur ne doit pas utiliser ni porter plus d'une raquette pendant un échange. | Un joueur ne doit pas frapper la balle en tenant plus d'une raquette. | Vrai |
+| 187 | Règle modifiée | Changer une raquette non conforme repérée avant le match n'entraîne aucune pénalité. Avant un match, le joueur change simplement de raquette. Pendant le jeu, la découverte entraîne la perte du match. | Même question. Avant un match, le joueur change simplement de raquette. Pendant le jeu, la découverte entraîne la perte du match. Nouveau en 2027 : en tournoi officiel, le directeur du tournoi garde la raquette non conforme. | Vrai |
+| 196 | Règle précisée | En double, sauf pour le service et le retour, les joueurs peuvent se tenir n'importe où sur le terrain. | En double, sauf pour le service et le retour, les joueurs peuvent se tenir n'importe où de leur côté du filet. | Vrai |
+
+## Les 14 questions de matériel
+
+Vérifiées le 22 décembre 2026 dans le manuel d’équipement, révision 3.0 de janvier 2025, seule édition en ligne à cette date. Aucune réponse ne change. Les normes de balle et le poids des raquettes ont quitté le règlement : les nº 71, 74, 75, 77, 81, 84 et 98 citent maintenant ce manuel. Les nº 70 et 101 citent la règle 3.C de 2027. Les nº 88 à 92 étaient justes. À revérifier si une nouvelle édition du manuel paraît.
+
+## Nouvelles questions sur les différences
+
+Ajoutées au jeu en local le 22 décembre 2026, sous les numéros 201 à 218 dans le même ordre, thème « Changements 2027 ». La question 2, devenue une question sur le coaching 2027, rejoint ce thème. Textes : [questions-differences-2027.json](questions-differences-2027.json).
+
+| Nº | Question | Réponse | Explication | Règle 2027 |
+| --- | --- | --- | --- | --- |
+| 1 | En tournoi, un joueur doit attendre un temps mort pour recevoir un conseil de son coach. | Faux | Un coach peut aussi parler entre les échanges, jusqu'au début de l'annonce du score suivant. Avant 2027, le coaching était limité aux temps morts et à la pause entre les parties. | 20.G |
+| 2 | Depuis la zone de non-volée, vous pouvez souffler sur la balle pour la faire sortir. | Faux | Souffler vers la balle depuis cette zone est une faute, même si la balle ne bouge pas. Nouveau en 2027 : agiter une raquette ou une casquette vers la balle depuis cette zone est aussi une faute. | 10.C.6 |
+| 3 | En match arbitré, un serveur qui dépasse 10 secondes perd l'échange dès la première fois. | Faux | La première fois, il reçoit un avertissement verbal et le score est annoncé de nouveau. Avant 2027, c'était une faute. Les fois suivantes, c'est maintenant un avertissement technique. | 22.B.10 |
+| 4 | En match arbitré, faire tomber la balle avant de servir relance toujours les 10 secondes. | Faux | Le compte continue si le serveur peut ramasser la balle. Nouveau en 2027 : il ne repart que si un obstacle ou un élément extérieur empêche de récupérer la balle. | 22.B.10 |
+| 5 | Si le serveur oublie d'annoncer le score et que l'échange va au bout, le résultat compte. | Vrai | Une fois l'échange terminé, il compte. Nouveau en 2027 : le règlement ne prévoyait rien pour un service sans annonce du score. | 6.G.3 |
+| 6 | Arrêter l'échange après le retour de service parce que le score n'a pas été annoncé est une faute. | Vrai | Il faut arrêter avant le retour de service. L'échange est alors rejoué. Nouveau en 2027 : après le retour, c'est le joueur qui arrête l'échange qui commet la faute. | 6.G.2 |
+| 7 | Arrêter l'échange après le retour de service pour signaler un mauvais serveur est une faute. | Vrai | Il faut arrêter l'échange avant le retour de service. Avant 2027, un joueur pouvait arrêter l'échange à tout moment pour le signaler. | 5.C.1.d |
+| 8 | Pendant l'échange, vous pouvez ramasser la raquette tombée de votre partenaire et la lui rendre. | Vrai | Il ne faut simplement pas frapper la balle avec les deux raquettes en main. Avant 2027, porter deux raquettes pendant un échange était une faute. | 12.A |
+| 9 | Un joueur peut changer de raquette au milieu d'un échange. | Faux | Changer de raquette pendant l'échange est une faute. Nouveau en 2027 : la règle le dit désormais clairement. | 12.A.1 |
+| 10 | En tournoi sans arbitre, une équipe peut changer de premier serveur entre deux parties sans prévenir personne. | Faux | L'équipe doit prévenir l'adversaire avant l'annonce du score qui lance la partie suivante. Avant 2027, c'était seulement conseillé. Maintenant, sans prévenir, le changement n'est pas permis. | 24.A |
+| 11 | Si votre casquette tombe pendant votre volée et atterrit dans la zone de non-volée, c'est une faute. | Vrai | Rien de ce qui vous touchait pendant la volée ne doit toucher la zone de non-volée. Précisé en 2027 : cela compte même si la casquette ne vous touche plus quand elle atterrit. | 11.A.1 |
+| 12 | Si votre propre partenaire vous cache le service, vous pouvez demander à le refaire. | Faux | Le service n'est refait que si le serveur ou son partenaire cache le lâcher de balle. Avant 2027, la règle ne précisait pas qui cachait la vue. | 7.B.3.a |
+| 13 | Un joueur peut annoncer une gêne une fois l'échange terminé pour le faire rejouer. | Faux | Une gêne doit être annoncée avant que la balle soit morte. Précisé en 2027 : la règle indique maintenant cette limite. | 9.C |
+| 14 | Quand un joueur franchit légalement le plan du filet, l'empêcher de jouer la balle est une faute. | Vrai | Aucun camp ne peut gêner l'autre quand il joue la balle. Nouveau en 2027 : la faute revient à celui qui gêne. | 13.H.2.a |
+| 15 | Si deux partenaires ne sont pas d'accord sur leur propre double rebond, l'avantage va aux adversaires. | Vrai | Un désaccord entre partenaires sur une faute profite toujours aux adversaires. Avant 2027, la règle ne le disait pas pour tous les types de fautes. | 9.B.4 |
+| 16 | En match arbitré, un joueur peut annoncer une faute de zone de non-volée contre son adversaire. | Faux | En match arbitré, ce sont les officiels qui signalent les fautes de l'adversaire. Précisé en 2027 : la règle le dit maintenant. Sans arbitre, les joueurs peuvent toujours le faire. | 17.D.8 |
+| 17 | En tournoi, si du sang est trouvé sur le terrain pendant un échange, le jeu s'arrête immédiatement. | Vrai | Le jeu ne reprend qu'une fois le terrain nettoyé. Avant 2027, on attendait la fin de l'échange. C'est encore le cas si un joueur saigne sans laisser de trace ailleurs. | 21.D.2 |
+| 18 | En match arbitré, si l'équipe adverse annonce à tort votre balle out, l'arbitre corrige de lui-même. | Faux | Il faut faire appel à l'arbitre. Nouveau en 2027 : l'appel doit être fait avant l'annonce du score suivant. Avant, la limite était la frappe du service suivant. | 19.D.1, 19.F |

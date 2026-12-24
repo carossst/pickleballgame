@@ -3394,6 +3394,26 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
   margin: 0 0 var(--gap-2);
 }
 
+.wt-path-news {
+  margin-top: var(--gap-3);
+  padding: var(--gap-2);
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-md);
+}
+
+.wt-path-news__title {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: rgb(var(--text-strong));
+}
+
+.wt-path-news.is-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-1);
+}
+
 .wt-path-levels {
   display: flex;
   flex-direction: column;

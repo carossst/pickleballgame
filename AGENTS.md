@@ -16,7 +16,7 @@ Ce dossier est la racine du quiz bilingue de Carole. Répondre en français. Cet
 - Quatre réponses justes consécutives arment le doublement dès la cinquième en RUN. Maintenir l’accord avec le classement. Préserver les jetons Rapid Fire et les paramètres de chute 10 / 20 / 0,4 / 0,86, sans ralentissement.
 - Conserver les défis sans compte, les cinq mêmes questions dans le même ordre, le premier score par ami et par défi, les dix badges et le suivi. Aucune demande de permission automatique. Guide Safari facultatif, installation facultative sur Android, test indépendant du score. Toujours permettre de jouer sans alertes.
 - Textes français et anglais cohérents, sans émojis, y compris les partages. Utiliser les icônes vectorielles et des libellés accessibles. Vérifier la lisibilité sur petit écran.
-- Les 200 questions restent fondées sur les références exactes du règlement officiel. Extension reportée à la révision 2027. SEO anglais sur le .com, français sur Bonjour Pickleball. Garder `fr.html` jouable en `noindex,follow`.
+- Les 218 questions restent fondées sur les références exactes du règlement officiel 2027. Garder les thèmes « Changements 2026 » et « Changements 2027 » séparés, avec un seul badge commun, pour ne perdre ni leçon ni badge. SEO anglais sur le .com, français sur Bonjour Pickleball. Garder `fr.html` jouable en `noindex,follow`.
 
 ## Budget Cloudflare permanent de Carole
 
@@ -31,46 +31,6 @@ Ce dossier est la racine du quiz bilingue de Carole. Répondre en français. Cet
 - Vérifier [les sources communes](shared-files.json) avant toute modification. Ne pas écrire dans Word Traps sans mandat. Si la banque de questions change, vérifier le client et les deux Workers. Ne jamais copier de secrets, abonnements Web Push ou données de joueurs dans la documentation ou les tests.
 - Pour le code, lancer `npm test`, `npm run format:check`, `npm run test:syntax` et les contrôles navigateur pertinents. Avant publication du jeu, exécuter la suite Playwright complète et vérifier la CI du bon commit. Pour une intervention documentaire, contrôler liens, chemins, cohérence des versions et diff. Indiquer les vérifications impossibles.
 - Ne fusionner une PR que sur demande de Carole avec CI verte. Pas de déploiement sans autorisation pour l’intervention concernée. Pousser sur `main` lance GitHub Pages. Les Workers Cloudflare sont distincts. Contrôler le site et les parcours concernés après publication. Ne pas mentionner le modèle dans les commits ou les PR.
-
-## Boucle d'amélioration
-
-Après toute modification visible (page, texte, outil, écran d'administration), lance cette boucle sans attendre que je la demande. Pas de boucle pour une question, un audit, un résumé ou un changement sans effet visible.
-
-### Un tour
-1. Demande-toi : « Autour de cette modification, qu'est-ce qui peut encore régresser ou rester incohérent ? Quelle amélioration petite, sûre et vérifiable peut-on faire maintenant ? » Réutilise l'existant avant de créer.
-2. Relis avec 5 personas, chacun avec une tâche concrète, qui répond « réussi » ou « bloqué à tel endroit parce que… ». Toujours : un mobile pressé (30 secondes, une main) et un utilisateur au clavier ou au lecteur d'écran. Plus 3 personas adaptés à la page.
-   Chaque persona dit aussi : ce qu'il comprend en 5 secondes, l'action suivante, les mots qu'il ne comprend pas, ce qui le fait douter, ce qu'il a compris de travers.
-3. Relis aussi comme administrateur (quelles tâches et quel suivi ce changement m'ajoute), puis pour les IA et les moteurs génératifs (réponse claire, faits datés et sourcés, vérifiés par des preuves) et pour l'architecture.
-4. Seulement s'ils sont concernés : SEO, performance, vie privée, sécurité, compatibilité, exactitude, juridique, livraison.
-5. Regard libre : qu'est-ce que personne n'a pensé à vérifier ?
-6. Applique les améliorations nettes, teste toutes les variantes (mobile, clair et sombre, états), puis recommence.
-
-### Quand s'arrêter
-Quand un tour ne trouve plus rien de net, ou après 10 tours.
-
-### Demande-moi d'abord si l'amélioration
-- touche plus de 3 fichiers ou environ 50 lignes ;
-- retire, masque ou déplace une fonction, ou change un élément commun à tout le projet ;
-- revient sur une décision déjà prise ;
-- s'écarte de l'architecture ;
-- crée ou réécrit du contenu, ou agit à distance (mise en ligne, envoi, commit).
-
-Pose ces questions une par une, avec des choix à cliquer, la recommandation en premier. N'écarte jamais une idée à ma place.
-
-### Les grandes idées (obligatoire avant de finir)
-
-Les améliorations nettes, tu les fais seul. Ici, sors du changement et cherche plus gros : nouvelle fonction, autre écran, outil d’administration, idée venue d’ailleurs. N’attends pas que je demande « d’autres améliorations ? ».
-
-Parcours ces quatre pistes :
-1. **Et après ?** Le jour où ça casse, s’arrête ou vieillit : qui le voit, et comment suis-je prévenue ?
-2. **Hors de l’écran :** l’imprimé, le téléphone sur le terrain, le bouche à oreille, un lieu physique.
-3. **Donner envie aux autres :** preuve par l’exemple, partage, ce qui fait venir de nouvelles personnes.
-4. **Un clic de moins :** raccourcir le chemin jusqu’au but du visiteur, en pesant ce que le projet y perd.
-
-Propose-moi 1 à 4 idées, une question à la fois, avec des choix à cliquer et la recommandation en premier. Pour chacune : l’état actuel, ce qu’il faudrait faire, le bénéfice et pour qui, les risques et les fichiers concernés. Attends ma réponse avant la suivante. Une idée acceptée est faite en entier, puis la boucle recommence. Note les refus pour ne pas les reproposer. S’il n’y a aucune idée valable, dis-le en une ligne.
-
-### Compte rendu
-Une ligne par tour. Précise que la relecture est simulée et ne remplace pas un test avec de vraies personnes.
 
 ## Synchroniser le jeu et sa documentation (KM)
 

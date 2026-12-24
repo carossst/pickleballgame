@@ -16,7 +16,7 @@
         title: 'Pickleball Rules Challenge',
         hook: 'Test real game situations. Learn the rule. Play with confidence.',
         bullets: [
-          '200 true-or-false rules questions',
+          '218 true-or-false rules questions',
           'Serving, scoring, faults, kitchen and line calls',
           'Full access: $6.99 one time · no subscription'
         ],
@@ -38,7 +38,7 @@
         title: 'Défi des règles du pickle',
         hook: 'Testez de vraies situations de jeu. Apprenez la règle. Jouez en confiance.',
         bullets: [
-          '200 questions vrai ou faux sur les règles',
+          '218 questions vrai ou faux sur les règles',
           'Service, score, fautes, zone de non-volée et lignes',
           'Accès complet : 6,99 $ US · sans abonnement'
         ],

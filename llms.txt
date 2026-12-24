@@ -1,10 +1,10 @@
 # Pickleball Rules Quiz
 
-> A true/false quiz app covering the official 2026 USA Pickleball rulebook: 200 questions across kitchen (non-volley zone), serving, scoring, line calls, faults, equipment and the 2026 rule changes. Built for club players, league players and anyone who argues about the kitchen line. Available in English and French.
+> A true/false quiz app covering the official 2027 USA Pickleball rulebook: 218 questions across kitchen (non-volley zone), serving, scoring, line calls, faults, equipment and the 2026 and 2027 rule changes. Built for club players, league players and anyone who argues about the kitchen line. Available in English and French.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-22
 
-Pickleball Rules Quiz is an independent product by Bonjour Pickleball. Every question is sourced from the official 2026 USA Pickleball rulebook, with the relevant rule reference shown in the explanation. The quiz format is rapid-fire true/false with instant verdicts and explanations.
+Pickleball Rules Quiz is an independent product by Bonjour Pickleball. Every question is sourced from the official 2027 USA Pickleball rulebook, with the relevant rule reference shown in the explanation. The quiz format is rapid-fire true/false with instant verdicts and explanations.
 
 ## Quiz
 
@@ -18,7 +18,8 @@ Pickleball Rules Quiz is an independent product by Bonjour Pickleball. Every que
 - [Scoring rules quiz](https://www.pickleballrulesquiz.com/quiz/scoring-rules/): score calling, server number, side out
 - [Line call rules quiz](https://www.pickleballrulesquiz.com/quiz/line-call-rules/): who calls, what counts as in
 - [Faults & dead ball quiz](https://www.pickleballrulesquiz.com/quiz/faults/): what stops a rally and why
-- [2026 rule changes quiz](https://www.pickleballrulesquiz.com/quiz/2026-rule-changes/): what changed this year
+- [2027 rule changes quiz](https://www.pickleballrulesquiz.com/quiz/2027-rule-changes/): what changed in the rulebook in force from January 1, 2027
+- [2026 rule changes quiz](https://www.pickleballrulesquiz.com/quiz/2026-rule-changes/): what changed in 2026 and still applies
 - [Court & equipment quiz](https://www.pickleballrulesquiz.com/quiz/court-and-equipment/): paddle specs, net height, dimensions
 - [Rally situations quiz](https://www.pickleballrulesquiz.com/quiz/rally-rules/): around the post, double hits, balls off the body
 

@@ -101,7 +101,15 @@
 
   // Can this lesson be played right now? A level that needs full access
   // still lets everyone play its first lesson.
+  // Lessons of the "New for" card skip the exams: the first one is free.
+  function newsLessons(ui) {
+    const cfg = getCfg(ui);
+    return Logic.getThemeLessons(getItems(ui), String(cfg.newsTheme || ''), cfg);
+  }
+
   function lessonAccess(ui, lesson, lessonIndex, progress, helpers) {
+    const news = newsLessons(ui).findIndex((l) => l.id === lesson.id);
+    if (news === 0 || (news > 0 && isPremium(ui, helpers))) return 'ok';
     const access = levelAccess(ui, lesson.level, progress, helpers);
     if (access !== 'full-access') return access;
     return Logic.isLessonFree(lesson.level, lessonIndex, getCfg(ui)) ? 'ok' : 'full-access';
@@ -174,9 +182,20 @@
     scrollTop();
   }
 
-  function startLesson(ui, lessonId, helpers) {
+  // The lesson after this one: in the same level, or in the "New for" card
+  // when the lesson was started from there.
+  function followingLesson(ui, p) {
+    const found = p ? findLesson(ui, p.lessonId) : null;
+    if (!found) return null;
+    const lessons = p.news ? newsLessons(ui) : found.lessons;
+    const index = lessons.findIndex((l) => l.id === p.lessonId) + 1;
+    return lessons[index] ? { lesson: lessons[index], index } : null;
+  }
+
+  function startLesson(ui, lessonId, helpers, fromNews) {
     const found = findLesson(ui, lessonId);
     if (!found) return goHome(ui);
+    const news = !!(fromNews || (ui._path && ui._path.news && ui._path.lessonId === found.lesson.id));
     const progress = getProgress(ui);
     if (lessonAccess(ui, found.lesson, found.index, progress, helpers) !== 'ok') {
       return goHome(ui);
@@ -188,6 +207,7 @@
       kind: 'lesson',
       level: found.lesson.level,
       lessonId: found.lesson.id,
+      news,
       ids: found.lesson.itemIds.slice(),
       index: answers.length,
       answers,
@@ -359,17 +379,23 @@
     }
   }
 
+  // The rule-changes badge covers every year, so it has its own name.
+  function badgeLabel(w, theme) {
+    return String(w.badgeThemes?.[theme] || w.themes?.[theme] || theme);
+  }
+
   function renderCollection(ui, h) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
     const list = badges(ui);
     const earned = list.filter(b => b.earned).length;
+    const label = (b) => esc(badgeLabel(w, b.theme));
     const rows = list.map(b => `
       <li class="wt-medal${b.earned ? ' is-earned' : ''}">
         <span class="wt-medal-icon" aria-hidden="true">${starIcon(b.earned)}</span>
-        <div><strong>${esc(w.themes[b.theme] || b.theme)}</strong>
+        <div><strong>${label(b)}</strong>
           <span>${b.earned ? esc(w.badgeEarned) : b.count + ' / 5'}</span>
-          <progress max="5" value="${b.count}" aria-label="${esc(w.themes[b.theme] || b.theme)}"></progress>
+          <progress max="5" value="${b.count}" aria-label="${label(b)}"></progress>
         </div>
       </li>`).join('');
     return `<div class="wt-container" data-wt-state="path"><div class="wt-card wt-path">
@@ -402,7 +428,7 @@
 
     if (p.kind === 'duel' && p.index === 0) window.WT_Friends?.capture(p);
     const isCorrect = picked === (item.correctAnswer === true);
-    const theme = Logic.getPrimaryTheme(item);
+    const theme = Logic.badgeTheme(item);
     if (isCorrect && !ui.storage?.getItemStats?.(id)?.correctCount &&
         badges(ui).some(b => b.theme === theme && b.count === 4)) {
       p.newBadges = [...(p.newBadges || []), theme];
@@ -484,6 +510,7 @@
     const stars = Logic.lessonStars(correct, total, getCfg(ui));
     ui._path = {
       view: 'result',
+      news: p.news,
       kind: 'lesson',
       level: p.level,
       lessonId: p.lessonId,
@@ -707,10 +734,8 @@
 
   function nextLesson(ui, helpers) {
     const p = ui._path;
-    const found = p ? findLesson(ui, p.lessonId) : null;
-    if (!found) return goHome(ui);
-    const following = found.lessons[found.index + 1];
-    if (following) return startLesson(ui, following.id, helpers);
+    const following = followingLesson(ui, p);
+    if (following) return startLesson(ui, following.lesson.id, helpers, p.news);
     return goHome(ui);
   }
 
@@ -782,6 +807,9 @@
         return true;
       case 'path-start-lesson':
         startLesson(ui, target ? target.getAttribute('data-path-lesson') : '', helpers);
+        return true;
+      case 'path-news':
+        startLesson(ui, target ? target.getAttribute('data-path-lesson') : '', helpers, true);
         return true;
       case 'path-placement':
         startExam(ui, 'beginner', helpers);
@@ -971,6 +999,36 @@
     };
   }
 
+  // Rule changes of the year, one small card above the levels. The same
+  // lessons as in the levels, so progress and badge are shared. One line is
+  // left once they are all done.
+  function renderNews(ui, h, progress) {
+    const w = getWording(ui);
+    const esc = h.escapeHtml;
+    const lessons = newsLessons(ui);
+    if (!lessons.length) return '';
+    const { done, total, nextId } = Logic.levelLessonProgress(lessons, progress, getCfg(ui));
+    const title = `<h2 class="wt-path-news__title">${esc(String(w.newsTitle || ''))}</h2>`;
+    if (!nextId) {
+      return `<section class="wt-path-news is-done">${title}<span class="wt-path-level__badge">${esc(String(w.passedBadge || ''))}</span></section>`;
+    }
+    const index = lessons.findIndex((l) => l.id === nextId);
+    const paid = lessonAccess(ui, lessons[index], index, progress, h) !== 'ok';
+    const size = (list) => list.reduce((n, l) => n + l.itemIds.length, 0);
+    const started = done > 0 || lessons.some((l) => progress.lessons?.[l.id] || progress.drafts?.[l.id]);
+    const line = paid
+      ? fill(w.newsPaidLine, { count: size(lessons.slice(index)) })
+      : fill(w.newsLine, { count: size(lessons) });
+    const label = paid ? w.fullAccessCta : started ? w.newsContinue : w.newsStart;
+    return `
+      <section class="wt-path-news">
+        ${title}
+        <p class="wt-path-level__note">${esc(line)}${done ? ` ${esc(fill(w.progressTemplate, { done, total }))}.` : ''}</p>
+        <button type="button" class="wt-btn wt-btn--secondary" ${paid ? 'data-action="open-paywall"' : `data-action="path-news" data-path-lesson="${esc(nextId)}"`}>${esc(String(label || ''))}</button>
+      </section>
+    `;
+  }
+
   function renderHome(ui, h) {
     const w = getWording(ui);
     const esc = h.escapeHtml;
@@ -1092,6 +1150,7 @@
           <p class="wt-path__intro">${esc(String(w.intro || ''))}</p>
           ${showPlacement ? `<p class="wt-path__placement">${esc(String(w.placement || ''))}<br><button type="button" class="wt-text-action" data-action="path-placement">${esc(w.placementCta || w.examCta)}</button></p>` : ''}
           ${certHtml}
+          ${renderNews(ui, h, progress)}
           <div class="wt-path-levels">${levelsHtml}</div>
         </div>
       </div>
@@ -1296,12 +1355,11 @@
       line = p.correct + '/' + p.total;
       actions = `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-home">${esc(w.backToLevels)}</button>`;
     } else if (p.kind === 'lesson') {
-      const found = findLesson(ui, p.lessonId);
-      const following = found ? found.lessons[found.index + 1] : null;
+      const following = followingLesson(ui, p);
       const progress = getProgress(ui);
       const canNext = !!(
         following &&
-        lessonAccess(ui, following, found.index + 1, progress, h) === 'ok'
+        lessonAccess(ui, following.lesson, following.index, progress, h) === 'ok'
       );
       const stars = Number(p.stars) || Logic.lessonStars(p.correct, p.total, getCfg(ui));
       const vars = { correct: p.correct, total: p.total, needed: p.needed || Logic.lessonPassMark(p.total, getCfg(ui)) };
@@ -1378,7 +1436,7 @@
           <p class="wt-path-result__line">${esc(line)}</p>
           ${p.kind === 'duel' ? `<p class="wt-duel-note">${esc(w.duelIntro)}</p>` : ''}
           <div class="wt-path-result__actions">${actions}</div>
-          ${(p.newBadges || []).map(key => `<p class="wt-earned" role="status">${esc(w.badgeNew)} · ${esc(w.themes[key] || key)}</p>`).join('')}
+          ${(p.newBadges || []).map(key => `<p class="wt-earned" role="status">${esc(w.badgeNew)} · ${esc(badgeLabel(w, key))}</p>`).join('')}
           <button class="wt-text-action" data-action="path-badges">${esc(w.badgesView || '')}</button>
           ${breakdown(ui, h, p.answers)}
           ${p.correct < p.total ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-review">${esc(w.reviewCta || '')} · ${p.total - p.correct}</button>` : ''}

@@ -14,6 +14,7 @@
     { slug: 'scoring-rules', label: 'Scoring & Readiness Quiz' },
     { slug: 'line-call-rules', label: 'Line Call Rules Quiz' },
     { slug: 'faults', label: 'Faults & Dead Ball Quiz' },
+    { slug: '2027-rule-changes', label: '2027 Rule Changes Quiz' },
     { slug: '2026-rule-changes', label: '2026 Rule Changes Quiz' },
     { slug: 'court-and-equipment', label: 'Court & Equipment Quiz' },
     { slug: 'rally-rules', label: 'Rally Situations Quiz' }

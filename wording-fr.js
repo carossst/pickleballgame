@@ -23,8 +23,9 @@
       homeHref: './fr.html',
       gameContentAria: 'Contenu du jeu Quiz Pickleball',
       contactUs: 'Nous contacter',
-      copyrightLine: '© 2026 Bonjour Pickleball',
+      copyrightLine: '© 2027 Bonjour Pickleball',
       tagLabels: {
+        '2027 Changes': 'les changements de règles de 2027',
         '2026 Changes': 'les changements de règles de 2026',
         'The Net': 'le jeu au filet',
         'Score & Readiness': 'le score et la préparation',
@@ -142,7 +143,7 @@
     },
 
     footer: {
-      rulebookNote: 'Règlement officiel USA Pickleball',
+      rulebookNote: 'Selon le règlement officiel USA Pickleball 2027',
       copyNotice: 'Contenu original, merci de ne pas le copier.',
       contact: 'Contact',
       privacy: 'Confidentialité',
@@ -213,7 +214,7 @@
 
     landing: {
       homeTitle: 'Maîtrisez les règles en 3 niveaux',
-      homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2026.',
+      homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2027.',
       homeStartTemplate: 'Commencer le niveau {level}',
       homeContinueTemplate: 'Continuer le niveau {level}',
       homeNextLessonTemplate: 'Leçon suivante : {lesson}',
@@ -258,7 +259,7 @@
       subtitle:
         'Testez-vous sur de vraies situations de jeu, découvrez la règle et voyez où vous en êtes.\nService, fautes, score, annonces de ligne et changements de règles.',
       microFun: '2 parties gratuites · Sans inscription · Commencez en 30 secondes',
-      proofLine: '200 questions · Une explication après chaque réponse',
+      proofLine: '218 questions · Une explication après chaque réponse',
       microTrust: 'Installez-la après votre première partie.',
       seoBridgeTitleQuestionTemplate: 'Depuis le guide : {label}',
       seoBridgeTitleThemeTemplate: 'Depuis le thème : {label}',
@@ -316,7 +317,7 @@
 
       postPaywallTitle: 'Votre aperçu gratuit est terminé.',
       postPaywallBody:
-        "Débloquez des parties illimitées, les 200 questions, les explications après chaque réponse et le Mode Erreurs pour continuer à progresser.",
+        "Débloquez des parties illimitées, les 218 questions, les explications après chaque réponse et le Mode Erreurs pour continuer à progresser.",
       practiceCtaTemplate: 'Revoir vos {count} question{pluralS} ratée{pluralS}',
       postPaywallCta: "Débloquer l'accès complet",
 
@@ -532,7 +533,7 @@
         },
         4: {
           label: 'PLATINE',
-          unlock: 'Voir les 200 questions une fois.',
+          unlock: 'Voir 200 questions différentes.',
           sheetBody: 'Vous avez vu tout le jeu de questions une fois.'
         },
         5: {
@@ -819,7 +820,7 @@
 
       freeLimitReachedTitle: 'Belle partie.',
       freeLimitReachedBody:
-        "Vous avez utilisé vos {limit} parties gratuites.\n\nL'accès complet débloque des parties illimitées, les 200 questions du jeu sur les règles du pickleball, les explications après chaque réponse, le Mode Erreurs illimité et le retour quotidien du défi du jour.",
+        "Vous avez utilisé vos {limit} parties gratuites.\n\nL'accès complet débloque des parties illimitées, les 218 questions du jeu sur les règles du pickleball, les explications après chaque réponse, le Mode Erreurs illimité et le retour quotidien du défi du jour.",
       freeLimitReachedCta: 'Continuer à jouer',
       freeLimitReachedClose: 'Plus tard',
 
@@ -849,6 +850,8 @@
       weakestTagLine: 'Catégorie à retravailler : {tag}.',
 
       endTagHighlights: {
+        '2027 Changes':
+          'Les changements de règles de 2027 ont été votre catégorie la plus difficile sur cette partie.',
         '2026 Changes':
           'Les changements de règles de 2026 ont été votre catégorie la plus difficile sur cette partie.'
       },
@@ -948,7 +951,7 @@
       compactTitle: 'Ce qui se débloque',
       compactBullets: [
         '**Les 3 niveaux en entier, examens et certificat compris**',
-        '**Les 200 questions et le Mode Erreurs**',
+        '**Les 218 questions et le Mode Erreurs**',
         '**Parties illimitées**'
       ],
 
@@ -959,7 +962,7 @@
 
       bridgeTitle: 'Continuez à jouer. Prenez confiance.',
       bridgeBody:
-        'Débloquez des parties illimitées, les 200 questions, les explications après chaque réponse et le Mode Erreurs pour continuer à progresser.',
+        'Débloquez des parties illimitées, les 218 questions, les explications après chaque réponse et le Mode Erreurs pour continuer à progresser.',
       bridgeBodyLastFreeMiss:
         'Vous avez vu comment fonctionne le jeu. Débloquez le plein accès pour continuer, revoir vos erreurs et revenir pour le défi du jour.',
 
@@ -1370,11 +1373,17 @@ Merci !`
       badges: 'Mes badges',
       badgesIntro: 'Réussissez 5 questions différentes par thème pour gagner un badge. Vos réponses passées sur cet appareil comptent aussi.',
       badgeEarned: 'Badge obtenu',
+      badgeThemes: { '2026 Changes': 'Les changements de règles' },
       badgeNew: 'Nouveau badge',
       badgesView: 'Voir mes badges',
       duelStart: '5 questions à partager',
       duelScore: 'Votre score · {score}/5',
       duelHint: '5 questions du niveau Débutant, dans le même ordre. C’est gratuit.',
+      newsTitle: 'Nouveautés 2027',
+      newsLine: '{count} questions sur les règles qui changent.',
+      newsPaidLine: 'Les {count} autres questions sont dans l’accès complet.',
+      newsStart: 'Découvrir les nouveautés',
+      newsContinue: 'Continuer les nouveautés',
       placementCta: 'Passer directement l’examen Débutant',
       breakdown: 'Bilan par thème',
       reviewCta: 'Rejouer mes erreurs',
@@ -1414,7 +1423,7 @@ Merci !`
         },
         advanced: {
           name: 'Avancé',
-          line: 'Les détails de tournoi et les changements de règles de 2026.'
+          line: 'Les détails de tournoi et les changements de règles de 2026 et 2027.'
         }
       },
       themes: {
@@ -1427,6 +1436,7 @@ Merci !`
         'The Net': 'Le jeu au filet',
         'Non-Volley Zone': 'La zone de non-volée',
         'Player Conduct & Apparel': 'La conduite des joueurs',
+        '2027 Changes': 'Les changements de 2027',
         '2026 Changes': 'Les changements de 2026',
         Mixed: 'Révision variée'
       },

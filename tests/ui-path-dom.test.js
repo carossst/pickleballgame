@@ -609,3 +609,72 @@ test('the certificate is not reachable before the three levels are passed', () =
   win.WT_UI_Path.handleAction(ui, 'path-certificate', null, helpers);
   expect(ui._path.view).toBe('home');
 });
+
+test('the 2027 card opens its first lesson to all, then asks for full access', () => {
+  const win = loadPath();
+  const P = win.WT_UI_Path;
+  const btn = (id) => ({
+    getAttribute: (n) => (n === 'data-path-lesson' ? id : null)
+  });
+  const run = (premium) => {
+    const { ui, helpers } = createUi(win, { premium });
+    ui.config.learningPath.newsTheme = '2027 Changes';
+    const lessons = PathLogic.getThemeLessons(
+      content.items,
+      '2027 Changes',
+      ui.config.learningPath
+    );
+    expect(lessons.map((l) => l.id)).toEqual([
+      'intermediate:2027-changes',
+      'advanced:2027-changes-1',
+      'advanced:2027-changes-2'
+    ]);
+    P.open(ui);
+    return { ui, helpers, lessons };
+  };
+  const card = ({ ui, helpers }) =>
+    (P.render(ui, helpers).match(
+      /<section class="wt-path-news[\s\S]*?<\/section>/
+    ) || [''])[0];
+
+  const free = run(false);
+  expect(card(free)).toContain('19 questions');
+  expect(card(free)).toContain('data-path-lesson="intermediate:2027-changes"');
+  P.handleAction(
+    free.ui,
+    'path-news',
+    btn('advanced:2027-changes-1'),
+    free.helpers
+  );
+  expect(free.ui._path.view).toBe('home');
+  P.handleAction(
+    free.ui,
+    'path-news',
+    btn('intermediate:2027-changes'),
+    free.helpers
+  );
+  expect(free.ui._path.lessonId).toBe('intermediate:2027-changes');
+  free.ui.storage.recordLearningPathLesson('intermediate:2027-changes', 7, 7);
+  P.open(free.ui);
+  expect(card(free)).toContain('The other 12 questions');
+  expect(card(free)).toContain('open-paywall');
+
+  const paid = run(true);
+  P.handleAction(
+    paid.ui,
+    'path-news',
+    btn('intermediate:2027-changes'),
+    paid.helpers
+  );
+  answerAll(win, paid.ui, paid.helpers, content.items, 7);
+  expect(paid.ui._path.view).toBe('result');
+  expect(paid.ui.html).toContain('data-action="path-next-lesson"');
+  P.handleAction(paid.ui, 'path-next-lesson', null, paid.helpers);
+  expect(paid.ui._path.lessonId).toBe('advanced:2027-changes-1');
+  paid.lessons.forEach((l) =>
+    paid.ui.storage.recordLearningPathLesson(l.id, 9, 9)
+  );
+  P.open(paid.ui);
+  expect(card(paid)).toContain('is-done');
+  expect(card(paid)).not.toContain('<button');
+});

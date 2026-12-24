@@ -5,7 +5,7 @@
     "locale": "en",
     "baseUrl": "https://www.pickleballrulesquiz.com",
     "minWordCount": 450,
-    "ruleSource": "2026 USA Pickleball Official Rulebook",
+    "ruleSource": "2027 USA Pickleball Official Rulebook",
     "ctaTarget": "/",
     "statuses": [
       "draft",
@@ -17,8 +17,8 @@
       "question": "/rules/{slug}/"
     },
     "fixedPageLastmod": {
-      "/": "2026-12-14",
-      "/fr.html": "2026-10-22",
+      "/": "2026-12-22",
+      "/fr.html": "2026-12-22",
       "/press.html": "2026-05-19",
       "/privacy.html": "2026-05-19",
       "/terms.html": "2026-05-19"
@@ -35,7 +35,7 @@
       "slug": "kitchen-rules",
       "title": "Kitchen Rules Quiz: Pickleball Non-Volley Zone Questions",
       "h1": "Kitchen (Non-Volley Zone) Rules Quiz",
-      "metaDescription": "Think you know the kitchen? Test yourself on the pickleball non-volley zone rules with true/false questions from the official 2026 USA Pickleball rulebook.",
+      "metaDescription": "Think you know the kitchen? Test yourself on the pickleball non-volley zone rules with true/false questions from the official 2027 USA Pickleball rulebook.",
       "primaryKeyword": "pickleball kitchen rules quiz",
       "secondaryKeywords": [
         "non-volley zone rules",
@@ -45,15 +45,15 @@
         "Non-Volley Zone"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "The kitchen — officially the non-volley zone — is the most argued-about 7 feet in pickleball. Most players learn it as \"stay out of the kitchen,\" which is wrong, and the real rule is both simpler and stricter. Test yourself on what Rule 11.A of the 2026 USA Pickleball Official Rulebook actually allows.",
+        "lead": "The kitchen — officially the non-volley zone — is the most argued-about 7 feet in pickleball. Most players learn it as \"stay out of the kitchen,\" which is wrong, and the real rule is both simpler and stricter. Test yourself on what Rule 11.A of the 2027 USA Pickleball Official Rulebook actually allows.",
         "sections": [
           {
             "h2": "What this quiz covers",
             "paragraphs": [
               "The kitchen questions in the quiz work through every layer of the rule: when you can stand in the zone (always), when you can hit from it (after a bounce), and the three ways to fault — volleying while touching the zone, momentum carrying you in after a volley, and volleying before both feet have re-established outside. Then come the cases that decide real games: the paddle grazing the line, the jump that lands an inch too deep, the partner standing in the zone while you punch a volley, the hat, the Erne.",
-              "Every card is a true/false statement checked against the 2026 rulebook, and every answer comes with the exact rule reference — Section 11, Non-Volley Zone Infractions — so the next kitchen argument at your club ends with a citation instead of a vote."
+              "Every card is a true/false statement checked against the 2027 rulebook, and every answer comes with the exact rule reference — Section 11, Non-Volley Zone Infractions — so the next kitchen argument at your club ends with a citation instead of a vote."
             ]
           },
           {
@@ -70,11 +70,11 @@
           "Jumping from inside the non-volley zone (NVZ) to volley is allowed.",
           "After touching the non-volley zone (NVZ), one foot back outside is enough to volley."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "What is the kitchen in pickleball?",
-            "a": "The kitchen is the nickname for the non-volley zone: the 7-foot area on each side of the net, lines included. You may stand in it at any time — the only restriction is volleying a ball while you, or anything touching you, is in contact with it (Rule 11.A of the 2026 USA Pickleball rulebook)."
+            "a": "The kitchen is the nickname for the non-volley zone: the 7-foot area on each side of the net, lines included. You may stand in it at any time — the only restriction is volleying a ball while you, or anything touching you, is in contact with it (Rule 11.A of the 2027 USA Pickleball rulebook)."
           },
           {
             "q": "How many kitchen questions are in the quiz?",
@@ -94,7 +94,7 @@
       "slug": "serving-rules",
       "title": "Pickleball Serving Rules Quiz — Test Your Serve Knowledge",
       "h1": "Serving Rules Quiz",
-      "metaDescription": "Drop serve, volley serve, foot faults, service sequence: test your knowledge of the official 2026 pickleball serving rules with true/false questions.",
+      "metaDescription": "Drop serve, volley serve, foot faults, service sequence: test your knowledge of the official 2027 pickleball serving rules with true/false questions.",
       "primaryKeyword": "pickleball serving rules quiz",
       "secondaryKeywords": [
         "pickleball serve rules",
@@ -104,21 +104,21 @@
         "Serving Rules"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "The serve is where pickleball's rules are thickest: two legal serve types with different requirements, three foot-fault traps, strict release rules, and a landing zone with one poisoned line. Test yourself on Section 7 of the 2026 USA Pickleball Official Rulebook.",
+        "lead": "The serve is where pickleball's rules are thickest: two legal serve types with different requirements, three foot-fault traps, strict release rules, and a landing zone with one poisoned line. Test yourself on Section 7 of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
             "paragraphs": [
               "The serving questions span the full sequence of a legal serve. The volley serve and its three motion rules — upward paddle arc, paddle head below the wrist, contact below the waist. The drop serve and its deceptive freedom: release from natural height, no propelling, then hit it however you like after as many bounces as you want. Foot positioning at contact: behind the baseline, inside the imaginary extensions, at least one foot grounded. The release itself — one hand or the paddle, visible to the receiver, no added spin. And the landing: diagonal, past the kitchen and its line, where the net cord is forgiven but the net post is not.",
-              "Each answer cites the precise rule, from 7.A (positioning) through 7.E (placement), so you learn not just the verdict but where it lives in the 2026 rulebook."
+              "Each answer cites the precise rule, from 7.A (positioning) through 7.E (placement), so you learn not just the verdict but where it lives in the 2027 rulebook."
             ]
           },
           {
-            "h2": "The 2026 wrinkle",
+            "h2": "The wrinkle that arrived in 2026",
             "paragraphs": [
-              "If you learned the serve rules a few years ago, one test has moved under your feet: the upward arc is now judged on the paddle, not the arm (Rule 7.C.1). The change closes the old \"flat serve\" loophole where a rising arm excused a level paddle — and it is exactly the kind of detail the quiz checks, because it is exactly the kind of detail clubs argue about."
+              "If you learned the serve rules a few years ago, one test moved under your feet in 2026: the upward arc is judged on the paddle, not the arm (Rule 7.C.1). The change closes the old \"flat serve\" loophole where a rising arm excused a level paddle — and it is exactly the kind of detail the quiz checks, because it is exactly the kind of detail clubs argue about."
             ]
           }
         ],
@@ -129,11 +129,11 @@
           "A serve that touches the net is automatically a fault.",
           "A server is allowed to have both feet off the ground at contact."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Section 7 (Serving). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Section 7 (Serving). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "What are the two legal serve types in pickleball?",
-            "a": "The volley serve — hitting the ball out of the air, subject to the upward paddle arc, below-the-wrist and below-the-waist rules — and the drop serve, where the ball is released from natural height, bounces, and may then be hit with any motion (Rules 7.C and 7.D of the 2026 rulebook)."
+            "a": "The volley serve — hitting the ball out of the air, subject to the upward paddle arc, below-the-wrist and below-the-waist rules — and the drop serve, where the ball is released from natural height, bounces, and may then be hit with any motion (Rules 7.C and 7.D of the 2027 rulebook)."
           },
           {
             "q": "What is the most common illegal serve?",
@@ -153,7 +153,7 @@
       "slug": "scoring-rules",
       "title": "Pickleball Scoring Quiz — Score & Readiness Rules",
       "h1": "Scoring & Readiness Quiz",
-      "metaDescription": "Side out, server number, calling the score: test yourself on official pickleball scoring rules with true/false questions from the 2026 rulebook.",
+      "metaDescription": "Side out, server number, calling the score: test yourself on official pickleball scoring rules with true/false questions from the 2027 rulebook.",
       "primaryKeyword": "pickleball scoring quiz",
       "secondaryKeywords": [
         "how to keep score in pickleball",
@@ -163,9 +163,9 @@
         "Score & Readiness"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "Nothing slows a rec game like the scoring debrief: three numbers, who serves, which side, was that call even right. The mechanics are strict — and entirely learnable. Test yourself on Sections 4, 5 and 6 of the 2026 USA Pickleball Official Rulebook.",
+        "lead": "Nothing slows a rec game like the scoring debrief: three numbers, who serves, which side, was that call even right. The mechanics are strict — and entirely learnable. Test yourself on Sections 4, 5 and 6 of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
@@ -177,7 +177,7 @@
           {
             "h2": "The traps with teeth",
             "paragraphs": [
-              "The repair rules are symmetric, and that surprises people: stopping a rally over a position error is free when you are right and a fault when you are wrong. Same for score challenges. The quiz drills that symmetry — plus the quieter details, like the rule that whoever calls the score keeps calling it for the whole game — because these are the calls that decide tight games long before match point."
+              "The repair rules are symmetric, and that surprises people: stopping a rally over a position error is free when you are right and a fault when you are wrong. Since 2027 it is also a fault when you are right but too late: the claim must come before the return of serve is hit. Same for score challenges. The quiz drills that symmetry — plus the quieter details, like the rule that whoever calls the score keeps calling it for the whole game — because these are the calls that decide tight games long before match point."
             ]
           }
         ],
@@ -188,11 +188,11 @@
           "If the wrong score is called and the rally is completed, the result of the rally stands.",
           "Saying 'not ready' counts as a valid not-ready signal."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Sections 4–6 (Point Scoring; Player Positions and Serving Sequence; Player Readiness and Calling the Score). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Sections 4–6 (Point Scoring; Player Positions and Serving Sequence; Player Readiness and Calling the Score). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "Why does the pickleball score have three numbers?",
-            "a": "In doubles, the call is serving team's score, receiving team's score, then the server number — one or two — because both partners serve before a side out. Singles drops the third number (Rules 6.B.1 and 6.B.2 of the 2026 rulebook)."
+            "a": "In doubles, the call is serving team's score, receiving team's score, then the server number — one or two — because both partners serve before a side out. Singles drops the third number (Rules 6.B.1 and 6.B.2 of the 2027 rulebook)."
           },
           {
             "q": "Who can score points in pickleball?",
@@ -222,15 +222,15 @@
         "Line Calls"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "Pickleball is self-officiated, which makes line calls the sport's honor system — and Section 8 of the 2026 USA Pickleball Official Rulebook its written ethics. Who calls, how certain you must be, and what happens when partners disagree: test yourself.",
+        "lead": "Pickleball is self-officiated, which makes line calls the sport's honor system — and Section 8 of the 2027 USA Pickleball Official Rulebook its written ethics. Who calls, how certain you must be, and what happens when partners disagree: test yourself.",
         "sections": [
           {
             "h2": "What this quiz covers",
             "paragraphs": [
               "The line call questions map the whole system. Jurisdiction: each team calls the lines on its own end, and in doubles either partner may call. The standard of proof: an out call requires clearly seeing space between the ball and the line — \"probably out\" is in. Promptness: the call comes immediately, by voice or signal, or it is no call at all. The tiebreakers: partners who disagree have, by rule, called the ball in; an opponent's opinion, once asked and given clearly, stands. And the master principle over all of it: every questionable call resolves in favor of the opponent.",
-              "Every answer cites its rule — 8.A through 8.J — including the 2026 wording refinements, like \"doubt\" becoming \"conflict\" in the partner-disagreement rule and the hard ban on consulting spectators."
+              "Every answer cites its rule — 8.A through 8.J — including the 2027 deadline: you can ask for an opponent's opinion only until the score call starts for the next serve."
             ]
           },
           {
@@ -247,15 +247,15 @@
           "A player may ask their opponent's opinion on a line call.",
           "An 'out' call must be made promptly by voice, hand signal, or both."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Section 8 (Line Calls). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Section 8 (Line Calls). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "Who calls the ball in or out in pickleball?",
-            "a": "Each team makes the out calls for the lines on its own end of the court; in doubles, either partner may call (Rule 8.A of the 2026 rulebook). Questionable calls resolve in favor of the opponent."
+            "a": "Each team makes the out calls for the lines on its own end of the court; in doubles, either partner may call (Rule 8.A of the 2027 rulebook). Questionable calls resolve in favor of the opponent."
           },
           {
             "q": "What happens if you are not sure a ball was out?",
-            "a": "It is in. An out call requires clearly seeing space between the ball and the line when it lands, and any ball that cannot be promptly called out must be considered in (Rules 8.D and 8.E)."
+            "a": "It is in. An out call requires clearly seeing space between the ball and the line when it lands, and any ball that cannot be promptly called out must be considered in (Rules 8.E and 8.F)."
           }
         ]
       },
@@ -271,7 +271,7 @@
       "slug": "faults",
       "title": "Pickleball Faults Quiz — Faults & Dead Ball Rules",
       "h1": "Faults & Dead Ball Quiz",
-      "metaDescription": "What counts as a fault in pickleball? Test yourself on faults and dead ball rules with true/false questions from the official 2026 rulebook.",
+      "metaDescription": "What counts as a fault in pickleball? Test yourself on faults and dead ball rules with true/false questions from the official 2027 rulebook.",
       "primaryKeyword": "pickleball faults quiz",
       "secondaryKeywords": [
         "what is a fault in pickleball",
@@ -281,14 +281,14 @@
         "Faults & Dead Ball"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "A fault ends the rally — but knowing what counts as one, who may call it, and what merely earns a replay is where rec players get fuzzy. Test yourself on faults, dead balls and hinders from the 2026 USA Pickleball Official Rulebook.",
+        "lead": "A fault ends the rally — but knowing what counts as one, who may call it, and what merely earns a replay is where rec players get fuzzy. Test yourself on faults, dead balls and hinders from the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
             "paragraphs": [
-              "The fault questions cover the machinery that stops play. What a fault is and when the ball becomes dead — play never continues through a fault. Who calls what: players are expected to call faults on themselves, may call non-volley zone faults and service foot faults on the opponent's end, but cannot enforce most other faults across the net. Timing: a fault call must come before the next serve. And the hinder system — the ball rolling in from the next court is a valid hinder and earns a replay; the shot you flubbed is not, and claiming one is its own problem.",
+              "The fault questions cover the machinery that stops play. What a fault is and when the ball becomes dead — play never continues through a fault. Who calls what: players must call faults on themselves, may call non-volley zone faults and service foot faults on the opponent's end, but cannot enforce most other faults across the net. Timing: a fault call must come before the score call starts for the next serve. And the hinder system — the ball rolling in from the next court is a valid hinder and earns a replay; the shot you flubbed is not, and claiming one is its own problem.",
               "The deck also covers the rally-situation faults that feed this machinery: the two-bounce rule and its two enforcement faults, the double bounce, balls off the body, double hits, and the catch-an-out-ball reflex that turns a won point into a lost one."
             ]
           },
@@ -302,11 +302,11 @@
         "quizTeaser": [
           "Play may continue after a fault.",
           "A player may call a non-volley zone (NVZ) fault on their opponent.",
-          "A fault call must be made before the next serve is hit.",
+          "A fault must be called before the score call starts for the next serve.",
           "A ball rolling in from another court during a rally is a valid hinder.",
-          "Players are expected to call faults on themselves or their partner."
+          "Players must call faults on themselves or their partner."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Sections 9 and 10 (Dead Balls, Faults, and Hinders; Rally Situations). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Sections 9 and 10 (Dead Balls, Faults, and Hinders; Rally Situations). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "What is a fault in pickleball?",
@@ -327,10 +327,84 @@
       ]
     },
     {
+      "slug": "2027-rule-changes",
+      "title": "2027 Pickleball Rule Changes Quiz: What's New",
+      "h1": "2027 Rule Changes Quiz",
+      "metaDescription": "What changed in the 2027 USA Pickleball rulebook: serve clock, late challenges, coaching, paddles and the kitchen. Then test yourself, true or false.",
+      "primaryKeyword": "2027 pickleball rule changes",
+      "secondaryKeywords": [
+        "new pickleball rules 2027",
+        "pickleball rule changes 2027 quiz"
+      ],
+      "cardTags": [
+        "2027 Changes"
+      ],
+      "status": "live",
+      "lastmod": "2026-12-22",
+      "content": {
+        "lead": "The 2027 USA Pickleball rulebook applies from <strong>January 1, 2027</strong>. The court, the scoring and the basic kitchen rule stay the same. What changes is mostly timing: how late you can challenge a call, what happens when you serve late, and when a coach may speak. Here is what matters on court, with the rule numbers.",
+        "sections": [
+          {
+            "h2": "Serving and calling the score",
+            "paragraphs": [
+              "<strong>Going over 10 seconds is no longer a fault.</strong> In an officiated match, the referee stops play and gives a verbal warning the first time, then a technical warning for later offenses (Rule 22.B.10). See <a href=\"/rules/how-long-do-you-have-to-serve-in-pickleball/\">how long you have to serve</a>.",
+              "<strong>No score call? Speak up before the return.</strong> The rally is replayed if a player stops it before the return of serve. After the return, the player who stops it commits a fault (Rule 6.G.2). If the rally is completed, the result stands (Rule 6.G.3).",
+              "<strong>Hidden release.</strong> You may ask for a re-serve only if the server or the server's partner hides the ball release, not if your own partner blocks your view (Rule 7.B.3.a)."
+            ]
+          },
+          {
+            "h2": "Challenges and calls: the clock matters",
+            "paragraphs": [
+              "<strong>Wrong server or wrong position.</strong> You can stop the rally only before the return of serve is hit. After that, stopping is a fault, even if you are right (Rule 5.C.1.d). See <a href=\"/rules/what-happens-if-you-serve-from-the-wrong-position/\">what happens if you serve from the wrong position</a>.",
+              "<strong>Faults.</strong> A fault must be called before the score call starts for the next serve (Rules 9.B.2 and 9.B.3.a). The same limit applies to asking your opponent's opinion on a line call (Rule 8.J).",
+              "<strong>Hinders.</strong> The rule now states the limit: a hinder must be called before the ball becomes dead (Rule 9.C)."
+            ]
+          },
+          {
+            "h2": "Kitchen, paddles and coaching",
+            "paragraphs": [
+              "<strong>Kitchen.</strong> Anything that was in contact with you during a volley counts, such as a hat that falls off and lands in the zone (Rule 11.A.1). From the kitchen, waving a paddle or a hat at the ball to alter its flight is now a fault, as blowing on it already was (Rule 10.C.6).",
+              "<strong>Paddles.</strong> You may pick up your partner's dropped paddle and hand it back during the rally (Rule 12.A). Changing your own paddle during a rally is a fault (Rule 12.A.1).",
+              "<strong>Coaching.</strong> In tournaments, a coach may now speak between rallies, until the next score call starts, and no longer only during time-outs and breaks between games (Rule 20.G)."
+            ]
+          }
+        ],
+        "quizTeaser": [
+          "In an officiated match, the first time a server takes more than 10 seconds, they lose the rally.",
+          "Stopping the rally after the return of serve to report the wrong server is a fault.",
+          "During a rally, you may pick up your partner's dropped paddle and hand it back.",
+          "In a tournament, a player must wait for a time-out to get advice from a coach.",
+          "If your hat falls off while you volley and lands in the kitchen, it is a fault."
+        ],
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook and the official USA Pickleball Rulebook Change Document. This is a selection, not the full list of changes. This page summarizes the rules in plain language and is not affiliated with USA Pickleball.",
+        "faq": [
+          {
+            "q": "When do the 2027 pickleball rules take effect?",
+            "a": "The 2027 USA Pickleball Official Rulebook applies from January 1, 2027."
+          },
+          {
+            "q": "Is taking more than 10 seconds to serve still a fault?",
+            "a": "No. In officiated play, the referee gives a verbal warning the first time and a technical warning for later offenses (Rule 22.B.10). The rulebook sets no penalty for games without a referee."
+          },
+          {
+            "q": "Did the kitchen rule change in 2027?",
+            "a": "The basic rule is the same: you may stand in the non-volley zone, but not touch it while volleying. The 2027 wording makes clear that anything that was in contact with you during the volley counts too (Rule 11.A.1)."
+          }
+        ]
+      },
+      "cardIds": [
+        203,
+        207,
+        208,
+        201,
+        211
+      ]
+    },
+    {
       "slug": "2026-rule-changes",
-      "title": "2026 Pickleball Rule Changes Quiz — What's New This Year",
+      "title": "2026 Pickleball Rule Changes Quiz: What Changed",
       "h1": "2026 Rule Changes Quiz",
-      "metaDescription": "Do you know what changed in the 2026 USA Pickleball rulebook? Test yourself on the new rules with true/false questions.",
+      "metaDescription": "Do you know what changed in the 2026 USA Pickleball rulebook? Test yourself on the changes still in force in 2027 with true/false questions.",
       "primaryKeyword": "2026 pickleball rule changes",
       "secondaryKeywords": [
         "new pickleball rules 2026",
@@ -340,15 +414,15 @@
         "2026 Changes"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "The 2026 USA Pickleball rulebook didn't just tweak rules — it renumbered the entire book and changed outcomes that decide games. If you learned the rules before this season, some of what you know is now wrong. Test yourself on what actually changed.",
+        "lead": "The 2026 USA Pickleball rulebook didn't just tweak rules — it renumbered the entire book and changed outcomes that decide games. If you learned the rules before 2026, some of what you know is now wrong. Test yourself on what changed that year and still applies in the 2027 rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
             "paragraphs": [
-              "The 2026 questions target the changes you will actually meet on court. The volley serve's upward arc now applies to the paddle, not the arm. The non-volley zone rules moved from Section 9 to Section 11, with the act of volleying given a precise definition. The net post is no longer an automatic rally-ender the moment the ball touches it — the sequence matters. In rally scoring, the receiving side can now win the game on its game point. Spectators shall not be consulted on calls — the soft \"should\" is gone. Time-outs must be called clearly by voice, signal, or both, and a time-out called after the serve is a fault. Even the extra ball in your pocket has a rule now.",
-              "Each card states the 2026 rule as it is written today, with the new rule number — because half the confusion this season is players citing last year's map."
+              "The 2026 questions target the changes you will actually meet on court. The volley serve's upward arc now applies to the paddle, not the arm. The non-volley zone rules moved from Section 9 to Section 11, with the act of volleying given a precise definition. The net post is no longer an automatic rally-ender the moment the ball touches it — the sequence matters. In rally scoring, the receiving side can now win the game on its game point. Time-outs must be called clearly by voice, signal, or both, and a time-out called after the serve is a fault. Even the extra ball in your pocket has a rule now.",
+              "Each card cites the rule by its number in the 2027 USA Pickleball Official Rulebook, in force from January 1, 2027. For the latest edition, see the <a href=\"/quiz/2027-rule-changes/\">2027 rule changes</a>."
             ]
           },
           {
@@ -361,11 +435,11 @@
         "quizTeaser": [
           "Spin may be applied to the ball at paddle contact.",
           "The receiving team can win the game on a technical foul.",
-          "Players may ask spectators for help on a call.",
+          "A visible extra ball carried by a player during a live rally is a fault.",
           "A time-out must be called clearly by voice, hand signal, or both.",
           "If a player calls time-out after the serve has been hit, it is a fault."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook and the official 2026 Rulebook Change Document. Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions checked against the 2027 USA Pickleball Official Rulebook. Changes identified from the official 2026 Rulebook Change Document. Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "What is the biggest rule change in the 2026 pickleball rulebook?",
@@ -380,7 +454,7 @@
       "cardIds": [
         3,
         5,
-        2,
+        8,
         9,
         10
       ]
@@ -399,9 +473,9 @@
         "Court & Equipment"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "Court dimensions, net heights, ball specs, paddle rules: the physical layer of pickleball has more precise numbers than most players suspect — including a net that is not the same height all the way across. Test yourself on Section 3 of the 2026 USA Pickleball Official Rulebook.",
+        "lead": "Court dimensions, net heights, ball specs, paddle rules: the physical layer of pickleball has more precise numbers than most players suspect — including a net that is not the same height all the way across. Test yourself on Section 3 of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
@@ -424,7 +498,7 @@
           "Some approved pickleball balls are restricted to indoor play only.",
           "A pickleball ball may have a slight ridge at the seam."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Section 3 (Court and Equipment) and the USA Pickleball Equipment Standards Manual. Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Section 3 (Court and Equipment) and the USA Pickleball Equipment Standards Manual. Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "How high is a pickleball net?",
@@ -459,9 +533,9 @@
         "The Net"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "content": {
-        "lead": "Once the serve is in, pickleball's strangest rules wake up: shots around the net post, balls that spin back over by themselves, hats falling mid-rally, the two bounces that start everything. Test yourself on Sections 10 and 13 of the 2026 USA Pickleball Official Rulebook.",
+        "lead": "Once the serve is in, pickleball's strangest rules wake up: shots around the net post, balls that spin back over by themselves, hats falling mid-rally, the two bounces that start everything. Test yourself on Sections 10 and 13 of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "What this quiz covers",
@@ -484,7 +558,7 @@
           "If the ball hits the cable at the top of the net and lands in bounds, it remains in play.",
           "A ball may pass between the net and the net post during play."
         ],
-        "sourceNote": "All questions sourced from the 2026 USA Pickleball Official Rulebook, Sections 10 and 13 (Rally Situations; The Net & Net Support System During Play). Not affiliated with USA Pickleball.",
+        "sourceNote": "All questions sourced from the 2027 USA Pickleball Official Rulebook, Sections 10 and 13 (Rally Situations; The Net & Net Support System During Play). Not affiliated with USA Pickleball.",
         "faq": [
           {
             "q": "Is the around-the-post shot legal in pickleball?",
@@ -523,10 +597,10 @@
         "11.A.3"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can You Stand in the Kitchen in Pickleball?",
-      "metaDescription": "Yes, you can stand in the pickleball kitchen at any time. You just can't volley while touching it. What rule 11.A of the 2026 rulebook actually says.",
-      "ogDescription": "Yes — at any time. The rule restricts volleying, not standing. What the 2026 rulebook actually says.",
+      "metaDescription": "Yes, you can stand in the pickleball kitchen at any time. You just can't volley while touching it. What rule 11.A of the 2027 rulebook actually says.",
+      "ogDescription": "Yes — at any time. The rule restricts volleying, not standing. What the 2027 rulebook actually says.",
       "h1": "Can You Stand in the Kitchen in Pickleball?",
       "breadcrumbTheme": "Kitchen Rules",
       "content": {
@@ -535,7 +609,7 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "The kitchen — officially the non-volley zone (NVZ) — is the 7-foot area on each side of the net, lines included. Despite the nickname, it is not a forbidden zone. Under Rule 11.A of the 2026 USA Pickleball Official Rulebook, a player may contact the non-volley zone at any time, with one exception: during the act of volleying a ball.",
+              "The kitchen — officially the non-volley zone (NVZ) — is the 7-foot area on each side of the net, lines included. Despite the nickname, it is not a forbidden zone. Under Rule 11.A of the 2027 USA Pickleball Official Rulebook, a player may contact the non-volley zone at any time, with one exception: during the act of volleying a ball.",
               "A volley means striking the ball before it bounces. So the test is simple: did the ball bounce first? If it bounced, you can play it from anywhere — including from inside the kitchen with both feet planted on the line. If it did not bounce, you must initiate the volley entirely outside the zone."
             ]
           },
@@ -543,7 +617,7 @@
             "h2": "The three ways to commit a kitchen fault",
             "paragraphs": [
               "Rule 11.A breaks kitchen faults into three scenarios, and all three revolve around the volley:",
-              "<strong>1. Contact while volleying (11.A.1).</strong> You volley while you — or anything in contact with you, including your paddle, your hat, or your partner — touches the kitchen. Fault.",
+              "<strong>1. Contact while volleying (11.A.1).</strong> You volley while you — or anything in contact with you, including your paddle, your hat, or your partner — touches the kitchen. Fault. The 2027 wording also covers anything that was in contact with you during the volley, such as a hat that falls off and lands in the zone.",
               "<strong>2. Momentum (11.A.2).</strong> You volley from outside the zone, but your follow-through carries you in. Still a fault, even if the ball is already dead by the time you land. Momentum counts until your movement fully stops.",
               "<strong>3. Failing to exit first (11.A.3).</strong> You were standing in the kitchen, then a volley opportunity comes. You must get both feet in contact with the playing surface completely outside the zone before volleying. Standing in the kitchen and jumping to hit the ball mid-air does not reset you — it's a fault."
             ]
@@ -563,7 +637,7 @@
         "faq": [
           {
             "q": "Can you stand in the kitchen in pickleball?",
-            "a": "Yes. You can stand in the kitchen (non-volley zone) at any time. The restriction is on volleying: you cannot hit the ball out of the air while you, or anything touching you, is in contact with the kitchen. Source: 2026 USA Pickleball Official Rulebook, Rule 11.A."
+            "a": "Yes. You can stand in the kitchen (non-volley zone) at any time. The restriction is on volleying: you cannot hit the ball out of the air while you, or anything touching you, is in contact with the kitchen. Source: 2027 USA Pickleball Official Rulebook, Rule 11.A."
           },
           {
             "q": "Can you stay in the kitchen after hitting a ball that bounced?",
@@ -574,7 +648,7 @@
             "a": "No. Once you have touched the kitchen, you cannot volley until both feet have contacted the playing surface completely outside it. Jumping out of the zone to hit a volley mid-air is a fault under Rule 11.A.3."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions), Rule 11.A. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions), Rule 11.A. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -594,10 +668,10 @@
         "11.A.3"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "What Is a Kitchen Violation in Pickleball?",
-      "metaDescription": "A kitchen violation is volleying while touching the non-volley zone, and it costs you the rally. The three faults of rule 11.A (2026 rulebook), explained.",
-      "ogDescription": "Volleying while touching the kitchen is a fault. The three ways it happens, per the 2026 rulebook.",
+      "metaDescription": "A kitchen violation is volleying while touching the non-volley zone, and it costs you the rally. The three faults of rule 11.A (2027 rulebook), explained.",
+      "ogDescription": "Volleying while touching the kitchen is a fault. The three ways it happens, per the 2027 rulebook.",
       "h1": "What Is a Kitchen Violation in Pickleball?",
       "breadcrumbTheme": "Kitchen Rules",
       "content": {
@@ -606,14 +680,14 @@
           {
             "h2": "The rule behind it",
             "paragraphs": [
-              "The 2026 USA Pickleball Official Rulebook covers kitchen faults in Section 11 (Non-Volley Zone Infractions). Rule 11.A sets the principle: all volleys must be initiated outside the non-volley zone, and a player may contact the zone at any time except during the act of volleying. A volley is any ball struck out of the air before it bounces, and the act of volleying runs from the moment you strike the ball until your momentum fully stops.",
+              "The 2027 USA Pickleball Official Rulebook covers kitchen faults in Section 11 (Non-Volley Zone Infractions). Rule 11.A sets the principle: all volleys must be initiated outside the non-volley zone, and a player may contact the zone at any time except during the act of volleying. A volley is any ball struck out of the air before it bounces, and the act of volleying runs from the moment you strike the ball until your momentum fully stops.",
               "That timing definition matters. Everything you touch and everywhere you step is judged across that whole window — not just the instant of contact with the ball."
             ]
           },
           {
             "h2": "The three faults",
             "paragraphs": [
-              "<strong>Contact while volleying (11.A.1).</strong> At the moment you volley, neither you nor anything in contact with you — paddle, clothing, partner — may be touching the kitchen, lines included. One toe on the line while you punch a ball out of the air is a fault.",
+              "<strong>Contact while volleying (11.A.1).</strong> At the moment you volley, neither you nor anything in contact with you — paddle, clothing, partner — may be touching the kitchen, lines included. The 2027 wording also covers anything that was in contact with you during the volley, such as a hat that falls into the zone. One toe on the line while you punch a ball out of the air is a fault.",
               "<strong>Momentum (11.A.2).</strong> You volley from outside, but your follow-through carries you into the zone, or into something that is touching it. Fault — even if the ball was already dead before you landed. Momentum only stops counting when your movement fully stops.",
               "<strong>Failure to exit first (11.A.3).</strong> If you have touched the kitchen for any reason, you must re-establish both feet completely outside the zone before your next volley. One foot out is not enough, and jumping straight up from inside the zone to volley is a fault."
             ]
@@ -633,7 +707,7 @@
         "faq": [
           {
             "q": "What is a kitchen violation in pickleball?",
-            "a": "A kitchen violation is volleying while you, or anything in contact with you, touches the non-volley zone — including its lines. It is a fault and the rally goes against you. Source: 2026 USA Pickleball Official Rulebook, Rules 11.A.1, 11.A.2 and 11.A.3."
+            "a": "A kitchen violation is volleying while you, or anything in contact with you, touches the non-volley zone — including its lines. It is a fault and the rally goes against you. Source: 2027 USA Pickleball Official Rulebook, Rules 11.A.1, 11.A.2 and 11.A.3."
           },
           {
             "q": "Is stepping into the kitchen a violation?",
@@ -644,7 +718,7 @@
             "a": "Yes, for momentum faults. If your momentum from a volley carries you into the kitchen — or into something touching it — it is a fault even after the ball becomes dead, under Rule 11.A.2."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions), Rules 11.A through 11.A.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 11 (Non-Volley Zone Infractions), Rules 11.A through 11.A.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -662,10 +736,10 @@
         "11.A.1"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can Your Paddle Touch the Kitchen in Pickleball?",
       "metaDescription": "Yes, your paddle can touch the pickleball kitchen at any time except while volleying. What rule 11.A allows, and the one moment it doesn't.",
-      "ogDescription": "Yes, except during the act of volleying. What rule 11.A of the 2026 rulebook actually allows.",
+      "ogDescription": "Yes, except during the act of volleying. What rule 11.A of the 2027 rulebook actually allows.",
       "h1": "Can Your Paddle Touch the Kitchen in Pickleball?",
       "breadcrumbTheme": "Kitchen Rules",
       "content": {
@@ -674,14 +748,14 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 11.A of the 2026 USA Pickleball Official Rulebook is broader than most players think: a player, or anything in contact with the player, may contact the non-volley zone at any time except during the act of volleying a ball. \"Anything in contact with the player\" includes your paddle, your hat, your clothing — and the permission applies to all of it, all the time, with one exception.",
+              "Rule 11.A of the 2027 USA Pickleball Official Rulebook is broader than most players think: a player, or anything in contact with the player, may contact the non-volley zone at any time except during the act of volleying a ball. \"Anything in contact with the player\" includes your paddle, your hat, your clothing — and the permission applies to all of it, all the time, with one exception.",
               "That exception is the act of volleying, which begins when you strike a ball before it bounces and ends when your movement from the follow-through stops. During that window, if your paddle touches the kitchen — even brushing the line — it is a fault under Rule 11.A.1."
             ]
           },
           {
             "h2": "This used to be stricter",
             "paragraphs": [
-              "Veterans may remember a harsher rule. Until the 2025 rulebook revision, the \"act of volleying\" included the swing before contact, so a paddle grazing the kitchen on the backswing of a volley was a fault. That changed: the act of volleying now starts at the strike of the ball. Touching the kitchen with your paddle before you volley is explicitly legal — and the 2026 rulebook keeps that framing.",
+              "Veterans may remember a harsher rule. Until the 2025 rulebook revision, the \"act of volleying\" included the swing before contact, so a paddle grazing the kitchen on the backswing of a volley was a fault. That changed: the act of volleying now starts at the strike of the ball. Touching the kitchen with your paddle before you volley is explicitly legal — and the 2027 rulebook keeps that framing.",
               "So the dink that drops low and makes you scrape the court inside the kitchen after the ball bounced? Legal. Resting your paddle on the kitchen between points? Legal. Tapping the line while you wait at the kitchen line? Legal. The paddle only becomes a liability while a volley is in progress."
             ]
           },
@@ -700,7 +774,7 @@
         "faq": [
           {
             "q": "Can your paddle touch the kitchen in pickleball?",
-            "a": "Yes, at any time except during the act of volleying. Under Rule 11.A of the 2026 USA Pickleball rulebook, a player or anything in contact with the player may touch the non-volley zone whenever no volley is in progress."
+            "a": "Yes, at any time except during the act of volleying. Under Rule 11.A of the 2027 USA Pickleball rulebook, a player or anything in contact with the player may touch the non-volley zone whenever no volley is in progress."
           },
           {
             "q": "Is it a fault if my paddle touches the kitchen before I volley?",
@@ -711,7 +785,7 @@
             "a": "It is a fault. All non-volley zone lines are part of the zone, so paddle contact with the line during the act of volleying counts as kitchen contact under Rule 11.A.1."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 11, Rules 11.A and 11.A.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 11, Rules 11.A and 11.A.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -729,7 +803,7 @@
         "11.A.3"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can You Jump and Land in the Kitchen in Pickleball?",
       "metaDescription": "Not if you volleyed: landing in the kitchen after a volley is a momentum fault (rule 11.A.2). Jumping from inside the zone to volley is a fault too.",
       "ogDescription": "Landing in the kitchen after a volley is a fault — and so is jumping from inside it. Rules 11.A.2 and 11.A.3 explained.",
@@ -741,7 +815,7 @@
           {
             "h2": "Landing in the kitchen after a volley",
             "paragraphs": [
-              "Rule 11.A.2 of the 2026 USA Pickleball Official Rulebook covers momentum: when a volleying player's momentum causes the player to contact anything in contact with the non-volley zone, it is a fault — even after the ball becomes dead. Your landing is part of your momentum. Jump from outside the zone, smash the ball mid-air, land with a heel on the kitchen line: fault, regardless of whether your shot already won the point.",
+              "Rule 11.A.2 of the 2027 USA Pickleball Official Rulebook covers momentum: when a volleying player's momentum causes the player to contact anything in contact with the non-volley zone, it is a fault — even after the ball becomes dead. Your landing is part of your momentum. Jump from outside the zone, smash the ball mid-air, land with a heel on the kitchen line: fault, regardless of whether your shot already won the point.",
               "The fault does not depend on when the ball dies. Opponents shanking your smash into the fence does not save you if your follow-through still drops you into the zone."
             ]
           },
@@ -766,7 +840,7 @@
         "faq": [
           {
             "q": "Can you jump and land in the kitchen in pickleball?",
-            "a": "Not after a volley. Landing in the non-volley zone after hitting the ball out of the air is a momentum fault under Rule 11.A.2 of the 2026 USA Pickleball rulebook, even if the ball is already dead. After a bounced ball, landing in the kitchen is legal."
+            "a": "Not after a volley. Landing in the non-volley zone after hitting the ball out of the air is a momentum fault under Rule 11.A.2 of the 2027 USA Pickleball rulebook, even if the ball is already dead. After a bounced ball, landing in the kitchen is legal."
           },
           {
             "q": "Can you jump from inside the kitchen to hit a volley?",
@@ -777,7 +851,7 @@
             "a": "Yes. The non-volley zone is a surface, not a volume of air. A player may pass above it during a volley as long as nothing in contact with them touches the zone during the act of volleying and they land completely outside it."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 11, Rules 11.A.2 and 11.A.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 11, Rules 11.A.2 and 11.A.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -796,7 +870,7 @@
         "11.A.2"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can Your Partner Be in the Kitchen While You Volley?",
       "metaDescription": "Yes, your partner can stand in the kitchen while you volley, as long as you don't touch each other during the volley. The partner rules of 11.A, explained.",
       "ogDescription": "Yes, if you're not touching each other during the volley. The partner side of kitchen rule 11.A.",
@@ -808,7 +882,7 @@
           {
             "h2": "How the rule reaches your partner",
             "paragraphs": [
-              "Rule 11.A.1 of the 2026 USA Pickleball Official Rulebook makes the fault about a chain of contact: when a volleying player or anything that has contact with the volleying player — explicitly including the player's partner — contacts the non-volley zone, it is a fault. Read it carefully: the partner matters when the partner is in contact with you. Your partner quietly standing in the kitchen, not touching you, while you volley from outside is not a violation.",
+              "Rule 11.A.1 of the 2027 USA Pickleball Official Rulebook makes the fault about a chain of contact: when a volleying player, or anything that has or had contact with the volleying player during the act of volleying — explicitly including the player's partner — contacts the non-volley zone, it is a fault. Read it carefully: the partner matters when the partner is in contact with you. Your partner quietly standing in the kitchen, not touching you, while you volley from outside is not a violation.",
               "The same chain logic applies to momentum under Rule 11.A.2: if your follow-through from a volley knocks you into your partner while your partner is touching the kitchen, the fault is yours — even if you never touch the zone yourself, and even if the ball is already dead."
             ]
           },
@@ -834,7 +908,7 @@
         "faq": [
           {
             "q": "Can your partner stand in the kitchen while you volley?",
-            "a": "Yes, as long as the partners are not in contact with each other during the act of volleying. Under Rule 11.A.1 of the 2026 USA Pickleball rulebook, the fault requires a chain of contact between the volleying player and the non-volley zone."
+            "a": "Yes, as long as the partners are not in contact with each other during the act of volleying. Under Rule 11.A.1 of the 2027 USA Pickleball rulebook, the fault requires a chain of contact between the volleying player and the non-volley zone."
           },
           {
             "q": "Can your partner pull you back to stop you falling into the kitchen?",
@@ -845,7 +919,7 @@
             "a": "Yes. If a volleying player's momentum causes contact with anything touching the non-volley zone — including their partner — it is a fault against the volleying player, even after the ball becomes dead."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 11, Rules 11.A, 11.A.1 and 11.A.2. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 11, Rules 11.A, 11.A.1 and 11.A.2. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -865,14 +939,14 @@
         "7.A.3"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "What Is a Foot Fault on the Pickleball Serve?",
-      "metaDescription": "Touching the baseline, both feet off the ground, or standing outside the serving area extensions when you serve: all foot faults under rule 7.A (2026).",
+      "metaDescription": "Touching the baseline, both feet off the ground, or standing outside the serving area extensions when you serve: all foot faults under rule 7.A (2027).",
       "ogDescription": "Baseline touch, both feet airborne, outside the extensions: the three serve foot faults of rule 7.A.",
       "h1": "What Is a Foot Fault on the Pickleball Serve?",
       "breadcrumbTheme": "Serving Rules",
       "content": {
-        "lead": "A foot fault on the serve is a violation of where your feet are <strong>at the exact moment the paddle strikes the ball</strong>. Three things can go wrong: a foot touching the court (baseline included), both feet off the ground, or a foot outside the legal serving area. Each one is a fault under Rule 7.A of the 2026 USA Pickleball Official Rulebook.",
+        "lead": "A foot fault on the serve is a violation of where your feet are <strong>at the exact moment the paddle strikes the ball</strong>. Three things can go wrong: a foot touching the court (baseline included), both feet off the ground, or a foot outside the legal serving area. Each one is a fault under Rule 7.A of the 2027 USA Pickleball Official Rulebook.",
         "sections": [
           {
             "h2": "The three requirements at contact",
@@ -886,7 +960,7 @@
             "h2": "The mistakes that actually happen",
             "paragraphs": [
               "The baseline graze is by far the most common: servers creep forward over a long game until the lead foot clips the line at contact. The second is the wide stance on the forehand corner, where the trailing foot slips past the sideline extension. The jump serve fault is rarer but real among aggressive servers importing tennis habits.",
-              "Worth knowing for rec play: in non-officiated matches, players may call non-volley zone faults and service foot faults on the opponent's end, but the call must come as soon as the fault is detected — and if the teams disagree, the rally is replayed. Foot faults are easy to claim and hard to see from across the net, so the rulebook builds in that safety valve."
+              "Worth knowing for rec play: in non-officiated matches, players may call non-volley zone faults and service foot faults on the opponent's end, but the call must come as soon as the fault is detected, and before the score call starts for the next serve — and if the teams disagree, the rally is replayed. Foot faults are easy to claim and hard to see from across the net, so the rulebook builds in that safety valve."
             ]
           }
         ],
@@ -898,7 +972,7 @@
         "faq": [
           {
             "q": "What is a foot fault on the pickleball serve?",
-            "a": "At the moment the serve is hit: a foot touching the court or baseline, both feet off the playing surface, or a foot outside the imaginary extensions of the centerline and sideline. Each is a fault under Rules 7.A.1 to 7.A.3 of the 2026 USA Pickleball rulebook."
+            "a": "At the moment the serve is hit: a foot touching the court or baseline, both feet off the playing surface, or a foot outside the imaginary extensions of the centerline and sideline. Each is a fault under Rules 7.A.1 to 7.A.3 of the 2027 USA Pickleball rulebook."
           },
           {
             "q": "Can your foot touch the baseline when you serve?",
@@ -909,7 +983,7 @@
             "a": "Not fully. At least one foot must be in contact with the playing surface in the correct serving area at the moment the serve is hit. Both feet off the ground at contact is a fault."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 7, Rule 7.A, and Section 13 for line call procedures. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 7, Rule 7.A, and Rule 9.B.3 for calls on opponents. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -927,14 +1001,14 @@
         "7.E.2"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can the Serve Land on the Kitchen Line in Pickleball?",
-      "metaDescription": "No. A serve landing on the kitchen line is a fault under rule 7.E.2 of the 2026 USA Pickleball rulebook. Why that line is out, and the lines that are in.",
+      "metaDescription": "No. A serve landing on the kitchen line is a fault under rule 7.E.2 of the 2027 USA Pickleball rulebook. Why that line is out, and the lines that are in.",
       "ogDescription": "No — the kitchen line belongs to the zone, and a serve landing there is a fault. Rule 7.E.2 explained.",
       "h1": "Can the Serve Land on the Kitchen Line in Pickleball?",
       "breadcrumbTheme": "Serving Rules",
       "content": {
-        "lead": "<strong>No.</strong> The kitchen line belongs to the non-volley zone, and Rule 7.E.2 of the 2026 USA Pickleball Official Rulebook makes a serve that lands in the non-volley zone a fault. It is the single exception on a court where every other line is good — and it only applies to the serve.",
+        "lead": "<strong>No.</strong> The kitchen line belongs to the non-volley zone, and Rule 7.E.2 of the 2027 USA Pickleball Official Rulebook makes a serve that lands in the non-volley zone a fault. It is the single exception on a court where every other line is good — and it only applies to the serve.",
         "sections": [
           {
             "h2": "Why the kitchen line is different",
@@ -965,7 +1039,7 @@
         "faq": [
           {
             "q": "Can the serve land on the kitchen line in pickleball?",
-            "a": "No. The kitchen line is part of the non-volley zone, and a serve landing in the non-volley zone is a fault against the server under Rule 7.E.2 of the 2026 USA Pickleball rulebook."
+            "a": "No. The kitchen line is part of the non-volley zone, and a serve landing in the non-volley zone is a fault against the server under Rule 7.E.2 of the 2027 USA Pickleball rulebook."
           },
           {
             "q": "Is a serve that lands on the centerline or baseline good?",
@@ -976,7 +1050,7 @@
             "a": "No, only on the serve. After the serve, a ball landing on the kitchen line during a rally is in, like any other line ball. The non-volley zone restricts volleys and serve placement, not rally bounces."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 7, Rules 7.E and 7.E.2. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 7, Rules 7.E and 7.E.2. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -995,9 +1069,9 @@
         "5.B"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "How Do You Keep Score in Pickleball Doubles?",
-      "metaDescription": "Three numbers: serving team's score, receiving team's score, server number. Why doubles starts at 0-0-2 and who can score, per the 2026 rulebook.",
+      "metaDescription": "Three numbers: serving team's score, receiving team's score, server number. Why doubles starts at 0-0-2 and who can score, per the 2027 rulebook.",
       "ogDescription": "Three numbers, only the serving team scores, and every game opens at zero–zero–two. Rule 6.B.2 explained.",
       "h1": "How Do You Keep Score in Pickleball Doubles?",
       "breadcrumbTheme": "Scoring Rules",
@@ -1007,7 +1081,7 @@
           {
             "h2": "Why three numbers?",
             "paragraphs": [
-              "Because in doubles, both players on a team get to serve before the ball changes sides. Rule 6.B.2 of the 2026 USA Pickleball Official Rulebook requires the doubles score to be called as three numbers: serving team's score, receiving team's score, then the server number — one or two. The third number tracks where the team is in its service turn: \"one\" means the team still has a second server in reserve if this rally is lost; \"two\" means losing the rally hands the serve to the opponents.",
+              "Because in doubles, both players on a team get to serve before the ball changes sides. Rule 6.B.2 of the 2027 USA Pickleball Official Rulebook requires the doubles score to be called as three numbers: serving team's score, receiving team's score, then the server number — one or two. The third number tracks where the team is in its service turn: \"one\" means the team still has a second server in reserve if this rally is lost; \"two\" means losing the rally hands the serve to the opponents.",
               "Singles has no second server to track, which is why singles scores are just two numbers (Rule 6.B.1)."
             ]
           },
@@ -1032,7 +1106,7 @@
         "faq": [
           {
             "q": "How do you keep score in pickleball doubles?",
-            "a": "Call three numbers before each serve: the serving team's score, the receiving team's score, then the server number (one or two). Only the serving team can score points. Source: 2026 USA Pickleball Official Rulebook, Rules 6.B.2 and 4.A."
+            "a": "Call three numbers before each serve: the serving team's score, the receiving team's score, then the server number (one or two). Only the serving team can score points. Source: 2027 USA Pickleball Official Rulebook, Rules 6.B.2 and 4.A."
           },
           {
             "q": "Why does the pickleball score have three numbers?",
@@ -1043,7 +1117,7 @@
             "a": "The team that serves first in each game gets only one server before the first side out. That starting server is counted as the second server, so the opening call is \"zero – zero – two\" under Rule 6.B.2."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 6.B, 6.B.2, 4.A and Section 5.B. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 6.B, 6.B.2, 4.A and Section 5.B. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1063,19 +1137,19 @@
         "4.A"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Do You Have to Win by 2 in Pickleball?",
-      "metaDescription": "Yes, every pickleball game must be won by 2 points. Standard games go to 11; tournaments may play to 15 or 21, always win by two. Rule 15.C (2026).",
+      "metaDescription": "Yes, every pickleball game must be won by 2 points. Standard games go to 11; tournaments may play to 15 or 21, always win by two. Rule 15.C (2027).",
       "ogDescription": "Yes, always — to 11, 15 or 21, every format requires a 2-point margin. Rule 15.C explained.",
       "h1": "Do You Have to Win by 2 in Pickleball?",
       "breadcrumbTheme": "Scoring Rules",
       "content": {
-        "lead": "<strong>Yes — in standard play and in virtually every format.</strong> A standard pickleball game is played to 11 points, but reaching 11 is not enough on its own: you must lead by at least 2. At 11–10, the game keeps going — 12–10 ends it, 11–11 means the chase continues. The 2026 rulebook allows exactly one exception, for team play.",
+        "lead": "<strong>Yes — in standard play and in virtually every format.</strong> A standard pickleball game is played to 11 points, but reaching 11 is not enough on its own: you must lead by at least 2. At 11–10, the game keeps going — 12–10 ends it, 11–11 means the chase continues. The 2027 rulebook allows exactly one exception, for team play.",
         "sections": [
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 15.C of the 2026 USA Pickleball Official Rulebook states that all scoring options are win by two points — with a single carve-out: win by one point is allowed for team play. For everything else, the recommended standard format is best two-of-three games to 11 points, win by 2 (Rule 15.C.1.a), and there is no cap: a tight game can run 15–13, 18–16, or beyond, as long as neither side opens the two-point gap. At 10–10, the receiving team is never more than a side out from staying alive.",
+              "Rule 15.C of the 2027 USA Pickleball Official Rulebook states that all scoring options are win by two points — with a single carve-out: win by one point is allowed for team play. For everything else, the recommended standard format is best two-of-three games to 11 points, win by 2 (Rule 15.C.1.a), and there is no cap: a tight game can run 15–13, 18–16, or beyond, as long as neither side opens the two-point gap. At 10–10, the receiving team is never more than a side out from staying alive.",
               "Remember that in standard scoring only the serving side scores (Rule 4.A), so closing out a win-by-two finish means winning rallies on your own serve, not just surviving your opponent's."
             ]
           },
@@ -1100,7 +1174,7 @@
         "faq": [
           {
             "q": "Do you have to win by 2 in pickleball?",
-            "a": "Yes, in standard play. Under Rule 15.C of the 2026 USA Pickleball Official Rulebook, all scoring options are win by two points — whether the game runs to 11, 15 or 21 — with one exception: win by one point is allowed for team play."
+            "a": "Yes, in standard play. Under Rule 15.C of the 2027 USA Pickleball Official Rulebook, all scoring options are win by two points — whether the game runs to 11, 15 or 21 — with one exception: win by one point is allowed for team play."
           },
           {
             "q": "How many points is a standard pickleball game?",
@@ -1111,7 +1185,7 @@
             "a": "Yes. If the score reaches 10–10, play continues beyond 11 until one side leads by two — 12–10, 13–11, and so on. There is no upper limit."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 15.C and 15.C.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 15.C and 15.C.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1130,9 +1204,9 @@
         "5.B.6"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "What Is a Side Out in Pickleball? | Pickleball Rules Quiz",
-      "metaDescription": "A side out is the serve changing teams. When it happens in doubles and singles, and what \"server two\" means, per the 2026 USA Pickleball rulebook.",
+      "metaDescription": "A side out is the serve changing teams. When it happens in doubles and singles, and what \"server two\" means, per the 2027 USA Pickleball rulebook.",
       "ogDescription": "The serve changing teams: when a side out happens in doubles and singles, per Section 5.B.",
       "h1": "What Is a Side Out in Pickleball?",
       "breadcrumbTheme": "Scoring Rules",
@@ -1142,7 +1216,7 @@
           {
             "h2": "How a side out happens in doubles",
             "paragraphs": [
-              "In doubles, both players on a team serve before the serve changes sides (Rule 5.B of the 2026 USA Pickleball Official Rulebook). The first server serves, alternating between right and left serving areas after each point won, until the team loses a rally (Rule 5.B.5). The serve then passes — not to the opponents, but to the partner, the second server, who serves under the same terms (Rule 5.B.6). When the team loses a rally on the second server's watch, that is the side out: the opponents take over, starting with their own first server.",
+              "In doubles, both players on a team serve before the serve changes sides (Rule 5.B of the 2027 USA Pickleball Official Rulebook). The first server serves, alternating between right and left serving areas after each point won, until the team loses a rally (Rule 5.B.5). The serve then passes — not to the opponents, but to the partner, the second server, who serves under the same terms (Rule 5.B.6). When the team loses a rally on the second server's watch, that is the side out: the opponents take over, starting with their own first server.",
               "The one exception is the start of each game, when the opening team gets only one server before the first side out — which is why that player is called \"server two\" from the first rally."
             ]
           },
@@ -1167,7 +1241,7 @@
         "faq": [
           {
             "q": "What is a side out in pickleball?",
-            "a": "A side out is when the serve passes from one team to the other. In doubles it occurs after both partners have served and the team loses a rally on the second server; in singles, after the server loses a rally. Source: 2026 USA Pickleball Official Rulebook, Section 5.B."
+            "a": "A side out is when the serve passes from one team to the other. In doubles it occurs after both partners have served and the team loses a rally on the second server; in singles, after the server loses a rally. Source: 2027 USA Pickleball Official Rulebook, Section 5.B."
           },
           {
             "q": "Does anyone score on a side out?",
@@ -1178,14 +1252,14 @@
             "a": "The player standing on the right/even side of the court for the team's current score. With an even score, that is the team's starting server; with an odd score, the partner."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 5.B through 5.B.6 and 4.A. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 5.B through 5.B.6 and 4.A. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
       "slug": "what-happens-if-you-serve-from-the-wrong-position",
       "theme": "scoring-rules",
       "question": "What happens if you serve from the wrong position in pickleball?",
-      "shortAnswer": "If the error is caught during the rally, the rally is replayed. If nobody catches it before the rally ends, the result stands — no penalty after the fact.",
+      "shortAnswer": "If a player stops play before the return of serve and is right, the rally is replayed. After the return, stopping play is a fault. If the rally is completed, the result stands.",
       "cardIds": [
         137,
         45,
@@ -1194,22 +1268,23 @@
       "ruleRefs": [
         "5.C.1",
         "5.C.1.a",
+        "5.C.1.d",
         "5.C.2"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Wrong Server or Wrong Position in Pickleball: What Happens?",
-      "metaDescription": "Wrong server, receiver or side: caught during the rally, it's replayed; caught after, the rally stands. Rule 5.C of the 2026 rulebook, explained.",
-      "ogDescription": "Caught mid-rally: replay. Caught after: the result stands. Rule 5.C and the cost of a wrong accusation.",
+      "metaDescription": "Wrong server, receiver or side: replay if you stop play before the return of serve. After the return, stopping is a fault. Rule 5.C (2027), explained.",
+      "ogDescription": "Caught before the return: replay. Rally completed: the result stands. Rule 5.C and the cost of a wrong or late claim.",
       "h1": "What Happens if You Serve From the Wrong Position?",
       "breadcrumbTheme": "Scoring Rules",
       "content": {
-        "lead": "<strong>It depends entirely on when someone notices.</strong> Caught during the rally, a wrong server, wrong receiver or wrong position leads to a replay. Not caught before the rally ends? The result stands, points and all. Pickleball forgives position errors generously — but punishes false accusations.",
+        "lead": "<strong>It depends entirely on when someone notices.</strong> Caught before the return of serve, a wrong server, wrong receiver or wrong position leads to a replay. Rally completed? The result stands, points and all. Pickleball forgives position errors generously, but punishes false accusations and, since 2027, late ones.",
         "sections": [
           {
-            "h2": "Caught during the rally: replay",
+            "h2": "Caught before the return of serve: replay",
             "paragraphs": [
-              "Rule 5.C.1 of the 2026 USA Pickleball Official Rulebook lets any player stop a rally to claim an incorrect server, incorrect receiver, or incorrect player position. If the claim is correct — the right people were not in the right places when the score was called — the rally is replayed (Rule 5.C.1.a). No fault, no point: the game simply rewinds, the players sort themselves out, and the score is called again. Stopping a rally for a legitimate position claim is explicitly not a fault."
+              "Rule 5.C.1 of the 2027 USA Pickleball Official Rulebook lets any player stop a rally to claim an incorrect server, incorrect receiver, or incorrect player position, but only before the return of serve is hit and while the ball is still live. If the claim is correct — the right people were not in the right places when the score was called — the rally is replayed (Rule 5.C.1.a). No fault, no point: the game simply rewinds, the players sort themselves out, and the score is called again. Stopping a rally for a legitimate position claim is explicitly not a fault."
             ]
           },
           {
@@ -1219,39 +1294,39 @@
             ]
           },
           {
-            "h2": "The trap: a wrong accusation is a fault",
+            "h2": "The traps: a wrong or late claim is a fault",
             "paragraphs": [
-              "The symmetry has teeth. Stop a rally claiming a position error, and be wrong about it — everyone was exactly where they belonged — and the fault is yours (Rule 5.C.1.b): rally lost, on the spot. Before pulling that trigger, use the free option instead: before the serve, any player may simply ask the opponent who the correct server or receiver is, or whether positions are correct, and the opponent must answer (Rule 5.C). Asking costs nothing. Accusing costs a rally if you've miscounted."
+              "The symmetry has teeth. Stop a rally claiming a position error, and be wrong about it — everyone was exactly where they belonged — and the fault is yours (Rule 5.C.1.b): rally lost, on the spot. The 2027 rulebook adds a second trap: stop the rally after the return of serve has been hit and it is a fault too, even if you are right (Rule 5.C.1.d). Before pulling that trigger, use the free option instead: before the serve, any player may simply ask the opponent who the correct server or receiver is, or whether positions are correct, and the opponent must answer (Rule 5.C). Asking costs nothing. Accusing costs a rally if you've miscounted."
             ]
           }
         ],
         "quizTeaser": [
-          "A player may stop a rally to identify a position error without committing a fault.",
+          "Before the return of serve, a player may stop a rally to correctly point out a position error.",
           "If the wrong score is called and the rally is completed, the result of the rally stands.",
           "Stopping a rally before it ends is always a fault."
         ],
         "faq": [
           {
             "q": "What happens if the wrong player serves in pickleball?",
-            "a": "If any player stops the rally and the claim is correct, the rally is replayed with the right server (Rule 5.C.1.a of the 2026 USA Pickleball rulebook). If the rally finishes before anyone notices, the result stands (Rule 5.C.2)."
+            "a": "If a player stops the rally before the return of serve and the claim is correct, the rally is replayed with the right server (Rule 5.C.1.a of the 2027 USA Pickleball rulebook). If the rally finishes before anyone notices, the result stands (Rule 5.C.2)."
           },
           {
             "q": "Is it a fault to stop a rally for a position error?",
-            "a": "Not if you are right — a correct claim leads to a replay without penalty. But stopping a rally with an incorrect claim is a fault against the player who stopped it (Rule 5.C.1.b)."
+            "a": "Not if you are right and you stop play before the return of serve: the rally is replayed without penalty. An incorrect claim (Rule 5.C.1.b) or a claim made after the return (Rule 5.C.1.d) is a fault against the player who stopped the rally."
           },
           {
             "q": "Can you ask who the correct server is?",
             "a": "Yes. Before the serve is hit, any player may ask the opponent who the correct server or receiver is, or whether players are positioned correctly, and the opponent must answer (Rule 5.C)."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 5.C through 5.C.2. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 5.C through 5.C.2. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
       "slug": "how-long-do-you-have-to-serve-in-pickleball",
       "theme": "scoring-rules",
       "question": "How long do you have to serve in pickleball?",
-      "shortAnswer": "10 seconds, counted from the end of the score call. Serving before the call finishes is a fault too — the serve lives in the window between the last number and second ten.",
+      "shortAnswer": "10 seconds, counted from the end of the score call. Serving before the call finishes is a fault. Going past 10 seconds is no longer one: in officiated play, the referee gives a warning.",
       "cardIds": [
         39,
         64,
@@ -1260,35 +1335,36 @@
       "ruleRefs": [
         "6.C",
         "6.D",
-        "6.D.1"
+        "6.D.1",
+        "22.B.10"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "How Long Do You Have to Serve in Pickleball? 10-Second Rule",
-      "metaDescription": "10 seconds, counted from the end of the score call (rule 6.D, 2026 USA Pickleball rulebook). When the clock restarts, and the two faults around the serve.",
-      "ogDescription": "10 seconds, starting when the score call ends. Rule 6.D, the early-serve fault, and the restart cases.",
+      "metaDescription": "10 seconds, counted from the end of the score call (rule 6.D, 2027 USA Pickleball rulebook). What happens if you go over, and when the count restarts.",
+      "ogDescription": "10 seconds, starting when the score call ends. Rule 6.D, what happens if you go over, and the restart cases.",
       "h1": "How Long Do You Have to Serve in Pickleball?",
       "breadcrumbTheme": "Scoring Rules",
       "content": {
-        "lead": "<strong>10 seconds — counted from the moment the score call is completed.</strong> The serve is bracketed by two faults: serve before the score call finishes and it is a fault; let 10 seconds pass after the call without serving, and it is a fault too.",
+        "lead": "<strong>10 seconds — counted from the moment the score call is completed.</strong> Serve before the score call finishes and it is a fault. Let 10 seconds pass after the call and, since 2027, it is no longer a fault: in officiated play, the referee stops play and gives a warning.",
         "sections": [
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 6.D of the 2026 USA Pickleball Official Rulebook gives the server 10 seconds to hit the serve, starting when the score call is completed — not when it starts. Exceed the window and it is a fault against the server (Rule 6.D.1). The companion rule guards the other edge: the entire score must be called before the serve is hit (Rule 6.C), and serving while the score is still being called is a fault as well (Rule 6.C.1).",
+              "Rule 6.D of the 2027 USA Pickleball Official Rulebook gives the server 10 seconds to hit the serve, starting when the score call is completed — not when it starts. Exceed it in an officiated match and the referee stops play, gives a verbal warning the first time, then re-calls the score; the next offenses bring a technical warning (Rule 22.B.10). The 2027 rulebook sets no penalty for games without a referee. The companion rule guards the other edge: the entire score must be called before the serve is hit (Rule 6.C), and serving while the score is still being called is a fault as well (Rule 6.C.1).",
               "The combination produces the rhythm every experienced player knows: call the full score, then serve at your own pace inside ten seconds — no rushing the call, no stalling the serve."
             ]
           },
           {
             "h2": "When the clock restarts",
             "paragraphs": [
-              "One situation resets the count. If the serving team changes serving areas after the score has been called — say the server realizes they are on the wrong side for the score — play stops, everyone repositions, and the score must be called again, restarting the 10-second count (Rule 6.D.2). The re-call is not optional: re-calling before all players have had the chance to reposition is not allowed either. In officiated play the referee manages this; in rec play, the server does."
+              "Two situations reset the count. If the server mishandles the ball and something outside their control, such as an obstruction, keeps them from getting it back, the score is called again (Rule 6.D.1). Simply dropping the ball does not stop the count. And if the serving team changes serving areas after the score has been called — say the server realizes they are on the wrong side for the score — play stops, everyone repositions, and the score must be called again, restarting the 10-second count (Rule 6.D.2). The server must let everyone reposition before calling the score again. In officiated play the referee manages this; in rec play, the server does."
             ]
           },
           {
             "h2": "What about the receiver?",
             "paragraphs": [
-              "The receiver's protection lives before the call, not during the count. Before the score call starts, any player may signal \"not ready\" — paddle raised overhead, non-paddle hand raised, or back fully turned to the net (Rule 6.A.1). But once the score call has begun, not-ready signals are no longer valid while the ball is live (Rule 6.A.2). The score call is the gate: speak up before it, or play the rally."
+              "The receiver's protection lives before the call, not during the count. Before the score call starts, any player may signal \"not ready\" — paddle raised overhead, non-paddle hand raised, or back fully turned to the net (Rule 6.A.1). But once the score call has begun, not-ready signals are no longer valid while the ball is live, except to indicate a hinder (Rule 6.A.2). The score call is the gate: speak up before it, or play the rally."
             ]
           }
         ],
@@ -1300,7 +1376,7 @@
         "faq": [
           {
             "q": "How long do you have to serve in pickleball?",
-            "a": "10 seconds, counted from the completion of the score call. Serving after the count expires is a fault against the server under Rule 6.D.1 of the 2026 USA Pickleball rulebook."
+            "a": "10 seconds, counted from the completion of the score call. Under the 2027 USA Pickleball rulebook, going over is not a fault: in officiated play the referee gives a verbal warning first, then a technical warning (Rules 6.D and 22.B.10)."
           },
           {
             "q": "Does the 10-second count start when the score call begins?",
@@ -1311,7 +1387,7 @@
             "a": "Yes, but only before the score call starts, using a valid signal: paddle raised above the head, non-paddle hand raised, or back fully turned to the net. After the call begins, not-ready signals are no longer valid."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 6.A through 6.D.2. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 6.A through 6.D.2 and 22.B.10. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1331,9 +1407,9 @@
         "10.B.1"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "What Is the Double Bounce Rule in Pickleball?",
-      "metaDescription": "The serve and the return must each bounce before being hit. Who faults when it's broken, and the one exception, per rule 10.A of the 2026 rulebook.",
+      "metaDescription": "The serve and the return must each bounce before being hit. Who faults when it's broken, and the one exception, per rule 10.A of the 2027 rulebook.",
       "ogDescription": "Serve bounces, return bounces, then volleys unlock. Rule 10.A and both faults explained.",
       "h1": "What Is the Double Bounce Rule in Pickleball?",
       "breadcrumbTheme": "Faults & Dead Ball",
@@ -1343,7 +1419,7 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 10.A of the 2026 USA Pickleball Official Rulebook is one sentence: the serve and the return of serve must each bounce before being returned. Two faults enforce it from both sides of the net. If the receiver volleys the serve, the fault is against the receiver (Rule 10.A.1). If the server or the server's partner volleys the return, the fault is against the serving side (Rule 10.A.2). The second one is the trap that catches eager servers: after serving, your team must let the return bounce too — crashing the net behind a deep serve and punching the return out of the air costs you the rally."
+              "Rule 10.A of the 2027 USA Pickleball Official Rulebook is one sentence: the serve and the return of serve must each bounce before being returned. Two faults enforce it from both sides of the net. If the receiver volleys the serve, the fault is against the receiver (Rule 10.A.1). If the server or the server's partner volleys the return, the fault is against the serving side (Rule 10.A.2). The second one is the trap that catches eager servers: after serving, your team must let the return bounce too — crashing the net behind a deep serve and punching the return out of the air costs you the rally."
             ]
           },
           {
@@ -1367,7 +1443,7 @@
         "faq": [
           {
             "q": "What is the double bounce rule in pickleball?",
-            "a": "Officially the two-bounce rule: the serve and the return of serve must each bounce before being hit (Rule 10.A of the 2026 USA Pickleball rulebook). Volleying the serve is a fault on the receiver; volleying the return is a fault on the serving side."
+            "a": "Officially the two-bounce rule: the serve and the return of serve must each bounce before being hit (Rule 10.A of the 2027 USA Pickleball rulebook). Volleying the serve is a fault on the receiver; volleying the return is a fault on the serving side."
           },
           {
             "q": "Can you volley after the two bounces?",
@@ -1378,7 +1454,7 @@
             "a": "Yes, always. Under Rule 10.B.1, failing to return a ball before its second bounce on your side is a fault, at any point in the rally — except for eligible adaptive or wheelchair players, who get an extra bounce."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 10.A through 10.B.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 10.A through 10.B.1. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1397,9 +1473,9 @@
         "7.E.5"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "title": "Can the Ball Hit Your Body in Pickleball?",
-      "metaDescription": "No. A live ball touching your body, clothes or gear is a fault against you, even out of bounds. The paddle-hand exception, from rule 10.C.3 (2026).",
+      "metaDescription": "No. A live ball touching your body, clothes or gear is a fault against you, even out of bounds. The paddle-hand exception, from rule 10.C.3 (2027).",
       "ogDescription": "Touch the live ball with anything but your paddle or paddle hand below the wrist: fault against you. Rule 10.C.3.",
       "h1": "Can the Ball Hit Your Body in Pickleball?",
       "breadcrumbTheme": "Faults & Dead Ball",
@@ -1409,7 +1485,7 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 10.C.3 of the 2026 USA Pickleball Official Rulebook: after the serve, when the ball contacts a player or anything worn or carried by the player, it is a fault against that player — except contact with the paddle, or with the player's hand below the wrist joint while it is in contact with the paddle. That exception exists for two-handed players and hand-switchers: fingers wrapped on the grip are treated as part of the paddle. A ball off the wrist itself, the forearm, or the free hand is a plain fault."
+              "Rule 10.C.3 of the 2027 USA Pickleball Official Rulebook: after the serve, when the ball contacts a player or anything worn or carried by the player, it is a fault against that player — except contact with the paddle, or with the player's hand below the wrist joint while it is in contact with the paddle. That exception exists for two-handed players and hand-switchers: fingers wrapped on the grip are treated as part of the paddle. A ball off the wrist itself, the forearm, or the free hand is a plain fault."
             ]
           },
           {
@@ -1433,7 +1509,7 @@
         "faq": [
           {
             "q": "Is it a fault if the ball hits your body in pickleball?",
-            "a": "Yes — a live ball touching a player or anything worn or carried is a fault against that player, under Rule 10.C.3 of the 2026 USA Pickleball rulebook. The only exception is the paddle and the paddle hand below the wrist while in contact with the paddle."
+            "a": "Yes — a live ball touching a player or anything worn or carried is a fault against that player, under Rule 10.C.3 of the 2027 USA Pickleball rulebook. The only exception is the paddle and the paddle hand below the wrist while in contact with the paddle."
           },
           {
             "q": "What if the ball was going out when it hit me?",
@@ -1444,7 +1520,7 @@
             "a": "It is a fault against the receiver under Rule 7.E.5 — the serve might have landed in. Conversely, a serve touching the server or server's partner is a fault against the server (Rule 7.E.4)."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 10.C.3, 7.E.4 and 7.E.5. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 10.C.3, 7.E.4 and 7.E.5. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1461,9 +1537,9 @@
         "10.D"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "title": "Can You Hit the Ball Twice in Pickleball? Double Hit Rule",
-      "metaDescription": "Yes, if it happens in one continuous, single-direction stroke by one player. Two swings or two players: fault. Rule 10.D of the 2026 rulebook explained.",
+      "metaDescription": "Yes, if it happens in one continuous, single-direction stroke by one player. Two swings or two players: fault. Rule 10.D of the 2027 rulebook explained.",
       "ogDescription": "Legal in one continuous stroke by one player; a fault otherwise. The double hit rule 10.D.",
       "h1": "Can You Hit the Ball Twice in Pickleball?",
       "breadcrumbTheme": "Faults & Dead Ball",
@@ -1473,7 +1549,7 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 10.D of the 2026 USA Pickleball Official Rulebook: balls can be hit more than once, but the stroke must be continuous, in a single direction, and by one player. All three conditions carry weight. Continuous — no hesitation, stop, or reset between the contacts. Single direction — the paddle keeps traveling the same way; a forward swing that becomes a second forward nudge is one stroke, a swing that stops and pushes again is two. One player — the ball may never be struck by both partners on the same return."
+              "Rule 10.D of the 2027 USA Pickleball Official Rulebook: balls can be hit more than once, but the stroke must be continuous, in a single direction, and by one player. All three conditions carry weight. Continuous — no hesitation, stop, or reset between the contacts. Single direction — the paddle keeps traveling the same way; a forward swing that becomes a second forward nudge is one stroke, a swing that stops and pushes again is two. One player — the ball may never be struck by both partners on the same return."
             ]
           },
           {
@@ -1498,7 +1574,7 @@
         "faq": [
           {
             "q": "Can you hit the ball twice in pickleball?",
-            "a": "Yes, legally — if both contacts happen during one continuous, single-direction stroke by one player, under Rule 10.D of the 2026 USA Pickleball rulebook. A second swing or a deliberate second push is a fault."
+            "a": "Yes, legally — if both contacts happen during one continuous, single-direction stroke by one player, under Rule 10.D of the 2027 USA Pickleball rulebook. A second swing or a deliberate second push is a fault."
           },
           {
             "q": "Can both partners hit the ball on the same return in doubles?",
@@ -1509,7 +1585,7 @@
             "a": "A double hit is the ball contacting the paddle twice — legal within one continuous single-direction stroke. A double bounce is the ball bouncing twice on one side before being returned — always a fault under Rule 10.B.1."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rule 10.D. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rule 10.D. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1524,13 +1600,13 @@
       ],
       "ruleRefs": [
         "8.B",
-        "8.C"
+        "8.D"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "title": "Is the Ball In if It Lands on the Line in Pickleball?",
-      "metaDescription": "Yes, any ball touching a court line during a rally is in. The one exception: a serve on the kitchen line is out. Rules 8.B and 8.C (2026) explained.",
-      "ogDescription": "Every line is in during a rally; only the kitchen line kills a serve. Rules 8.B and 8.C.",
+      "metaDescription": "Yes, any ball touching a court line during a rally is in. The one exception: a serve on the kitchen line is out. Rules 8.B and 8.D (2027) explained.",
+      "ogDescription": "Every line is in during a rally; only the kitchen line kills a serve. Rules 8.B and 8.D.",
       "h1": "Is the Ball In if It Lands on the Line in Pickleball?",
       "breadcrumbTheme": "Line Call Rules",
       "content": {
@@ -1539,7 +1615,7 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Section 8 of the 2026 USA Pickleball Official Rulebook splits the court's geometry in two sentences. Rule 8.B: a ball returned by a player that lands on the opponent's end of the court is in — and the lines are part of the court, so touching one is landing on it. Rule 8.C: any ball that lands outside the court is out, and a served ball that lands on the non-volley zone line is out. That last clause is the whole exception: only on the serve, and only that one line."
+              "Section 8 of the 2027 USA Pickleball Official Rulebook splits the court's geometry in two sentences. Rule 8.B: a ball returned by a player that lands on the opponent's end of the court is in — and the lines are part of the court, so touching one is landing on it. The same rule says a ball that lands outside a boundary line is out. Rule 8.D: a served ball that misses the correct service court, including one that lands on the non-volley zone line, is out. That last clause is the whole exception: only on the serve, and only that one line."
             ]
           },
           {
@@ -1551,7 +1627,7 @@
           {
             "h2": "How close counts as touching",
             "paragraphs": [
-              "Any contact counts. The ball does not need to be centered on the line — if any part of the ball touches any part of the line, the ball is in. This is also why the out-call standard is strict: under Rule 8.E, a player must clearly see a space between the line and the ball when it lands to call it out. A ball that overlaps the line when viewed from above but only touches the ground beyond it is out — the contact point decides, not the silhouette — but if you cannot see that gap clearly, the ball is in."
+              "Any contact counts. The ball does not need to be centered on the line — if any part of the ball touches any part of the line, the ball is in. This is also why the out-call standard is strict: under Rule 8.F, a player must clearly see a space between the line and the ball when it lands to call it out. A ball that overlaps the line when viewed from above but only touches the ground beyond it is out — the contact point decides, not the silhouette — but if you cannot see that gap clearly, the ball is in."
             ]
           }
         ],
@@ -1563,7 +1639,7 @@
         "faq": [
           {
             "q": "Is the ball in if it lands on the line in pickleball?",
-            "a": "Yes, during a rally — every court line is in, including the kitchen line. The exception is the serve: a served ball landing on the non-volley zone line is out, under Rule 8.C of the 2026 USA Pickleball rulebook."
+            "a": "Yes, during a rally — every court line is in, including the kitchen line. The exception is the serve: a served ball landing on the non-volley zone line is out, under Rule 8.D of the 2027 USA Pickleball rulebook."
           },
           {
             "q": "Is a serve landing on the baseline or sideline good?",
@@ -1574,7 +1650,7 @@
             "a": "Any contact at all. If any part of the ball touches the line when it lands, the ball is in — which is why an out call requires clearly seeing space between the ball and the line."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 8.B, 8.C and 8.E. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 8.B, 8.D and 8.F. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1589,14 +1665,14 @@
       ],
       "ruleRefs": [
         "8.A",
-        "8.D",
         "8.E",
-        "8.F"
+        "8.F",
+        "8.G"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "title": "Who Makes Line Calls in Pickleball? | Pickleball Rules Quiz",
-      "metaDescription": "You call your own side, promptly, and only when you clearly saw the ball out. Who calls what under Section 8 of the 2026 USA Pickleball rulebook.",
+      "metaDescription": "You call your own side, promptly, and only when you clearly saw the ball out. Who calls what under Section 8 of the 2027 USA Pickleball rulebook.",
       "ogDescription": "Your end, your call — under a strict code: prompt, certain, and all doubt to the opponent. Section 8 explained.",
       "h1": "Who Makes Line Calls in Pickleball?",
       "breadcrumbTheme": "Line Call Rules",
@@ -1606,19 +1682,19 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 8.A of the 2026 USA Pickleball Official Rulebook assigns line-calling responsibility: players make the out calls for all lines on their end of the court, and in doubles either or both partners may make the call. The call has standards. It must be certain: under Rule 8.E, you must not call a ball out unless you clearly see a space between the line and the ball when it lands. And it must be prompt: under Rule 8.F, an out ball is signaled immediately, by voice, by hand signal, or both. A call you cannot make promptly is not a late call — it is no call, and the ball is in."
+              "Rule 8.A of the 2027 USA Pickleball Official Rulebook assigns line-calling responsibility: players make the out calls for all lines on their end of the court, and in doubles either or both partners may make the call. The call has standards. It must be certain: under Rule 8.F, you must not call a ball out unless you clearly see a space between the line and the ball when it lands. And it must be prompt: under Rule 8.G, an out ball is signaled immediately, by voice, by hand signal, or both. A call you cannot make promptly is not a late call — it is no call, and the ball is in."
             ]
           },
           {
             "h2": "The code of ethics",
             "paragraphs": [
-              "Rule 8.D is the moral core of player-officiated pickleball: players must strive for accuracy and operate under the principle that all questionable calls are resolved in favor of the opponent. The opponent gets the benefit of the doubt, always. \"I think it was out,\" \"it looked wide,\" \"probably long\" — all of those are in. The system works because the bias is built in the honest direction: you can only take a point on a line call you are sure of, and you concede everything else."
+              "Rule 8.E is the moral core of player-officiated pickleball: players must strive for accuracy and operate under the principle that all questionable calls are resolved in favor of the opponent. The opponent gets the benefit of the doubt, always. \"I think it was out,\" \"it looked wide,\" \"probably long\" — all of those are in. The system works because the bias is built in the honest direction: you can only take a point on a line call you are sure of, and you concede everything else."
             ]
           },
           {
             "h2": "What you can call on the opponent's end",
             "paragraphs": [
-              "Your jurisdiction has two exceptions that cross the net: non-volley zone faults and service foot faults may be called on the opponent's end of the court — as soon as the claimed fault is detected. If the teams disagree about such a called fault, the rally is replayed. For any other fault you believe an opponent committed, you may mention it, but in non-officiated play you have no authority to enforce it; the final decision belongs to the player who allegedly committed it."
+              "Your jurisdiction has two exceptions that cross the net: non-volley zone faults and service foot faults may be called on the opponent's end of the court — as soon as the claimed fault is detected, and always before the score call starts for the next serve. If the teams disagree about such a called fault, the rally is replayed. For any other fault you believe an opponent committed, you may mention it once the rally is over, but you have no authority to enforce it; the final decision belongs to the player who allegedly committed it."
             ]
           }
         ],
@@ -1630,18 +1706,18 @@
         "faq": [
           {
             "q": "Who makes line calls in pickleball?",
-            "a": "Each team calls the lines on its own end of the court, under Rule 8.A of the 2026 USA Pickleball rulebook. In doubles, either or both partners may make the call. Questionable calls go to the opponent."
+            "a": "Each team calls the lines on its own end of the court, under Rule 8.A of the 2027 USA Pickleball rulebook. In doubles, either or both partners may make the call. Questionable calls go to the opponent."
           },
           {
             "q": "How sure do you have to be to call a ball out?",
-            "a": "Certain. Rule 8.E requires clearly seeing a space between the line and the ball when it lands. Any ball that cannot be promptly called out must be considered in."
+            "a": "Certain. Rule 8.F requires clearly seeing a space between the line and the ball when it lands. Any ball that cannot be promptly called out must be considered in."
           },
           {
             "q": "Can you call a fault on your opponent's side?",
             "a": "Only non-volley zone faults and service foot faults, called as soon as detected. If the teams disagree about the called fault, the rally is replayed."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 8.A through 8.F and the officiating rules on opponent fault calls. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 8.A through 8.G and 9.B.3 through 9.B.4. In officiated matches, the referee makes some of these calls. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1655,14 +1731,14 @@
         108
       ],
       "ruleRefs": [
-        "8.H",
-        "8.D"
+        "8.I",
+        "8.E"
       ],
       "status": "live",
-      "lastmod": "2026-06-12",
+      "lastmod": "2026-12-22",
       "title": "Partners Disagree on a Line Call in Pickleball: Who Wins?",
-      "metaDescription": "One partner says out, the other says in: the ball is in, automatically. Rule 8.H of the 2026 USA Pickleball rulebook, and why doubt favors the opponent.",
-      "ogDescription": "Split call between partners = ball is in, by rule. 8.H and the logic of the benefit of the doubt.",
+      "metaDescription": "One partner says out, the other says in: the ball is in, automatically. Rule 8.I of the 2027 USA Pickleball rulebook, and why doubt favors the opponent.",
+      "ogDescription": "Split call between partners = ball is in, by rule. 8.I and the logic of the benefit of the doubt.",
       "h1": "What Happens if Partners Disagree on a Line Call?",
       "breadcrumbTheme": "Line Call Rules",
       "content": {
@@ -1671,20 +1747,20 @@
           {
             "h2": "What the rule actually says",
             "paragraphs": [
-              "Rule 8.H of the 2026 USA Pickleball Official Rulebook — Partner Disagreement: when partners disagree on a line call, conflict exists, and the team's call will be in. The 2026 edition sharpened the wording from earlier rulebooks, replacing \"doubt\" with \"conflict\": the point is that two honest eyes reaching opposite conclusions is itself the evidence that the call was questionable. And Rule 8.D already dictates what happens to questionable calls — they are resolved in favor of the opponent."
+              "Rule 8.I of the 2027 USA Pickleball Official Rulebook — Partner Disagreement: when partners disagree on a line call, conflict exists, and the team's call will be in. The rulebook sharpened its wording in 2026, replacing \"doubt\" with \"conflict\": the point is that two honest eyes reaching opposite conclusions is itself the evidence that the call was questionable. And Rule 8.E already dictates what happens to questionable calls — they are resolved in favor of the opponent."
             ]
           },
           {
             "h2": "Why the rule is built this way",
             "paragraphs": [
-              "An out call requires certainty: clearly seeing space between ball and line (Rule 8.E). If your partner, watching the same bounce, saw it in, then certainty did not exist — whatever you believe you saw. The rule converts that philosophical standoff into a clean mechanical outcome, and it removes the worst failure mode of self-officiated sport: two partners negotiating each other's eyesight, point by point, while the opponents wait. One split verdict, ball in, play on.",
+              "An out call requires certainty: clearly seeing space between ball and line (Rule 8.F). If your partner, watching the same bounce, saw it in, then certainty did not exist — whatever you believe you saw. The rule converts that philosophical standoff into a clean mechanical outcome, and it removes the worst failure mode of self-officiated sport: two partners negotiating each other's eyesight, point by point, while the opponents wait. One split verdict, ball in, play on.",
               "Strategically, the lesson is about communication discipline: the partner with the better angle makes the call, and the other stays silent unless they are certain too. A reflexive \"out!\" from the worse angle can overturn your teammate's good call — against your own team."
             ]
           },
           {
             "h2": "Your options before committing",
             "paragraphs": [
-              "The rulebook gives a team ways to avoid the split call entirely. A player unsure of a ball may simply not call it — no call means in, cleanly. A player may also ask the opponent's opinion on a line call at their own end; if the opponent makes a clear in-or-out call, it stands. What a team cannot do is call a ball out, hear the disagreement, and then retroactively shop for a better answer. The conflict froze the call at \"in\" the moment it appeared."
+              "The rulebook gives a team ways to avoid the split call entirely. A player unsure of a ball may simply not call it — no call means in, cleanly. A player may also ask the opponent's opinion on a line call at their own end; if the opponent makes a clear in-or-out call, it stands. Since 2027 the question must come before the score call starts for the next serve. What a team cannot do is call a ball out, hear the disagreement, and then retroactively shop for a better answer. The conflict froze the call at \"in\" the moment it appeared."
             ]
           }
         ],
@@ -1696,7 +1772,7 @@
         "faq": [
           {
             "q": "What happens if doubles partners disagree on a line call?",
-            "a": "The ball is in. Under Rule 8.H of the 2026 USA Pickleball rulebook, when partners disagree on a line call, conflict exists and the team's call is in — the benefit goes to the opponent."
+            "a": "The ball is in. Under Rule 8.I of the 2027 USA Pickleball rulebook, when partners disagree on a line call, conflict exists and the team's call is in — the benefit goes to the opponent."
           },
           {
             "q": "Can we discuss it and change the call?",
@@ -1707,7 +1783,7 @@
             "a": "Yes — a player may ask the opponent's opinion on a line call at their own end, and a clear in-or-out answer from the opponent stands. Asking is the honest escape hatch when neither partner is sure."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Rules 8.D, 8.E, 8.H and 8.I. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Rules 8.E, 8.F, 8.I and 8.J. This page summarizes the rules in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1728,14 +1804,14 @@
         "7.D.6"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Is the Drop Serve Legal in Pickleball?",
-      "metaDescription": "Yes, the drop serve is fully legal and exempt from the volley serve's motion rules. What rule 7.D (2026 rulebook) requires, and the two ways to fault it.",
+      "metaDescription": "Yes, the drop serve is fully legal and exempt from the volley serve's motion rules. What rule 7.D (2027 rulebook) requires, and the two ways to fault it.",
       "ogDescription": "Yes, fully legal — and exempt from the arc, wrist and waist rules. Rule 7.D explained.",
       "h1": "Is the Drop Serve Legal in Pickleball?",
       "breadcrumbTheme": "Serving Rules",
       "content": {
-        "lead": "<strong>Yes — completely legal.</strong> The drop serve is a permanent serve option under the 2026 USA Pickleball Official Rulebook: drop the ball, let it bounce on the playing surface, and hit it. Better yet, it is exempt from the three motion rules that constrain the volley serve.",
+        "lead": "<strong>Yes — completely legal.</strong> The drop serve is a permanent serve option under the 2027 USA Pickleball Official Rulebook: drop the ball, let it bounce on the playing surface, and hit it. Better yet, it is exempt from the three motion rules that constrain the volley serve.",
         "sections": [
           {
             "h2": "What makes a drop serve legal",
@@ -1748,7 +1824,7 @@
             "h2": "The big advantage: no motion rules",
             "paragraphs": [
               "The volley serve must satisfy three strict mechanics: paddle moving in a clear upward arc, paddle head below the wrist, contact below the waist. The drop serve is bound by none of them. Once the ball has bounced, you can hit it with any swing you like — sidearm, high contact point, whatever works. That is why coaches recommend the drop serve to beginners and to anyone whose volley serve keeps getting called: there is almost nothing left to get wrong.",
-              "The shared rules still apply, though. The release must come from one hand or the paddle only, with no added spin or manipulation (some natural rotation is fine, and letting the ball roll off the paddle face by gravity is explicitly allowed). And the release must be visible to the receiver, who can call for a replay if it is not."
+              "The shared rules still apply, though. The release must come from one hand or the paddle only, with no added spin or manipulation (some natural rotation is fine, and letting the ball roll off the paddle face by gravity is explicitly allowed). And the release must be visible to the receiver, who can ask for a re-serve, before returning it, if the server or the server's partner hides it. If the receiver's own partner is in the way, no re-serve (Rule 7.B.3.a)."
             ]
           },
           {
@@ -1766,7 +1842,7 @@
         "faq": [
           {
             "q": "Is the drop serve legal in pickleball?",
-            "a": "Yes. The drop serve is a permanent, legal serve option under Rule 7.D of the 2026 USA Pickleball Official Rulebook. The ball must be released from a natural unaided height without being propelled, then hit after it bounces."
+            "a": "Yes. The drop serve is a permanent, legal serve option under Rule 7.D of the 2027 USA Pickleball Official Rulebook. The ball must be released from a natural unaided height without being propelled, then hit after it bounces."
           },
           {
             "q": "Can you bounce the ball before serving in pickleball?",
@@ -1777,7 +1853,7 @@
             "a": "No. The volley serve's motion rules — upward paddle arc, paddle head below the wrist, contact below the waist — do not apply to the drop serve. After the bounce, any swing is legal."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 7, Rules 7.B and 7.D. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 7, Rules 7.B and 7.D. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1798,7 +1874,7 @@
         "7.C.5"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Can You Serve Overhand in Pickleball?",
       "metaDescription": "No. The volley serve needs an upward paddle arc, below the wrist and below the waist. A tennis-style overhand serve breaks all three rules of 7.C.",
       "ogDescription": "No — upward arc, below the wrist, below the waist. The three volley serve rules of 7.C explained.",
@@ -1810,14 +1886,14 @@
           {
             "h2": "The three motion rules",
             "paragraphs": [
-              "Rule 7.C of the 2026 USA Pickleball Official Rulebook defines the volley serve — striking the ball out of the air without a bounce — and constrains its mechanics at the moment the paddle contacts the ball. The paddle must be moving in a clear upward arc (Rule 7.C.1). The highest point of the paddle head must clearly not be above the highest part of your wrist joint (Rule 7.C.2). And the ball must clearly be no higher than your waist (Rule 7.C.3). Break any of the three and it is a fault under Rule 7.C.5.",
+              "Rule 7.C of the 2027 USA Pickleball Official Rulebook defines the volley serve — striking the ball out of the air without a bounce — and constrains its mechanics at the moment the paddle contacts the ball. The paddle must be moving in a clear upward arc (Rule 7.C.1). The highest point of the paddle head must clearly not be above the highest part of your wrist joint (Rule 7.C.2). And the ball must clearly be no higher than your waist (Rule 7.C.3). Break any of the three and it is a fault under Rule 7.C.5.",
               "Picture an overhand tennis serve against that checklist: the paddle travels downward through contact, the paddle head towers above the wrist, and the ball is struck overhead. Three rules, three violations. The serve has to come from below — which is exactly what gives pickleball its signature underhand start."
             ]
           },
           {
             "h2": "What changed in 2026",
             "paragraphs": [
-              "The upward arc rule got a meaningful rewrite this year. Through 2025, the rule required the server's arm to be moving in an upward arc. The 2026 rulebook shifts the test to the paddle itself: the paddle must be moving in a clear upward arc at contact. The practical effect is to close the door on \"flat\" serves where the arm technically rose while the paddle traveled level. If you learned the rule years ago, re-read it — the reference point moved.",
+              "The upward arc rule got a meaningful rewrite in 2026. Through 2025, the rule required the server's arm to be moving in an upward arc. Since 2026, the test is on the paddle itself: the paddle must be moving in a clear upward arc at contact. The practical effect is to close the door on \"flat\" serves where the arm technically rose while the paddle traveled level. If you learned the rule years ago, re-read it — the reference point moved.",
               "Note the word \"clearly\" sprinkled through all three rules. Borderline calls are judged against that standard: in officiated play, a violation that is not clear to the referee leads to a replay rather than a fault."
             ]
           },
@@ -1836,18 +1912,18 @@
         "faq": [
           {
             "q": "Can you serve overhand in pickleball?",
-            "a": "No. On a volley serve, the paddle must move in a clear upward arc, the paddle head must not be above the wrist, and contact must be below the waist (Rules 7.C.1 to 7.C.3 of the 2026 USA Pickleball rulebook). An overhand serve violates all three and is a fault."
+            "a": "No. On a volley serve, the paddle must move in a clear upward arc, the paddle head must not be above the wrist, and contact must be below the waist (Rules 7.C.1 to 7.C.3 of the 2027 USA Pickleball rulebook). An overhand serve violates all three and is a fault."
           },
           {
             "q": "Can you serve sidearm in pickleball?",
             "a": "Only if all three motion rules are still satisfied at contact: upward paddle arc, paddle head below the wrist, ball below the waist. Many sidearm motions fail the arc or wrist test. On a drop serve, sidearm is freely legal."
           },
           {
-            "q": "What changed about the serve in the 2026 rulebook?",
+            "q": "What changed about the serve in the 2027 rulebook?",
             "a": "The upward arc test moved from the server's arm to the paddle: under Rule 7.C.1, the paddle itself must be moving in a clear upward arc when it contacts the ball. This closes the loophole of flat serves with a rising arm."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 7, Rule 7.C. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 7, Rule 7.C. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     },
     {
@@ -1864,9 +1940,9 @@
         "7.E"
       ],
       "status": "live",
-      "lastmod": "2026-07-29",
+      "lastmod": "2026-12-22",
       "title": "Is There a Let Serve in Pickleball? | Pickleball Rules Quiz",
-      "metaDescription": "No, pickleball has no let. A serve that clips the net and lands in the correct service court plays on, per rule 7.E of the 2026 USA Pickleball rulebook.",
+      "metaDescription": "No, pickleball has no let. A serve that clips the net and lands in the correct service court plays on, per rule 7.E of the 2027 USA Pickleball rulebook.",
       "ogDescription": "No let in pickleball: a net-cord serve that lands in plays on. Rule 7.E explained.",
       "h1": "Is There a Let Serve in Pickleball?",
       "breadcrumbTheme": "Serving Rules",
@@ -1876,7 +1952,7 @@
           {
             "h2": "What the rule says",
             "paragraphs": [
-              "Rule 7.E of the 2026 USA Pickleball Official Rulebook defines a good serve by where it lands, not by what it touches on the way. The served ball must travel diagonally, clear the opponent's non-volley zone — with or without touching the net — and come down in the correct service court. The net cord is simply not part of the test. Tick the net, land in: good serve, live ball, play continues.",
+              "Rule 7.E of the 2027 USA Pickleball Official Rulebook defines a good serve by where it lands, not by what it touches on the way. The served ball must travel diagonally, clear the opponent's non-volley zone — with or without touching the net — and come down in the correct service court. The net cord is simply not part of the test. Tick the net, land in: good serve, live ball, play continues.",
               "Pickleball did have a let once. Until the 2021 rulebook, a net-cord serve landing in was replayed, tennis-style. The let was removed — partly to keep play moving, partly to eliminate phantom let calls that were impossible to verify — and it has never come back. Any player still calling \"let\" and catching the ball is conceding the rally."
             ]
           },
@@ -1902,7 +1978,7 @@
         "faq": [
           {
             "q": "Is there a let serve in pickleball?",
-            "a": "No. Under Rule 7.E of the 2026 USA Pickleball rulebook, a serve must clear the non-volley zone — with or without touching the net — and land in the correct service court. A net-cord serve that lands in is live and must be played."
+            "a": "No. Under Rule 7.E of the 2027 USA Pickleball rulebook, a serve must clear the non-volley zone — with or without touching the net — and land in the correct service court. A net-cord serve that lands in is live and must be played."
           },
           {
             "q": "What happens if the serve hits the net and lands in the kitchen?",
@@ -1910,10 +1986,10 @@
           },
           {
             "q": "When was the let removed from pickleball?",
-            "a": "The let serve was removed in the 2021 rulebook revision. Since then, net-cord serves that land in the correct service court are played as live balls, and that remains the rule in the 2026 rulebook."
+            "a": "The let serve was removed in the 2021 rulebook revision. Since then, net-cord serves that land in the correct service court are played as live balls, and that remains the rule in the 2027 rulebook."
           }
         ],
-        "sourceNote": "Source: 2026 USA Pickleball Official Rulebook, Section 7, Rules 7.E through 7.E.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
+        "sourceNote": "Source: 2027 USA Pickleball Official Rulebook, Section 7, Rules 7.E through 7.E.3. This page summarizes the rule in plain language and is not affiliated with USA Pickleball."
       }
     }
   ],
