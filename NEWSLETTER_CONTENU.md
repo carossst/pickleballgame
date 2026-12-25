@@ -23,7 +23,7 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 1. VRAI — difficulté Intermediate
 
-**FR :** Un joueur peut tendre sa raquette au-dessus de la zone de non-volée (ZNV) pour volleyer, tant que rien ne touche la zone.
+**FR :** Vous pouvez tendre votre raquette au-dessus de la zone de non-volée (ZNV) pour volleyer, tant que rien ne touche la zone.
 
 *La ZNV est en deux dimensions : elle ne s'étend pas au-dessus de la surface de jeu. Ce qui compte, c'est le contact avec la zone, pas l'air au-dessus. Règlement officiel USA Pickleball 2027, règle 3.A.4.c.*
 
@@ -33,7 +33,7 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 2. VRAI — difficulté Easy
 
-**FR :** Un joueur qui volleye et dont le pied touche la ligne de la zone de non-volée (ZNV) commet une faute.
+**FR :** Si votre pied touche la ligne de la zone de non-volée (ZNV) pendant votre volée, c'est une faute.
 
 *Toutes les lignes qui délimitent la ZNV font partie de la zone. Toucher la ligne en volleyant, c'est toucher la ZNV. Règlement officiel USA Pickleball 2027, règle 3.A.4.c.*
 
@@ -43,9 +43,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 3. VRAI — difficulté Hard
 
-**FR :** Un joueur qui volleye hors de la zone de non-volée (ZNV) commet une faute si son élan lui fait toucher son partenaire, qui se tient dans la ZNV.
+**FR :** Vous volleyez hors de la zone de non-volée (ZNV), mais votre élan vous fait toucher votre partenaire, qui se tient dans la ZNV. C'est une faute.
 
-*L'élan du joueur qui volleye ne doit pas l'amener à toucher quoi que ce soit qui est en contact avec la ZNV, partenaire compris. Cela vaut même après que la balle est devenue morte. Règlement officiel USA Pickleball 2027, règle 11.A.2.*
+*Pendant une volée, votre élan ne doit pas vous faire toucher quoi que ce soit qui est en contact avec la ZNV, partenaire compris. Cela vaut même après la fin de l'échange. Règlement officiel USA Pickleball 2027, règle 11.A.2.*
 
 **EN:** A player who volleys from outside the non-volley zone (NVZ) commits a fault if their momentum makes them touch their partner, who is standing in the NVZ.
 
@@ -53,9 +53,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 4. VRAI — difficulté Intermediate
 
-**FR :** Après avoir touché la zone de non-volée (ZNV), un joueur peut volleyer dès que ses deux pieds sont complètement hors de la zone.
+**FR :** Après avoir touché la zone de non-volée (ZNV), vous pouvez volleyer dès que vos deux pieds sont complètement hors de la zone.
 
-*Le joueur doit avoir ses deux pieds sur la surface de jeu, complètement hors de la ZNV, avant de volleyer. Il n'y a aucun délai d'attente. Règlement officiel USA Pickleball 2027, règle 11.A.3.*
+*Vos deux pieds doivent être sur la surface de jeu, complètement hors de la ZNV, avant de volleyer. Il n'y a aucun délai d'attente. Règlement officiel USA Pickleball 2027, règle 11.A.3.*
 
 **EN:** After touching the non-volley zone (NVZ), a player may volley as soon as both feet are completely outside the zone.
 
@@ -63,7 +63,7 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 5. VRAI — difficulté Easy
 
-**FR :** Un joueur peut se tenir dans la zone de non-volée (ZNV) pour frapper une balle qui a déjà rebondi.
+**FR :** Vous pouvez vous tenir dans la zone de non-volée (ZNV) pour frapper une balle qui a déjà rebondi.
 
 *Une volée est une frappe avant le rebond de la balle. La restriction de la ZNV ne s'applique que pendant une volée. Règlement officiel USA Pickleball 2027, règle 11.A.*
 
@@ -73,9 +73,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 6. VRAI — difficulté Easy
 
-**FR :** Un joueur peut annoncer une faute de zone de non-volée (ZNV) contre son propre partenaire.
+**FR :** Vous pouvez annoncer une faute de zone de non-volée (ZNV) contre votre propre partenaire.
 
-*C'est même obligatoire : il faut annoncer ses propres fautes et celles de son partenaire. La faute doit être annoncée avant l'annonce du score suivant. Règlement officiel USA Pickleball 2027, règle 9.B.2.*
+*C'est même obligatoire : vous devez annoncer vos propres fautes et celles de votre partenaire. La faute doit être annoncée avant l'annonce du score suivant. Règlement officiel USA Pickleball 2027, règle 9.B.2.*
 
 **EN:** A player may call a non-volley zone (NVZ) fault on their own partner.
 
@@ -103,9 +103,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 9. VRAI — difficulté Hard
 
-**FR :** Si les partenaires ne sont pas d'accord sur une annonce de faute de zone de non-volée (ZNV), le désaccord est tranché en faveur de leurs adversaires.
+**FR :** Si votre partenaire et vous n'êtes pas d'accord sur une faute de zone de non-volée (ZNV) dans votre camp, l'avantage va aux adversaires.
 
-*Tout désaccord entre partenaires sur une annonce de faute est tranché au bénéfice de leurs adversaires. Règlement officiel USA Pickleball 2027, règle 9.B.3.c.*
+*Tout désaccord entre partenaires sur une annonce de faute profite aux adversaires. Règlement officiel USA Pickleball 2027, règle 9.B.3.c.*
 
 **EN:** If partners disagree about a non-volley zone (NVZ) fault call, the disagreement is decided in favor of their opponents.
 
@@ -113,9 +113,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 10. FAUX — difficulté Intermediate
 
-**FR :** En match sans arbitre, un joueur peut annoncer une faute de double rebond contre un adversaire, comme une faute de zone de non-volée (ZNV).
+**FR :** En match sans arbitre, vous pouvez annoncer une faute de double rebond contre l'adversaire, comme une faute de zone de non-volée (ZNV).
 
-*Sans arbitre, un joueur ne peut annoncer que les fautes de ZNV et les fautes de pied au service contre un adversaire. Pour toute autre faute, il peut la mentionner après l'échange mais ne peut pas la faire appliquer. Règlement officiel USA Pickleball 2027, règle 9.B.4.*
+*Sans arbitre, vous ne pouvez annoncer que les fautes de ZNV et les fautes de pied au service contre l'adversaire. Pour toute autre faute, vous pouvez la mentionner après l'échange, mais pas la faire appliquer. Règlement officiel USA Pickleball 2027, règle 9.B.4.*
 
 **EN:** In a match without a referee, a player may call a double bounce fault on an opponent, just like a non-volley zone (NVZ) fault.
 
@@ -123,9 +123,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 11. FAUX — difficulté Hard
 
-**FR :** Si la raquette d'un joueur qui volleye touche la zone de non-volée (ZNV) pendant la volée, ce n'est pas une faute, car seul le corps du joueur compte.
+**FR :** Si votre raquette touche la zone de non-volée (ZNV) pendant votre volée, ce n'est pas une faute, car seul votre corps compte.
 
-*Tout ce qui est en contact avec le joueur qui volleye compte : toucher la ZNV pendant une volée est une faute. La raquette fait partie de ce contact. Règlement officiel USA Pickleball 2027, règle 11.A.1.*
+*Pendant une volée, tout ce qui est en contact avec vous compte : toucher la ZNV est une faute. La raquette fait partie de ce contact. Règlement officiel USA Pickleball 2027, règle 11.A.1.*
 
 **EN:** If a volleying player's paddle touches the non-volley zone (NVZ) during the volley, it is not a fault because only the player's body counts.
 
@@ -143,7 +143,7 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 13. VRAI — difficulté Hard
 
-**FR :** Un joueur dans la zone de non-volée (ZNV/kitchen) qui saute en arrière et smashe la balle en l'air, avant que ses deux pieds retouchent le sol hors de la ZNV, commet une faute.
+**FR :** Vous êtes dans la zone de non-volée (ZNV/kitchen). Vous sautez en arrière et smashez la balle en l'air avant que vos deux pieds retouchent le sol hors de la zone. C'est une faute.
 
 *Après avoir touché la ZNV, les deux pieds doivent retoucher le sol hors de la zone avant de volleyer. Sauter en arrière ne suffit pas si vous frappez la balle encore en l'air. Règlement officiel USA Pickleball 2027, règle 11.A.3.*
 
@@ -153,9 +153,9 @@ Source : `drafts/kitchen-questions-draft.json`. Vérifiées le 22 décembre 2026
 
 ### 14. FAUX — difficulté Intermediate
 
-**FR :** En double, le partenaire du serveur doit se tenir derrière la ligne de fond pendant le service.
+**FR :** En double, quand votre partenaire sert, vous devez vous tenir derrière la ligne de fond.
 
-*Seul le serveur doit avoir les pieds derrière la ligne de fond. Son partenaire peut se placer où il veut de son côté du filet, même à la ligne de la cuisine. Règlement officiel USA Pickleball 2027, règles 7.A.2 et 5.B.4.*
+*Seule la personne qui sert doit avoir les pieds derrière la ligne de fond. Vous pouvez vous placer où vous voulez de votre côté du filet, même à la ligne de la cuisine. Règlement officiel USA Pickleball 2027, règles 7.A.2 et 5.B.4.*
 
 **EN:** In doubles, the server's partner must stand behind the baseline during the serve.
 

@@ -2,6 +2,10 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## Newsletter en français inclusif · textes publiés sur GitHub le 25 décembre 2026
+
+- Les 14 questions de [la newsletter](NEWSLETTER_CONTENU.md) relues : 11 questions et 7 explications réécrites avec « vous » et des mots neutres. Réponses, règles et anglais inchangés. Aucun envoi, aucun changement du jeu.
+
 ## 4.3.97 · Questions plus claires et français inclusif · publiée le 24 décembre 2026
 
 - Question 32 réécrite en français et en anglais après la relecture jouée de Carole : « lâcher de balle » n’était pas clair. Même changement dans l’explication de la 212. Réponses et règle 7.B.3.a inchangées, donc aucun Worker à redéployer.
