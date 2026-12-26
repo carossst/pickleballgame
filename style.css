@@ -7335,3 +7335,44 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 .wt-push .wt-text-action { display:block; min-height:44px; margin:auto; }
 .wt-push span:not(:empty) { display:block; margin-top:8px; }
 .wt-match-new { border:2px solid rgb(var(--court-green)); }
+
+/* Home: one button, the rest in a sheet. */
+.wt-card--levels-home .wt-home-main { min-height: 72px; font-size: 1.2rem; }
+.wt-card--levels-home .wt-home-title { text-wrap: balance; }
+.wt-home-cheer { margin: 8px 0 0; font-weight: 800; text-align: center; }
+.wt-home-dots { display: flex; justify-content: center; gap: 7px; margin: 6px 0 14px; }
+.wt-home-dots span { width: 14px; height: 14px; border: 2px solid rgb(var(--court-blue)); border-radius: 50%; }
+.wt-home-dots span.is-done { background: rgb(var(--court-blue)); }
+.wt-more-toggle {
+  display: block; min-height: 48px; margin: 18px auto 0; padding: 0 20px;
+  border: 0; background: none; color: inherit; font: inherit; font-weight: 700;
+  text-decoration: underline; cursor: pointer;
+}
+.wt-more-toggle.has-news::after {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 8px;
+  border-radius: 50%; background: #dc2626;
+}
+.wt-more {
+  position: fixed; inset: auto 0 0; box-sizing: border-box;
+  width: min(100%, 480px); max-height: 85vh; max-height: 85dvh; margin: 0 auto;
+  padding: 8px 16px 24px; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: 20px 20px 0 0; background: #fff; color: #0f172a;
+  box-shadow: 0 -12px 40px rgb(15 23 42 / 25%);
+}
+.wt-more::backdrop { background: rgb(15 23 42 / 45%); }
+.wt-more__head {
+  position: sticky; top: -8px; z-index: 1; display: flex;
+  align-items: center; justify-content: space-between; background: #fff;
+}
+.wt-more__head h2 { margin: 8px 0; font-size: 1.15rem; }
+.wt-more__close { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 1.8rem; cursor: pointer; }
+@supports not selector(:popover-open) {
+  .wt-more { position: static; max-height: none; box-shadow: none; }
+  .wt-more-toggle, .wt-more__close { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wt-home-dots span.is-new { animation: wt-dot-pop .6s ease-out .2s 2 both; }
+  .wt-more:popover-open { animation: wt-sheet-up .22s ease-out; }
+}
+@keyframes wt-dot-pop { 50% { transform: scale(1.8); } }
+@keyframes wt-sheet-up { from { transform: translateY(40px); opacity: 0; } }

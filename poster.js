@@ -3,6 +3,8 @@
   'use strict';
 
   const POSTER_CONFIG = {
+    // Teaser question: same text as this item of content.json (checked by a test).
+    questionId: 202,
     locale: new URLSearchParams(window.location.search).get('lang') === 'fr' ? 'fr' : 'en',
     urls: {
       en: 'https://www.pickleballrulesquiz.com/',
@@ -10,19 +12,19 @@
     },
     copy: {
       en: {
-        eyebrow: 'For clubs, courts and players',
         offeredBy: 'Brought to you by',
-        overline: 'Think you know the 2027 rules?',
+        question: 'From the kitchen, you may blow on the ball to push it out.',
+        ask: 'True or false?',
+        answer: 'False. It is a fault, even if the ball does not move. Rule 10.C.6.',
+        kitchen: 'Kitchen',
         title: 'Pickleball Rules Challenge',
-        hook: 'Test real game situations. Learn the rule. Play with confidence.',
         bullets: [
           '218 true-or-false questions on the 2027 rules',
           '3 levels, exams and a certificate with full access',
           'Challenge a friend, no account needed'
         ],
         cta: 'Scan to play free',
-        ctaNote: '2 free games · no signup',
-        scanHint: 'Scan with your phone',
+        ctaNote: '2 free games, no signup',
         footer: 'Based on the 2027 USA Pickleball rulebook',
         back: 'Back to quiz',
         print: 'Print poster',
@@ -32,19 +34,19 @@
         description: 'Printable Pickleball Rules Challenge poster for clubs and courts.'
       },
       fr: {
-        eyebrow: 'Pour les clubs et les terrains',
         offeredBy: 'Offert par',
-        overline: 'Vous pensez connaître les règles 2027 ?',
+        question: 'Depuis la zone de non-volée, vous pouvez souffler sur la balle pour la faire sortir.',
+        ask: 'Vrai ou faux ?',
+        answer: 'Faux. C’est une faute, même si la balle ne bouge pas. Règle 10.C.6.',
+        kitchen: 'Zone de non-volée',
         title: 'Défi des règles du pickle',
-        hook: 'Testez de vraies situations de jeu. Apprenez la règle. Jouez en confiance.',
         bullets: [
           '218 questions vrai ou faux sur les règles 2027',
           '3 niveaux, examens et certificat avec l’accès complet',
           'Lancez un défi, sans compte'
         ],
-        cta: 'Scannez pour jouer gratuitement',
-        ctaNote: '2 parties gratuites · sans inscription',
-        scanHint: 'Scannez avec votre téléphone',
+        cta: 'Scannez pour jouer',
+        ctaNote: '2 parties gratuites, sans inscription',
         footer: 'Basé sur le règlement USA Pickleball 2027',
         back: 'Retour au quiz',
         print: "Imprimer l'affiche",
@@ -120,17 +122,17 @@
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', copy.description);
     const sponsor = getSponsor();
-    setText(
-      '[data-poster="eyebrow"]',
-      sponsor.name ? `${copy.offeredBy} ${sponsor.name}` : copy.eyebrow
-    );
-    setText('[data-poster="overline"]', copy.overline);
+    setText('[data-poster="sponsor"]', sponsor.name ? `${copy.offeredBy} ${sponsor.name}` : '');
+    const sponsorLine = document.querySelector('[data-poster="sponsor"]');
+    if (sponsorLine) sponsorLine.hidden = !sponsor.name;
+    setText('[data-poster="question"]', copy.question.replace('non-volée', 'non\u2011volée'));
+    setText('[data-poster="ask"]', copy.ask);
+    setText('[data-poster="answer"]', copy.answer);
+    setText('[data-poster="kitchen"]', copy.kitchen);
     setText('[data-poster="title"]', copy.title);
-    setText('[data-poster="hook"]', copy.hook);
     setText('[data-poster="cta"]', copy.cta);
     setText('[data-poster="ctaNote"]', copy.ctaNote);
     setText('[data-poster="url"]', getDisplayUrl());
-    setText('[data-poster="scanHint"]', copy.scanHint);
     setText('[data-poster="footer"]', copy.footer);
     setText('[data-poster="back"]', copy.back);
     setText('[data-poster="print"]', copy.print);

@@ -211,6 +211,8 @@
     },
 
     landing: {
+      moreChoices: 'More choices',
+      homeCheer: 'One more lesson done. Nice work.',
       homeTitle: 'Master the rules in 3 levels',
       homeLead: '5 to 10 questions per lesson. Each answer explained with the 2027 rules.',
       homeStartTemplate: 'Start the {level} level',

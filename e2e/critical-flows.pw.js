@@ -1,11 +1,27 @@
 const { test, expect } = require('@playwright/test');
 
+// Secondary choices of the home page sit in a sheet: open it when it is there.
+async function openMore(page) {
+  const toggle = page.locator('.wt-more-toggle');
+  if (!(await toggle.isVisible())) return;
+  if (await page.locator('#wt-more:popover-open').count()) return;
+  await expect(toggle).toBeEnabled({ timeout: 15000 });
+  await toggle.click();
+}
+
+// Waits for the home page first, for tests that have just loaded it.
+async function openHomeMore(page) {
+  await expect(page.locator('.wt-more-toggle')).toBeEnabled({ timeout: 15000 });
+  await openMore(page);
+}
+
 async function startFreshRun(page, path = '/') {
   await page.addInitScript(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
   });
   await page.goto(path, { waitUntil: 'domcontentloaded' });
+  await openHomeMore(page);
   await page
     .getByRole('button', {
       name: path === '/fr.html' ? 'Partie rapide' : 'Quick game',
@@ -70,6 +86,7 @@ test('first challenge, second free CTA and daily question have distinct scores a
     };
   });
   await page.goto('/fr.html?wt-source=coach-pilote-fr');
+  await openHomeMore(page);
   await page
     .getByRole('button', { name: 'Partie rapide', exact: true })
     .click();
@@ -100,6 +117,7 @@ test('first challenge, second free CTA and daily question have distinct scores a
     '.wt-daily-card [data-action="open-daily-question"]'
   );
   await expect(question).toHaveText('Répondre');
+  await openHomeMore(page);
   await question.click();
   const readRuns = () =>
     page.evaluate(
@@ -119,11 +137,12 @@ test('first challenge, second free CTA and daily question have distinct scores a
     )
   ).toHaveLength(1);
   await page.keyboard.press('Escape');
-  await expect(question).toBeFocused();
+  await expect(page.locator('.wt-more-toggle')).toBeFocused();
   // The card now says the day is done and starts the series.
   await expect(question).toHaveText('Revoir la réponse');
   await expect(page.locator('.wt-daily-card')).toContainText('Série de 1 jour');
   await page.reload();
+  await openHomeMore(page);
   await question.click();
   await expect(
     page.getByText('Revenez demain pour une nouvelle question.')
@@ -298,6 +317,7 @@ test('Rapid Fire: paddle, wave banner and life capsule', async ({ page }) => {
     }
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await openHomeMore(page);
   await page
     .getByRole('button', { name: 'Quick game', exact: true })
     .click({ timeout: 15000 });
@@ -451,6 +471,7 @@ test('French newsletter form posts the configured Kit fields (request intercepte
     window.sessionStorage.clear();
   });
   await page.goto('/fr.html', { waitUntil: 'domcontentloaded' });
+  await openHomeMore(page);
   await page
     .getByRole('button', { name: 'Partie rapide', exact: true })
     .click({ timeout: 15000 });
@@ -620,6 +641,7 @@ test('French version links to the rules guide of bonjourpickleball.fr, English d
       '#wt-rules-guide-link[href^="https://www.bonjourpickleball.fr/regles/"]'
     )
   ).toHaveCount(1);
+  await openHomeMore(page);
   await page
     .getByRole('button', { name: 'Partie rapide', exact: true })
     .click({ timeout: 15000 });
@@ -723,6 +745,7 @@ test('learning path: a perfect first lesson, then the exam opens the next level'
     window.sessionStorage.clear();
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await openHomeMore(page);
   const openPath = page.locator('[data-action="path-open"]').first();
   await expect(openPath).toBeEnabled({ timeout: 15000 });
   await openPath.click();
@@ -790,6 +813,7 @@ test('learning path: a lesson left midway resumes from the home page', async ({
     window.sessionStorage.clear();
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await openHomeMore(page);
   const openPath = page.locator('[data-action="path-open"]').first();
   await expect(openPath).toBeEnabled({ timeout: 15000 });
   await openPath.click();
@@ -868,6 +892,7 @@ test('learning path: the certificate fits a phone and shows the typed name', asy
       advanced: passedLevel(19)
     }
   });
+  await openHomeMore(page);
   await page.locator('[data-action="path-open"]').first().click();
   await expect(page.locator('#app')).toContainText(
     'Les 3 niveaux sont réussis. Votre certificat est prêt.'
@@ -916,6 +941,7 @@ test('learning path: full access from the path speaks about the levels, in Frenc
   await expect(page.locator('.wt-branding-name').first()).toHaveText(
     'Défi des règles du pickleball'
   );
+  await openHomeMore(page);
   await page.locator('[data-action="path-open"]').first().click();
   const intermediate = page.locator('details.wt-path-level').filter({
     has: page.locator('.wt-path-level__name', { hasText: 'Intermédiaire' })
@@ -1001,6 +1027,7 @@ test('Rapid Fire button names its mode next to the token counter, on a phone', a
 test('exam ignores double taps and asks before browser Back', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await page.locator('[data-action="path-open"]').first().click();
   await page.locator('[data-action="path-placement"]').click();
   await page.locator('[data-action="path-answer-true"]').dblclick({ delay: 55 });
@@ -1024,7 +1051,9 @@ test('small phone supports both actions, independent lessons and mistake review'
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/fr.html');
   const action = name => page.locator('[data-action="' + name + '"]').first();
+  await openHomeMore(page);
   await expect(action('start-run')).toBeInViewport({ ratio: 1 });
+  await page.locator('.wt-more__close').click();
   await action('path-continue').click();
   await expect(action('path-answer-true')).toBeInViewport({ ratio: 1 });
   await action('path-answer-false').click();
@@ -1032,6 +1061,7 @@ test('small phone supports both actions, independent lessons and mistake review'
   await page.locator('[data-action="path-start-lesson"]').nth(1).click();
   await action('path-answer-true').click();
   await page.reload();
+  await openHomeMore(page);
   await action('path-open').click();
   await expect(page.locator('.wt-path-lesson.is-resume')).toHaveCount(2);
   await action('path-start-lesson').click();
@@ -1065,6 +1095,7 @@ test('intro price begins on opening, expires once and stays expired', async ({ p
   const offer = page.locator('.wt-road-offer');
   await expect(offer).toContainText('4,99 $ US pendant 15 min, puis 6,99 $ US');
   await page.clock.fastForward('16:00');
+  await openHomeMore(page);
   await offer.locator('button').click();
   await expect(page.locator('[data-action="checkout-early"]')).toContainText('4,99');
   await page.clock.fastForward('15:02');
@@ -1130,6 +1161,7 @@ test('anonymous history tracks two friends, first scores, offline retry, notific
   try {
     const host=await player();
     await host.goto('/fr.html');
+    await openMore(host);
     await duelAction(host,'duel-start').click();
     await host.locator('#wt-duel-name').fill('Carole');
     await playFriendRound(host,'fr',4);
@@ -1137,6 +1169,7 @@ test('anonymous history tracks two friends, first scores, offline retry, notific
     await expect(host.locator('#wt-sync')).toContainText('Suivi activé');
     const url=await host.evaluate(()=>window.duelClipboard);
     expect(url).not.toContain('Carole');
+    await openMore(host);
     await duelAction(host,'history').click();
     await expect(host.locator('.wt-match')).toContainText('En attente');
     await host.locator('[data-action="go-home"]').first().click();
@@ -1150,6 +1183,7 @@ test('anonymous history tracks two friends, first scores, offline retry, notific
     one.delayResult=false;
     await one.evaluate(()=>window.dispatchEvent(new Event('online')));
     await expect(one.locator('#wt-sync')).toContainText('2/5');
+    await openMore(one);
     await duelAction(one,'history').click();
     await expect(one.locator('.wt-match')).toContainText('Carole');
     const two=await player();
@@ -1160,6 +1194,7 @@ test('anonymous history tracks two friends, first scores, offline retry, notific
     await expect(two.locator('#wt-sync')).toContainText('5/5');
     await host.reload();
     await expect(duelAction(host,'history')).toContainText('(2)');
+    await openMore(host);
     await duelAction(host,'history').click();
     await expect(host.locator('.wt-match li')).toHaveCount(2);
     await expect(host.locator('.wt-match')).toContainText('Zoé · 2/5');
@@ -1186,6 +1221,7 @@ test('friends on separate devices play the same five questions across languages'
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: async text => { window.copiedDuel = text; } }
   }));
+  await openMore(page);
   await duelAction(page, 'duel-start').click();
   const first = await playFriendRound(page, 'fr', 3);
   await duelAction(page, 'duel-copy').click();
@@ -1228,6 +1264,7 @@ test('five distinct successes earn a lasting topic badge without using a run', a
   await expect(page.locator('.wt-earned')).toContainText('Les règles du service');
   await expect(page.locator('.wt-path-result h1')).toHaveText('Égalité !');
   expect(await progress()).toEqual(before);
+  await openMore(page);
   await duelAction(page, 'badges').click();
   await expect(page.locator('.wt-medal.is-earned')).toHaveCount(1);
   await duelAction(page, 'collection-back').click();
@@ -1235,6 +1272,7 @@ test('five distinct successes earn a lasting topic badge without using a run', a
   await page.goto('/fr.html?duel=1-1-1-1-1-1-9');
   await expect(duelAction(page, 'badges')).toContainText('1 / 10');
   await expect(duelAction(page, 'duel-accept')).toHaveCount(0);
+  await openMore(page);
   await duelAction(page, 'badges').click();
   await expect(page.locator('.wt-medal.is-earned')).toContainText('Les règles du service');
   await expect(page.locator('.wt-medal')).toHaveCount(10);
@@ -1269,6 +1307,7 @@ test('alerts ask only on a tap, allow disabling and link to the relevant result'
     Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}});
   });
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'duel-start').click();
   await playFriendRound(page,'fr',3);
   await expect(duelAction(page,'push-on')).toHaveCount(0);
@@ -1278,6 +1317,7 @@ test('alerts ask only on a tap, allow disabling and link to the relevant result'
   await duelAction(page,'push-later').click();
   await duelAction(page,'duel-copy').click();
   await expect(duelAction(page,'push-on')).toHaveCount(0);
+  await openMore(page);
   await duelAction(page,'history').click();
   if (!await duelAction(page,'push-on').isVisible()) await page.locator('.wt-alert-settings summary').click();
   await duelAction(page,'push-on').click();
@@ -1324,6 +1364,7 @@ test('notification controls keep keyboard focus and announce each change',async(
     })});
   });
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'guide-setup').click();
   await expect(duelAction(page,'push-on')).toBeFocused();
   const status=page.locator('.wt-push [role=status]');
@@ -1345,12 +1386,14 @@ test('notification controls keep keyboard focus and announce each change',async(
   // A replaced live region is not announced reliably: it must stay the same element.
   expect(await status.evaluate(el=>el===window.liveRegion)).toBe(true);
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'guide-later').focus();
   await press();
   await expect(page.locator('.wt-reminder')).toHaveCount(0);
   await expect(duelAction(page,'history')).toBeFocused();
   await page.evaluate(()=>localStorage.clear());
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'history').click();
   await expect(page.locator('#wt-sync')).not.toBeEmpty();
   await expect(page.getByText('Aucun défi suivi')).toHaveCount(1);
@@ -1365,6 +1408,7 @@ test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
     window.Notification={permission:'default'};
   });
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'duel-start').click();
   await page.locator('.wt-guide > summary').click();
   const guide = page.locator('.wt-guide');
@@ -1379,21 +1423,26 @@ test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
   await expect(duelAction(page,'push-on')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.goto('/fr.html'); // Leaving without choosing keeps the guide.
+  await openHomeMore(page);
   await duelAction(page,'duel-start').click();
   await expect(page.locator('.wt-guide')).toHaveCount(1);
   await duelAction(page,'guide-play').click();
   await expect(duelAction(page,'answer-true')).toBeVisible();
   await page.goto('/fr.html'); // Skipped once: the next visit starts right away.
+  await openHomeMore(page);
   await duelAction(page,'duel-start').click();
   await expect(duelAction(page,'answer-true')).toBeVisible();
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'history').click();
   await expect(page.locator('.wt-alert-settings .wt-guide')).toHaveCount(1);
   await page.goto('/fr.html?installed');
   await expect(page.locator('.wt-guide')).toHaveCount(0);
+  await openMore(page);
   await duelAction(page,'guide-setup').click();
   await expect(duelAction(page,'push-on')).toBeVisible();
   await page.goto('/index.html?android');
+  await openHomeMore(page);
   await duelAction(page,'duel-start').click();
   await expect(page.locator('.wt-before-duel')).toContainText('Installing the game is optional');
   await expect(duelAction(page,'push-on')).toBeEnabled();
@@ -1402,6 +1451,7 @@ test('mobile challenge setup is optional on iPhone and Android',async({page})=>{
   await expect(duelAction(page,'answer-false')).toBeVisible();
   await page.goto('/fr.html?android');
   await page.evaluate(()=>{window.Notification.permission='denied'});
+  await openMore(page);
   await duelAction(page,'duel-start').click();
   await expect(page.locator('.wt-before-duel')).toContainText('sans installer');
   await expect(duelAction(page,'push-on')).toHaveCount(0);
@@ -1414,6 +1464,7 @@ test('iPhone outside standalone gets installation instructions and no permission
     Object.defineProperty(navigator,'standalone',{value:false});
   });
   await page.goto('/fr.html');
+  await openHomeMore(page);
   await duelAction(page,'history').click();
   await expect(page.locator('.wt-push')).toContainText('Safari');
   await expect(duelAction(page,'push-on')).toHaveCount(0);

@@ -213,6 +213,8 @@
     },
 
     landing: {
+      moreChoices: 'Autres choix',
+      homeCheer: 'Une leçon de plus. Bien joué.',
       homeTitle: 'Maîtrisez les règles en 3 niveaux',
       homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2027.',
       homeStartTemplate: 'Commencer le niveau {level}',

@@ -19,6 +19,8 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
 
 ## Landing
 
+- Levels home (owner decision, 26 December 2026): one main button and a "More choices" sheet opened by the player, never automatically. Everything secondary, including the three-level road, the offer and the leaderboard (still in its own section), lives in the sheet. This replaces the rules below about their visible placement on the levels home.
+
 - Do not render the old phase summary card on landing.
 - Do not reintroduce:
   - `Phase 1/3`

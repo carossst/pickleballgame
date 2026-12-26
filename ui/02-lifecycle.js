@@ -1941,6 +1941,14 @@ function UI({ storage, game, config, wording }) {
     if (!this.modalEl || !this.modalContentEl) {
       return;
     }
+    // The home sheet sits above everything: close it so the dialog shows.
+    // The browser then returns focus to the button that opened the sheet.
+    try {
+      document.querySelector('#wt-more:popover-open')?.hidePopover();
+    } catch (_) {
+      /* silent */
+    }
+
     // A11Y: store last focused element to restore on close
     try {
       if (this._runtime)
@@ -2128,7 +2136,13 @@ function UI({ storage, game, config, wording }) {
           this._runtime.dailyHabitChanged = false;
           try { this.render(); } catch (_) { /* silent */ }
         }
-        this.appEl?.querySelector('[data-action="open-daily-question"]')?.focus();
+        const card = this.appEl?.querySelector(
+          '[data-action="open-daily-question"]'
+        );
+        card?.focus();
+        // The card sits in the home sheet: fall back to the sheet button.
+        if (document.activeElement !== card)
+          this.appEl?.querySelector('.wt-more-toggle')?.focus();
       } else if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
         prev.focus();
       }

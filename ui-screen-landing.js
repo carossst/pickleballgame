@@ -32,6 +32,22 @@
     }
   }
 
+  // How many lessons were passed since the home page was last shown. The cheer
+  // stays for this visit, even if the page is drawn again.
+  let cheer = null;
+  function newLessonsSinceLastVisit(done) {
+    if (cheer && cheer.done === done) return cheer.gained;
+    let before = done;
+    try {
+      const key = "wt-home-lessons-seen";
+      const saved = window.localStorage.getItem(key);
+      if (saved !== null) before = Number(saved) || 0;
+      window.localStorage.setItem(key, String(done));
+    } catch (_) { /* silent */ }
+    cheer = { done, gained: Math.max(0, done - before) };
+    return cheer.gained;
+  }
+
   function renderLandingStatsCard(opts, escapeHtml) {
     const badgeHtml = String(opts?.badgeHtml || "");
     const label = String(opts?.label || "").trim();
@@ -880,44 +896,64 @@
         </p>
       ` : "";
 
+      // One button on screen, everything else in a sheet the player opens.
+      // The dots show the lessons of the current level and mark a new one once.
+      const level = contentReady ? pathHome.levels.find((l) => l.current) : null;
+      const totalDone = pathHome.levels.reduce((sum, l) => sum + l.done, 0);
+      const gained = contentReady ? newLessonsSinceLastVisit(totalDone) : 0;
+      const dotsHtml = level && level.total > 0 ? `
+    <div class="wt-home-dots" role="img" aria-label="${escapeHtml(`${level.name} : ${fillTemplate(String(landing.roadLessonsTemplate || ""), { done: level.done, total: level.total })}`)}">
+      ${Array.from({ length: level.total }, (_, i) => `<span class="${i < level.done ? "is-done" : ""}${i < level.done && i >= level.done - gained ? " is-new" : ""}"></span>`).join("")}
+    </div>` : "";
+      // The page can be drawn again while the sheet is open: open it again.
+      if (typeof document !== "undefined" && document.querySelector?.("#wt-more:popover-open")) {
+        setTimeout(() => document.getElementById("wt-more")?.showPopover?.(), 0);
+      }
+      const hasNews = !!(contentReady && (window.WT_Friends?.unseen?.() || window.WT_Friends?.alerts?.reminder?.()));
+
       return `
   <div class="wt-card wt-card--landing wt-card--levels-home">
 ${landingHeaderRowHtml}
     ${friendOffer}
     <h1 class="wt-home-title">${escapeHtml(String(landing.homeTitle || ""))}</h1>
-    <p class="wt-sub wt-home-lead">${escapeHtml(String(landing.homeLead || ""))}</p>
+    ${gained > 0 ? `<p class="wt-home-cheer" role="status">${escapeHtml(String(landing.homeCheer || ""))}</p>` : ""}
+    ${nextLine
+      ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>`
+      : `<p class="wt-sub wt-home-lead">${escapeHtml(String(landing.homeLead || ""))}</p>`}
+    ${dotsHtml}
 
     <div class="wt-actions">
-      <button class="wt-btn wt-btn--primary" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
+      <button class="wt-btn wt-btn--primary wt-home-main" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
-    ${quick}
-    ${social}
-    ${contentReady && !invite ? window.WT_Friends?.alerts?.reminder?.() || "" : ""}
-    ${contentReady && window.WT_Friends ? `<button type="button" class="wt-history-btn${window.WT_Friends.unseen() ? ' has-news' : ''}" data-action="path-history" aria-live="polite">${escapeHtml(window.WT_Friends.homeText())}</button>` : ''}
-    ${nextLine ? `<p class="wt-home-next">${escapeHtml(nextLine)}</p>` : ""}
-
-    ${dailyCardHtml}
-
-    ${pathHome.started && landing.progressLabel && pathHome.levels.some(l => l.done) ? `<p class="wt-progress-summary">${escapeHtml(landing.progressLabel)} · ${Math.round(100 * pathHome.levels.reduce((n,l)=>n+l.done,0) / Math.max(1,pathHome.levels.reduce((n,l)=>n+l.total,0)))}%</p>` : ""}
-    <ol class="wt-road" aria-label="${escapeHtml(String(landing.roadAria || ""))}">${roadHtml}</ol>
-    ${offerHtml}
     ${landingUrgencyHtml}
+    <button type="button" class="wt-more-toggle${hasNews ? " has-news" : ""}" popovertarget="wt-more"${contentReady ? "" : " disabled"}>${escapeHtml(String(landing.moreChoices || ""))}</button>
 
-    ${links.length ? `<div class="wt-landing-followup wt-home-links">${links.join("")}</div>` : ""}
-
-    ${(pathHome.premium && primaryInsightHtml) ? `
-      <section class="wt-landing-dashboard">
-        <div class="wt-landing-dashboard__grid wt-landing-dashboard__grid--single">
-          <div class="wt-landing-dashboard__spotlight">${primaryInsightHtml}</div>
-        </div>
-      </section>
-    ` : ``}
-
-    ${hasLeaderboardSection ? `
-      <section class="wt-landing-leaderboard-section">
-        ${leaderboardLandingHtml}
-      </section>
-    ` : ``}
+    <div id="wt-more" class="wt-more" popover aria-labelledby="wt-more-title">
+      <div class="wt-more__head">
+        <h2 id="wt-more-title">${escapeHtml(String(landing.moreChoices || ""))}</h2>
+        <button type="button" class="wt-more__close" popovertarget="wt-more" popovertargetaction="hide" aria-label="${escapeHtml(String(w.system?.close || ""))}">&times;</button>
+      </div>
+      ${quick}
+      ${social}
+      ${contentReady && !invite ? window.WT_Friends?.alerts?.reminder?.() || "" : ""}
+      ${contentReady && window.WT_Friends ? `<button type="button" class="wt-history-btn${window.WT_Friends.unseen() ? ' has-news' : ''}" data-action="path-history" aria-live="polite">${escapeHtml(window.WT_Friends.homeText())}</button>` : ''}
+      ${links.length ? `<div class="wt-landing-followup wt-home-links">${links.join("")}</div>` : ""}
+      ${dailyCardHtml}
+      <ol class="wt-road" aria-label="${escapeHtml(String(landing.roadAria || ""))}">${roadHtml}</ol>
+      ${offerHtml}
+      ${(pathHome.premium && primaryInsightHtml) ? `
+        <section class="wt-landing-dashboard">
+          <div class="wt-landing-dashboard__grid wt-landing-dashboard__grid--single">
+            <div class="wt-landing-dashboard__spotlight">${primaryInsightHtml}</div>
+          </div>
+        </section>
+      ` : ``}
+      ${hasLeaderboardSection ? `
+        <section class="wt-landing-leaderboard-section">
+          ${leaderboardLandingHtml}
+        </section>
+      ` : ``}
+    </div>
 
     ${postCompletionHtml}
   </div>

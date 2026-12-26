@@ -2,6 +2,20 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## 4.3.99 · Accueil à un seul bouton et affiche économe en encre · 26 décembre 2026
+
+- Accueil des niveaux : un seul gros bouton, les dix leçons du niveau en pastilles, puis « Autres choix » ouvre un panneau avec tout le reste (partie rapide, défis, badges, question du jour, niveaux, offre, classement). Demande de Carole.
+- Célébration sobre : « Une leçon de plus. Bien joué. » et pastille qui rebondit au retour après une nouvelle leçon (clé locale `wt-home-lessons-seen`, rien d'autre ne change dans les données).
+- Le panneau se ferme avant l'ouverture d'une fenêtre. Un point rouge signale une nouveauté de défi ou un rappel.
+- Fichiers : `ui-screen-landing.js`, `ui/02-lifecycle.js`, `wording-en.js`, `wording-fr.js`, `styles/screens.css`, sorties régénérées, tests navigateur adaptés.
+- Vérifié : 271 tests unitaires et 56 tests navigateur.
+
+## 4.3.99 · Affiche économe en encre · 26 décembre 2026
+
+- [Affiche](poster.html) et sa copie `poster/index.html` : question 202 de la banque en accroche, terrain tracé en lignes fines sur fond blanc, réponse imprimée à l'envers. Aucun aplat, pour économiser l'encre (demande de Carole).
+- [Textes](poster.js) et [styles](poster.css) revus. Logo et surtitre retirés ; le nom du club reste affiché.
+- [Test ajouté](tests/poster.test.js) : la question et la règle suivent `content.json`, et les deux pages restent identiques.
+
 ## 4.3.98 · Affiche : règlement 2027 et trois niveaux · 26 décembre 2026
 
 - [Textes de l'affiche](poster.js), anglais et français : mention du règlement 2027, des trois niveaux avec examens et certificat (accès complet) et du défi sans compte. Le prix et la liste des thèmes sont retirés.

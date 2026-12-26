@@ -59,159 +59,138 @@ body {
 }
 
 .poster {
-  position: relative;
-  overflow: hidden;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   width: min(210mm, calc(100vw - 32px));
   min-height: 297mm;
   margin: 0 auto 32px;
-  padding: 16mm 18mm 14mm;
+  padding: 9mm 9mm 0;
   background: var(--poster-paper);
   box-shadow: 0 16px 40px rgb(15 23 42 / 15%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
-.poster::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 7mm;
-  background: var(--poster-accent-dark);
-  content: "";
+.poster p,
+.poster h1 {
+  margin: 0;
 }
 
-.poster-topline {
+.poster-court {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 2px solid var(--poster-ink);
-  padding-bottom: 6mm;
-}
-
-.poster-brand {
-  display: block;
-  width: 17mm;
-  height: 17mm;
-  object-fit: contain;
-}
-
-.poster-kicker,
-.poster-overline {
-  color: var(--poster-accent-dark);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  flex-direction: column;
+  min-height: 81cqw;
+  border: 0.6mm solid var(--poster-accent-dark);
+  color: var(--poster-ink);
 }
 
 .poster-header {
-  padding: 14mm 0 10mm;
+  flex: 1;
+  padding: 6.6cqw 6.2cqw 2cqw;
 }
 
-.poster-overline {
-  margin: 0 0 5mm;
+.poster-sponsor {
+  margin-bottom: 3cqw !important;
+  color: var(--poster-accent-dark);
+  font-size: max(2.3cqw, 13px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .poster h1 {
-  max-width: 150mm;
-  margin: 0;
+  font-size: 8.2cqw;
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.poster:lang(fr) h1 {
+  font-size: 6.8cqw;
+}
+
+.poster-ask {
+  margin-top: 4.3cqw !important;
   color: var(--poster-accent-dark);
-  font-size: clamp(38px, 7vw, 66px);
-  line-height: 0.96;
-  letter-spacing: 0;
+  font-size: 5.3cqw;
+  font-weight: 900;
 }
 
-.poster-hook {
-  max-width: 125mm;
-  margin: 8mm 0 0;
-  color: var(--poster-ink);
-  font-size: clamp(21px, 3vw, 29px);
-  font-weight: 800;
-  line-height: 1.12;
+.poster-net {
+  position: relative;
+  border-top: 0.6mm dashed var(--poster-accent-dark);
 }
 
-.poster-offer {
-  border-top: 1px solid var(--poster-line);
-  border-bottom: 1px solid var(--poster-line);
-  padding: 7mm 0;
+.poster-ball {
+  position: absolute;
+  right: 6cqw;
+  bottom: -2cqw;
+  width: 10cqw;
+  height: 10cqw;
 }
 
-.poster-bullets {
+.poster-kitchen {
   display: grid;
-  gap: 4mm;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(16px, 2.2vw, 22px);
-  font-weight: 800;
-  line-height: 1.16;
+  min-height: 21cqw;
+  place-items: center;
+  border-bottom: 0.6mm solid var(--poster-accent-dark);
+  color: var(--poster-accent-dark);
+  font-size: 3.8cqw;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.poster-bullets li {
-  display: flex;
-  gap: 4mm;
-  align-items: flex-start;
+.poster:lang(fr) .poster-kitchen {
+  font-size: 2.7cqw;
 }
 
-.poster-bullets li::before {
-  flex: 0 0 auto;
-  width: 5mm;
-  height: 5mm;
-  margin-top: 0.08em;
-  border-radius: 1.5mm;
-  background: var(--poster-accent);
+.poster-baseline {
+  position: relative;
+  height: 5.7cqw;
+}
+
+.poster-baseline::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 0.6mm solid var(--poster-accent-dark);
   content: "";
 }
 
 .poster-cta {
   display: flex;
+  gap: 4.5cqw;
   align-items: center;
-  justify-content: space-between;
-  gap: 10mm;
-  margin-top: auto;
-  padding: 12mm 0 7mm;
+  padding: 4.3cqw 3cqw 0;
 }
 
 .poster-cta-title {
-  max-width: 90mm;
-  margin: 0 0 5mm;
-  color: var(--poster-ink);
-  font-size: clamp(29px, 5vw, 49px);
-  font-weight: 950;
-  line-height: 0.98;
+  font-size: max(4.3cqw, 22px);
+  font-weight: 900;
+  line-height: 1;
 }
 
 .poster-cta-note {
-  margin: 0 0 3mm;
+  margin: 3mm 0 1mm !important;
   color: var(--poster-accent-dark);
-  font-size: clamp(15px, 2vw, 20px);
-  font-weight: 900;
-  line-height: 1.1;
+  font-size: max(2.15cqw, 13px);
+  font-weight: 800;
 }
 
 .poster-url {
-  margin: 0;
-  font-size: clamp(12px, 1.7vw, 17px);
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  font-size: max(1.9cqw, 12px);
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.poster-qr-wrap {
-  flex: 0 0 58mm;
-  text-align: center;
-}
-
 .poster-qr {
-  display: grid;
-  width: 58mm;
-  height: 58mm;
-  place-items: center;
-  padding: 3mm;
-  border: 2mm solid #fff;
-  outline: 1px solid var(--poster-line);
-  background: #fff;
+  flex: 0 0 auto;
+  width: max(52mm, 140px);
+  height: max(52mm, 140px);
 }
 
 .poster-qr svg {
@@ -220,24 +199,37 @@ body {
   height: 100%;
 }
 
-.poster-qr-caption {
-  display: block;
-  margin-top: 2mm;
-  color: var(--poster-muted);
-  font-size: 11px;
-  font-weight: 800;
+.poster-bullets {
+  margin: 0;
+  padding: 3.3cqw 3cqw 0;
+  list-style: none;
+  font-size: max(2.15cqw, 13px);
+  font-weight: 700;
+  line-height: 1.7;
 }
 
 .poster-footer {
-  border-top: 1px solid var(--poster-line);
-  padding-top: 5mm;
+  display: flex;
+  gap: 4cqw;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 3cqw 3cqw 9mm;
   color: var(--poster-muted);
-  font-size: 11px;
+  font-size: max(1.4cqw, 11px);
   font-weight: 700;
 }
 
-.poster-footer p {
-  margin: 0;
+.poster-name {
+  color: var(--poster-ink);
+  font-size: max(1.75cqw, 13px);
+  font-weight: 900;
+}
+
+/* Upside down, so players can answer before turning their head. */
+.poster-answer {
+  max-width: 45cqw;
+  transform: rotate(180deg);
 }
 
 @media (max-width: 620px) {
@@ -245,21 +237,15 @@ body {
     width: calc(100vw - 20px);
     min-height: auto;
     margin-bottom: 20px;
-    padding: 10vw 8vw 8vw;
-  }
-
-  .poster-header {
-    padding: 10vw 0 8vw;
   }
 
   .poster-cta {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 8vw;
+    text-align: center;
   }
 
-  .poster-qr-wrap {
-    align-self: center;
+  .poster-footer {
+    padding-top: 24px;
   }
 }
 
@@ -285,20 +271,8 @@ body {
     height: 297mm;
     min-height: 297mm;
     margin: 0;
-    padding: 20mm 18mm 15mm;
     box-shadow: none;
     break-after: avoid;
     break-inside: avoid;
-    page-break-after: avoid;
-    page-break-inside: avoid;
-  }
-
-  .poster-cta,
-  .poster-footer,
-  .poster-header,
-  .poster-offer,
-  .poster-topline {
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 }
