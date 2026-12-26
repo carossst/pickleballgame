@@ -12,18 +12,18 @@
       en: {
         eyebrow: 'For clubs, courts and players',
         offeredBy: 'Brought to you by',
-        overline: 'Think you know the rules?',
+        overline: 'Think you know the 2027 rules?',
         title: 'Pickleball Rules Challenge',
         hook: 'Test real game situations. Learn the rule. Play with confidence.',
         bullets: [
-          '218 true-or-false rules questions',
-          'Serving, scoring, faults, kitchen and line calls',
-          'Full access: $6.99 one time · no subscription'
+          '218 true-or-false questions on the 2027 rules',
+          '3 levels, exams and a certificate with full access',
+          'Challenge a friend, no account needed'
         ],
         cta: 'Scan to play free',
         ctaNote: '2 free games · no signup',
         scanHint: 'Scan with your phone',
-        footer: 'Based on the USA Pickleball rulebook',
+        footer: 'Based on the 2027 USA Pickleball rulebook',
         back: 'Back to quiz',
         print: 'Print poster',
         actionsLabel: 'Poster actions',
@@ -34,18 +34,18 @@
       fr: {
         eyebrow: 'Pour les clubs et les terrains',
         offeredBy: 'Offert par',
-        overline: 'Vous pensez connaître les règles ?',
+        overline: 'Vous pensez connaître les règles 2027 ?',
         title: 'Défi des règles du pickle',
         hook: 'Testez de vraies situations de jeu. Apprenez la règle. Jouez en confiance.',
         bullets: [
-          '218 questions vrai ou faux sur les règles',
-          'Service, score, fautes, zone de non-volée et lignes',
-          'Accès complet : 6,99 $ US · sans abonnement'
+          '218 questions vrai ou faux sur les règles 2027',
+          '3 niveaux, examens et certificat avec l’accès complet',
+          'Lancez un défi, sans compte'
         ],
         cta: 'Scannez pour jouer gratuitement',
         ctaNote: '2 parties gratuites · sans inscription',
         scanHint: 'Scannez avec votre téléphone',
-        footer: 'Basé sur le règlement USA Pickleball',
+        footer: 'Basé sur le règlement USA Pickleball 2027',
         back: 'Retour au quiz',
         print: "Imprimer l'affiche",
         actionsLabel: "Actions de l'affiche",

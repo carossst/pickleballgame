@@ -2,6 +2,16 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## 4.3.98 · Affiche : règlement 2027 et trois niveaux · 26 décembre 2026
+
+- [Textes de l'affiche](poster.js), anglais et français : mention du règlement 2027, des trois niveaux avec examens et certificat (accès complet) et du défi sans compte. Le prix et la liste des thèmes sont retirés.
+- Vérifié : tests unitaires (269), suite Playwright complète, rendu sur une page A4. Aucun Worker modifié.
+
+## Documentation alignée avec 4.3.97 · 25 décembre 2026
+
+- `CHANTIER_A_FAIRE.md` actualisé pour refléter le règlement 2027, les 218 questions, le nom actuel du poster et la publication déjà effectuée. Les anciennes consignes préalables à la sortie du règlement ont été remplacées par l'état réalisé.
+- Aucun fichier de l'application, Worker, test ou déploiement n'a été modifié pendant cette intervention. La version publique 4.3.97 a été contrôlée séparément dans `config.js`.
+
 ## Newsletter en français inclusif · textes publiés sur GitHub le 25 décembre 2026
 
 - Les 14 questions de [la newsletter](NEWSLETTER_CONTENU.md) relues : 11 questions et 7 explications réécrites avec « vous » et des mots neutres. Réponses, règles et anglais inchangés. Aucun envoi, aucun changement du jeu.
