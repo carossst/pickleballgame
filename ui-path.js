@@ -1169,7 +1169,8 @@
         ? window.WT_Court.svgFor(
             h.extractTagsFromItem(item),
             String(document.documentElement.lang || '').slice(0, 2),
-            item.diagram
+            item.diagram,
+            String(item.question || '')
           )
         : '';
     } catch (_) {
@@ -1221,7 +1222,8 @@
           ? window.WT_Court.questionArt(
               typeof h.extractTagsFromItem === 'function' ? h.extractTagsFromItem(item) : [],
               String(document.documentElement.lang || '').slice(0, 2),
-              item.diagram
+              item.diagram,
+              String(item.question || '')
             )
           : '';
     } catch (_) {
@@ -1370,12 +1372,15 @@
         `<button type="button" class="${cls}" data-action="path-next-lesson">${esc(String(w.nextLessonCta || ''))}</button>`;
       const backBtn = (cls) =>
         `<button type="button" class="${cls}" data-action="path-home">${esc(String(w.backToLevels || ''))}</button>`;
+      const duelBtn = w.lessonDuelCta
+        ? `<button type="button" class="wt-btn wt-btn--secondary" data-action="path-duel-start">${esc(String(w.lessonDuelCta))}</button>`
+        : '';
       if (stars >= 2) {
         title = String((stars === 3 ? w.lessonPerfectTitle : w.lessonPassTitle) || '');
         line = fill(w.lessonDoneLineTemplate, vars);
         actions = canNext
-          ? `${nextBtn('wt-btn wt-btn--primary')}${backBtn('wt-btn wt-btn--secondary')}${retryBtn('wt-text-action')}`
-          : `${backBtn('wt-btn wt-btn--primary')}${retryBtn('wt-text-action')}`;
+          ? `${nextBtn('wt-btn wt-btn--primary')}${duelBtn}${backBtn('wt-text-action')}${retryBtn('wt-text-action')}`
+          : `${backBtn('wt-btn wt-btn--primary')}${duelBtn}${retryBtn('wt-text-action')}`;
       } else {
         title = String(w.lessonRedoTitle || '');
         line = fill(w.lessonRedoLineTemplate, vars);

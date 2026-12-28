@@ -540,7 +540,7 @@ test('levels home sends a free player with no games left to full access, not to 
   expect(html).not.toContain('claim-share-bonus');
 });
 
-test('levels home shows the free first lesson on paid levels and the price next to full access', () => {
+test('levels home offers a free lesson only where it can really be reached, with the price next to full access', () => {
   const modules = loadLandingWithPath({
     started: false,
     premium: false,
@@ -557,7 +557,7 @@ test('levels home shows the free first lesson on paid levels and the price next 
   ui.config.standardPriceCents = 699;
   ui.config.earlyPriceCents = 499;
   Object.assign(ui.wording.landing, {
-    roadFirstLessonFreeLocked: 'First lesson free',
+    roadFirstLessonFreeLocked: 'First lesson free after the {level} exam',
     offerCtaPriceTemplate: 'See full access · ${amount}'
   });
   const html = modules.renderLanding(
@@ -565,7 +565,9 @@ test('levels home shows the free first lesson on paid levels and the price next 
     buildHelpers(modules.renderLeaderboardLandingCard)
   );
 
-  expect(html.match(/First lesson free/g)).toHaveLength(2);
-  expect(html).not.toContain('>Full access<');
+  expect(html.match(/First lesson free after the Beginner exam/g)).toHaveLength(
+    1
+  );
+  expect(html.match(/>Full access</g)).toHaveLength(1);
   expect(html).toContain('See full access · $6.99');
 });

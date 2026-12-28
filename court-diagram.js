@@ -140,18 +140,30 @@
 
   // Doubles: three numbers. Singles: two numbers (no server number).
   const SCORE_CAPTIONS = {
-    en: { doubles: 'server · receiver · #', singles: 'server · receiver' },
-    fr: { doubles: 'service · retour · n°', singles: 'service · retour' }
+    en: { doubles: 'server · receiver · server #', singles: 'server · receiver' },
+    fr: { doubles: 'service · retour · n° service', singles: 'service · retour' }
   };
 
+  // One line per number, large enough to read on a phone.
   function scoreboard(lang, singles) {
     const captions = SCORE_CAPTIONS[lang === 'fr' ? 'fr' : 'en'];
+    const rows = (singles ? captions.singles : captions.doubles).split(' · ');
+    const numbers = singles ? ['7', '4'] : ['7', '4', '2'];
     return (
-      `<rect x="0" y="0" width="120" height="230" rx="8" fill="#15803d"/>` +
-      `<rect x="8" y="70" width="104" height="80" rx="8" fill="#0f172a"/>` +
-      `<text x="60" y="118" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" text-anchor="middle">${singles ? '7-4' : '7-4-2'}</text>` +
-      `<text x="60" y="140" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">${singles ? captions.singles : captions.doubles}</text>`
+      `<rect x="0" y="0" width="120" height="${40 + rows.length * 32}" rx="8" fill="#0f172a"/>` +
+      rows
+        .map((row, i) =>
+          `<text x="14" y="${44 + i * 32}" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24">${numbers[i]}</text>` +
+          `<text x="36" y="${42 + i * 32}" fill="${HI}" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="15">${row}</text>`
+        )
+        .join('')
     );
+  }
+
+  // Questions of the score theme that are not about the score itself
+  // (time-outs, being ready) must not get a scoreboard.
+  function aboutScore(question) {
+    return typeof question !== 'string' || /scor|point|marqu/i.test(question);
   }
 
   function topicFor(tags) {
@@ -168,9 +180,10 @@
   // one from its tags would not match it, e.g. a ball question in the
   // "Court & Equipment" theme. A singles-only score question gets the
   // two-number scoreboard.
-  function svgFor(tags, lang, override) {
+  function svgFor(tags, lang, override, question) {
     let topic = typeof override === 'string' && TOPICS.includes(override) ? override : topicFor(tags);
     if (!topic) return '';
+    if (topic === 'scoring' && !aboutScore(question)) return '';
     if (topic === 'scoring') {
       const list = Array.isArray(tags) ? tags.map(String) : [];
       if (list.includes('Singles') && !list.includes('Doubles')) topic = 'scoring-singles';
@@ -180,8 +193,9 @@
       topic === 'scoring' || topic === 'scoring-singles'
         ? scoreboard(lang, topic === 'scoring-singles')
         : DRAW[topic]();
+    const height = topic === 'scoring' ? 136 : topic === 'scoring-singles' ? 104 : 230;
     return (
-      `<svg class="wt-court-diagram" data-topic="${topic}" viewBox="0 0 120 230" role="img" ` +
+      `<svg class="wt-court-diagram" data-topic="${topic}" viewBox="0 0 120 ${height}" role="img" ` +
       `aria-label="${labels[topic]}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
     );
   }
@@ -212,6 +226,7 @@
       lines: 'Line calls',
       faults: 'Faults',
       scoring: 'Score',
+      readiness: 'Before and between rallies',
       net: 'The net',
       rally: 'The rally',
       court: 'Court and equipment',
@@ -228,6 +243,7 @@
       lines: 'Les lignes',
       faults: 'Les fautes',
       scoring: 'Le score',
+      readiness: 'Avant et entre les échanges',
       net: 'Le filet',
       rally: "L'échange",
       court: 'Terrain et matériel',
@@ -274,6 +290,7 @@
     net: () => flatCourt({ net: true }),
     rally: () => flatCourt({ over: ball(115, 34) }),
     court: () => flatCourt(),
+    readiness: () => flatCourt(),
     conduct: () => flatCourt(),
     rules: () => flatCourt(),
     changes: () => flatYear('2026'),
@@ -309,8 +326,9 @@
 
   // Returns a <figure> with the picture and the theme name. The picture is
   // decorative (the caption carries the meaning for screen readers).
-  function questionArt(tags, lang, override) {
-    const topic = artTopicFor(tags, override);
+  function questionArt(tags, lang, override, question) {
+    let topic = artTopicFor(tags, override);
+    if (topic === 'scoring' && !aboutScore(question)) topic = 'readiness';
     const draw = ART[topic] || ART.rules;
     const labels = ART_LABELS[lang === 'fr' ? 'fr' : 'en'];
     const label = labels[topic] || labels.rules;

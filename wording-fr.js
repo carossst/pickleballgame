@@ -28,7 +28,7 @@
         '2027 Changes': 'les changements de règles de 2027',
         '2026 Changes': 'les changements de règles de 2026',
         'The Net': 'le jeu au filet',
-        'Score & Readiness': 'le score et la préparation',
+        'Score & Readiness': 'annoncer le score et se préparer',
         'Serving Rules': 'les règles du service',
         'Line Calls': 'les annonces de ligne',
         'Faults & Dead Ball': 'les fautes et balles mortes',
@@ -213,7 +213,7 @@
     },
 
     landing: {
-      moreChoices: 'Autres choix',
+      moreChoices: 'Défi entre amis, niveaux et plus',
       homeCheer: 'Une leçon de plus. Bien joué.',
       homeTitle: 'Maîtrisez les règles en 3 niveaux',
       homeLead: '5 à 10 questions par leçon. Chaque réponse expliquée selon le règlement 2027.',
@@ -232,7 +232,7 @@
       roadFullAccess: 'Accès complet',
       roadLockedTemplate: 'Après l’examen {level}',
       roadFirstLessonFree: '1re leçon offerte',
-      roadFirstLessonFreeLocked: '1re leçon offerte',
+      roadFirstLessonFreeLocked: '1 leçon offerte après l’examen {level}',
       firstOffer: 'Dès l’ouverture de l’offre, {early} $ US pendant {minutes} min, puis {standard} $ US.',
       progressLabel: 'Leçons réussies',
       offerLine: 'Tous les cours, les examens et le certificat final.',
@@ -1429,7 +1429,7 @@ Merci !`
         }
       },
       themes: {
-        'Score & Readiness': 'Le score et la préparation',
+        'Score & Readiness': 'Annoncer le score et se préparer',
         'Serving Rules': 'Les règles du service',
         'Faults & Dead Ball': 'Les fautes et balles mortes',
         'Line Calls': 'Les annonces de ligne',
@@ -1462,6 +1462,7 @@ Merci !`
       lessonRedoLineTemplate:
         'Vous avez {correct} bonnes réponses sur {total}. Refaites-la et visez {needed} pour la réussir.',
       nextLessonCta: 'Leçon suivante',
+      lessonDuelCta: 'Défi entre amis (5 questions)',
       retryLessonCta: 'Refaire cette leçon',
       examPassTitleTemplate: 'Niveau {level} réussi',
       examPassLineTemplate: '{correct}/{total} bonnes réponses. Le niveau {next} est ouvert.',

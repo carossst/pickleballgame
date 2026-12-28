@@ -2082,7 +2082,8 @@ UI.prototype.render = function () {
           ? window.WT_Court.questionArt(
               extractTagsFromItem(item),
               String(document.documentElement.lang || '').slice(0, 2),
-              item?.diagram
+              item?.diagram,
+              String(item?.question || questionText || '')
             )
           : '';
     } catch (_) {
@@ -2174,7 +2175,8 @@ ${questionArtHtml}
           ? window.WT_Court.svgFor(
               extractTagsFromItem(item),
               String(document.documentElement.lang || '').slice(0, 2),
-              item?.diagram
+              item?.diagram,
+              String(item?.question || '')
             )
           : '';
       } catch (_) {

@@ -765,8 +765,11 @@
           cls = " is-locked";
           if (!lv.free && !pathHome.premium) {
             const freeLessons = Number(cfg?.learningPath?.freeLessonsPerLevel ?? cfg?.freeLessonsPerLevel ?? 0);
-            status = freeLessons > 0 && landing.roadFirstLessonFreeLocked
-              ? String(landing.roadFirstLessonFreeLocked)
+            // Only a free level's exam can be passed without paying, so only
+            // the level right after it really has a free lesson to offer.
+            const before = pathHome.levels[lv.index - 1];
+            status = freeLessons > 0 && before && before.free && landing.roadFirstLessonFreeLocked
+              ? fillTemplate(String(landing.roadFirstLessonFreeLocked), { level: before.name })
               : String(landing.roadFullAccess || "");
           } else {
             const prev = pathHome.levels[lv.index - 1];
@@ -779,7 +782,7 @@
             : "";
           if (lv.access === "full-access") {
             status = lv.done > 0 ? `${String(landing.roadFullAccess || "")} · ${lessons}` : String(landing.roadFirstLessonFree || "");
-          } else if (lv.free && !pathHome.premium && lv.done === 0) {
+          } else if (lv.free && !pathHome.premium) {
             status = lessons ? `${String(landing.roadFree || "")} · ${lessons}` : String(landing.roadFree || "");
           } else {
             status = lessons;
@@ -904,7 +907,8 @@
       const dotsHtml = level && level.total > 0 ? `
     <div class="wt-home-dots" role="img" aria-label="${escapeHtml(`${level.name} : ${fillTemplate(String(landing.roadLessonsTemplate || ""), { done: level.done, total: level.total })}`)}">
       ${Array.from({ length: level.total }, (_, i) => `<span class="${i < level.done ? "is-done" : ""}${i < level.done && i >= level.done - gained ? " is-new" : ""}"></span>`).join("")}
-    </div>` : "";
+    </div>
+    <p class="wt-home-dots-label" aria-hidden="true">${escapeHtml([level.name, level.free && !pathHome.premium ? String(landing.roadFree || "") : "", fillTemplate(String(landing.roadLessonsTemplate || ""), { done: level.done, total: level.total })].filter(Boolean).join(" · "))}</p>` : "";
       // The page can be drawn again while the sheet is open: open it again.
       if (typeof document !== "undefined" && document.querySelector?.("#wt-more:popover-open")) {
         setTimeout(() => document.getElementById("wt-more")?.showPopover?.(), 0);
@@ -923,9 +927,8 @@ ${landingHeaderRowHtml}
     ${dotsHtml}
 
     <div class="wt-actions">
-      <button class="wt-btn wt-btn--primary wt-home-main" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
+      <button class="wt-btn ${friendOffer ? "wt-btn--secondary" : "wt-btn--primary"} wt-home-main" data-action="${mainAction}"${mainExtra}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
-    ${landingUrgencyHtml}
     <button type="button" class="wt-more-toggle${hasNews ? " has-news" : ""}" popovertarget="wt-more"${contentReady ? "" : " disabled"}>${escapeHtml(String(landing.moreChoices || ""))}</button>
 
     <div id="wt-more" class="wt-more" popover aria-labelledby="wt-more-title">

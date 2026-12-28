@@ -3722,6 +3722,8 @@ body:has(.wt-container[data-wt-mode='bonus'][data-wt-state='playing']) {
 }
 
 .wt-path-review-toggle__summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -4330,3 +4332,12 @@ body.wt-state--playing .wt-container[data-wt-state='playing']:not([data-wt-mode=
 }
 @keyframes wt-dot-pop { 50% { transform: scale(1.8); } }
 @keyframes wt-sheet-up { from { transform: translateY(40px); opacity: 0; } }
+
+/* The language button floats over the card: keep the offer title below it. */
+.wt-card--paywall .wt-paywall-hero {
+  padding-top: 36px;
+}
+
+.wt-path-quiz__top .wt-text-action {
+  white-space: nowrap;
+}
