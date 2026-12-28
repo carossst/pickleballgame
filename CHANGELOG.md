@@ -2,6 +2,15 @@
 
 Historique reconstitué à partir de la version 4.3.87. Les dates correspondent aux commits. Le détail des versions antérieures reste dans Git. Voir [la reprise](CHANTIER_A_FAIRE.md) pour les sujets en attente.
 
+## 4.4.0 · Défi entre amis plus visible et textes plus clairs · 27 décembre 2026 (en attente de fusion)
+
+- Après une leçon, bouton « Défi entre amis (5 questions) ». Le bouton secondaire de l'accueil devient « Défi entre amis, niveaux et plus ». À l'arrivée par un défi, « Relever le défi » reste le seul bouton principal.
+- Accueil : niveau, mention Gratuit et avancement écrits sous les pastilles. Le compte à rebours ne s'affiche plus sur l'accueil ; minuteur de 15 minutes et prix inchangés, visibles sur l'offre.
+- Offre gratuite dite correctement : page anglaise, panneau des niveaux (la leçon offerte d'Intermédiaire demande l'examen Débutant ; Avancé indique l'accès complet) et offre.
+- Tableau de score seulement pour les questions sur le score, avec des libellés plus grands. Thème « Annoncer le score et se préparer ».
+- Titre de l'offre dégagé du bouton de langue, lien « Voir mon erreur » souligné, focus clavier conservé pendant le compte à rebours.
+- Vérifié sur GitHub : 272 tests unitaires et 56 tests navigateur, écrans anglais et français à 390 px de large. Aucun Worker ni question modifié.
+
 ## 4.3.99 · Accueil à un seul bouton et affiche économe en encre · 26 décembre 2026
 
 - Accueil des niveaux : un seul gros bouton, les dix leçons du niveau en pastilles, puis « Autres choix » ouvre un panneau avec tout le reste (partie rapide, défis, badges, question du jour, niveaux, offre, classement). Demande de Carole.

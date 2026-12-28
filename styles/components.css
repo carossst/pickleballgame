@@ -1988,3 +1988,13 @@ body:has(.wt-card--paywall) .wt-seo-links {
   margin: 0 0 8px 12px;
 }
 
+.wt-court-diagram[data-topic^="scoring"] {
+  width: 104px;
+}
+
+.wt-home-dots-label {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+

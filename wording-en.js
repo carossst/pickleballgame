@@ -26,7 +26,7 @@
         '2027 Changes': '2027 rule changes',
         '2026 Changes': '2026 rule changes',
         'The Net': 'net play',
-        'Score & Readiness': 'scoring and readiness',
+        'Score & Readiness': 'score calls and getting ready',
         'Serving Rules': 'serving rules',
         'Line Calls': 'line calls',
         'Faults & Dead Ball': 'faults and dead balls',
@@ -211,7 +211,7 @@
     },
 
     landing: {
-      moreChoices: 'More choices',
+      moreChoices: 'Friend challenge, levels and more',
       homeCheer: 'One more lesson done. Nice work.',
       homeTitle: 'Master the rules in 3 levels',
       homeLead: '5 to 10 questions per lesson. Each answer explained with the 2027 rules.',
@@ -230,7 +230,7 @@
       roadFullAccess: 'Full access',
       roadLockedTemplate: 'After the {level} exam',
       roadFirstLessonFree: 'First lesson free',
-      roadFirstLessonFreeLocked: 'First lesson free',
+      roadFirstLessonFreeLocked: '1 free lesson after the {level} exam',
       firstOffer: 'When you open the offer, ${early} for {minutes} min, then ${standard}.',
       progressLabel: 'Lessons passed',
       offerLine: 'All lessons, exams and your final certificate.',
@@ -921,13 +921,13 @@
       headlineLastFree: 'Your free games are used. Keep playing with full access.',
       pathHeadline: 'Finish all 3 levels.',
       pathLine:
-        'The first lesson of each level is free. Full access opens every lesson, the exams and the certificate.',
-      mistakeHeadlineTemplate: 'Fix the {mistakes} rule trap{pluralS} you just missed.',
+        'The Beginner level is free, and so is the first Intermediate lesson once you pass the Beginner exam. Full access opens every lesson, the exams and the certificate.',
+      mistakeHeadlineTemplate: 'Fix the {mistakes} question{pluralS} you just missed.',
 
       progressLine1:
         "You've seen {seen} {questionWord}. {remaining} more are waiting in the full set.",
       mistakeLineTemplate:
-        'You missed {mistakes} rule trap{pluralS}. Mistakes Mode turns them into focused practice.',
+        'You missed {mistakes} question{pluralS}. Mistakes Mode turns them into focused practice.',
       progressLine2: '',
 
       payOnceLine: 'Pay once. No subscription.',
@@ -937,7 +937,7 @@
       compactTitle: 'What unlocks',
       compactBullets: [
         '**All 3 levels, with exams and certificate**',
-        '**All 218 rule traps and Mistakes Mode**',
+        '**All 218 questions and Mistakes Mode**',
         '**Unlimited games**'
       ],
 
@@ -1400,7 +1400,7 @@ Thanks!`
         }
       },
       themes: {
-        'Score & Readiness': 'Score and readiness',
+        'Score & Readiness': 'Score calls and getting ready',
         'Serving Rules': 'Serving rules',
         'Faults & Dead Ball': 'Faults and dead balls',
         'Line Calls': 'Line calls',
@@ -1433,6 +1433,7 @@ Thanks!`
       lessonRedoLineTemplate:
         'You got {correct} out of {total} right. Redo it and get {needed} to pass.',
       nextLessonCta: 'Next lesson',
+      lessonDuelCta: 'Challenge a friend (5 questions)',
       retryLessonCta: 'Redo this lesson',
       examPassTitleTemplate: 'You passed the {level} level',
       examPassLineTemplate: '{correct}/{total} right. {next} is now open.',

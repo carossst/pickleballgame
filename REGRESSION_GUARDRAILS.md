@@ -17,6 +17,13 @@ This file is part of the project documentation. Keep the summary in [AGENTS.md](
 - Only request permission on a deliberate tap. Show the test after activation and allow cancellation before leaving. Test after hiding the game, not immediately on tap. Keep the test independent of match history. A blocked permission must not prevent play.
 - Two free RUNs, then preserve both one-time USD offers and the local 15-minute window from the first paywall view. Check expiry, restore, premium access, ticket use and saved progress across upgrades.
 
+## Test à voix haute · 27 December 2026
+
+- Offer a friend challenge right after a lesson.
+- Keep the countdown on the offer screen, not on the home page. The 15-minute window and both prices are unchanged.
+- Say a lesson is free only where a free player can really reach it.
+- Show a scoreboard only for questions about the score.
+
 ## Landing
 
 - Levels home (owner decision, 26 December 2026): one main button and a "More choices" sheet opened by the player, never automatically. Everything secondary, including the three-level road, the offer and the leaderboard (still in its own section), lives in the sheet. This replaces the rules below about their visible placement on the levels home.

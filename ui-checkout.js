@@ -72,7 +72,16 @@
       shouldRun: shouldRefreshPaywallTimer,
       shouldContinueAfterRender: (candidateUi) =>
         shouldRefreshPaywallTimer(candidateUi) && isEarlyPriceWindowActive(candidateUi.storage),
-      getDelayMs: () => Math.floor(ms),
+      // A screen that shows no countdown only needs one redraw, when the
+      // early price ends, so that the price it shows stays right.
+      getDelayMs: (candidateUi) => {
+        const shown =
+          typeof document === "undefined" ||
+          !!document.querySelector(".wt-paywall-timer");
+        if (shown) return Math.floor(ms);
+        const left = Number(candidateUi?.storage?.getEarlyPriceState?.()?.remainingMs || 0);
+        return Math.floor(Math.max(ms, left + 250));
+      },
       onStop: (candidateUi) => {
         if (candidateUi) candidateUi._paywallTickerId = null;
       }

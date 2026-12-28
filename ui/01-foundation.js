@@ -1118,7 +1118,16 @@ void (function () {
         }
 
         try {
+          const focused =
+            typeof document !== 'undefined' && document.activeElement
+              ? document.activeElement.getAttribute?.('data-action')
+              : '';
           ui.render();
+          if (focused) {
+            document
+              .querySelector(`[data-action="${focused}"]`)
+              ?.focus({ preventScroll: true });
+          }
         } catch (_) {
           /* silent */
         }
